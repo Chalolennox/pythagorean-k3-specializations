@@ -1,0 +1,44 @@
+Owner-provided Magma V2.30-1 execution, 2026-11-28. Not independently executed.
+SECOND COUPLING: OPTIMIZED DESCENT
+Cyclotomic base: PASS
+Cubic splitting field: PASS
+Base absolute degree: 24
+CPU time: 0.020
+Pair 1: d extension degree 2, absolute degree 48, CPU 0.020
+Explicit C identity: PASS
+A extension degree 2, absolute degree 96, CPU 0.120
+B recovered without square test: PASS
+Half-coordinate duplication: PASS
+Total CPU: 0.160
+Pair 2: d extension degree 2, absolute degree 192, CPU 0.360
+Explicit C identity: PASS
+A extension degree 2, absolute degree 384, CPU 5.250
+B recovered without square test: PASS
+Half-coordinate duplication: PASS
+Total CPU: 5.780
+Pair 3: d extension degree 2, absolute degree 768, CPU 60.740
+Explicit C identity: PASS
+A extension degree 1, absolute degree 768, CPU 0.400
+B recovered without square test: PASS
+Half-coordinate duplication: PASS
+Total CPU: 66.940
+EXACT COUPLING TEST
+Absolute degree: 768
+Testing epsilon: 0
+Recursive square test: true
+CPU: 1.020
+SECOND COUPLING CERTIFICATE: PASS
+Exponent epsilon: 0
+Exact square identity: VERIFIED
+FINAL SUMMARY
+Final absolute degree: 768
+All three duplication identities: PASS
+All B radicals recovered explicitly: PASS
+Second coupling proved: true
+Product x(W_i) is square over L_infty
+SECOND COUPLING: PROVED
+Lattice index divisor: 65536
+Total CPU: 68.040
+# 68.6s · Magma V2.30-1 | 68.129s | 128.19MB | seed 2499083692
+
+Interpretation: the script used B=+uC/A, and verified product X_j/zeta_8 is a square in the constructed field. Its generators d and A lie in L0 by the partner-halving argument (A=(X+X'-2u)/2 using suitable half-coordinate sign choices, or A=mu*r with r a halving radical). The field identification and lattice implication require human review. Proof given, human review pending. Exact total index not established. The H** module still has seven minimal generators: the additional restriction replaces a T summand by Lambda', not by zero. Joint independence at the new generator level remains open.
