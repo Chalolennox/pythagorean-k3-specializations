@@ -25,7 +25,7 @@ Here the support {W^S g > 0} contains {U = 0 in Q_l for all l in S} intersect {g
 ## What the full product over all primes needs
 W = W^S prod_(l not in S) W_l >= W^S 1[U = 0 in Q_l for all l not in S]. Dropping the primes outside S therefore costs the set Bad_S = {p : exists l not in S, U not 0 in Q_l} contained in {p : some l not in S divides I_p}. With sup of h_n bounded by K(n, g), the full lower bound follows from
 (Supp) lim_(L->infty) limsup_X (1/pi_F(X)) #{p <= X : some prime l > L divides I_p} = 0,
-an UNWEIGHTED support estimate. Known ranges: l <= X^(1/6) (Hecke GRH, density <= 1/(l phi(l)) + error, Addendum 27/30) and l > X^(2/3) (heights: ord_p(P) <= 2X/l, count << (X/l)^3/log X). The window X^(1/6) < l < X^(2/3) is open. (Supp) is much weaker than uniform integrability but it is not proved here.
+an UNWEIGHTED support estimate. Known ranges: l <= X^(1/4-eps) (Hecke GRH applied to C_l/(l-1), owner commit 3e6253f; my earlier 1/6 was the weighted L1 cutoff) and l > X^(2/3) (heights: ord_p(P) <= 2X/l, count << (X/l)^3/log X). The window X^(1/4) < l < X^(2/3) is open. (Supp) is much weaker than uniform integrability but it is not proved here.
 
 ## Dependencies
 (D1) exact 2-adic Kummer lattice and stabilisation at level 512/1024 (Addenda 22-24, 29). (D2) eligibility-field uniformity giving C_2 = 1 (Addendum 25). (D3) odd adelic image, supported SL_2 and full translations at composite odd level (Addendum 26, direct L1 note). (D4) Chebotarev for finite Galois extensions of F (unconditional). Not used: GRH, uniform conductors, any extreme-tail or large-prime estimate (except (Supp) for the full product).
