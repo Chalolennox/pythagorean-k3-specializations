@@ -15,11 +15,12 @@ rows=[]
 for x in roots:
     t=1-x
     y2=x*(x*x-2*x+2)
+    y2p=(2-x)*((2-x)**2-2*(2-x)+2)   # partner coordinate: y'^2=f(2-x)
     g=2*t*(1-t*t)
     c=x-1-i
     assert chi(y2)==1
     s=t**4-29*t*t-26
-    assert (2*x*81*y2+6*t*t*s*s)%p==0
+    assert (2*x*81*y2p+6*t*t*s*s)%p==0   # identity 2x=-6(ts/(9y'))^2 involves the partner's y'
     a,b=chi(g),chi(c)
     assert a*b!=0
     rows.append((a,b,a*b))
