@@ -1,6 +1,6 @@
 # PARI harmonic index experiment through 10^7
 
-Owner run, 29 November 2026. Full supplied console output: [pari_harmonic_index_1e7_owner_output.txt](data/pari_harmonic_index_1e7_owner_output.txt). All five checkpoints completed; reported verification PASS. Runtime 3023.249 seconds. Original script harmonic_index.gp (ellcard, ellorder, elllog, accessibility checks, Magma replay through 10^6); exact source not yet recovered. Do not label a reconstruction as the script as run.
+Owner run, 29 November 2026. Full supplied console output: [pari_harmonic_index_1e7_owner_output.txt](data/pari_harmonic_index_1e7_owner_output.txt). All five checkpoints completed; reported verification PASS. Runtime 3023.249 seconds. Original owner-supplied script: [harmonic_index.gp](../code/pari/harmonic_index.gp), archived at 264c367. Uses ellcard, ellorder and explicit baby-step giant-step (not elllog), brute-force accessibility replay through 1000, and Magma checkpoint replay through 10^6. Preserved without algorithmic changes; not independently rerun by the assistant.
 
 | Y | S(Y) | S(Y)-0.5 log log Y |
 |---:|---:|---:|
