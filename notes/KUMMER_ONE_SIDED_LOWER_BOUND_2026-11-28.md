@@ -32,3 +32,6 @@ an UNWEIGHTED support estimate. Known ranges: l <= X^(1/4-eps) (Hecke GRH applie
 
 ## Not claimed
 No upper bound, hence no value of lim; no statement about the extreme two-primary tail, Problem H, or C_prime = C_Haar = 1 (which would need the matching limsup).
+
+## Refinement (Addendum 33)
+Bad_S may be replaced by {p : some prime l not in S divides j_p}, j_p = ord(U in Q_p), since W_l = 0 exactly when l | j_p and W_l >= 1 otherwise. (Supp) can then be weakened to (Supp_U) with j_p in place of I_p; j_p divides the exponent of Q_p and I_p, so all known ranges still apply and the window X^(1/4) < l < X^(2/3) is unchanged.
