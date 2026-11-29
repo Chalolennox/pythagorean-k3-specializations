@@ -19,5 +19,5 @@ for r in range(0, 16):
     z = (o-e)/sd if sd > 0 else float('nan')
     print("%2d %9d  %.8f  %.8f  %+7.2f%s" % (r, c, o, e, z, "  *" if r in (1, 2) else ""))
 tail = sum(c for r, c in hist.items() if r >= 16)
-print("r>=16:", tail, " model tail:", float(sum(model[r] for r in range(16, 60))*tot))
+print("r>=16:", tail, " model tail:", float(sum(model[r] for r in range(16, 60) if r in model)*tot))
 print("empirical mean of 2^r (truncated r<=30):", sum(c*2**r for r, c in hist.items() if r <= 30)/tot, "(model G*(2)=5)")
