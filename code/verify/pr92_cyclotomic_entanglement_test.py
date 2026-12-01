@@ -95,21 +95,28 @@ def run(p, N, maxk):
     for k in range(2, maxk + 1):
         if (p - 1) % (1 << k) or b < k: res[k] = False; continue
         res[k] = exists(Pp, k)
+    # Extra test (1 Dec evening, owner's note KUMMER_TRACE_ZERO_FINAL): zeta_64 in T_5 L_3 = Q(J[32], P/8)?
+    res['T5L3'] = ((p - 1) % 32 == 0 and b >= 5 and exists(Pp, 3))
     return res
 
 def main():
     fn = sys.argv[1]; maxk = int(sys.argv[2]) if len(sys.argv) > 2 else 4
     cnt = {k: [0, 0] for k in range(2, maxk + 1)}  # [p = 1 mod 2^(k+1), p = 1+2^k mod 2^(k+1)]
     ex = {k: [] for k in range(2, maxk + 1)}
-    n = 0
+    n = 0; t5 = [0, 0]; t5ex = []
     for line in open(fn):
         if line.startswith('SKIP'): continue
         p, N, s, jj = map(int, line.split()); n += 1
-        for k, ok in run(p, N, maxk).items():
+        r = run(p, N, maxk)
+        if r.pop('T5L3'):
+            if p % 64 == 1: t5[0] += 1
+            else: t5[1] += 1; t5ex.append(p)
+        for k, ok in r.items():
             if ok:
                 if p % (1 << (k + 1)) == 1: cnt[k][0] += 1
                 else: cnt[k][1] += 1; ex[k].append(p)
     print("candidates", n)
+    print(f"Q(J[32], P/8): split completely {sum(t5)}; p=1 mod 64: {t5[0]}; p=33 mod 64: {t5[1]}; examples {t5ex[:5]}")
     for k in cnt:
         print(f"k={k}: split completely in L_k: {sum(cnt[k])}; p=1 mod 2^{k+1}: {cnt[k][0]}; p=1+2^{k} mod 2^{k+1}: {cnt[k][1]}; examples {ex[k][:5]}")
 main()
