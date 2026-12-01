@@ -1,3 +1,4 @@
+# [Update 1 Dec evening: the finite statement of A2 is now certified by the owner's Magma run, see KUMMER_TRACE_ZERO_EXACT_2026-12-01.md and Addendum 43.]
 # Trace-zero step: reduction and prime test; and the program under hypothesis (O) (2026-12-01)
 
 AI-authored, no human review. **No new theorem about Problem H.** Part A reduces the "trace-zero hyperplane" step of Addendum 35 to one finite field statement and tests it on primes; it is not a hand proof of that statement. Part B states the saving needed for the diagonal energy as an explicit hypothesis and proves only what follows from it.
