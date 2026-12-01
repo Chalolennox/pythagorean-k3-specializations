@@ -1,3 +1,4 @@
+// Historical equivalent owner runs: PH benchmark ~22.45 CPU s; CRT 42.190 s; compact Fourier 144.760 s (Magma V2.30-1). Consolidated source not independently timed.
 // Standalone replay of December 1 local supports, PH benchmark and Fourier tails.
 // Consolidated implementation; owner ran the equivalent earlier scripts.
 function Key(Q,p)
