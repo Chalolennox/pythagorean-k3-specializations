@@ -1,0 +1,21 @@
+# pr92_cyclotomic_entanglement_test.py on primes <= 1e8 (p = 1 mod 4, filter pr92_split_candidates.c; two halves + 3 brute-force primes 137, 229, 2113)
+## part 0
+candidates 89866
+k=2: split completely in L_k: 89866; p=1 mod 2^3: 89866; p=1+2^2 mod 2^3: 0; examples []
+k=3: split completely in L_k: 11126; p=1 mod 2^4: 11126; p=1+2^3 mod 2^4: 0; examples []
+k=4: split completely in L_k: 332; p=1 mod 2^5: 332; p=1+2^4 mod 2^5: 0; examples []
+k=5: split completely in L_k: 10; p=1 mod 2^6: 10; p=1+2^5 mod 2^6: 0; examples []
+## part 1
+candidates 89722
+k=2: split completely in L_k: 89722; p=1 mod 2^3: 89722; p=1+2^2 mod 2^3: 0; examples []
+k=3: split completely in L_k: 11335; p=1 mod 2^4: 11335; p=1+2^3 mod 2^4: 0; examples []
+k=4: split completely in L_k: 368; p=1 mod 2^5: 368; p=1+2^4 mod 2^5: 0; examples []
+k=5: split completely in L_k: 8; p=1 mod 2^6: 8; p=1+2^5 mod 2^6: 0; examples []
+## skipped primes (brute-force N)
+candidates 3
+k=2: split completely in L_k: 1; p=1 mod 2^3: 1; p=1+2^2 mod 2^3: 0; examples []
+k=3: split completely in L_k: 0; p=1 mod 2^4: 0; p=1+2^3 mod 2^4: 0; examples []
+k=4: split completely in L_k: 0; p=1 mod 2^5: 0; p=1+2^4 mod 2^5: 0; examples []
+k=5: split completely in L_k: 0; p=1 mod 2^6: 0; p=1+2^5 mod 2^6: 0; examples []
+## totals: k=2: 179589 (179588 + 1 brute-force prime); k=3: 22461; k=4: 700; k=5: 18 primes splitting completely in L_k; exceptions to p = 1 mod 2^(k+1): 0 in every row
+## expected counts 5761455/|Gamma_k|: 180045, 22506, 703, 22; if Lambda_k were another hyperplane: 16*5761455/|Gamma_(k+1)| primes with p = 1+2^k mod 2^(k+1): k=3: 11253, k=4: 352, k=5: 11
