@@ -1,9 +1,9 @@
-"""Follow-up statistics from notes/data/pr92_active_order_eligible_primes_1e7.tsv (columns p d c N; eligible primes, c = accessible x-coordinates).
+"""Follow-up statistics from notes/data/pr92_active_order_eligible_primes_1e7.tsv (columns p d c N n; eligible primes, c = accessible x-coordinates).
 Prints: smallest rho = log d / log p among active primes, rho quantiles per prime decade, log-log slope of cumulative H_act(T) (lower bound, prime cutoff 1e7),
 cumH/T, and S2 per prime decade times the decade top."""
 import math, sys, collections
 rows = [tuple(map(int, l.split())) for l in open("notes/data/pr92_active_order_eligible_primes_1e7.tsv")]
-act = [(p, d, c) for p, d, c, N in rows if c > 0]
+act = [(p, d, c) for p, d, c, N, nn in rows if c > 0]
 print("eligible %d, active %d" % (len(rows), len(act)))
 rho = lambda p, d: math.log(d) / math.log(p)
 print("min rho over active primes: %.4f (p=%d, d=%d);  min d/sqrt(p): %.4f" % (min((rho(p, d), p, d) for p, d, c in act)[0], *min((rho(p, d), p, d) for p, d, c in act)[1:], min(d / math.sqrt(p) for p, d, c in act)))

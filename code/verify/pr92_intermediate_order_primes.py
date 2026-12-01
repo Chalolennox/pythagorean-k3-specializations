@@ -1,5 +1,5 @@
 """The owner's proposed next diagnostic (notes/KUMMER_ACTIVE_ORDER_NUMERICS_2026-12-01.md): list the active primes with sqrt(p) <= d_p < p^(3/4), with multiplicity, index N/d and index factors, d/sqrt(p).
-Input: notes/data/pr92_active_order_eligible_primes_1e7.tsv (p d c N).  Also compares the active population with the eligible one."""
+Input: notes/data/pr92_active_order_eligible_primes_1e7.tsv (p d c N n).  Also compares the active population with the eligible one."""
 import math, collections
 rows = [tuple(map(int, l.split())) for l in open("notes/data/pr92_active_order_eligible_primes_1e7.tsv")]
 def fac(n):
@@ -21,11 +21,11 @@ print("fraction of intermediate primes whose index has a prime factor > 100: %.3
 lp = sorted(max(fac(ind(r))) if ind(r) > 1 else 1 for r in mid); print(lp[len(lp)//10], lp[len(lp)//2], lp[9*len(lp)//10])
 # eligibility vs activity by size of index: P(active | d) heuristic check: among eligible primes, activity probability vs ratio d/N
 bins = collections.defaultdict(lambda: [0, 0])
-for p, d, c, N in rows:
+for p, d, c, N, nn in rows:
     k = min(int(-math.log2(d / N)), 12) if d < N else 0
     bins[k][0] += 1; bins[k][1] += (c > 0)
 print("eligible primes grouped by log2(N/d) (cap 12): fraction active (heuristic: ~ proportional to number of candidates * d/N):")
 for k in sorted(bins): print("  log2(N/d) = %2d: %6d primes, active %.4f" % (k, bins[k][0], bins[k][1] / bins[k][0]))
 print("\nfirst 40 and last 10 intermediate-order primes: p d c N index d/sqrt(p) rho  index factorisation")
 for r in mid[:40] + mid[-10:]:
-    p, d, c, N = r; print("%8d %7d %d %8d %5d %6.2f %.3f  %s" % (p, d, c, N, ind(r), d / math.sqrt(p), math.log(d) / math.log(p), fac(ind(r))))
+    p, d, c, N, nn = r; print("%8d %7d %d %8d %5d %6.2f %.3f  %s" % (p, d, c, N, ind(r), d / math.sqrt(p), math.log(d) / math.log(p), fac(ind(r))))

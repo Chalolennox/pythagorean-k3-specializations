@@ -126,7 +126,7 @@ int main(int argc, char **argv) {
       for (int j = 0; j < m; j++) { put(key(c), j); c = add(c, P0); }  /* order d >= j+1 so keys distinct while j < d */
       Pt G = mul(m, P0), nG = neg(G);
       for (int i = 0; i < cand; i++) { Pt V = U[i]; for (i64 k = 0; k <= d / m; k++) { int j = look(key(V)); if (j >= 0) { i64 n = k * m + j; if (n < d && add(mul(n, P0), (Pt){0,0,1}).x == U[i].x && mul(n, P0).x == U[i].x && mul(n, P0).y == U[i].y) { A[na++] = n; A[na++] = (d - n) % d; cacc++; break; } } V = add(V, nG); } } }
-    fprintf(tsv, "%lld %lld %d %lld\n", (long long)p, (long long)d, cacc, (long long)N);
+    fprintf(tsv, "%lld %lld %d %lld %d\n", (long long)p, (long long)d, cacc, (long long)N, nx);
     if (p <= 3000) { /* brute-force check of the number of accessible x-coordinates */
       int found = 0; Pt Q = {0, 0, 1}; i64 seen[8]; int ns = 0;
       for (i64 n = 1; n < d; n++) { Q = add(Q, P0); if (!Q.inf) for (int i = 0; i < nx; i++) if (Q.x == xs[i]) { int dup = 0; for (int t = 0; t < ns; t++) if (seen[t] == xs[i]) dup = 1; if (!dup) { seen[ns++] = xs[i]; found++; } } }
