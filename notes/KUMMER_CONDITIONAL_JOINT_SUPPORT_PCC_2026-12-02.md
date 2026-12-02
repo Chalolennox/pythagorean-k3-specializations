@@ -1,8 +1,8 @@
-# Conditional closure of the joint odd-prime support window (2026-12-02)
+# Superseded PCC closure attempt and retained conditional error implication (2026-12-02)
 
-Status: CONDITIONAL PROOF, human review pending. Owner approved archiving the conditional result and parking the GRH-only gap until a new lead. This is unweighted support tightness, not a weighted-tail theorem, full S2, or Problem H. No modification of PR83.
+Status: WITHDRAWN PCC CLOSURE CLAIM; the intermediate odd-prime support window remains OPEN. The literal uniform strong PCC premise is inconsistent, not a viable conjectural package. The algebraic counts and conditional implication from a separately assumed uniform family error bound are retained. Independent Claude review (AI, not human peer review): [Addendum 53 review](https://github.com/Chalolennox/pythagorean-k3-specializations/pull/83#issuecomment-7356565585).
 
-> **Status update (AI edit by Claude, a language model, 2 Dec 2026 evening; no human review; the original text below is kept, except that the Disposition line at the end is struck through).** The conditional theorem in this note is **vacuous as stated**. It assumes PCC(chi; chi(1), chi(1)^-1, 1) (that is, m_chi = n, c_chi = 1/n, r = 1) with implied constants uniform as q varies. `KUMMER_PCC_UNIFORMITY_OBSTRUCTION_2026-12-02.md` (Certificate 1) shows that this specialisation cannot hold uniformly in chi: at y = 0 the pair-correlation sum is at least N_chi(T), which forces n to be bounded. `KUMMER_PCC_FREQUENCY_LEAKAGE_AND_AVERAGED_ZERO_CRITERION_2026-12-02.md` strengthens this to nonzero frequencies and to the actual critical frequency. Consequently the odd-prime support window X^(1/4)/(log X)^delta < q < sqrt(X)(log X)^delta is **not** currently closed under any consistent published hypothesis. What remains from this note: (i) the counting (small-q and large-q arithmetic, the reduction from the two-branch problem to joint support, the formula |C_q| = q^5 - q^3 - q, which I rechecked); (ii) the implication "uniform bound on the family error, in the form sqrt(x/q) log^C, implies the window", which is valid but whose hypothesis is no longer attached to a published conjecture; (iii) the narrower alternatives (signed block bound; (M_log)), which are open. See `KUMMER_DEPENDENCY_MAP_AND_REVIEW_CHECKLIST_2026-12-02.md` section 7.
+> **Status update (AI edit by Claude, a language model, 2 Dec 2026 evening; no human review; the original text below is kept, except that the Disposition line at the end is struck through).** The conditional theorem in this note is **vacuous as stated**. It assumes PCC(chi; chi(1), chi(1)^-1, 1) (that is, m_chi = n, c_chi = 1/n, r = 1) with implied constants uniform as q varies. `KUMMER_PCC_UNIFORMITY_OBSTRUCTION_2026-12-02.md` (Certificate 1) shows that this specialisation cannot hold uniformly in chi: at y = 0 the pair-correlation sum is at least N_chi(T), which forces n to be bounded. `KUMMER_PCC_FREQUENCY_LEAKAGE_AND_AVERAGED_ZERO_CRITERION_2026-12-02.md` strengthens this to nonzero frequencies and to the actual critical frequency. Consequently the odd-prime support window X^(1/4)/(log X)^delta < q < sqrt(X)(log X)^delta is **not** currently established by the published PCC package used here. What remains from this note: (i) the counting (small-q and large-q arithmetic, the reduction from the two-branch problem to joint support, the formula |C_q| = q^5 - q^3 - q, which I rechecked); (ii) the implication "uniform bound on the family error, in the form sqrt(x/q) log^C, implies the window", which is valid but whose hypothesis is no longer attached to a published conjecture; (iii) the narrower alternatives (signed block bound; (M_log)), which are open. See `KUMMER_DEPENDENCY_MAP_AND_REVIEW_CHECKLIST_2026-12-02.md` section 7.
 
 ## Setting and algebraic inputs
 
@@ -21,7 +21,7 @@ For each GL2 conjugacy class represented by g, affine classes over it are centra
 k(G_q)=q^2-q-1+(q-1)(q+2)+q+3=2q^2+q.
 No numerical group replay is claimed.
 
-## Published analytic assumption and theorem
+## Historical analytic assumption (inconsistent in the required uniform form)
 
 M. Ram Murty, V. Kumar Murty, Peng-Jie Wong, The Chebotarev density theorem and the pair correlation conjecture, J. Ramanujan Math. Soc. 33 (2018), 399–426, https://www-math.nsysu.edu.tw/~pjwong/stuff/PCC-JRMS.pdf . Theorem 5.1, p.411 (original PDF inspected) gives a weighted Chebyshev class mean-square bound. Assume GRH, Artin holomorphy and PCC(chi; chi(1), chi(1)^(-1), 1) in their notation for all irreducible Artin characters of these Galois extensions, with the required uniform implied constants as q varies. Theorem 5.1 then gives
 sum over conjugacy classes D of |psi_D(x)-|D|x/|G||^2/|D| <<_F x log^2(x) log^2(Mx) k(G)/|G|.
@@ -29,9 +29,9 @@ For a union C use Cauchy-Schwarz with weights |D| to get
 |psi_C(x)-|C|x/|G|| <<_F sqrt(x |C| k(G)/|G|) log(x) log(Mx).
 This applies to the union directly, not by summing Corollary 5.2 errors class by class. M is the paper's ramification-degree parameter. Since the Kummer extension is unramified outside q and a fixed set, and has polynomial degree in q, log M=O_F(log(2q)) (finite etale multiplication over good reduction).
 
-For C_q this yields O_F(sqrt(x/q) log^C(xq)), compared to ordinary PCC Theorem 1.1 which gives O_F(q sqrt(x) log^C(xq)) and does not improve the archived monomial cutoff. The strong PCC is a substantial conjectural assumption, not known for these fields. It is a published form of a zero-spacing hypothesis rather than a new conjecture designed to assert the conclusion.
+For C_q this yields O_F(sqrt(x/q) log^C(xq)), compared to ordinary PCC Theorem 1.1 which gives O_F(q sqrt(x) log^C(xq)) and does not improve the archived monomial cutoff. This is a historical formal substitution, not a viable uniform assumption: the later obstruction certificates rule it out in its literal stated range. The displayed family error can instead be posited separately as an unproved sufficient arithmetic hypothesis; no published PCC theorem establishes it here.
 
-## Closure proof
+## Retained conditional implication from the separately assumed family error bound
 
 Let X<p<=2X, L<q<=Y=X^(3/5). Each rational witness lifts to a degree-one prime of a fixed candidate field; count all such prime ideals, allowing extra higher-degree primes and powers in the nonnegative Chebyshev sum. Divide by log X. Fixed bad primes are irrelevant; q=p cannot occur in this small-q range. Summing gives
 # small-q witnesses << X/(L^2 log X) + sqrt(XY) log^C X,
@@ -44,7 +44,7 @@ Combining, and taking the finite union over candidate fields,
 << X/(L^2 log X) + X^(4/5) log^C X.
 Summation over dyadic intervals and the prime number theorem give lim_{L->infty} limsup_{x->infty} (# witnesses p<=x)/pi(x)=0.
 
-For actual accessibility on either branch, H_p=<P,T>, I_p^*=[J(F_p):H_p], and U in H_p. The indices of <P,U> and H_p differ by at most 2, so their odd prime support is identical. Thus the stronger joint support result implies the actual two-branch support result, without assuming I_p^*=q or 2q. This closes the entire odd-prime support window CONDITIONALLY.
+For actual accessibility on either branch, H_p=<P,T>, I_p^*=[J(F_p):H_p], and U in H_p. The indices of <P,U> and H_p differ by at most 2, so their odd prime support is identical. Thus the stronger joint support result implies the actual two-branch support result, without assuming I_p^*=q or 2q. This would close the entire odd-prime support window if the separately assumed uniform family error estimate were established. It is not a closure under the withdrawn PCC premise.
 
 ## Narrow alternative to the full analytic package
 
