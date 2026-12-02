@@ -1,6 +1,6 @@
 # Aggregate prime-power removal for joint Kummer support
 
-Proof given, AI-authored, independent human review pending, 2 December 2026. Unconditional auxiliary theorem; no new cutoff for the odd-index window, no individual-character moment bound, no closure of the weighted prime tail, S2 or Problem H. Complements KUMMER_ONE_SIDED_SMOOTH_EXPLICIT_FORMULA_2026-12-02.md and KUMMER_LOG_PROJECTIVE_MOMENT_RESPONSE_2026-12-02.md. No numerical experiment needed. PR83 untouched.
+Proof given, AI-authored, independently checked by Claude (AI review, not human peer review), 2 December 2026. [Independent audit](https://github.com/Chalolennox/pythagorean-k3-specializations/pull/83#issuecomment-7356060416) rederived the counting and exponent arguments and found no substantive error; the reviewer confirmed the cited supersingular exponent via a secondary source only. The review flagged a possible missing logarithmic factor in section 2; the stronger bound there is retained because dimension two forces q^2 | #J(F_{p^m}), and hence q=O(sqrt X) by Hasse, irrespective of the logarithmic modulus margin. Without this observation the weaker O(sqrt X log^B X) bound would still suffice for the final theorem. Unconditional auxiliary theorem; no new cutoff for the odd-index window, no individual-character moment bound, no closure of the weighted prime tail, S2 or Problem H. Complements KUMMER_ONE_SIDED_SMOOTH_EXPLICIT_FORMULA_2026-12-02.md and KUMMER_LOG_PROJECTIVE_MOMENT_RESPONSE_2026-12-02.md. No numerical experiment needed. PR83 untouched.
 
 ## 1. Statement and scope
 
