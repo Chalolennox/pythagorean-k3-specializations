@@ -77,3 +77,15 @@ Read in full: about 25 of the roughly 30 notes not read before (the three small 
 ## 9. Post-review reconciliation (2 Dec 2026)
 
 AI editorial update following [Addendum 53](https://github.com/Chalolennox/pythagorean-k3-specializations/pull/83#issuecomment-7356565585), not human peer review. The historical audit above is preserved. Commit 50ee8e1 withdraws the PCC closure claim consistently throughout the source note, f8cda52 corrects the valuation-sieve exponent notation, and a58562a records the independent prime-power review. In the latter, the flagged O(sqrt X) bound is actually valid: if the fixed space has dimension two then q^2 divides the extension-field group order, so Hasse gives q=O(sqrt X); otherwise the weight is at most one. The unconditional final O(X^(7/8) log X) theorem stands. The review's first-moment and collision computations up to X=10^8 are evidence only, not independently replayed in this editorial update. They do not prove a bound on Z, and no new window closure is claimed.
+
+## 10. Update for 3 Dec 2026 (AI editorial, no human review)
+
+Layer B, odd window X^(1/4) < q < sqrt X, restated with the new results (status letters as in section 2):
+- **P** `KUMMER_PRIME_SIDE_DECOMPOSITION_PROOFS_2026-12-03.md`: local lemma (all strata incl. E[q] rational), majorant F_q >= 1[q | R_p], incidence identities, and Proposition 3: given S << X/q and F2 << X^2/q^3, the incidence-sum form of (M_log) is equivalent to Z_q << sqrt X (log X)^(a/2). Machine-checked on finite groups (`pr92_prime_side_lemma_check.py`).
+- **O** The Z_q bound is the only open input of (M_log) beyond S and F2. Trivial bound X/q, needed sqrt X polylog, heuristic X/q^3.
+- **O** `KUMMER_ZQ_REDUCTION_AND_EXPONENT_GAP_2026-12-03.md`: Z_q <= P-only count; the P-only statement (P3/4) #{p : ord(P) <= 3X^(3/4)} = o(pi(X)) would close the window unweighted. Proved range: pair q > sqrt X (owner's rank-two bound), single point q > X^(2/3), needed q > X^(1/4). No route known.
+- **E** Numerics (evidence only): S(q) and F2 (Addenda 52-53), and the index tail (Addendum 56): fraction of primes with ord(P) <= p^(3/4) is about 2.2 X^(-1/4) for X = 10^6..10^8; #{I_p >= T}/#primes ~ 2.5/T.
+- **P** (owner, audited by me, no error found) `KUMMER_WEIGHTED_ENDPOINT_EMBEDDING_DEGREE_2026-12-03.md` and `KUMMER_WEIGHTED_TRACE_POLYNOMIAL_SIEVE_2026-12-03.md`: weighted exclusions on the half-power band by averaged embedding degree and trace/cyclotomic-polynomial certificates; the embedding-degree mass K/log^2 X is summable only up to K ~ log X/(log log X)^(1+eps).
+- The per-direction second moment (M_log) offers a gain only through the factor q^2 over pointwise GRH on the degree-q^3 class function sum_xi Theta_xi; pointwise GRH alone reproduces the X^(1/4)/polylog threshold.
+
+Reviewer checklist addition (priority after the Magma attestations): re-derive Lemma 1 and Proposition 3 of the decomposition note (about one page of algebra) and confirm the P-only reduction.
