@@ -1,0 +1,9 @@
+p=2621  #J=2680  roots of D: 6  rational targets: 12  points of order <=2 among 12 Q and 24 Q+-P: 0
+p=93491  #J=94022  roots of D: 6  rational targets: 12  points of order <=2 among 12 Q and 24 Q+-P: 0
+gcd(#J)= 2  -> every target Q and every Q+-P has infinite order: PASS
+l=3  P(eigenvalue 1)=7/16=0.43750  l*P=1.3125
+l=5  P(eigenvalue 1)=23/96=0.23958  l*P=1.1979
+l=7  P(eigenvalue 1)=47/288=0.16319  l*P=1.1424
+l=11  P(eigenvalue 1)=119/1200=0.09917  l*P=1.0908
+l=13  P(eigenvalue 1)=167/2016=0.08284  l*P=1.0769
+PASS
