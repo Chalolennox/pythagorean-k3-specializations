@@ -30,7 +30,7 @@ def add(A,B,p):
 def mul(A,n,p):
     B=None
     while n:
-        if n&1:B=add(B,A,p)
+        if n&1:B=add(A,B,p)
         A=add(A,A,p);n>>=1
     return B
 
