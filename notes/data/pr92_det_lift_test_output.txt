@@ -1,0 +1,6 @@
+number of homomorphisms psi: Gamma_3 -> (Z/16)^x lifting det mod 8: 4
+lift exists
+number of homomorphisms psi: Gamma_3 -> (Z/32)^x lifting det mod 8: 0
+NO LIFT EXISTS: zeta_32 is not in K
+number of homomorphisms psi: Gamma_3 -> (Z/64)^x lifting det mod 8: 0
+NO LIFT EXISTS: zeta_64 is not in K

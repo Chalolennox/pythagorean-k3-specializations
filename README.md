@@ -178,3 +178,11 @@ MIT, see `LICENSE`. This covers the code, the data and the text.
 ## Citation
 
 See `CITATION.cff`.
+
+### Problem H: December 1 research replay (human review pending)
+
+- [Fourier tails](notes/PROBLEM_H_FOURIER_TAILS_2026-12-01.md) and [consolidated Magma replay](code/magma/problem_h_fourier_replay.m).
+- [Normalized Fourier experiment](notes/KUMMER_NORMALIZED_FOURIER_1E7_2026-12-01.md) and [owner transcript reconstructed from chat and preserved tables](notes/data/normalized_fourier_1e7_owner_output.txt). Exact flat-array source recovery pending; consolidated replay is not that source.
+- [Active-order diagonal bounds](notes/KUMMER_ACTIVE_ORDER_DIAGONAL_2026-12-01.md): conditional on characteristic-zero independence, human review pending. No global parity result.
+
+Magma runs are owner-executed, not CI tests.

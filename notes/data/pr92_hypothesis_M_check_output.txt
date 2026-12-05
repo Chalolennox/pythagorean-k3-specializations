@@ -1,0 +1,23 @@
+active primes 43693
+min d^2/p      : (4.755027422303473, 547, 51)
+min d^2/(p ln p): (0.39091976850774285, 3357457, 4441)
+max p/d^2 ratio check (p < d^2 for all?): (0.2103037293348712, 547, 51)
+Y=2^6: active 1, max over T of count*Y*lnY/T^2 = 0.175 at T=39
+Y=2^7: active 2, max over T of count*Y*lnY/T^2 = 0.147 at T=92
+Y=2^8: active 1, max over T of count*Y*lnY/T^2 = 0.053 at T=163
+Y=2^9: active 4, max over T of count*Y*lnY/T^2 = 1.228 at T=51
+Y=2^10: active 9, max over T of count*Y*lnY/T^2 = 0.074 at T=761
+Y=2^11: active 16, max over T of count*Y*lnY/T^2 = 0.180 at T=416
+Y=2^12: active 32, max over T of count*Y*lnY/T^2 = 0.213 at T=566
+Y=2^13: active 62, max over T of count*Y*lnY/T^2 = 0.849 at T=417
+Y=2^14: active 106, max over T of count*Y*lnY/T^2 = 0.611 at T=510
+Y=2^15: active 202, max over T of count*Y*lnY/T^2 = 1.222 at T=528
+Y=2^16: active 384, max over T of count*Y*lnY/T^2 = 0.348 at T=1446
+Y=2^17: active 697, max over T of count*Y*lnY/T^2 = 0.162 at T=8158
+Y=2^18: active 1347, max over T of count*Y*lnY/T^2 = 0.293 at T=4728
+Y=2^19: active 2492, max over T of count*Y*lnY/T^2 = 0.198 at T=20436
+Y=2^20: active 4751, max over T of count*Y*lnY/T^2 = 0.417 at T=8350
+Y=2^21: active 9251, max over T of count*Y*lnY/T^2 = 1.548 at T=4441
+Y=2^22: active 17555, max over T of count*Y*lnY/T^2 = 0.222 at T=33966
+Y=2^23: active 6781, max over T of count*Y*lnY/T^2 = 0.169 at T=89010
+overall max ratio (empirical C): 1.548

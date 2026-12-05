@@ -1,0 +1,4 @@
+(1) p=136057: identity with own y^2 holds at 0/6 roots, with the partner's y'^2 at 6/6
+    chi(g) = [-1, 1, -1, -1, 1, -1]  chi(x-1-i) = [-1, -1, -1, -1, -1, -1]  all f(x) squares: True
+(2) 4000 K-split primes p = 1 mod 8: rank of (chi g_1..g_6) = 2; rank of (chi g_1..g_6 | chi c_1..c_3) = 5; sum_j chi(g_j) = 0 always: True
+    expected: g_j = g_j' for partners and sum = 0 gives rank 2; c has rank 3 here (sum c_i = chi(1+i) is not 0 at every sampled prime); independence of g from c: 2 + 3 = 5
