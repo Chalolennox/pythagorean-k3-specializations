@@ -162,7 +162,7 @@ def is_prime(n):
         if n % q == 0: return n == q
     d, s = n - 1, 0
     while d % 2 == 0: d //= 2; s += 1
-    for a in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):   # deterministic for n < 3.3e24
+    for a in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):   # deterministic for n < 3.18e23
         x = pow(a, d, n)
         if x in (1, n - 1): continue
         for _ in range(s - 1):
@@ -261,7 +261,7 @@ def section_resultants():
         for q, e in claim.items(): prod *= q ** e
         assert abs(R) == prod, 'factorisation does not multiply to |R%d|' % d
         assert all(is_prime(q) for q in claim)
-        print(' R%d = %d (%d digits); |R| = prod of claimed prime powers, all factors prime (MR, deterministic <3.3e24): PASS' % (d, R, len(str(abs(R)))))
+        print(' R%d = %d (%d digits); |R| = prod of claimed prime powers, all factors prime (MR, 12 prime bases 2..37, deterministic below 3.18e23; all factors < 1.2e19): PASS' % (d, R, len(str(abs(R)))))
         out[d] = claim
     # exact order-2 check as well
     R2 = resultant(G_CLAIM, F2); f = factor_small(abs(R2))
