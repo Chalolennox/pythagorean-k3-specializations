@@ -1,0 +1,11 @@
+PASS archive hashes 24 active primes 202601
+gap 1 [13085561]
+gap 2 []
+gap 3 []
+gap 4 [23, 83, 823, 2141, 4241]
+gap 5 [8849]
+gap 6 [23, 307, 7743563]
+gap 12 [631, 757, 1601, 2549, 6907]
+PASS exact sextic identity
+PASS completely split candidate/eligibility witness 320521 roots [13047, 108312, 133992, 186529, 212209, 307474] order 13318 hits [1572, 11746]
+PASS finite archive replay and independent local witness
