@@ -1,0 +1,44 @@
+# Review of the two 5 Dec notes (relaxed eligibility / small coefficients; prescribed valuations at 599) (commits 49a1581..bda6d1d)
+
+AI-authored (Claude), no human review. Notes reviewed: `HIGHER_RANK_RELAXED_ELIGIBILITY_COEFFICIENTS_2026-12-05.md` (A) and `PRESCRIBED_VALUATIONS_RESIDUAL_PARITY_2026-12-05.md` (B). Original nP branch only (J: y²=x³−2x²+2x, P=(1,1), t_n=1−x(nP)=u_n/v_n, D(t)=t⁶−30t⁴−24t²−1, N_n=|Φ(u_n,v_n)|). **Nothing here proves Problem H, the existence of a universal covering index, SEM/EC/ER, or any bound on the generic large-order tail.** Code (stdlib only): `code/verify/pr92_valuation_599_independent.py`, `pr92_relaxed_scan_independent.py`, `pr92_relaxed_aggregate_independent.py`; outputs in `notes/data/pr92_valuation_599_independent_output.txt` and `pr92_relaxed_scan_independent_output.txt`.
+
+## 1. Verdict
+
+| Item | Status |
+|---|---|
+| A §2: all relaxed-eligibility histograms (8 categories × k=0..6), the "≥2/≥3/≥5" counts, the first-obstruction histograms at X=10³,10⁴,10⁵ (and 27.6%→60.5% for k≥2) | **Replayed exactly** by a second implementation (own roots mod p, own BSGS membership test; eligible lists agree with the archived lists at all 5123 primes). Every number in the note and in `pr92_relaxed_auxiliary_output.txt` is reproduced. |
+| A §3: exactly three window incidences p^{1/4}<q<p^{1/2}, q | I_p: (547,5), (9283,11), (26237,13), all cyclic; 2 point-count fallbacks | **Replayed exactly.** |
+| A §5: coefficient minima, logs (1,3), (1,7), (1,5,6), W points, N/q annihilation | **Replayed** by running the owner's stdlib script (PASS). The extension-field trace coordinates are supplied as inputs, not recomputed by me. |
+| A §1: exponents 1+2/(k+1) (k=1..6) and thresholds θ>2/(k+3) | **Arithmetic and proof checked** (Minkowski in rank k+1, O(R) vectors, quadratic height bound). Rank 7 relies on the canonical paper's F.2 square-class certificate, which I did not re-verify. |
+| A §6: M(Y,Q,Z) ≪ Z^{4/3}(Y/Q)^{5/3}, exponent (5−5θ+4δθ)/3, thresholds 2/5, 8/19, 4/9, 1/2 for δ=0,1/16,1/8,1/4 | **Checked** (weighted Minkowski, box count O(T) valid since Q≤√Y gives (T/s)^{1/3}≥1; per-pair log mass T^{5/3}s^{1/3}; sum over O(Z) pairs). |
+| B §1–2: seed t_9, ord(P mod 599)=306, χ_599=−1, D(t) mod 599² at n=9,315,40707; derivative 157; first difference 81; lifts e=1..7 | **Replayed, including e=3..7** (a p-adic group law with signed valuations, so the ladder passes through points reducing to O). v_599(D(t_n)) = 1,2,3,4,5,6,7 at the listed n; all n≡3 mod 6, ≡9 mod 306; lifts are compatible; z-digits in base 599 are 133, 421, 248, 160, 151, 256 as stated. The earlier Claude script (bda6d1d) stopped at n=40707. |
+| B §3: through 10⁶ the only prime dividing N_9 is 599 (exponent 1); 135 primes (17 up to 10⁵) have 599 \| ord(P), max exponent 1; no sextic hit for the prescribed class | **Replayed** independently (all primes 5..10⁶, Hasse-interval multiples of 599, exact orders, CRT class n≡9 mod d_p, n≡40707 mod 599). |
+| B: the period-six Jacobi law used (n≡3 mod 6 ⇒ ∏χ_p^{e_p}=−1) | **Consistent**: I computed the Jacobi symbol (2uv(v²−u²)/N_n)=∏χ_p^{e_p} exactly for n=1..150 (no factoring needed). It is −1 for all 25 values n≡3 mod 6; by residue mod 6 the constant values are +1,+1,−1,−1,−1,+1 for n≡0,1,2,3,4,5 (n=1 has N=1). |
+| B §2 (Hensel/formal group lifting), §3–4 (CRT, arbitrary cutoff, parity), §5 (height barrier, CRT exclusion lemma) | **Proofs checked and correct** (details in §3 of this review). Conditional parts are labelled conditional by the owner (H⁻). |
+
+## 2. What the 5 Dec notes do and do not achieve
+
+(A) is a family of **upper bounds on the number of distinct primes** in restricted strata (several targets in qJ(F_p), or a short coefficient vector): useful only on sparse subsets of primes and, as the owner states, not a second moment and not a bound for r>X. The data say how sparse: only 18 primes ≤10⁶ have ≥3 eligible coordinates, none has 5; even the relaxed 12Q-in-⟨P⟩ condition gives ≥5 coordinates at 155 primes. (B) shows that the 599-adic valuation of N_n can be prescribed arbitrarily inside n≡9 mod 306 and that the Jacobi law then forces a residual ineligible prime beyond any cutoff; it gives no contradiction to H⁻ and no bound on log H_n (the forced mass e·log 599 is negligible against 2n²ĥ(P)).
+
+## 3. Proof audit of B
+
+**§2 (lifting).** Put p=599, R=306P∈E₁(Q_p), and f(z)=D(t(9P+[z]R)), z∈Z_p. The map z↦9P+[z]R is analytic (formal group exponential), t≡t_9 mod p on the whole residue disk, so f(z)/p∈Z_p; the formal parameter of [z]R is zw+O(w²p-adically) with v(w)=1, so f(z)≡f(0)+zg′(0)w mod p² with g′(0)=D′(t)·(dt/du) a unit; hence f′(z)/p is a unit for all z, i.e. f(z)/p has a unique zero z_*∈Z_p and **v_599(D(t_n)) = 1+v_599(z−z_*)** for every n=9+306z. The numerical inputs (D(t_9)/p=9, D(t_315)/p=90, difference 81, D′=157) are exactly what the argument needs, and the exact-valuation count ("p−1 of the next digit classes") follows. I verified the formula directly on 24 random n=9+306z with contact order v(z−z_*)=0,…,5 (always equal to 1+v). Since v(w)=1 is read off from the nonzero first difference, no extra input is needed.
+
+**Complete local law at 599 (addition, proved by the same argument plus the finite check below).** The roots of D mod 599 are 97 and 502, and exactly two classes a mod 306, a≡±9, have t(aP) a root (t=502, D′=157, χ=−1); the root 97 is not reached by ⟨P⟩. Hence for every integer n: v_599(N_n)=0 unless n≡±9 mod 306, and for n=±(9+306z), v_599(N_n)=1+v_599(z−z_*), where z_* has base-599 digits (133, 421, 248, 160, 151, 256, …). Equivalently v_599(N_n)=1+v_599(n−n_*) (n≡9 mod 306) with n_*=9+306z_*∈Z_599, i.e. the 599-adic target Q̃ lies in the closure of ⟨P⟩ and n_*P=Q̃. The owner's statements are the "∃ representatives" shadow of this law.
+
+**§3.** For p≠599 with 599∤r_p, n≡9 mod r_p gives nP≡9P so p∤N_n; with 599∣r_p the class is fixed by (n mod d_p, n mod 599^a) and the finite scan (135 primes) shows no sextic root. The conclusion "599^e p q | N_n, χ_p=+1, χ_q=−1" is right: the Jacobi law gives ∏_{p|C_n}χ_p^{e_p}=−1 for even e, so an ineligible prime of odd exponent exists unconditionally; H⁻ (ω(M_n) odd) supplies an eligible prime, necessarily >10⁶ because 599 is ineligible. For odd e no residual information is forced (J_C=+1).
+
+**§4 (any cutoff).** Freezing f_p=v_p(N_m) by n≡m mod r_p p^{f_p} is justified: (n−m)P∈E_{f_p+1}, so D(t_n)≡D(t_m) mod p^{f_p+1}. The Jacobi bookkeeping J_tail=−J_Y(−1)^e is correct; choosing e of the right parity (e≥A+1, compatible by CRT since the 599-adic exponent of the modulus is ≤A) forces an ineligible prime >Y of odd valuation; hence infinitely many distinct ineligible primes of odd valuation occur along the branch. The eligible-residual parity 1−S_Y (mod 2) and the dichotomy (S_Y even for arbitrarily large Y unless the eligible support of the profinite index n̂=(α at 599, 9 elsewhere) is finite and odd) are correct. One remark: valuations at eligible primes never change ω(M_n); only the choice of which accessible classes occur can toggle S_Y, so the obstruction is exactly the unknown factorization/character pattern of the cofactor of N_9, not a fixable CRT slack.
+
+**§5.** N_n≤56H_n⁶ (coefficients 1+30+24+1). The CRT lattice lemma is right (two independent lattice vectors have |det|≥M while two vectors in the box have |det|≤2(H−1)²). The cross-determinant divisibility U | (uv′−u′v) is right.
+
+## 4. Precision remarks
+
+1. A §1 rank seven uses F.2 (nine square classes, rank seven, exactly two relations) and the non-torsion of the Q_i (which I proved without conjugacy on 4 Dec); the independence-of-six-sign-flips step needs the six y-classes independent in F*/F*², which is the F.2 input, not verified here.
+2. A §4's "trace" points are Q-rational combinations only mod p; independence in characteristic zero is proved for sums with disjoint geometric supports, which is what A claims.
+3. A and B both state clearly that finite computations are relative to p ≤ 10⁶ (equal to 10X at X=10⁵); I agree and add nothing beyond the 4 Dec cutoff table.
+4. B §1 lists D(t_n) mod 599² and says "exact modular checks, not large-integer factorization"; my replay confirms them with a p-adic ladder to 160 digits and, for n=9, with exact rational arithmetic cross-checks at n=9,25,39.
+
+## 5. Bottom line
+
+Everything I could recompute matches, and the arguments I could audit are correct. The new content is (i) a clean 599-adic valuation law (now stated completely above), (ii) high-rank/short-coefficient bounds for sparse strata, with data showing how sparse those strata are. Neither touches the generic regime, SEM, EC, universal covering or Problem H; the proved statements are conditional on H⁻ where they involve eligible primes, and unconditional ones (infinitely many ineligible odd-valuation primes) are consequences of the Jacobi law.
