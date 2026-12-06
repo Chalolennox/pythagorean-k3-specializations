@@ -1,0 +1,9 @@
+D(t) = 0 at the four places: [True, True, True, True]
+bit rows (a, delta, gamma, 2): [[1, 0, 1, 1], [0, 1, 1, 1], [0, 1, 0, 1], [0, 0, 1, 1]]  binary rank: 4
+t(7P+T) = 1351283519/1591132321 ; claimed 1351283519/1591132321: True
+|F| = (the four primes) * 23^1 * 54  (54 = 2*3^3, the part dividing 6 that the note discards)
+Miller-Rabin, 12 bases (deterministic below 3.18e23): [True, True, True, True]
+p = 62653: gamma symbol -1 (ineligible), valuation of F exactly one: True
+p = 238858259: gamma symbol +1 (eligible), valuation of F exactly one: True
+p = 138886167672809043791: gamma symbol -1 (ineligible), valuation of F exactly one: True
+p = 210834378622780780591: gamma symbol +1 (eligible), valuation of F exactly one: True
