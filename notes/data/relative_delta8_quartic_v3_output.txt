@@ -1,0 +1,43 @@
+Prime-list preflight PASS: K 7 M 9
+K ramified character and Hilbert obstruction:
+181 a valuation 1 Artin nontrivial true
+8456963754372181 a valuation 0 Artin nontrivial false
+1143775645981565351 a valuation 1 Artin nontrivial true
+47753800121867236572402232971235631 a valuation 0 Artin nontrivial false
+PASS: global dihedral embedding obstruction vanishes over M
+PASS: saved conic solution; CPU 0.730
+Good free primes 5 fixed parity primes 47 nonzero prescribed parities 4 CPU 0.850
+Local target Hensel PASS 1 of 9 norm 2 CPU 0.930
+Local target Hensel PASS 2 of 9 norm 4 CPU 1.020
+Local target Hensel PASS 3 of 9 norm 3 CPU 1.090
+Local target Hensel PASS 4 of 9 norm 3 CPU 1.160
+Local target Hensel PASS 5 of 9 norm 23 CPU 1.180
+Local target Hensel PASS 6 of 9 norm 23 CPU 1.200
+Local target Hensel PASS 7 of 9 norm 529 CPU 1.220
+Local target Hensel PASS 8 of 9 norm 529 CPU 1.280
+Local target Hensel PASS 9 of 9 norm 529 CPU 1.340
+Preparing fixed M S-class group (rigorous default)
+
+WARNING
+Class group unconditional proof is expensive.
+Hint: to obtain class group proven under GRH, input
+> SetClassGroupBounds("GRH");
+before starting the current calculation.
+
+PASS: fixed M S-class trivial; CPU 70.840
+Reduced twist dimension 21 (previously 68); CPU 76.150
+Exceptional block PASS 1 of 9 norm 2 rank 5 CPU 76.670
+Exceptional block PASS 2 of 9 norm 4 rank 12 CPU 77.070
+Exceptional block PASS 3 of 9 norm 3 rank 13 CPU 77.120
+Exceptional block PASS 4 of 9 norm 3 rank 13 CPU 77.170
+Exceptional block PASS 5 of 9 norm 23 rank 15 CPU 77.180
+Exceptional block PASS 6 of 9 norm 23 rank 15 CPU 77.200
+Exceptional block PASS 7 of 9 norm 529 rank 16 CPU 77.210
+Exceptional block PASS 8 of 9 norm 529 rank 18 CPU 77.220
+Exceptional block PASS 9 of 9 norm 529 rank 18 CPU 77.230
+FINAL MATRIX rows, columns, homogeneous rank, augmented rank: 22 30 17 18
+DELTA_8 = 0; no unramified cyclic quartic lift exists
+Actual norm-kernel 2-rank = 2; norm sequence splits
+PASS: EXACT DELTA_8 DECISION; CPU 77.240
+
+# 78.3s · Magma V2.30-1 | 77.25s | 64.12MB | seed 2498415055
