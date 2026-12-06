@@ -1,0 +1,16 @@
+# pr92_cyclotomic_entanglement_test.py (extended: Q(J[32],P/8) row), primes <= 1e8, rerun after owner's KUMMER_TRACE_ZERO_FINAL
+## part 0
+candidates 89866
+Q(J[32], P/8): split completely 171; p=1 mod 64: 171; p=33 mod 64: 0; examples []
+k=2: split completely in L_k: 89866; p=1 mod 2^3: 89866; p=1+2^2 mod 2^3: 0; examples []
+k=3: split completely in L_k: 11126; p=1 mod 2^4: 11126; p=1+2^3 mod 2^4: 0; examples []
+k=4: split completely in L_k: 332; p=1 mod 2^5: 332; p=1+2^4 mod 2^5: 0; examples []
+k=5: split completely in L_k: 10; p=1 mod 2^6: 10; p=1+2^5 mod 2^6: 0; examples []
+## part 1
+candidates 89722
+Q(J[32], P/8): split completely 175; p=1 mod 64: 175; p=33 mod 64: 0; examples []
+k=2: split completely in L_k: 89722; p=1 mod 2^3: 89722; p=1+2^2 mod 2^3: 0; examples []
+k=3: split completely in L_k: 11335; p=1 mod 2^4: 11335; p=1+2^3 mod 2^4: 0; examples []
+k=4: split completely in L_k: 368; p=1 mod 2^5: 368; p=1+2^4 mod 2^5: 0; examples []
+k=5: split completely in L_k: 8; p=1 mod 2^6: 8; p=1+2^5 mod 2^6: 0; examples []
+## totals: Q(J[32], P/8): 346 completely split primes, all p = 1 mod 64 (0 with p = 33 mod 64; if zeta_64 were not in the field about 173 would be expected). k-rows identical to pr92_cyclotomic_entanglement_1e8_output.txt.

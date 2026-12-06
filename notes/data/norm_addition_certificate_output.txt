@@ -1,0 +1,6 @@
+PASS p=47: simple root 38, delta square, gamma nonsquare
+PASS chord identity for 2P+3P=5P
+n 2 t 3/4 F mod p^2 8030658 F mod p 2242
+n 3 t -40/9 F mod p^2 4289052 F mod p 1148
+n 5 t 34440/34969 F mod p^2 1465414 F mod p 0
+PASS p=2851: odd inert valuation in the chord product for M, split in L

@@ -1,0 +1,11 @@
+A: q=3 r=0.5  Monte Carlo 1.03853 +- 0.00029   formula 1.03847
+A: q=3 r=1.0  Monte Carlo 1.11108 +- 0.00094   formula 1.11111
+A: q=3 r=2.0  Monte Carlo 1.58806 +- 0.01963   formula 1.60494
+A: q=5 r=0.5  Monte Carlo 1.01220 +- 0.00028   formula 1.01207
+A: q=5 r=1.0  Monte Carlo 1.04042 +- 0.00100   formula 1.04000
+A: q=5 r=2.0  Monte Carlo 1.28332 +- 0.01388   formula 1.28960
+B: q=3  max |C_q - q^-2 sum Theta_uv| = 1.2e-15 ; E C_q = 0.111111 (q^-2 = 0.111111) ; E F_q = 0.055556 (1/(q^2 (q-1)) = 0.055556);  value of C_q at the identity = 8 = degree, so L(F_q) = (q^2-1)/(q-1) = 4 = q+1
+B: q=5  max |C_q - q^-2 sum Theta_uv| = 1.1e-15 ; E C_q = 0.040000 (q^-2 = 0.040000) ; E F_q = 0.010000 (1/(q^2 (q-1)) = 0.010000);  value of C_q at the identity = 24 = degree, so L(F_q) = (q^2-1)/(q-1) = 6 = q+1
+C: eta=1/2: (1+s)/(2+eta) < s  iff  s > 2/3  (check s=23/30: True)
+C: eta=1: (1+s)/(2+eta) < s  iff  s > 1/2  (check s=3/5: True)
+C: rank three: exponent 2(1+s)/5 < s iff s > 2/3 ; at s = 3/4: 7/10 < 3/4 True ; at s = 1/2: 3/5 >= 1/2

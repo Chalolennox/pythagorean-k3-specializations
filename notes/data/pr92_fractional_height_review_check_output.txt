@@ -1,0 +1,11 @@
+1. Jordan identity ok
+2. q=3 s=0.5 MC 1.13220 exact 1.13261 (sd 0.00089)
+2. q=5 s=0.8 MC 1.14702 exact 1.14702 (sd 0.00188)
+2. q=3 s=1.2 MC 1.71381 exact 1.69896 (sd 0.02184)
+3. q=3  E F = mu ok, E F^2 = mu+q(q+1)r ok, Var = 1/6, mu = 1/6, Var - mu = 0
+3. q=5  E F = mu ok, E F^2 = mu+q(q+1)r ok, Var = 1/20, mu = 1/20, Var - mu = 0
+3. q=7  E F = mu ok, E F^2 = mu+q(q+1)r ok, Var = 1/42, mu = 1/42, Var - mu = 0
+4. covering lemma ok (D<130, m<700)
+5. collision count lower bound ok
+6. greedy product lemma ok
+PASS

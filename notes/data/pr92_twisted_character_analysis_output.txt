@@ -1,0 +1,7 @@
+primes used 9587   <nroots>=0.989 (1: D irreducible)  <nroots^2>=2.951
+<chiV,1> = -0.0083   <chiV,chiV> = 0.9721
+<chiV*eps_d, chiV> for all squarefree d with primes in {2,3,23}: [(2, -0.003), (3, -0.008), (6, -0.003), (23, -0.007), (46, 0.028), (69, -0.008), (138, -0.033), (-1, -0.04), (-2, 0.003), (-3, -0.033), (-6, -0.007), (-23, -0.028), (-46, -0.023), (-69, -0.038), (-138, -0.018)]
+X=1000  S_J=0.227 (rank-1 calibration, expect ~0.5)  S_JV=0.553
+X=10000  S_J=0.554 (rank-1 calibration, expect ~0.5)  S_JV=0.660
+X=30000  S_J=0.598 (rank-1 calibration, expect ~0.5)  S_JV=0.916
+X=100000  S_J=0.368 (rank-1 calibration, expect ~0.5)  S_JV=1.019

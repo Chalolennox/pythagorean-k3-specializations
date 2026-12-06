@@ -1,0 +1,129 @@
+# Independent stdlib-only replay (Claude, 2026-12-04) of STRUCTURED_CENTRAL_ORDER_TAIL and ORDER_SIEVE_CENTRAL_TAIL
+== poly: G, P3, P4 from definitions
+ resultant_z(h,quad) = [2916, -29160, 114048, -208700, 264141, -489924, 429402, -142128, -62469, 15780, 8370, 180, 1]  (monic? lead 1 )
+ G matches claim: PASS
+ h(1-t) = [-1, 0, -24, 0, -30, 0, 1]   D(t) = [-1, 0, -24, 0, -30, 0, 1]
+ P3 = psi_3: PASS
+ P4: prod over 2-torsion u of ((x^2-2)^2-4u f) = 1/4 * P4^2: PASS
+== modelling check: G(x(Q+-P)) = 0 mod p for every F_p-rational target Q (t root of D, y in F_p)
+  1120 (p,Q,sign) instances, G vanishes in all: PASS
+== resultants and complete factorisations
+ R3 = -299665759115732874309475692544 (30 digits); |R| = prod of claimed prime powers, all factors prime (MR, deterministic <3.3e24): PASS
+ R4 = -18582959615201687883282017670344920159748096 (44 digits); |R| = prod of claimed prime powers, all factors prime (MR, deterministic <3.3e24): PASS
+ |R2| = {2: 12, 3: 6, 18637: 2}  (owner: 2^12 3^6 18637^2)
+== classification of central orders 3 and 4 (recomputed)
+ d=3 p=83 gcd degree 1, roots mod p: [63]
+     (63, 37, -1, 'D=0', 'chi=1')
+     (63, 37, 1, 'D=22', 'chi=-1')
+     (63, 46, -1, 'D=22', 'chi=-1')
+     (63, 46, 1, 'D=0', 'chi=1')
+    qualifying central points (exact order d, eligible neighbour): [(63, 37), (63, 46)]
+    ord(P)=39
+    central classes in <P> with eligible neighbour: [13, 26]
+ d=3 p=74101 gcd degree 1, roots mod p: [48837]
+     (48837, 9553, -1, 'D=40535', 'chi=1')
+     (48837, 9553, 1, 'D=0', 'chi=1')
+     (48837, 64548, -1, 'D=0', 'chi=1')
+     (48837, 64548, 1, 'D=40535', 'chi=1')
+    qualifying central points (exact order d, eligible neighbour): [(48837, 9553), (48837, 64548)]
+    ord(P)=37248
+    central classes in <P> with eligible neighbour: [12416, 24832]
+ d=3 p=11895289402564762433 gcd degree 1, roots mod p: [2004744251770042571]
+     (2004744251770042571, 5083172735352815414, -1, 'D=7795093462461429290', 'chi=1')
+     (2004744251770042571, 5083172735352815414, 1, 'D=0', 'chi=-1')
+     (2004744251770042571, 6812116667211947019, -1, 'D=0', 'chi=-1')
+     (2004744251770042571, 6812116667211947019, 1, 'D=7795093462461429290', 'chi=1')
+    qualifying central points (exact order d, eligible neighbour): []
+ d=4 p=7 gcd degree 3, roots mod p: [3]
+     (3, 'x not a square (or 0)')
+    qualifying central points (exact order d, eligible neighbour): []
+ d=4 p=71 gcd degree 1, roots mod p: [59]
+     (59, 'x not a square (or 0)')
+    qualifying central points (exact order d, eligible neighbour): []
+ d=4 p=409 gcd degree 1, roots mod p: [236]
+     (236, 'x not a square (or 0)')
+    qualifying central points (exact order d, eligible neighbour): []
+ d=4 p=1151 gcd degree 1, roots mod p: [48]
+     (48, 493, -1, 'D=207', 'chi=-1')
+     (48, 493, 1, 'D=0', 'chi=-1')
+     (48, 658, -1, 'D=0', 'chi=-1')
+     (48, 658, 1, 'D=207', 'chi=-1')
+    qualifying central points (exact order d, eligible neighbour): []
+ d=4 p=154417 gcd degree 1, roots mod p: [38506]
+     (38506, 69802, -1, 'D=0', 'chi=-1')
+     (38506, 69802, 1, 'D=69396', 'chi=-1')
+     (38506, 84615, -1, 'D=69396', 'chi=-1')
+     (38506, 84615, 1, 'D=0', 'chi=-1')
+    qualifying central points (exact order d, eligible neighbour): []
+ d=4 p=45023729 gcd degree 1, roots mod p: [2987884]
+     (2987884, 17141789, -1, 'D=0', 'chi=-1')
+     (2987884, 17141789, 1, 'D=14217609', 'chi=1')
+     (2987884, 27881940, -1, 'D=14217609', 'chi=1')
+     (2987884, 27881940, 1, 'D=0', 'chi=-1')
+    qualifying central points (exact order d, eligible neighbour): []
+ d=4 p=217133753689 gcd degree 1, roots mod p: [30743307967]
+     (30743307967, 20293624671, -1, 'D=143062865347', 'chi=-1')
+     (30743307967, 20293624671, 1, 'D=0', 'chi=1')
+     (30743307967, 196840129018, -1, 'D=0', 'chi=1')
+     (30743307967, 196840129018, 1, 'D=143062865347', 'chi=-1')
+    qualifying central points (exact order d, eligible neighbour): [(30743307967, 20293624671), (30743307967, 196840129018)]
+    ord(P)=9047245140 (#J=217133883360)
+    central classes in <P> with eligible neighbour: []
+ FINAL {(3, 83): (39, [13, 26]), (3, 74101): (37248, [12416, 24832])}
+ classification equals the owner claim: PASS
+== independent cross-check against my own order-side data (accessible classes, p <= 1e6, 5123 primes)
+ central order d : primes p<=1e6 having an obstructed central class of exact order d  (p:r:#classes)
+  d= 3: 83:39:2, 74101:37248:2
+  d= 5: 21611:10765:2
+  d=13: 83:39:2
+  d=17: 547:51:2, 201119:12563:2
+  d=22: 11519:572:2
+  d=23: 197:92:2, 464557:4232:2
+  d=24: 4021:2064:2
+  d=25: 2179:1075:2, 2551:1250:2
+  d=28: 149:84:2, 7517:3808:2
+  d=31: 6653:3348:2
+  d=34: 20353:510:2
+  d=39: 83:39:4
+ d=1 -> primes []
+ d=2 -> primes []
+ d=3 -> primes [83, 74101]
+ d=4 -> primes []
+ p<=1e6 data: d=1,2,4 empty, d=3 exactly {83,74101} with the two classes each: PASS
+== exact CRT density replay (orders through 450)
+  r=39 p=83 |A|=4 |B|=8
+  r=51 p=547 |A|=2 |B|=4
+  r=84 p=149 |A|=2 |B|=4
+  r=92 p=197 |A|=2 |B|=4
+  r=163 p=307 |A|=4 |B|=8
+  r=338 p=631 |A|=2 |B|=4
+  r=356 p=757 |A|=4 |B|=8
+  r=385 p=9391 |A|=2 |B|=4
+  r=388 p=2293 |A|=2 |B|=4
+  r=416 p=2549 |A|=2 |B|=4
+  r=417 p=9283 |A|=2 |B|=4
+  r=426 p=823 |A|=4 |B|=8
+  L = 1092
+  delta_450 = 14066286604565175/24577563816974168 = 0.5723222492397917
+  max conditional density = 119784000/143169583 = 0.8366581608329473, attained by 96 classes; class 19 gives 119784000/143169583
+  matches owner values: PASS
+  brute force on orders [39, 51, 84, 92]: 141905/213486 ; CRT formula: 141905/213486
+  (second brute-force lcm=69596436 skipped as too large)
+  p=20353 r=510 A=[194, 316] B=[193, 195, 315, 317] mod 51 -> [9, 11, 40, 42]  vs B(51)=[9, 11, 40, 42]
+  order 510 dominated by order 51: PASS
+  |B(163)|/163 = 8 /163
+== D-points are non-torsion (new elementary argument) and the identity d*e >= r
+  p=83 ord(P)=39: eligible classes a and exact orders of aP: [(12, 13), (16, 39), (23, 39), (27, 13)]
+  83 does not divide disc(D)=+-2^6*3^18*23^2, N(1-t)=D(1)=-54, N(t^2+1)=8 -> K unramified at 83, J good at 83;
+  reduction is injective on torsion, all 12 D-points are conjugate (F.57(g)), so a torsion D-point would have one order n at all
+  its reductions; here orders 13 and 39 both occur -> contradiction -> every D-point has infinite order.
+  d*e >= r checked on 376 (central,target) pairs from the data (r<=3000): violations 0
+== arithmetic in the smooth-order thresholds
+  A=4  alpha < 0.363636   (owner 0.363636)
+  A=3  alpha < 0.375000   (owner 0.375000)
+  A=2  alpha < 0.400000   (owner 0.400000)
+  A=1  alpha < 0.500000   (owner 0.500000)
+  alpha=.45 beta=.4 sigma=.1: 3a-b(1-s)=0.99
+  Psi(1e5,30)=5158 <= Rankin(s=.5)=39124
+  squarefull<=1e6: 2027  vs 2.173*sqrt(D)=2173 (zeta(3/2)/zeta(3) = 2.1730)
+DONE
