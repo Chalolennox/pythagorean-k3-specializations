@@ -17,5 +17,5 @@ br n  rA rB  dTau dA dU  rho  f cE  W_alg  (-1)^dTau*f  ok_a ok_b ok_c ok_d
 2  8   1  3    1   1   0    2  1  0   -1      -1      True  True  True  True 
 1  9   0  3    0   2  -1    3  1  0    1       1      True  True  True  True 
 2  9   0  3    3   1   1    3 -1  0    1       1      True  True  True  True 
-rows failing: 0
+rows failing: 0 (includes check C_n = W_n(-1)^rho_n = f_n(-1)^(dU-dA) on every row)
 rho parity vs W (no corrections): Counter({(0, -1): 6, (1, 1): 5, (1, -1): 5, (0, 1): 2})

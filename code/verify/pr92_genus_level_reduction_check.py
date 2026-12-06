@@ -23,9 +23,11 @@ for r in rows:
     c=(pred==g["W_algebra"]==g["W_local"])
     q=ram[(g["branch"]-1,g["n"])]
     dd=(int(q["r2A"])==g["rA"] and int(q["r2B"])==g["rB"] and int(q["split_good_count"])==dT)
-    bad+= not(a and b and c and dd)
+    Cn=g["W_algebra"]*(-1)**rho
+    e=(Cn==g["f"]*(-1)**(dU-dA))   # constant C = f (-1)^(dU-dA) when cEven=0
+    bad+= not(a and b and c and dd and e)
     print(f"{g['branch']} {g['n']:2d}  {g['rA']:2d} {g['rB']:2d}  {dT:3d} {dA:3d} {dU:3d}  {rho:3d} {g['f']:2d} {g['cEven']:2d}  {g['W_algebra']:3d}  {pred:6d}      {a!s:5} {b!s:5} {c!s:5} {dd!s:5}")
-print("rows failing:",bad)
+print("rows failing:",bad,"(includes check C_n = W_n(-1)^rho_n = f_n(-1)^(dU-dA) on every row)")
 # parity of rho vs W without f: rho mod 2 alone does not determine W (needs dA,dU)
 import collections
 print("rho parity vs W (no corrections):",collections.Counter(((g:=r)["rB"],) and ((int(r["rB"])-int(r["rA"]))%2,int(r["W_algebra"])) for r in rows))
