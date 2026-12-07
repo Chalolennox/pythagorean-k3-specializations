@@ -186,3 +186,18 @@ See `CITATION.cff`.
 - [Active-order diagonal bounds](notes/KUMMER_ACTIVE_ORDER_DIAGONAL_2026-12-01.md): conditional on characteristic-zero independence, human review pending. No global parity result.
 
 Magma runs are owner-executed, not CI tests.
+
+
+### Torus correction research replay (PR #92, December 2026)
+
+These are research-branch results, not a solution of Problem H. See the [AI review and replay report](notes/REVIEW_TORUS_LIFTED_BLOCK_AND_CERTIFICATES_2026-12-07.md) and [growing-order truncation bound](notes/TORUS_GROWING_ORDER_FULL_CORRECTION_2026-12-07.md). No independent human review.
+
+| Replay from the repository root | Dependencies | Observed runtime / scope |
+| --- | --- | --- |
+| python code/verify/torus_target_order_resultant.py | Python 3, SymPy | 0.12 s local replay; orders 2–6 and order-9 diagnostics |
+| g++ -O3 code/verify/torus_exceptional_order_certificate.cpp -lgmpxx -lgmp -o /tmp/torus_order && /tmp/torus_order 450 | C++, GMP development headers | 23.3 s local replay; all 36 gcd rows |
+| g++ -O3 code/verify/torus_primary_aligned_order_scan.cpp -lgmpxx -lgmp -o /tmp/torus_aligned && /tmp/torus_aligned 8 | C++, GMP development headers | Archived first-primary-layer result; runtime not remeasured in this review |
+| python code/verify/torus_first_block_log_quotient.py 20000 | Python 3 standard library | Claude replay about 11 s; regular-prime scan, exceptional primes reported separately |
+| g++ -O2 code/verify/torus_exceptional_scan.cpp -o /tmp/torus_exceptional && /tmp/torus_exceptional 100000 | C++ compiler supporting __int128 | Claude replay about 0.6 s; no fresh replay of the two-million bound |
+
+The first two replays match the corresponding archived arithmetic; the remaining runtime and execution status are explicitly distinguished. These commands are manual research replays, not additional validated CI targets. The local lifting, higher-rank and conditional Vojta arguments still require mathematical review. The external 30m archive is not supplied by this table.
