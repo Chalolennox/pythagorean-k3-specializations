@@ -1,5 +1,8 @@
 # Conditional activation sieve for arbitrary overlapping rough periods (2026-12-07)
 
+**Correction (2026-12-07): the selected sectors in Sections 2 and 6 are eventually EMPTY.** Since Q_p has at most two cyclic generators, exp Q_p<=p^delta implies I_p<=p^(2delta), hence r_p>>p^(1-2delta) by Hasse. But r_p<=RV, p>=V^C, C(1/2-3delta)>5, and R=V^o(1) for both choices. These are incompatible for all sufficiently large N. The composite aligned bound in Section 1 and the conditional-moment calculation are retained as formal estimates only; the claimed nontrivial arithmetic extension is withdrawn. See PROBLEM_H_GRH_SMOOTH_ORDER_PART_REDUCTION_2026-12-07.md for the nonvacuous replacement and precise residual range. Independent review pending.
+
+
 AI-authored proof given, independent human review pending. Continues PROBLEM_H_GRH_COMPOSITE_ROUGH_SUPPORT_DELETION, PROBLEM_H_GRH_JOINT_PRIMARY_QUOTIENT_SIEVE and PROBLEM_H_OVERLAPPING_ROUGH_BLOCK_PARITY_EXTENSION. Uses archived rank-two affine adelic openness, target independence, uniform Dedekind-zeta GRH prime-ideal bound, fixed-depth hybrid local/height inputs. No new external source verified or numerical execution. New result includes an entire specified arithmetic sector without a read-degree, block-count, or support-cardinality assumption; it does not prove H_pi or H.
 
 ## 1. Aligned estimate for arbitrary composite rough levels
