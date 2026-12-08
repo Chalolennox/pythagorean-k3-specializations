@@ -1,0 +1,1 @@
+PASS independent Python/SymPy hit-class sample: 64 active and 64 inactive primes; bound 30000000

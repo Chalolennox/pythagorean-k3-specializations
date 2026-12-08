@@ -1,0 +1,15 @@
+# Local trace-polynomial certificates: degree-height-coverage obstruction
+
+AI-authored proof, independent review pending. Complements KUMMER_WEIGHTED_TRACE_POLYNOMIAL_SIEVE_2026-12-03.md (dc8e2e8) and KUMMER_PLANTED_EVENT_RELAXED_MEAN_BARRIER_2026-12-02.md. This is a limitation on certificates forced by the unrestricted local affine model, not an impossibility theorem for actual accessible primes.
+
+For sufficiently large odd q assume the full joint affine model (V_q ⊕ V_q) semidirect GL2(F_q), V_q=J[q], for J:y²=x³−2x²+2x and the marked points P,U over the eligibility field. At g=diag(1,s), s in F_q^* minus {1}, simultaneous divisibility requires the translations v_P,v_U to belong to (g−I)V_q. The zero translations always satisfy this. Every such determinant s is therefore represented by an admissible affine element. This is a model statement, not a claim of primes in a specified short interval. In the q|N_p event s=p=a_p−1 mod q.
+
+A polynomial over F_q vanishing on all admissible determinants is either zero or has degree at least q−2 by the root bound; the minimal monic polynomial is (z^(q−1)−1)/(z−1). This already exceeds the subcritical degree budget at q comparable to sqrt X.
+
+For a nonzero prescribed G_X in Z[z], degree D_X and logarithmic coefficient height h_X=log(max coefficient absolute value), the primes at which G_X reduces to zero divide its coefficient content. Thus if D_X<Q−2 and the certificate must vanish on every admissible determinant for every prime Q<q<=2Q, then the product of these primes divides its nonzero content, giving h_X>=sum_{Q<q<=2Q}log q=(1+o(1))Q by PNT. More generally if it must cover a fraction lambda_X>0 of the q−2 determinants at each q, then D_X>=lambda_X(Q−2) or h_X>=(1+o(1))Q.
+
+For the average coverage C_X over these primes, the fraction of determinants covered at a prime not dividing the content is at most min(1,D_X/(q−2)). The number of primes dividing content is at most h_X/log Q. Hence
+C_X <= min(1,D_X/(Q−2)) + h_X/[log Q*(pi(2Q)−pi(Q))],
+and in particular C_X << (D_X+h_X)/Q. The same asymptotic conclusion holds if a fixed finite exceptional prime set is omitted. At the half-power endpoint any polynomial with D_X+h_X<<X^(1/2−epsilon) covers only O(X^(-epsilon)) of the local semisimple determinants on average. A collection of prescribed polynomials has total coverage bounded above by the sum of these bounds (union bound), if needed.
+
+This explains why the local model alone cannot force a positive-proportion trace certificate of the subcritical power complexity required by the trace-polynomial sieve. It does not exclude logarithmic refinements at critical complexity, concentration of actual Frobenius primes on a sparse subset, or certificates using extra global arithmetic of exact accessibility U in <P,T>. The joint mod-q condition is weaker than exact accessibility; do not equate these. No generic endpoint closure, no support-tightness or Problem H conclusion. No numerical computation or CI verification claimed, no PR83 change.

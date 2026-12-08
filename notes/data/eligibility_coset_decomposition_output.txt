@@ -1,0 +1,21 @@
+PASS group elements 24576 base fibres 6144 eligibility lifts per fibre 4
+All fibres: exact signed mean 0, variance sum(w_i^2), third moment 6*gprod*prod(w_i)
+nonzero coefficient counts (including inactive): [(0, 5275), (1, 795), (2, 57), (3, 17)]
+residue, fibres, active fibres, all candidate point mass, pointwise zero active fibres, pointwise zero mass, balanced active elements, balanced mass, eligible, ineligible
+1 1536 181 3072 0 0 18 144 1536 1536
+5 1536 344 3072 0 0 48 192 1536 1536
+7 1536 181 3072 181 3072 724 3072 1536 1536
+11 1536 344 3072 0 0 48 192 1536 1536
+total 6144 1050 12288 181 3072 838 3600 6144 6144
+mean points per element 1/2 eligible 1/4 ineligible 1/4
+active fibre patterns: k, four signed sums, count
+0 (0, 0, 0, 0) 181
+1 (-4, -4, 4, 4) 171
+1 (-2, -2, 2, 2) 624
+2 (-8, 0, 0, 8) 9
+2 (-4, 0, 0, 4) 48
+3 (-6, 2, 2, 2) 12
+3 (-4, -4, -4, 12) 1
+3 (-2, -2, -2, 6) 4
+active fibres by residue and k: [((1, 1), 171), ((1, 2), 9), ((1, 3), 1), ((5, 1), 312), ((5, 2), 24), ((5, 3), 8), ((7, 0), 181), ((11, 1), 312), ((11, 2), 24), ((11, 3), 8)]
+PASS exact finite radical quotient; no actual accessibility or prime-average claim

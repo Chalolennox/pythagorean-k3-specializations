@@ -1,0 +1,12 @@
+kappa(n) = S R sgn(F) is constant on classes mod 6: NO, 6 mixed classes
+kappa(n) = S R sgn(F) is constant on classes mod 10: yes
+    {0: 1, 1: -1, 2: -1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: -1, 9: -1}
+kappa(n) = S R sgn(F) is constant on classes mod 30: yes
+    {0: 1, 1: -1, 2: -1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: -1, 9: -1, 10: 1, 11: -1, 12: -1, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: -1, 19: -1, 20: 1, 21: -1, 22: -1, 23: 1, 24: 1, 25: 1, 26: 1, 27: 1, 28: -1, 29: -1}
+kappa(n) = S R sgn(F) is constant on classes mod 60: yes
+kappa(n) = -((u-5v)/23) whenever 23 does not divide F (proved-by-reduction mod 23, checked), kappa = -1 when 23 | F (n = +-2 mod 10)
+identity C = (-1)^e R verified for n = 1..150; kappa on n = 2 mod 10: [-1]
+
+real	0m21.204s
+user	0m21.039s
+sys	0m0.012s

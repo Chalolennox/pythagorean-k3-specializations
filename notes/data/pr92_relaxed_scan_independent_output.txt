@@ -1,0 +1,44 @@
+counts by k = 0..6 distinct x-coordinates
+eligible     0 4329 776 6 12 0 0
+cyclic       0 2721 2226 54 119 0 3
+c2           0 2506 1946 289 257 116 9
+c6           0 2400 2013 295 270 135 10
+c12          0 2350 2003 316 299 144 11
+rational     0 2277 2034 329 317 154 12
+squarex      0 2367 2502 92 150 0 12
+annihilated  0 2640 2148 121 152 59 3
+primes with >= 2 / 3 / 5 coordinates:
+  eligible     794 / 18 / 0
+  cyclic       2402 / 176 / 3
+  c2           2617 / 671 / 125
+  c6           2723 / 710 / 145
+  c12          2773 / 770 / 155
+  rational     2846 / 812 / 166
+  squarex      2756 / 254 / 12
+  annihilated  2483 / 335 / 62
+first obstruction r>X, X = 1000
+   eligible   [142, 52, 0, 0, 0, 0]
+   cyclic     [101, 84, 6, 3, 0, 0]
+   c2         [83, 88, 17, 3, 3, 0]
+   c6         [78, 92, 18, 3, 3, 0]
+   c12        [76, 91, 20, 4, 3, 0]
+   rational   [70, 90, 20, 10, 4, 0]
+   eligible k>=2: 52 of 194 (26.8%); c12 k>=2: 118 (60.8%)
+first obstruction r>X, X = 10000
+   eligible   [688, 208, 2, 5, 0, 0]
+   cyclic     [483, 371, 16, 33, 0, 0]
+   c2         [425, 347, 58, 36, 34, 3]
+   c6         [392, 365, 63, 42, 38, 3]
+   c12        [382, 363, 70, 46, 39, 3]
+   rational   [364, 371, 73, 50, 42, 3]
+   eligible k>=2: 215 of 903 (23.8%); c12 k>=2: 521 (57.7%)
+first obstruction r>X, X = 100000
+   eligible   [1670, 597, 14, 27, 0, 0]
+   cyclic     [1024, 1130, 39, 108, 0, 7]
+   c2         [949, 976, 146, 127, 94, 16]
+   c6         [922, 994, 142, 130, 104, 16]
+   c12        [911, 984, 153, 139, 105, 16]
+   rational   [910, 984, 153, 139, 106, 16]
+   eligible k>=2: 638 of 2308 (27.6%); c12 k>=2: 1397 (60.5%)
+point-count fallbacks (ambiguous Hasse multiples): 2
+window incidences p^(1/4)<q<p^(1/2), q odd prime | I_p: [(547, 5, 510, 51, 10, 2, 'cyclic'), (9283, 11, 9174, 417, 22, 2, 'cyclic'), (26237, 13, 26208, 1008, 26, 4, 'cyclic')]

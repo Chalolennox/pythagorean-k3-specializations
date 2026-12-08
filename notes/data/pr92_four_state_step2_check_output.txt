@@ -1,0 +1,15 @@
+PASS gcd(U,V)=1
+PASS U = V mod 144, gcd(V,144)=1
+PASS F(U,V) = -54*149*C
+PASS Jacobi(G,149)=+1
+PASS Jacobi(G,C)=+1
+PASS gcd = 2 and c = 1 mod 8
+PASS no prime factor of C below 10^6
+PASS C passes 40 Miller-Rabin rounds (probable prime only)
+PASS p=7 h=3: D(h)=0 mod p, gamma square
+PASS p=149 h=20: D(h)=0 mod p, gamma square
+PASS p=83 h=18: D(h)=0 mod p, gamma square
+PASS p=197 h=34: D(h)=0 mod p, gamma square
+PASS 197 three-cycle R(1,h)=1,R(h,1)=1,R(1,1)=h
+PASS D(1)=D(-1)=-54
+ALL PASS

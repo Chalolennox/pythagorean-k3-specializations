@@ -1,0 +1,13 @@
+#include <bits/stdc++.h>
+using namespace std; using ll=long long; using I=__int128_t;
+ll M; ll md(I a){ll b=a%M;return b<0?b+M:b;} ll mul(ll a,ll b){return md((I)a*b);} ll inv(ll a){a=md(a);ll r=M,s=a,u=0,v=1;while(s){ll q=r/s;ll t=r-q*s;r=s;s=t; t=u-q*v;u=v;v=t;} if(r!=1)throw runtime_error("nonunit");return md(u);}
+struct Pt{ll x,y;bool o;}; Pt O{0,0,true},P{1,1,false};
+Pt add(Pt A,Pt B){if(A.o)return B;if(B.o)return A;ll d,n;if(A.x==B.x){if(md(A.y+B.y)==0)return O; if(A.y!=B.y)throw runtime_error("bad equal x");d=md(2*A.y);n=md(3*(I)A.x*A.x-4*(I)A.x+2);}else{d=md(B.x-A.x);n=md(B.y-A.y);}ll k=mul(n,inv(d));ll x=md((I)k*k+2-A.x-B.x);return {x,md((I)k*(A.x-x)-A.y),false};}
+Pt times(int n){Pt Q=O,B=P;while(n){if(n&1)Q=add(Q,B);n>>=1;if(n)B=add(B,B);}return Q;}
+ll key(Pt Q){return Q.o?-1:Q.x*M+Q.y;}
+int ord(int p){M=p;int m=ceil(sqrt(p+1+2*sqrt(p)))+1;unordered_map<ll,int>D;D.reserve(m*2);Pt Q=O;for(int j=0;j<m;j++){auto k=key(Q);if(D.count(k))return j-D[k];D[k]=j;Q=add(Q,P);}Pt R=Q;int n=0;for(int i=1;i<=m+1;i++){auto it=D.find(key(R));if(it!=D.end()){n=i*m-it->second;break;}R=add(R,Q);}if(!n)throw runtime_error("no order");int v=n;for(int l=2;l*l<=v;l++)if(v%l==0){while(v%l==0)v/=l;while(n%l==0&&times(n/l).o)n/=l;}if(v>1)while(n%v==0&&times(n/v).o)n/=v;if(!times(n).o)throw runtime_error("bad order");return n;}
+// Every intermediate nonzero scalar is strictly below r, hence affine mod p.
+// Final operation has unit numerator and denominator divisible by p. Formal depth >=2 iff denominator vanishes mod p^2.
+bool exceptional(int p,int r){M=(ll)p*p;Pt Q=P;int s=1;for(int bit=31-__builtin_clz((unsigned)r)-1;bit>=0;--bit){if(2*s==r){if(Q.y%p)throw runtime_error("bad final double");return md(2*Q.y)==0;}Q=add(Q,Q);s*=2;if((r>>bit)&1){if(s+1==r){if((Q.x-1)%p|| (Q.y+1)%p)throw runtime_error("bad final add");return md(Q.x-1)==0;}Q=add(Q,P);++s;}}throw runtime_error("missing final operation");}
+ll D(ll t){ll s=mul(t,t);return md((I)mul(s,s)*s-30*(I)mul(s,s)-24*(I)s-1);}
+int main(int argc,char**argv){int B=argc>1?atoi(argv[1]):1000000;vector<bool> prime(B+1,true);prime[0]=prime[1]=false;for(int i=2;i*i<=B;i++)if(prime[i])for(int j=i*i;j<=B;j+=i)prime[j]=false;int count=0,ex=0,active=0;for(int p=5;p<=B;p++)if(prime[p]&&p!=23){int r=ord(p);if(r%p==0)throw runtime_error("p divides r");if(exceptional(p,r)){++ex;M=p;Pt Q=O;int hits=0;cout<<"EXCEPTION "<<p<<" order "<<r;for(int h=1;h<r;h++){Q=add(Q,P);ll t=md(1-Q.x);if(D(t)==0){++hits;cout<<" hit "<<h<<":"<<t;}}if(hits)++active;cout<<" hits="<<hits<<endl;}++count;if(count%10000==0)cerr<<"checked "<<count<<" through "<<p<<endl;}cout<<"TOTAL "<<count<<" EXCEPTIONAL "<<ex<<" ACTIVE "<<active<<endl;}

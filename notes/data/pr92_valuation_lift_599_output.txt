@@ -1,0 +1,14 @@
+AI-authored (ChatGPT), 2026-12-05. No human review.
+Executed local Python certificate, final successful replay. Earlier seed reconstruction used an even modulus and was corrected to 10^100+1; the archived code contains the correction.
+
+LOCAL [(9, 325759, 5391, 9, 157), (315, 159237, 53910, 90, 157), (40707, 65194, 0, 0, 157), (77207481, 65194, 0, 0, 157)] slope 81
+LIFT 2 133 40707
+LIFT 3 421 77207481
+LIFT 4 248 27305897769
+LIFT 5 160 10549877176809
+LIFT 6 151 5959025187288615
+LIFT 7 256 6046773581172618279
+CUTOFF 1000000 affected 135 through100000 17 max599exponent 1 hits [[], []]
+PASS
+
+Scope: exhaustive targeted check of affected reduction orders up to 10^6, not an all-primes conclusion. The arbitrary-cutoff proof permits additional frozen local factors and only forces both characters in the residual under H^- if frozen eligible parity is even.

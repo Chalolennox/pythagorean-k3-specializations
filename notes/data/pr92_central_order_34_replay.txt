@@ -1,0 +1,24 @@
+# Fresh executions of /tmp/central34.py and /tmp/d4large.py, 2026-12-04.
+# Consolidated standalone reconstruction: code/verify/pr92_central_order_34.py.
+d 3 factor {2: 12, 83: 1, 74101: 1, 11895289402564762433: 1}
+p 83 roots [63] checks [(63, 37, -1, 33, 1), (63, 46, 1, 33, 1)] eligible central points [(63, 37), (63, 46)]
+  exact r 39 central classes [13, 26]
+p 74101 roots [48837] checks [(48837, 9553, 1, 28901, 1), (48837, 64548, -1, 28901, 1)] eligible central points [(48837, 9553), (48837, 64548)]
+  exact r 37248 central classes [12416, 24832]
+p 11895289402564762433 roots [2004744251770042571] checks [(2004744251770042571, 5083172735352815414, 1, 4273987523532848182, 11895289402564762432), (2004744251770042571, 6812116667211947019, -1, 4273987523532848182, 11895289402564762432)] eligible central points []
+d 4 factor {2: 30, 7: 3, 71: 1, 409: 1, 1151: 1, 154417: 1, 45023729: 1, 217133753689: 1}
+p 7 roots [3] checks [(3, 'not square x')] eligible central points []
+p 71 roots [59] checks [(59, 'not square x')] eligible central points []
+p 409 roots [236] checks [(236, 'not square x')] eligible central points []
+p 1151 roots [48] checks [(48, 493, 1, 683, 1150), (48, 658, -1, 683, 1150)] eligible central points []
+p 154417 roots [38506] checks [(38506, 69802, -1, 106696, 154416), (38506, 84615, 1, 106696, 154416)] eligible central points []
+p 45023729 roots [2987884] checks [(2987884, 17141789, -1, 7615357, 45023728), (2987884, 27881940, 1, 7615357, 45023728)] eligible central points []
+p 217133753689 roots [30743307967] checks [(30743307967, 20293624671, 1, 118742394682, 1), (30743307967, 196840129018, -1, 118742394682, 1)] eligible central points [(30743307967, 20293624671), (30743307967, 196840129018)]
+Hasse multiples [217133883360]
+N 217133883360 r 9047245140 factors {2: 2, 3: 2, 5: 1, 131: 1, 383683: 1}
+class 2261811285 V (43999543359, 169779327319)
+offset -1 t 105486159290 D 25419410137 chi 217133753688
+offset 1 t 28014346485 D 60738411889 chi 1
+class 6785433855 V (43999543359, 47354426370)
+offset -1 t 28014346485 D 60738411889 chi 1
+offset 1 t 105486159290 D 25419410137 chi 217133753688

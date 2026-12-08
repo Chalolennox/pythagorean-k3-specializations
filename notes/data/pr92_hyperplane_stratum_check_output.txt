@@ -1,0 +1,11 @@
+invariant hyperplanes containing Lambda_2: 3
+uniform model: Pr(r_N=0) = 21/32, Pr(r_N=1) = 63/256
+observed (primes <= 1e8, 5761427): dp6 = +0.000126 +- 0.000035, dp7 = -0.000123 +- 0.000019
+hyperplane lambda = (0, 0, 0, 1, 0, 0)
+hyperplane lambda = (1, 0, 0, 0, 1, 0)
+hyperplane lambda = (1, 0, 0, 1, 1, 0)
+ lam=(0, 0, 0, 1, 0, 0): Pr(r_N=0)=9/16 Pr(r_N=1)=9/32 -> dp6 = -0.000366, dp7 = +0.000137   (mod-4 lifts: 16 of 64)
+ lam=(0, 0, 0, 1, 0, 0): Pr(r_N=0)=9/16 Pr(r_N=1)=5/16 -> dp6 = -0.000366, dp7 = +0.000259   (mod-4 lifts: 48 of 64)
+ lam=(1, 0, 0, 0, 1, 0): Pr(r_N=0)=11/16 Pr(r_N=1)=27/128 -> dp6 = +0.000122, dp7 = -0.000137   (mod-4 lifts: 64 of 64)
+ lam=(1, 0, 0, 1, 1, 0): Pr(r_N=0)=11/16 Pr(r_N=1)=27/128 -> dp6 = +0.000122, dp7 = -0.000137   (mod-4 lifts: 64 of 64)
+PASS

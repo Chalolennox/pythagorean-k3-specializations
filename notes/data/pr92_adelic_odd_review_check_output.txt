@@ -1,0 +1,6 @@
+(1) |G| = 1536, |derived| = 384, normal subgroups: 20
+(2) |SL2(Z/9)| = 648, |derived| = 216, normal subgroups: 6, -I central of order 2
+    |Gamma(3)| = 27, profile of L/Gamma(3) = {1: 1, 2: 1, 3: 8, 4: 6, 6: 8}
+    normal N of SL2(Z/9) with -I not in N and |L/N| dividing 1536: 1 (orders of L/N: [24])
+(3) pairs N < M of normal subgroups of G with |M/N| = 24: 12; of these with the element-order profile of SL2(F_3): 0
+    (the owner's Magma count: 13 target quotients, 12 candidate normal subgroups of order 24, 0 isomorphic to SL2(F_3))

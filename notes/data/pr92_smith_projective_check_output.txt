@@ -1,0 +1,5 @@
+part1 ok: Pr(u=0)=63/64, Pr(w>=k|u=0)=4/(3*4^k), Pr(u=1)=63/64^2, Pr(w>=1|u=1)=1/3
+part2 ok: unique projective annihilator iff w>=k; proj count 3t/2
+part3 ok: s projective lifts per annihilator mod t
+part4 ok: moment formula
+PASS
