@@ -1,0 +1,22 @@
+# Union of moving degree reductions: exact quadratic-multiplier obstruction
+
+AI-authored; independent review pending. Continues f962a94 and ae7ddfb. Actual local Python/SymPy calculations in this turn. No new successful orbit index.
+
+Let D(T)=T^6-30T^4-24T^2-1, d(T)=6T(T²-1). Vary r=T²+h(t-T)+k. Exact remainder L=rem(d*r²,D) has leading coefficient 6(h²+2ht+29+2k), and evaluation L(t)=d(t)(t²+k)²+6(2h-t)D(t). Thus quartic condition is (h+t)²=t²-29-2k. For fixed k, except 29+2k=0 (split condition) or degeneracies, the double cover of J has genus >=2; for arbitrary t choose s=h+t, k=(t²-29-s²)/2 to meet degree condition. But square evaluation remains
+ w²= (d(t)/4)(3t²-29-s²)² + 6(2s-3t)D(t).
+Exact discriminant in s =46656*t²*(t²-1)²*D(t)²*(97556t^6-270955t^4+94694t²-27). Last sextic has no rational root: modulo5 its values are all 3 and leading coefficient 1, so no projective root mod5. Hence for every rational t not 0,±1 the parameter fibre is a smooth genus-one curve after normalization. The degree condition alone is not rational solubility or admissibility. At p|F first-inert require integral primitive multiplier with r(t) unit. After eliminating k, r=T²-hT-(h²+29)/2, independent of t except through h; the previously injective coefficient-ratio rule no longer recovers t. Labelling the same law by several k does not produce new laws.
+
+## Entire quadratic multiplier family
+For general r=A*T²+B*T+C, the quartic condition is B²+2AC+29A²=0. Parametrization (A,B,C)=(2b²,2ab,-a²-29b²), (a:b) in P1 (includes constant r). Actual symbolic expansion:
+L4=12B(29A+C), L3=6(53A²+C²) on this conic, L2=12B(24A-C), L1=6(A²-C²), L0=12AB. This is precisely the moving-k union, up to the constant-r boundary and square scaling. At even original index with v2(v)=2 (u odd), v^4 L(u/v) is never square in Q2. For primitive a,b both odd, divide A,B,C by 2 (all three have valuation exactly1). Now A,B,C odd, 29A+C=(29b²-a²)/2 has valuation1, so L4 valuation3 and L3 valuation2. Remaining terms in v^4 L(t) have valuation >=4 (L3*u³*v has valuation4); L4*u^4 has valuation3, contradiction. For exactly one of a,b even (including b=0), A even, B divisible by4, C odd. L4 valuation>=4, L3 valuation1, hence L3*u³*v valuation3 and all other terms valuation>=4. Again impossible. In particular 6P and 2P excluded. All n=2 mod4 have v2(v)=2: 2P has formal parameter -x/y=2/5 of valuation1, odd multiples preserve its nonzero image in the first formal group quotient (F^1/F^2 has order2). This uses integral Weierstrass formal group at2, not good reduction. No claim about all even n.
+
+## Exact real obstructions at 3P and 9P
+Use t3=-40/9 and t9=360706316862320/1115133122044881. Actual SymPy exact Sturm sequences on the above s-quartic gave no real roots for either; leading coefficient d(t)/4 is negative at both. Sturm signs at -infty,+infty (SymPy normalizes initial polynomial):
+n3: (+,-,+,+,+), (+,+,+,-,+), variations 2,2.
+n9: (+,-,-,+,+), (+,+,-,-,+), variations 2,2.
+Thus quartic is strictly negative for all real s; no real solution at infinity either (negative leading coefficient). Constant multiplier boundary likewise gives negative d(t). Hence the entire union of degree<=2 multiplier laws fails at ALL three known successes, by real or dyadic obstruction. Reproducible SymPy: set q=d*(3*t*t-29-s*s)**2/4+6*(2*s-3*t)*D; substitute t3/t9, Poly(q,s).count_roots(-oo,oo) returns 0; LC negative. Discriminant factorization above verified exactly.
+
+Actual finite check: |a|,1<=b<=400, gcd(a,b)=1, evaluated v^4 L(u/v) and integer isqrt at n2,3,6,9; no square found. Also exhaustive projective parameter residues mod 2^8 and 2^12 excluded n2,6, consistent with proof. These searches are redundant for the exclusions and not claimed to establish local solubility at all other places. No new factoring of orbit sextic.
+
+## Consequence
+Moving the offset k removes the fixed genus-three degree restriction but neither preserves injectivity nor gives an admissible intersection. Enlarging to the full degree<=5 multiplier space subject to quartic coefficient condition IS known to cover all weak successes on the 6m suborbit and at 3,9 by ae7ddfb (Salberger HP/WA). Its reverse multiplicity is infinite, and no height-controlled construction of infinitely many admissible incidences is yet proved. The explicit quintic injection f962a94 remains valid only on the already successful domain. Do not repeat degree<=2 quartic searches for 3,6,9. Main and PR83 unchanged.
