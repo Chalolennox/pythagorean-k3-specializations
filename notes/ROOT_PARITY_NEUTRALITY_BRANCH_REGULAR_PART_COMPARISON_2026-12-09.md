@@ -1,0 +1,22 @@
+# Branch regular parts through p <= 3,000,000
+
+AI-authored; independent review pending. Continues 4bc02ae and aace6b96. No new exact neutral index and no proof of either limiting regular part or actual orbit half-exponent. Main and PR83 unchanged.
+
+## Method and checks
+Actual local C++ BSGS computation using the full-circle archive circle_roots_30m.csv.gz. Regenerated the entire root-list prefix through 3,000,000 with circle_root_sieve.cpp and compared every CSV row byte-for-byte: 216714 roots at 216814 primes >=5; 108053 eligible character roots. For each p take eligible roots t with square Y=(1-t)(1+t²), count both signs of y unless zero. Compute d=ord(P) by baby-step giant-step within Hasse bound; for each eligible point Q test Q in H=<P> and Q+T in H. This exactly gives c0=|R_p^0| and c1=|R_p^1|; T has order2. For p<=1000 independently walked every P orbit, evaluated sextic/character directly on both cosets, and checked exact agreement for all primes. Original branch exposure at 100000 agrees with previous .4700374182793723, active count642. All modular computations exact. Real-valued sums computed with Python math.fsum. Replay algorithm archived as code/verify/neutrality_branch_exposure.cpp commit 4e2ce66bc4b61cf49319ae445c85f97103907267 (standalone repackaging of the executed code, which included the shared root sieve arithmetic).
+## Results
+X,E0,E1,C0=E0-.5loglogX,C1=E1-.5loglogX,C1-C0
+1000,.23841110656452802,.14521541155670264,-.7279112603935047,-.8211069554013302,-.09319569500782537
+10000,.34821595860830123,.27274194204286095,-.7619474445756219,-.8374214611410622,-.07547401656544028
+100000,.4700374182793723,.38346443404045055,-.7516977605616557,-.8382707448005775,-.08657298423892174
+1000000,.5591596263850419,.47421811820035503,-.7537363308529635,-.8386778390376504,-.08494150818468688
+2000000,.5827517275937568,.4974263510290872,-.7546210507349529,-.8399464272996224,-.0853253765646696
+3000000,.5963894159854571,.5113051747957864,-.7547648870588647,-.8398491282485354,-.08508424118967073
+
+At 3m 23880 primes active on either branch, 14129 active on nP and 14225 on nP+T. Difference c1>c0 for 9911 primes, c1<c0 for 9931, equal for 4038. Among active union 3569 primes have T in H, so equality automatic. Signed exposure difference splits +.33301502677977124 and -.41809926796944197. Absolute difference sum .7511142947492132, increasing from .25044875330749616 at 1000. Net difference through 1000 is -.09319569500782536; beyond 1000 through 3m +.00811145381815463; from 1m to 3m -.00014273300498389557. The prime83 has d39,c0=4,c1=2 and contributes -2/39=-.05128205128205128, about 60.3% of net negative difference at 3m (not a percentage of absolute variation). At 547 d51,c0=2,c1=0; at 307 d163,c0=4,c1=0; at 673 d169,c0=0,c1=4. Thus cancellation, not absolute summability, is suggested by the relatively stable difference.
+
+## Exact structural comparison
+If T in H the two cosets coincide; otherwise disjoint, and their union is H'= <P,T>, of size2d. Therefore the arithmetic mean (c0+c1)/(2d) is exactly the eligible fraction in H' at every prime, including T in H case. At odd finite division levels m, T=mT belongs to mG, so the two enlarged cosets coincide, giving E_m^0(X)=E_m^1(X) exactly at every X. More generally any discrepancy in finite-level coset membership requires the two-primary component of the quotient G/(H+mG). This does not say that weighting by d or odd parts of index cannot affect actual differences.
+
+## Independent-prime product diagnostic (not actual survivor density)
+Define P_e(X)=prod_(p<=X)(1-c_e(p)/d_p). At 3m P0=.5466287429668496, P1=.5983136356840761, ratio1.0945520947850358. Multiply by sqrt(log X) to get 2.1110150141569597 and 2.310615905868162. At 1000 ratio1.1036140914689117; 10000 1.0840685125658955; 100000 1.0961827436867353; 1m 1.094395825432459. First-order exponential of exposure difference exp(.08508424118967073)=1.0888087853825035; exact product includes higher terms. Neither product is actual finite sieve density, because reduction orders share factors and eligible residue classes correlate. No extrapolation to full neutrality probabilities justified. The translated branch has smaller weighted exposure at every displayed cutoff despite slightly more active primes at 3m. Provisional constants ~-.755 and -.840, not rigorous limits; neither convergence nor equality of full translated all-depth exponent is established. No additional assumptions about RH or the large-prime tail made.
