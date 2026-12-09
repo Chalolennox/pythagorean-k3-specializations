@@ -1,0 +1,46 @@
+# Sextic Hecke factor and full sextic spectrum
+
+AI-authored; independent review pending. Continues 293ec58. Actual local NumPy/SciPy/SymPy/mpmath computations. Numerical sign-change zeros and explicit formula agreement, not certified zero enclosures or completeness. No GRH proof, no full eligible field or accessibility spectrum, no undamped tail or neutral infinitude result. Main and PR83 unchanged. Replay code commits 755178517f9e789ec88f09c691111ef9cae40692 (new factor), a0065cc8e631fb80c2e6bc91d4549c976fff60a5 (combined and Gaussian reconstruction). These are standalone repackagings of locally executed scripts. General inverse-Mellin methodology reference: Dokchitser, Computing special values of motivic L-functions, https://arxiv.org/abs/math/0207280 (abstract consulted). 
+
+## 1. Exact arithmetic
+C=Q(t²) defined by cubic a³-6a-3, K=Q(t) defined by D=t^6-30t^4-24t²-1. SymPy round_two gives discriminants 621 and 24681024. Signatures C=(3,0), K=(2,2) because g(t²) has two negative roots and one positive. B(s)=zeta_K/zeta_C quadratic Hecke L-function over C, entire, completed function conductor 39744, gamma_R(s) gamma_R(s+1)^2, sign +1 from ratio of Dedekind functional equations. gamma_R(s)=pi^(-s/2) Gamma(s/2). Thus Mellin gamma product is (sqrt(39744)/pi^(3/2))^s Gamma(s/2) Gamma((s+1)/2)^2, omit constant pi^-1 for numerical zero search.
+
+Additional quartic realization: choose signed roots t1,t2,t3 with product1 (product of cubic roots1). The four sign-sums t1+t2+t3, t1-t2-t3, -t1+t2-t3, -t1-t2+t3 are roots of x^4-60x²-8x+996, verified irreducible, no real roots, round_two disc39744. Galois signed permutations preserve product of the three signs, so permute these four sign-sums. The permutation module on six roots decomposes into even functions on opposite pairs (three-dimensional cubic permutation module) plus odd functions (signed coordinate representation of dimension3). The permutation module on four sign-sums decomposes into constants plus the same signed coordinate module (coordinate functions on four sign triples form a basis of its complement). Therefore exact Artin permutation-character identity zeta_K/zeta_C=zeta_quartic/zeta_Q, including ramified factors by taking inertia invariants. No reliance on full group being S4 is needed.
+
+Prime-power coefficients for B: trace on inertia invariants = sum_{f|j} f (#prime ideals of K with residue degree f minus same for C), at p^j. Ramified residue degrees, exact prime_decomp:
+p2: K [1,2], C [1,2]; p3: K [1,1], C [1]; p23: K [1,1,2], C [1,1].
+For good p, number of sextic roots d_p and cubic roots c_p yield trace d_p-c_p at p. (Here d_p means root count only in this note, not order of P.) If cubic discriminant nonsquare mod p, c_p=1; if square, c_p=0 or3. In latter case split cubic has product of roots1 so at least one root square and hence sextic root count nonzero. Thus c_p recovered from disc character and existing full-circle CSV. Good p<=sqrt(N) checked by independent exact factorization of both polynomials, including sextic root counts. Larger primes only first Euler coefficient needed. Built 1,500,000 exact integer Dirichlet coefficients multiplicatively from full-circle root archive (no new large prime scan). 
+
+## 2. Numerical inverse Mellin computation
+Let M(s) be completed gamma product times B(s), omitting constant pi^-1. Define F(u)=inverse Mellin of M at exp(u), multiplied by exp(u/2); F is even by functional equation and real on real axis. For c>1 and 0<theta<3pi/4,
+ F(u+i theta)=exp(-(c-1/2)(u+i theta))/(2pi) integral_R M(c+it) exp(theta*t-it*u) dt.
+Critical-line completed value scaled by exp(theta*t) is 2 Re integral_0^infty F(u+i theta) exp(itu)du. Used FFT on uniform u mesh of period64: deposit a_n n^-c at log n mesh locations by 12-point Lagrange interpolation, FFT gives finite Dirichlet polynomial values on conjugate frequency grid. Multiply gamma factors in loggamma arithmetic and exp(theta*t), FFT again divided by64 gives shifted inverse transform, multiply exponential prefactor above. Truncate u at15; trapezoidal integrate and scan positive t on .04 mesh, Brent solver xtol 1e-10. No rigorous alias, interpolation, or truncation bound; check multiple parameters.
+Preliminary N400000, theta2.27,c1.5,FFT65536 and theta2.29,c1.4,FFT131072 found 194 roots up to80, central scaled normalization ~72.30344059939. Expanded N1500000, theta2.32,c1.35,FFT131072 and theta2.325,c1.25,FFT262144 both found707 sign-change roots up to240, maximum disagreement8.125766726152506e-11; central values72.30344059938311 and72.30344059938415. First10:
+1.3320362791318574,1.984054098048043,2.846488949129123,3.5826204840951226,4.125389048161414,4.989550215574368,5.290366774757737,6.197533862406042,6.96148999358559,7.498301879663482.
+Last5: 238.4907862223699,238.71491514956264,239.0555061263559,239.4780288844744,239.64889226787201.
+Numerical sign-change scan could miss close pairs and even multiplicities, no claim of all zeros on line.
+
+## 3. Combined triangular spectrum
+zeta_K=zeta_Q*A*B with A degree2 cubic Artin factor from 293ec58. Use 102 Riemann ordinates computed via mpmath zetazero up to240, 448 prior numerical A ordinates below240, 707 new B ordinates. Total1257. For each factor triangular S_U(x)=-(4pi/U) sum_{0<gamma<U}(1-gamma/U)cos(gamma log x); add all three waves at common U. Exact target at good p: B spike=(d_p-c_p)log p/sqrt p, full sextic spike=d_p log p/sqrt p, in {0,2,6} times log p/sqrt p (not four because split cubic product of roots is square). At prime powers use above residue degree counts. Under GRH full Landau limit, no uniformity in x claimed. Actual selected values at U240, p,c_p,d_p,B exact,B wave,K exact,K wave:
+5,0,0,0,.0170554186,0,-.0149712608
+7,1,2,.7354849040,.7487434351,1.4709698080,1.4362448626
+19,1,2,.6755006292,.6820666920,1.3510012585,1.2589668026
+47,1,2,.5616017472,.5900167001,1.1232034944,1.0181706097
+53,0,0,0,.0040003291,0,-.1734338366
+71,1,2,.5058870293,.5039591420,1.0117740586,.8023608451
+83,3,6,1.4550923080,1.4555790857,2.9101846160,2.6840784855
+113,3,2,-.4447152374,-.4621248195,.8894304748,.6318680985
+137,3,2,-.4203423380,-.4288239808,.8406846760,.5618851581
+149,3,2,-.4099392542,-.5716554338,.8198785085,.8429444751
+151,3,2,-.4083004426,-.5521146205,.8166008851,.8666230077
+B MAE over prime powers <=80 at U80,160,240 .1014345727,.0190991736,.0109342647; full K MAE .2709268854,.1628737360,.1146529329. Full raw wave shows downward baseline from pole/gamma background, not unexplained mismatch. Neighboring powers overlap at finite resolution.
+
+## 4. Gaussian explicit-formula correction
+Use even entire h(v)=exp(-v²/(2sigma²))cos(v y), y=log x, Fourier convention hat h(u)=integral_R h(v)exp(-iuv)dv. Weil explicit formula for zeta_K:
+ sum_rho h((rho-1/2)/i)=h(i/2)+h(-i/2)+(1/(2pi)) integral_R h(v)[log |disc K|-6log pi + Re(4 psi((1/2+iv)/2)+2 psi((3/2+iv)/2))]dv - (1/(2pi)) sum_n Lambda_K(n)/sqrt n [hat h(log n)+hat h(-log n)].
+Here psi=Gamma'/Gamma. Multiplying by sqrt(2pi)/sigma and moving zero sum to other side gives exact Gaussian-blurred arithmetic on RHS:
+ sum_n Lambda_K(n)/sqrt n [exp(-sigma²(log n-y)²/2)+exp(-sigma²(log n+y)²/2)].
+On numerical line zeros, approximate sum by 2 sum_{positive gamma<240} h(gamma), no central zero observed in numerical components; exact identity includes all zeros, with h complex at off-line zeros. Pole correction after normalization = (sqrt(2pi)/sigma)2 exp(1/(8sigma²))cosh(y/2); gamma integral computed numerically. Used sigma48, 240=5sigma, gamma integration t0..384 step .05, trapezoid. Independently computed prime-power terms through400 for x in [2,90], their tails numerically negligible. No fitted baseline or prime coefficients used in the correction; only conductor, gamma parameters, pole terms and zeros. Actual 8000 equally spaced x sample points:
+raw zero-only MAE .30787613993227503 against Gaussian-blurred arithmetic; corrected MAE 6.231545688607565e-7; max absolute corrected discrepancy 3.5380805641915813e-6. This is a strong numerical consistency check of zero data, not rigorous zero completeness certification. At p83 raw2.57475657396, corrected3.03320357365, independent Gaussian3.03320516300 (not sharp2.91018461596: nearby prime powers broaden peaks). At p7 corrected1.47096810336 vs smoothed1.47096980832. At p53 corrected.00138518910 vs smoothed.00138486672, not exact0 due to neighboring peaks. Gaussian width larger than triangular peak widths in this experiment; do not interpret every nonzero finite smoothed height as eligibility at that integer.
+
+Files generated locally for user: sextic_hecke_zero_ordinates.csv, sextic_combined_zero_ordinates.csv, sextic_combined_cosine_spectrum.png, sextic_split_prime_spectrum.png, sextic_gaussian_corrected_spectrum.png. Numerical files delivered in chat, replay code archived in repository. No guarantee of rigorously certified completeness or zero positions, no proof of GRH. Next: degree6 quadratic Hecke factors over K for sqrt Y, sqrt gamma, sqrt(Y gamma). Their sum gives full eligible-field degree24 prime spectrum with 2*C_p factor, still before branch-specific division accessibility. The FFT and Gaussian verification method extends in principle with larger conductor and coefficient requirements; no claim those computations are already done.
