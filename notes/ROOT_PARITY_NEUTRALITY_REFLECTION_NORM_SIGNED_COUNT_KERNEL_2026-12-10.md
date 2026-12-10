@@ -1,0 +1,46 @@
+# Reflection norm factorization and signed counting-function criterion at the Abel boundary
+
+AI-derived; independent review pending. Continues 7ad3b22, 935a845, 3787fe8, d1b3ebe. User asks whether functional equation of unknown zeta can express norm of another elliptic function. Exact analytic reflection norm at every fixed level under GRH; obstruction to classical elliptic (doubly periodic) norm in same variable; exact special-value criterion in terms of signed zero counting function, with collectively summable high-height part via uniform zero counting. Ordinary elliptic-curve quadratic twist norm at local polynomial level gives complementary but not independent information. No proof of boundary finiteness or inert negative/full tail. Main and PR83 unchanged. Analytical derivation, no numerical zeros, class-number or prime scan.
+
+## 1. Genuine reflection norm, not a new elliptic curve
+
+Keep notation G_l=G_(l,r_l), C_l=D_l 2^r_l, Q_l=G_l^C_l (a genuine meromorphic product with integer Artin exponents). Q_l(s)=Q_l(1-s), real Euler coefficients, positive for real s>1, no trivial zero/pole or pole at1. Under relevant GRH its signed divisor is on Re s=1/2. Set z=s-1/2, F_l(z)=Q_l(1/2+z). Write central signed order m0=2k (even by reflection), and m(gamma)=ord Q_l(1/2+i gamma), gamma>0, signed and after all cancellation. Pairing order-one Hadamard products of completed Dedekind zetas (all gamma/conductor factors cancel) yields
+ F_l(z)=c_l z^(2k) prod_(gamma>0)(1+z²/gamma²)^m(gamma).
+Here c_l>0: on real z>1/2 every paired factor is positive and F_l(z)>0. The product converges normally away from poles (sum |m(gamma)|/gamma² finite for each fixed l); the linear exponential factor is constant by evenness. This is a meromorphic identity even if central order is negative. With E1(w)=(1-w) exp(w), define
+ H_l(z)=sqrt(c_l) i^k z^k prod_(gamma>0) E1(z/(i gamma))^m(gamma).
+Then H_l(z)H_l(-z)=F_l(z), because E1(w)E1(-w)=1-w² and i^(2k)*(-1)^k=1. In addition H_l(-conj z)=conj H_l(z), so for real z!=0, F_l(z)=|H_l(z)|². This is a true analytic reflection norm, with H_l meromorphic and poles/zeros chosen from the upper imaginary axis plus central half order. It is not an independent arithmetic construction: c_l and m encode the unknown special values/spectrum already. It does NOT imply positivity on the critical line (z imaginary), and no uniform bound follows merely from the factorization. No claim that H_l is a Hasse-Weil L-function or a classical elliptic function.
+
+For sufficiently large l with full affine/multiquadratic image, Q_l is nonconstant: choose Frobenius over L with xi=-1, at least one positive-twist character -1, A=diag(1,b) with b!=0,1, u in im(A-I). Then g_l=l-1, projected coefficient nonzero. Chebotarev yields such degree-one primes of L (higher degree O(sqrt x)); P and twist characters rational so no cancellation among other degree-one places of same rational prime. Thus nonzero Euler coefficient. If H were classical meromorphic elliptic function in z (doubly periodic), H(z)H(-z) would have same lattice of periods. Pick period omega with Re omega>0; Q_l(s+n omega)->1 as n->infty by absolute Euler convergence uniformly in imaginary part. Periodicity would force Q_l identically1, contradiction. In fact any period with nonzero real part impossible. This rules out literal elliptic-function norm in same affine spectral variable, not arbitrary transcendental changes of variables or a new independently constructed arithmetic relation. An ordinary elliptic Hasse-Weil L-function normalized to center1/2 has positive degree2; a product norm of two such factors without quotient has degree4, not our virtual degree0. A ratio is not excluded on degree grounds alone but needs actual independent Euler factor identification.
+
+For completeness Q_l has infinitely many uncanceled nontrivial zeros AND poles at each such fixed l, by the Landau argument in fdcf12c applied to the projected character including the real twist projector. With no gamma correction and no pole at1, signed total count is O_l(log T) and a nonzero fixed prime coefficient gives signed exponential sum of size c_l T, forcing both multiplicity totals >=c_l' T. This also rules out rational algebraic dependence on a nonconstant algebraic spectral variable (meromorphic algebraic functions on compact finite covers have finitely many zeros/poles). No uniform lower bound in l asserted.
+
+## 2. Exact kernel for the norm at 1
+
+Take ratio of paired products at z=1/2 and z=3/2. Define signed half-count
+ N_l(t)=k+sum_(0<gamma<=t)m(gamma), t>=0,
+ K(t)=log[(t²+9/4)/(t²+1/4)], W(t)=-K'(t)=4t/[(t²+1/4)(t²+9/4)].
+Then
+ log Q_l(1)-log Q_l(2)
+ = -k K(0)-sum_(gamma>0)m(gamma) K(gamma)
+ = -int_0^infty N_l(t) W(t) dt.
+This is real and exact under GRH, including central zeros/poles, by Stieltjes summation and the fact N_l(t)K(t)->0. Kernel positive, total integral K(0)=log9, decays as 4/t³. No actual zero values needed. Dividing by C_l and multiplying by w_l/l gives the difference in original normalized Euler logarithms. The product at s=2 converges absolutely (7ad3b22). Therefore, using equality of Abel and level limits (935a845), boundary finiteness is equivalent to convergence to a finite real number of
+ sum_l w_l/(l C_l) int_0^infty N_l(t) W(t)dt.
+This is a signed statistic; previous nonnegative Dirichlet series theorem shows divergence, if any, of this series is to -infty (not arbitrary oscillation). This criterion is not a new proof of convergence.
+
+## 3. Uniform high-ordinate part is summable
+
+Use uniform Riemann-von Mangoldt for nontrivial finite-order monomial Hecke/Artin factors: signed total counts of zeros |Im rho|<=T equal leading term T/pi log(A (T/(2pi e))^d) plus O(log A+d log(T+2)) for T>=1, where d is absolute degree and A absolute conductor. See Bellotti-Wong, Counting zeros of Artin L-functions, arXiv:2606.31441, Theorem1.1 and Hecke consequence, abstract/HTML text checked https://arxiv.org/abs/2606.31441 ; also Dedekind estimates in eq.(1.3). Can use only Dedekind zetas in the four-field formula for each twist, with canceled poles and degree/conductor main terms, thus no additional Artin holomorphy assumption. Signed sum of degrees and log conductors exactly zero in Q_l. Absolute degree norm after dividing by l C_l is O(l) by previous four-field formula (or monomial norm and Fourier l1 norm <2); root log conductor/discriminant O(log l) since log Q_(r_l)=o(log l) for twist modulus. Conjugation symmetry gives N_l(t) exactly half of full signed count incl central order. Consequently for t>=1,
+ |N_l(t)|/(l C_l) << l log(2l(t+2)).
+This is sharper than using absolute zero multiplicities, which grow proportionally to t. Integrating against W(t)<<t^-3 for t>=1 gives
+ |int_(T_l)^infty N_l(t) W(t)dt|/(l C_l) << l log(2l(T_l+2))/T_l².
+Choose T_l=l sqrt(log l)(loglog(3l))^a, with 2a>beta+1, where w_l=(loglog(3l))^beta. The weighted bound is O(1/[l (loglog(3l))^(2a-beta)]), summable over primes by Chebyshev/partial summation (exponent >1). E.g. beta=5/4, a=3/2. Hence the boundary criterion is exactly equivalent to finite convergence of the truncated signed-count kernel series over 0<=t<=T_l, with an absolutely summable tail. This is a moving-level spectral criterion at special values, not the previously unproved oscillatory covariance. Neither signed degree/conductor cancellation nor GRH alone bounds this remaining truncated statistic sufficiently; the uniform pointwise estimate at bounded t is O(l log l), far too large. No inference from |H_l|² positivity to cancellation between levels.
+
+## 4. If elliptic function means another elliptic curve's arithmetic zeta
+
+There is a genuine local quadratic norm construction for J and its twist J^(-3): y²=x³+6x²+18x. For p inert in K, write P_p(T)=1-a_p T+p T², P'_p(T)=1+a_p T+p T². Then
+ P_p(T)P'_p(T)=1-(a_p²-2p)T²+p²T⁴=P_(J/F_(p²))(T²).
+At odd-primary parts J(F_(p²)) decomposes into Frobenius plus/minus eigenspaces, J(F_p) and J^(-3)(F_p) via twist isomorphism (2 invertible on these parts). The rational point P lies in plus side; points anti-invariant over K lie in minus side. For odd l dividing both group orders N_p and N'_p one has l|p+1 and l|a_p, so at l|I_p with distinct eigenvalues 1,p the second eigenvalue must be -1 (order2). That population already treated in f4574fb's small second-eigenvalue order reductions for relevant subregions. Generic high-order missing factors do not occur in the twist's group, so the twist does not give a second independent point in the SAME problematic cyclic quotient. This is a real arithmetic norm identity, not a solution of the rank-one incidence. The auxiliary twist is not the earlier constant-root sextic control and no global sign claim for J^(-3) is made.
+
+## 5. Scope
+
+The exact reflection norm and kernel reduction give a way to test an independently proposed companion (e.g. uniform estimate of low-ordinate signed count or a matched divisor), and rule out a literal classical elliptic-function factor. The analytic norm alone is formal; the boundary finiteness, large-primary mean and final root-number infinitude remain open. No fresh numerical tests, actual zero computations or prime scans. Main and PR83 unchanged.
