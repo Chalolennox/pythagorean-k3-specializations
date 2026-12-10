@@ -1,0 +1,62 @@
+# Prime cyclic tail: exact monomial spectral decomposition and conditional zero-cancellation thresholds
+
+AI-authored; independent review pending. Continues e1ca3bb, 14e976c. No proof of full GRH tail transfer, undamped actual regular part, or exact-neutral infinitude/finitude. Main and PR83 unchanged. Local exact Python enumeration at ell=2,3,5,7,11 passed, no new arithmetic prime scan. Fixed eligible field L and both branches as in prior notes. In this note A=I means the identity matrix, not the reduction index I.
+
+## 1. Correct the prime-index model; an additional GRH sector
+
+I_p=[J(F_p):<P>] is always even at good odd p. This is NOT new: notes/REVIEW_2026-11-19_support_two.md proves it by the dual rational 2-isogeny from J':Y^2=X^3+4X^2-4X, mapping (2,-4) to P. Its image has index 2. Thus the literal case I=K=ell, ell odd, at the end of the preceding Smith note cannot occur. The simplest positive residual is I=K=2ell, q=0, more generally c*ell with even c. The odd-primary character obstruction is still present.
+
+For bounded c, I=K=c ell, and A_ell=identity, use complete splitting in L(J[ell]). Openness gives Haar density <<ell^-4+delta. Under GRH normalized regular permutation degree is 1, hence each complete-split prime count divided by N_p is <<ell^-4+delta/log X + X^-1/2 log^C X, for ell in (L0,2L0], L0 polynomially bounded below X. Multiply by K log^2(2I)<<L0 log^2 X and sum: <<L0^(-2+delta) log X + L0^2 X^-1/2 log^C X. Thus this positive sector has summable dyadic log moment for X^eta <=ell<= X^(1/4-eta), no assumption common odd-primary quotient is noncyclic. The negative A=identity sector was already controlled (93cd25a, section5(c), which bounds the entire complete-linear-splitting event even when only used there for noncyclic D_ell).
+
+## 2. Irreducible monomial characters of the exact primitive term
+
+Outside the fixed finite support of the open joint affine image, the reduction group is full G=GL2(F_ell) semidirect N, N=V x V, V=F_ell^2. Write g=(A,u,v); for the translated branch odd ell the torsion shift is cohomologically trivial. Put Dbar=V/((A-I)V+F_ell u); qbar=image v. Define c=|Dbar| 1_(qbar=0)-1=c_ell from the earlier Fourier formula.
+
+For each k in F_ell, let chi_k(g)=#fixed points of x->Ax+v-ku minus 1. The mean over k equals c exactly, since counting the solutions in x,k gives ell*|Dbar| if qbar=0, zero otherwise. Also chi_P for x->Ax+u minus 1 corresponds to the extra slope infinity. In the Fourier basis indexed by nonzero rows lambda, the restriction to N has the distinct linear characters exp(2pi i lambda(v-ku)/ell) (or lambda u). GL2 acts transitively on these rows; hence each chi_k is irreducible of degree d0=ell^2-1. The different slopes have disjoint N-character orbits, hence distinct irreducibles.
+
+Fix lambda0=(1,0), and H0 its stabilizer in GL2, matrices [[1,0],[b,d]] with d nonzero. h=|H0|=ell(ell-1). For each k let theta_k be the linear character of N given by lambda0(v-ku), extended trivially across H0 (it is H0-invariant); likewise theta_P. Then chi_k=Ind_(N semidirect H0)^G theta_k. For eta running over irreducibles of H0, set chi_(k,eta)=Ind_(N semidirect H0)^G(theta_k tensor eta). By Clifford theory these are distinct irreducibles of degree d0*d_eta, and chi_(k,1)=chi_k. H0=AGL1(F_ell) has ell-1 linear characters (via d) and one degree ell-1 character induced from a nontrivial additive character of its normal b subgroup. Consequently every chi_(k,eta), also the P slope, is monomial, induced from a nontrivial linear character of a subgroup. Artin formalism and abelian class field theory make their L-functions Hecke L-functions over intermediate fields, entire; no general Artin holomorphy assumption is needed for them. Dedekind GRH for the associated finite extensions implies their GRH by abelian factorization and holomorphy. Fixed L degree, fields unramified away from fixed S and ell, polynomial degree; standard conductor bound log analytic conductor at height T << dim(chi) log^C(ell(2+T)), as in earlier discriminant estimates.
+
+## 3. Exact complexity for the nonidentity cyclic contribution
+
+Let delta_A=1_(A=I) and f=(1-delta_A)c; on its support dim Dbar=1 and c=ell-1 if qbar=0, otherwise -1. By induction from N,
+ delta_A chi_k = h^-1 Ind_N^G theta_k = h^-1 sum_eta d_eta chi_(k,eta).
+First identity follows by evaluating induced trace: zero off N, and each nonzero lambda occurs h times on N. Second follows regular character of H0 and induction in stages. Thus
+ f=(1/ell) sum_k [(1-1/h)chi_(k,1) - (1/h)sum_(eta!=1) d_eta chi_(k,eta)].
+Same formula without 1/ell summation for g_P=(1-delta_A)chi_P. All summands mutually distinct by Clifford theory (across slopes and eta). For class function with irreducible coefficients a_rho define L_theta=sum |a_rho| (dim rho)^theta. Exact formulas:
+ L_1(f)=2d0(1-1/h);
+ E|f|^2=(1-1/h)/ell;
+ L_theta(f)=L_theta(g_P)=d0^theta [1-1/h + ((ell-2)+(ell-1)^(1+theta))/h] <<_theta ell^(2theta) for 0<=theta<=1.
+ L_theta(c)=d0^theta.
+In particular degree-based Littlewood norm is of order ell^2 even after excluding identity Frobenius; the mean-square on Haar is of order 1/ell. This obstructs improving the standard per-character GRH bound followed by triangle inequality, not every possible GRH argument. The coefficient along each original chi_k is (1-1/h)/ell, giving lower contribution ell^2-2-1/ell; the exact norm includes the stabilizer correction. Squared coefficients weighted by degree satisfy sum |a|^2 dim rho = (d0/ell)[(1-1/h)^2+((ell-2)+(ell-1)^3)/h^2] <<ell. This identifies a plausible cross-level covariance scale but no actual prime dispersion theorem.
+
+Exact local script independently enumerates matrices and projected (u,v) with their multiplicities, checks all chi_k orthogonal, c mean-square 1/ell, f mean zero and mean-square (1-1/h)/ell, coefficients along original chi_k, induction correction's stabilizer degree-weighted trace, and identities in section4. Ran all five ell=2,3,5,7,11 PASS. No zeros of Hecke L-functions computed.
+
+## 4. Positive and negative prime-order majorants
+
+Let H_ell=1_(A!=I and dim Dbar=1), h_ell=1_(A!=I and A has eigenvalue 1). Then exact
+ ell H_ell = (1-delta_A)chi_P + h_ell = g_P+h_ell.
+Indeed on A!=I with eigenvalue1, fixed points of affine P map number ell or 0; otherwise one and chi_P=0. The full positive majorant
+ Pstar_ell=c_ell+H_ell+delta_A
+ = |Dbar| 1_(qbar=0, dim Dbar>=1)
+is nonnegative, also on all Frobenius powers and after inertia averaging of class functions at ramified primes. This controls actual positive exposure when I=K=c ell with bounded c, q=0, since Pstar_ell>=ell. H_ell controls all cyclic missing odd-primary components when A!=I, including false positives whose K is large. No bound for arbitrary I/ell follows from Pstar.
+
+## 5. Precise EXTRA spectral hypothesis and resulting tail reductions
+
+For 0<=theta<=1, H_theta (hypothesis, NOT established for theta<1): for all the nontrivial monomial irreducibles of section2 (all slopes, all eta), all sufficiently large ell<=X, uniformly X<=Y<=2X, the complete Artin logarithmic-derivative Chebyshev sum on (X,Y] obeys
+ |Psi_rho(X,Y)| << sqrt(X) (dim rho)^theta log^C X.
+Here sums include prime ideal powers and traces on inertia invariants at ramified places. Constants uniform in ell, slope, eta, both branches; base L fixed. Standard individual GRH explicit formula gives theta=1 with logs, not smaller theta. H_(1/2) corresponds to a square-root degree improvement, H_0 much stronger (degree-free up to logs). Pair-correlation refinements of Chebotarev are a genuine subject: Murty, Murty, Wong, The Chebotarev density theorem and the pair correlation conjecture (2018), https://www.mathjournals.org/jrms/2018-033-004/2018-033-004-003.html. Inspected PDF Conjecture3.2 and Theorem5.3 with proof; do NOT invoke its particular stated uniform conjecture as an established theorem or assume it supplies H_theta in this growing family. In particular the required low-ordinate zero cancellation at log X phases must be checked; H_theta is explicitly an additional hypothesis. For a fixed smooth dyadic test phi, the analogous estimate is about sum_rho Mellin(phi)(1/2+i gamma) exp(i gamma log X), under GRH. A weighted local pair correlation bound including a derivative (Sobolev on a fixed phase interval) would suffice for that smooth form; it would not alone prove H_theta for sharp cutoffs.
+
+Let L0>=X^delta, ell in (L0,2L0] with ell<=X, assume H_theta. All sums below over degree-one places with rational p in (X,2X], normalize by N_p~X. For H_ell use the full prime-power sum, which dominates actual primes since H_ell nonnegative and ramified terms are inertia averages (linear in class functions). The g_P/ell contribution by triangle and L_theta is <<sqrt X L0^(2theta) log^C X. At each good unramified prime power with norm in (X,2X], h_ell!=0 implies ell divides #J(F_(norm)), so at most O_delta(1) ell in this band; sum h_ell/ell <<1/L0. Fixed base field Chebyshev bound gives total <<X/L0. At ramified places above fixed S or ell, h_ell/ell<=1/ell and total log prime-power contribution per ell <<log X, thus overall <<log^C X. Hence
+ sum_(ell,p) H_ell/N_p << 1/(L0 log X)+X^-1/2 L0^(2theta) log^C X.
+For Pstar use the same nonnegative prime-power domination; c_ell has L_theta=d0^theta, giving aggregate <<sqrt X L0^(1+2theta) log^C X. For delta_A use GRH for the linear torsion field, normalized regular permutation degree 1 and density <<ell^-4+delta', full prime-power sum bounded by <<X L0^-3+delta'+sqrt X L0 log^C X (ramified terms compatible with normalized regular action). Combining,
+ sum_(ell,p) Pstar_ell/N_p << 1/(L0 log X)+X^-1/2 L0^(1+2theta) log^C X
+(up to harmless powers of logs). Full prime-power positivity is important: no overestimate of prime-power correction by ell^2 is necessary. For bounded c, multiply by O(log^2 X) to control log moment on I=K=c ell. For all ell in power range with lower endpoint X^delta:
+ theta=1/2 gives positive range ell<=X^(1/4-eta), negative H range ell<=X^(1/2-eta);
+ theta=0 gives positive range ell<=X^(1/2-eta), negative H range throughout ell<=X^(2/3+eta), and indeed all L0<=X (with small finite cutoff).
+All are strict-slack power savings. Theta=1 reproduces the previous 1/6 and 1/4 barriers for these populations.
+
+The whole negative discrepancy is summable under GRH PLUS H_0 (only P-slope hypotheses needed for this negative conclusion): prior 93cd25a sections5(b)-(d) remove first omitted prime powers <=X^(1/4-eta), all A=I missed prime components, and ell>X^(2/3+eta), using w_m<=m^2<=X^(eta/4). On remaining cyclic window with A!=I, sum H_ell above, multiply m^2, and sum O(log X) bands. Result power-saving for sufficiently small fixed eta. Therefore under these additional hypotheses, the signed actual exposure regular part has a limit in R union {+infinity}: at dyadic endpoints finite-level main plus summable errors, minus summable nonnegative Delta_-, plus nondecreasing accumulated Delta_+. Monotone actual exposure and vanishing main increments extend to all X. This establishes a one-sided bound E(X)>=.5 loglog X-O(1) under H_0; does not prove finiteness of the regular-part limit. Positive large rough common-index tail beyond half and arbitrary cofactors remain. Even a full half-exposure asymptotic is NOT sufficient alone to prove exact-neutral infinitude, as prior critical half-dimension note emphasizes: prime dependence and the height-scale sieve tail are further obstacles.
+
+## 6. Next research target
+
+The present decomposition identifies the exact monomial Hecke spectra; there is no general AHC obstruction in this family. No new proof of H_theta for theta<1. One possible route is joint zero-correlation estimates across slopes and ell, using the degree-weighted squared coefficients above, rather than summing absolute per-character estimates. In the negative H band the P-slope g_P/ell coefficients have degree-weighted squared sum O(1) per ell, suggesting collective RMS O(sqrt(L0)) up to logs under a suitable uniform spectral covariance hypothesis. Fixed-family limiting variance or linear independence of ordinates alone does not justify growing-family estimates. No unproved pair correlation is counted as GRH. Positive large prime-index residual above X^1/2 still needs a different bound or genuine cross-level cancellation. No new neutral index, full transfer, or infinitude theorem.
