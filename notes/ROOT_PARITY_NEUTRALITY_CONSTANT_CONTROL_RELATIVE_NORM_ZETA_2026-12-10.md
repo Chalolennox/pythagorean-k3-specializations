@@ -1,0 +1,55 @@
+# Constant-negative sextic control and exact relative quadratic norm zeta decomposition
+
+AI-derived; independent review pending. User asks whether the original L-function can be composed from the constant W=-1 sextic control and an unknown factor. New exact all-level disjointness certificate at p83 for BOTH orbit branches, relative Hecke factorization and norm-obstruction Euler product; finite-level split and inert exposure coefficients each 1/4, GRH uniform finite-level signed discrepancy. Does not prove infinite actual exposure transfer, neutral infinitude, or an ordinary degree-two elliptic L-function factorization. Main and PR83 unchanged. Fresh exact orbit walk through p<=5000 (excluding p23 to match analytic good set), p83 checks, symbolic sextic/resultant check. No numerical L-function zeros.
+
+## 1. What the control contributes
+
+Original E_t:y²=x³+4Ax-8B, D(t)=t^6-30t^4-24t²-1. Constant negative control C_t:y²=x³+G(t), G=1323t^6+38416, W(C_t)=-1 by Desjardins–Naskrecki, Theorem 2.7/Table 2, https://www.numdam.org/articles/10.5802/aif.3635/ and archived CONSTANT_ROOT_NUMBER_COMPARISON_FAMILIES. G=Norm_K(196+21t³ sqrt(-3)), K=Q(sqrt(-3)), chi=Kronecker(-3/.). C_t has CM j=0; its specialized Hasse-Weil L-functions are degree two. A product of two ordinary elliptic L-functions has degree four at simultaneous good primes, so cannot equal the degree-two original L-function in the Euler-product sense. A tensor product likewise has rank four. A direct sum (abelian surface E_t x C_t) has sign -W(E_t), but is tautological and does not solve sign distribution. The useful composition concerns the previously constructed ELIGIBLE EXPOSURE zeta, not the ordinary Hasse-Weil L-function. At a root beta of G, (28/(3 beta^3))²=-3, hence the root field contains K. Away from fixed exceptional primes, no inert prime hits the primitive sextic G(u,v). This is the constant norm mechanism; it is distinct from the local root-number corrections of C_t.
+
+## 2. All-level disjointness of the original torsor fields from K
+
+Let L=Q(t,y,b), D(t)=0, y²=(1-t)(1+t²), b²=2t(1-t²), degree24 as established earlier. Q=(1-t,y) on J:y²=x³-2x²+2x, P=(1,1), T=(0,0), U=Q-epsilon*T. For m>=1,k mod m let F_(m,k,epsilon) be the field of one [m]-preimage of U-kP over L; assume archived all-level transitivity certificates for both branches (93cd25a), [F:L]=m², all preimages conjugate over L.
+
+Exact p83 certificate: 83 inert in K (83=2 mod3), ord(P)=39. Original branch n=12, Q=(51,48), t=33, b=30; translated branch n=9, [9]P=(78,75), Q=[9]P+T=(66,77), t=18, b=18. Both satisfy D(t)=0, y and b nonzero with required equations; D'(t)=30 and 5 mod83 respectively, so the simple-root lift gives a degree-one L place in each case (finite etale triangular equations, Hensel over Q83, using known field degree24). G(t)=50,57 mod83 respectively, consistent with inert control. In both cases U belongs to odd-order <P>. For EVERY a>=0 and k, multiplication by 2^a is invertible on <P>, hence there is an F83 point of the [2^a] torsor of U-kP. Good reduction at83 and etaleness of [2^a] lift this point to Q83. By transitivity, its point field is an L-conjugate of F_(2^a,k,epsilon); consequently that field has an embedding into Q83 and cannot contain K (K is inert/unramified quadratic at83). This includes L itself.
+
+Write m=2^a u with u odd. Multiplication by u maps an m-division point to a 2^a-division point of the same target. By transitivity [F_m:F_2^a]=u² odd. If K were contained in F_m but not in F_2^a, adjoining K would give a quadratic subextension of an odd-degree extension, impossible. Thus K is disjoint from EVERY F_(m,k,epsilon), including levels divisible by83 (the p83 argument only used 2-power division; the odd-degree step requires no unramified condition at83). In particular [F K:F]=2. This is a uniform exact consequence of one finite place and the previous transitivity certificates, not an independence heuristic. No claim that arbitrary other fields are disjoint.
+
+## 3. Genuine relative Hecke L-function
+
+For F=F_(m,k,epsilon), chi_F is the nontrivial quadratic Hecke character of FK/F, given at unramified ideals by chi(Norm_F/Q ideal). Artin formalism / abelian class field theory:
+ zeta_(FK)(s)=zeta_F(s) L_F(s,chi_F).
+See standard Hecke theory https://openmaths.org/courses/NT-ADL/NT-ADL-10.html and https://math.bu.edu/people/rohrlich/pcmi.pdf . L_F is entire (finite L), nonzero at1; its completed global root number is +1 by quotient of the completed Dedekind functional equations. Under GRH for zeta_F,zeta_FK, the relative Hecke L has no zeros in Re s>1/2. It is not an elliptic degree-two L-function and its root number is NOT -W(E_t).
+
+Define F_m(s)=sum_p W_m(p) p^(1-s)/N_p, prior finite exposure (fixed bad primes omitted), W_m=half sum of w_m over degree-one L places. Define T_m(s) by multiplying each summand by chi(p). Prior Burnside and Euler log argument with the character inserted give, Re s>1,
+ F_m=(1/(2m)) sum_k log zeta_F - B_m,
+ T_m=(1/(2m)) sum_k log L_F(s,chi_F) - C_m,
+where B_m,C_m holomorphic Re s>1/2 (higher powers/degrees, Hasse difference, bad and p|m corrections; fixed m). Logs chosen by Euler series Re>1. At unramified rational p, degree-one terms of log L_F are chi(p) times degree-one prime count of F, proving the second equality, all other terms have rational prime exponent>=2. With GRH choose log branches on Re>1/2 for L_F. T_m has no logarithmic singularity at1, unconditionally locally there.
+
+Separate split and inert F_m^+=(F_m+T_m)/2, F_m^-=(F_m-T_m)/2 (omit p3). Then
+ F_m^+=(1/(4m)) sum_k log zeta_(FK) -(B_m+C_m)/2,
+ F_m^-=(1/(4m)) sum_k log(zeta_F/L_F(s,chi_F)) -(B_m-C_m)/2.
+Each has exactly (1/4) log(1/(s-1)) singularity at1, since F and FK are fields, nontrivial L_F at1. Thus original coefficient 1/2 splits into equal quarters at EVERY finite level. The signed contrast is analytic at1; the nonnegative inert component has a singularity, not an analytic perturbation. The control's norm field itself explains why the two channels differ, but does not supply the unknown actual spectrum for free.
+
+## 4. Exact norm-obstruction Euler product
+
+At prime ideal P of F unramified in FK, put x=(Norm P)^(-s). For split P, the local zeta_F/L_F factor is 1. For inert P it is (1+x)/(1-x). Therefore after deleting ramified factors,
+ log(zeta_F/L_F)=2 sum_(P inert) sum_(j>=1 odd) (Norm P)^(-j*s)/j.
+This is a genuine relative Euler product for the inert norm obstruction, with nonnegative log coefficients. At ramified P the zeta_F/L_F factor is (1-x)^-1 (irrelevant after finite deletion). In terms of rational p degree-one contributions this is exactly the inert eligible exposure; higher powers/degrees are the analytic corrections. The unknown norm sector is this RATIO, while the signed contrast itself is the genuine quadratic Hecke L-function. Do not confuse either with ordinary elliptic root-number parity.
+
+On the orbit let E_n=product of distinct eligible p>=5 (omit fixed exceptions if using analytic exposure; restore them for exact norm statement), E_split and E_inert split according to chi(p)=+1,-1. Since K has Euclidean integers, and eligible p>=5 are unramified, E_n is a rational K-norm iff E_inert=1. G(u,v) is always a norm; E_n/G(u,v) has the same obstruction. Norm triple all-one (under prior convention) requires BOTH E_split=E_inert=1. Root sign W(E_n family)=f_n*(-1)^(omega(E_split)+omega(E_inert)), not determined by norm membership alone. Earlier exact examples 3P and 6P have split-only support but opposite root signs; at 9P all support empty. Thus the composition is useful for identifying an unknown sector, not itself a sign/infinitude proof.
+
+For the earlier entire neutrality function Z(z), split the original nonnegative kernels according to chi(p): Z=Z_split+Z_inert exactly, and at integers Z_inert(n)=0 iff inert eligible support empty. Strong neutrality iff both nonnegative functions vanish there. This is an alternate exact real-zero formulation of the relative norm sector, without equating Z with an Euler product.
+
+## 5. GRH actual finite-level prime estimates and remaining unknown
+
+Apply prior uniform explicit formula to F and FK, degree at most 48 m² and root log discriminant O(log²(2m)) (ramified only at fixed primes plus divisors m). The difference of their full degree-one Chebyshev sums minus the F sum has no main term because both fields have a simple pole. Thus, for m=lcm(1,...,floor(c log X)) with c sufficiently small as in previous finite-level estimates, for either branch,
+ sum_(X<p<=2X) chi(p) W_m(p)/N_p = O(X^-eta log^C X)
+with some eta>0; each split/inert sum = (1/4) integral_X^2X dt/(t log t)+same summable error. Finite corrections and normalization as in 93cd25a. This is a GRH finite-level statement, not an actual-prime tail theorem. For actual weights W, the signed relative series T(s)=sum_p chi(p) W(p)p^(1-s)/N_p is normally convergent Re s>3/2 by earlier rank-two bound, with the finite-level approximations converging there. Its continuation/regular part at1 requires the actual signed discrepancy, which may be easier than the absolute one but is NOT proved here. The centered spectral and large-index obstacles of preceding notes persist. A half-exposure theorem alone does not prove infinitely many exact neutral indices.
+
+## 6. Function-field norm obstruction (full sextic, not reduced eligible support)
+
+The primitive polynomials D,G are coprime, resultant=7^12*101^4*46838347² (rechecked SymPy). D remains irreducible over K (previous irreducible degree6 over Q and p83 root in Q83 imply its root field does not contain K, hence degree remains6; also SymPy factor over sqrt(-3) returned D). At the closed point D=0 on P^1, residue field does not contain K and D/G has valuation1. Under constant quadratic extension K(t)/Q(t) this point is inert/unramified, so every norm has even valuation there. Consequently D(t)/G(t) is NOT a norm in Q(t) from K(t). Same obstruction on J: closed point of degree12 (t,y) has residue subfield of L disjoint from K, D has simple zero since y!=0; G nonzero. Thus no rational-function norm translation even after pulling back to J. Equivalently quaternion class (-3,D/G) ramifies there. This concerns full signed sextic, not the squarefree eligible support E_n, and does not prohibit varying specialized norm multipliers or infinite neutral indices. The interesting residual is genuinely nonconstant.
+
+## 7. Actual finite scan
+
+Python exact affine orbit walk for all rational primes 5<=p<=5000 excluding23. At83 order39, R0={12,16,23,27}, R1={9,30}; both include inert hits and certify section2. Split/inert respectively: branch0 active prime counts 23/21, residues 60/48, unweighted actual exposure sums 0.1254471939694049/0.19099047406355635; branch1 counts25/23, residues60/54, exposure .10932151128721034/.14075916480299447. Sums accumulated as exact Fraction before display. These are finite data and no prediction about actual limiting coefficient. No numerical L-function zero calculation. Main and PR83 unchanged.
