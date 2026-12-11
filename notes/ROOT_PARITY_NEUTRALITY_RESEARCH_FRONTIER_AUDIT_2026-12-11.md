@@ -1,0 +1,29 @@
+# Research frontier audit: avoid repeating covariance and rank-one comparison routes
+
+Audit of branch head e92daf13c83cf822b6957ee43de781944204c327 on 2026-12-11, in response to owner instruction to consult repository and avoid circular investigations. No new arithmetic theorem, numerical run, or Problem H conclusion. Main and PR83 untouched. Read canonical paper opening and existing KUMMER_DENSITY_ROADMAP plus the following notes; this is a targeted audit, not a complete independent review of all proofs.
+
+## Existing work that must not be rediscovered
+
+- KUMMER_WEIGHTED_PRIME_TAIL_2026-11-28: conditional uniform-target Haar cancellation, character-order orthogonality, rank-r heights, accessible-spike bounds. The latest conditional-expectation note 5487235 gives a precise martingale interpretation using actual orders but does not change the arithmetic gap; its damped spike estimate is a consequence of the existing rank-two denominator budget, not a new exponent.
+- KUMMER_ANALYTIC_ZETA_AND_LARGE_SIEVE_2026-11-30: arithmetic Gram matrix and duality, crude GRH product cutoff 1/8, divisor switching, conditional trace-distribution gap. KUMMER_PROJECTIVE_ZERO_CORRELATION_2026-12-01: formal zero diagonal, unresolved off-diagonal and short log-phase averaging. Do not propose generic cross-prime covariance without specifying a new bound or a valid averaging measure.
+- KUMMER_CONDITIONAL_TAIL_THEOREM_2026-12-01: two-parameter hypothesis (M) for accessible primes; unproved. KUMMER_PLANTED_EVENT_RELAXED_MEAN_BARRIER_2026-12-02: degree-norm lower bound on positive majorants, including relaxed mean. It is not a lower bound on actual GRH errors.
+- KUMMER_ZERO_FUNCTIONAL_COLLISION_SIEVE_2026-12-03: endpoint equal-order and bounded-ratio collision control; arbitrary unequal multipliers remain unresolved. PRIMITIVE_GCD_LATTICE_FROBENIUS_TAIL_2026-12-04: primitive denominator gcd and balanced-lattice barrier; merely summing quadratic heights does not improve generic exponents.
+- ROOT_PARITY_NEUTRALITY_PRIMITIVE_ZETA_RANK_TWO_TAIL_2026-12-09: all-level transitivity on both branches, signed primitive expansion and actual regular-part convergence equivalent to convergence of signed dyadic remainders under stated GRH. Positive and negative errors separated.
+- ROOT_PARITY_NEUTRALITY_PRIMITIVE_ZETA_COVARIANCE_DAMPING_2026-12-09: exact Haar covariance zeta(1+z+conj(w)), actual damped transfer Re z>3/2, normal-family obstruction at z=0; no need to reconstruct these.
+- ROOT_PARITY_NEUTRALITY_PROJECTIVE_COLLECTIVE_SPECTRAL_TAIL_2026-12-10: centered smooth local zero covariance target Cminus(nu), nu<3/2 sufficient for full negative tail, nu<3 sufficient on semiprime smaller-factor band by endpoint note. Cplus covers certain positive sectors, not all. GRH alone has not established either bound.
+- ROOT_PARITY_NEUTRALITY_ENDPOINT_PRIME_SEMIPRIME_TAIL_2026-12-10 and QUARTER_POWER_MEAN_SPARSE_ORDERS: negative residual sharply localized to small even cofactor times one or two large factors, near quarter-power to two-thirds, with stated endpoint log losses. Do not expand auxiliary rank or repeat projective averaging to solve a marked singleton incidence: f3d0956 isolates the fixed-direction obstruction and e0ca5ef gives the divergence countermodel.
+- ROOT_PARITY_LARGE_PRIME_TAIL_COLLISION_BOUND_2026-12-09: separate orbit-index collision control, isolated high-order large-prime barrier. problem_h_finite_prime_correlations.md and JESSEN_CUSP_AND_TAIL: CRT and profinite model results, no transfer to full orbit parity.
+
+## Actual remaining deliverables
+
+For exposure (C1 in the November roadmap), use R_epsilon(X,Z)=sum_{X<p<=2X} (1/N_p) sum_{r>Z} C_r^epsilon(p) with Z=X^(1/6-eta), eta>0 small fixed, as in 93cd25a. Under existing GRH, convergence of sum_j R_epsilon(2^j,2^(j(1/6-eta))) is equivalent to finite actual regular part. Absolute convergence of positive and negative errors suffices but is stronger. Leading half-exposure only needs cumulative signed error o(log j). Uniform local boundedness of the finite-cutoff regularized functions near z=0, connected to Re z>3/2, is another sufficient analytic target already recorded, NOT a new proposal.
+
+For the negative tail specifically, a concrete previously stated checkpoint is the centered zero sum Zminus_L(t) over P-slope characters weighted by 1/ell: integral over fixed |v|<=e of |Zminus_L(log X+v)|² << L^nu log^C X, with nu<3/2 across the remaining cyclic band (or nu<3 on the smaller semiprime factor band). Need a demonstrable improvement over existing bounds or a precise new analytic input. Do not assume this by GRH, Haar orthogonality, independent-target model, or a numerical plot.
+
+For positive tail, actual accessible-point denominator mass and unequal-multiplier collisions are unresolved; hypothesis (M) is an optional sufficient bound, not a premise to smuggle in. For signed route, an actual bound on R or its partial sums must be established, not merely model variance.
+
+For Problem H (C2/C3), even full exposure asymptotic is insufficient: parity of complete prime support along nP remains open, and empty support is a stronger sufficient route. The canonical paper explicitly distinguishes H from rank infinitude (2-parity and finiteness of Sha[2^infty] needed for rank >=2).
+
+## Stop rules
+
+Prioritize a quantitative improvement to one of the above actual-prime bounds, a rigorous obstruction to a specified approach, or a direct root-parity theorem that bypasses exposure. Do not call another reformulation progress toward H without identifying the new implication. Do not increase auxiliary rank solely to make fixed positive constants smaller. Do not repeat conditional uniformity/independence arguments. Numerical experiments only if tied to a discriminating hypothesis, with existing dataset and scope checked first. User instruction to avoid circular investigations retained in this branch note.
