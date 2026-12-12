@@ -170,3 +170,67 @@ The modular computation was carried out independently in JavaScript with integer
 Partial summation: if sum_{n<=x} b(n)W_n=O(x^(1-delta)) for delta>0 then C(s) is holomorphic for Re(s)>1-delta. Even a signed bound O(x/log^(1+eta)x) makes the real-axis series at 1 converge (not necessarily holomorphic across 1), which already suffices. An o(x) estimate gives h C(1+h)->0, also sufficient. These require arithmetic estimates not currently proved. Mellin transforms of the exponential generating sum are equivalent to the same estimates. Selberg–Delange and classical Euler-product continuation cannot be used without a multiplicative structure in the index n; W_n is a product over primes dividing an elliptic-orbit value, not over primes dividing n. Helfgott's ambient parameter averages (https://arxiv.org/abs/math/0305435) do not transfer automatically to this thin orbit.
 
 The new moving-cutoff estimate removes the analytic approximation issue on the real axis; the signed tail bound in 7.3 remains the precise unclosed step.
+
+
+## 8. The Landau analogy and an explicit first-apparition obstruction (12 December 2026)
+
+Status: elementary identities and countermodel Proved; actual elliptic arithmetic estimate Open. Derived with ChatGPT, no human review.
+
+### Literature
+
+* K. Kedlaya, Dirichlet characters and L-functions, https://kskedlaya.org/ant/chap-lfunc.html: classical use of nonnegative Dirichlet coefficients in nonvanishing at 1. For a real character chi, zeta(s)L(s,chi) has coefficients (1*chi)(n)>=0, and (1*chi)(m^2)>=1, giving an independent divergent population at s=1/2. Our defect has nonnegative coefficients but no known infinite population of positive coefficients. The proof structure matches, but the independent lower bound is missing.
+* Davenport and Erdos, On sequences of positive integers (1936), https://users.renyi.hu/~p_erdos/1936-04.pdf, and Hall and Tenenbaum, On the densities of sets of multiples (1992/1993), https://tenenb.perso.math.cnrs.fr/PPP/dens-som.pdf: logarithmic density of sets of multiples and the distinction between finite approximations and infinite unions. The latter paper's introductory statement was retrieved; no detailed theorem from its PDF is invoked. The zero-class (multiples) result does not extend by fiat to arbitrary nonzero apparition classes.
+* Erdos Problems #25 and #486, https://www.erdosproblems.com/25 and https://www.erdosproblems.com/486, concern logarithmic density of sets avoiding one or several arbitrary residue classes per modulus. These are close structural analogues but concern a union/complement, not parity, and no general solution is assumed here.
+* J. Desjardins, On the variation of the root number in families of elliptic curves, https://doi.org/10.1112/jlms.12168, studies variation conditional on analytic conjectures and unconditional in particular families. Abstract verified, no result transferring ambient variation to nP claimed.
+* Bhakta et al., The elliptic sieve and Brauer groups, https://doi.org/10.1112/plms.12520, remains the closest arithmetic method, but no parity conclusion established. Grant–Manduchi's elliptic-base paper is still not available in full in this search; no claim of direct applicability.
+
+### 8.1 Abstract countermodel (Proved)
+
+Even all of the following taken together do not justify transferring a positive finite-prime residue to the infinite parity:
+- symmetric qualifying residues, with at most two residues per modulus;
+- absence of gaps 1, 2, 3 within any individual event, and for every fixed L only finitely many event sets have a gap <=L (as in the geometric gap results on main);
+- mutually coprime periods, so every finite set of events is exactly independent by CRT;
+- arbitrarily small total sum of the event densities;
+- only finitely many events at each positive integer.
+
+Here is an explicit construction. Fix any eta>0 and choose an integer K>=3 with 2^(1-K)<eta. At stage j=2,3,... choose a distinct prime m_j in (2^(j+K),2^(j+K+1)) (Bertrand's postulate); these periods exceed 4j, are coprime to 3, and have disjoint intervals. If the parity from the earlier events is +1 at j, activate the event R_j={j,-j} mod m_j, otherwise omit it. Every later event has both least positive representatives larger than j, so cannot change the parity at j. By induction the pointwise full product is exactly -1 at all j>=2. The construction is locally finite on the positive integers. For every fixed gap L, only finitely many event sets can have an intra-event gap <=L: the smallest positive gap between two distinct occurrences in R_j is 2j (m_j>4j). Each event has density 2/m_j, and sum over active j of 2/m_j < eta.
+
+Yet all finite products have ordinary mean product_j(1-4/m_j) >= 1-4 sum_j 1/m_j > 1-2 eta. This uses exact CRT independence and the elementary product inequality for factors in [0,1]. Since 3 is coprime to every modulus, the weighted mean with b(n)=(1+1_{3|n})/2 is (2/3) times that product. By the Hurwitz-zeta identity of section 7, every finite approximation has residue arbitrarily close to +2/3 (choose eta small), whereas the pointwise infinite product has residue -2/3 and the defect is identically zero for n>=2. Convergence on Re(s)>1 follows by dominated convergence in n. Thus even locally uniform convergence on that open half-plane does not justify passage of residues at its boundary.
+
+The countermodel can be modified to preserve any prescribed finite prefix of signs, or to have a prescribed target sign at every j>=2 (activate iff the old sign differs from the target). One can also start from the actual fixed finite-prime product and choose the new periods coprime to its period. The construction is abstract, not a counterexample to Problem H: the m_j and R_j are artificial, not claimed to arise from reduction of J. It shows that symmetry, bounded cardinality, gap exclusions, exact finite independence, and even summability of local densities do not by themselves close the analytic argument. The obstruction is the concentration of first occurrences at small j relative to m_j.
+
+Even a crude height constraint on the artificial labels p_j=m_j would not exclude this example: at index n a stage j<n can contribute only if m_j-j<=n (hence m_j<=2n), so j=O(log n). With log m_j=O(j+K), the log of the product of labels at n is O_K(n+(log n)^2), compatible with the upper bound O(n^2) for the log of an actual elliptic orbit sextic. This is a comparison of size constraints only, not an elliptic realization.
+
+### 8.2 Exact first-occurrence / repeat decomposition (Proved)
+
+Use the actual qualifying sets R_p, with representatives 1<=r<=m_p (the identity class 0 is nonqualifying), and define q_p=|R_p|/m_p. For h>0 the Abel mass of one residue progression is
+
+    h sum_{j>=0}(r+j m_p)^(-1-h)
+      = h r^(-1-h) + h sum_{j>=1}(r+j m_p)^(-1-h).
+
+The latter is <= h zeta(1+h) m_p^(-1-h), by comparison term by term. Thus for any prime set S, Tonelli (allow infinity) gives
+
+    h sum_{n>=2} n^(-1-h) sum_{p in S} X_p(n)
+       <= h sum_{p in S} sum_{r in R_p} r^(-1-h)
+          + h zeta(1+h) sum_{p in S} q_p m_p^(-h).
+
+Here dropping n=1 on the left only weakens the bound. First occurrences are separated from periodic repeats, with the latter controlled by local density rather than an assumed exchange of limits. In particular, if a tail has summable q_p, its repeated mass is at most (1+O(h)) sum_{p>B}q_p; no such conclusion about its first-occurrence mass follows. The countermodel proves this failure even with independent periods.
+
+For the actual orbit, if m_p>2N, any qualifying n<=N is the smaller representative of its symmetric pair and is a first occurrence; a second occurrence for that same residue is impossible, and its negative representative is >N. (A prime may still have other symmetric pairs.) Consequently all sufficiently large-order contributions at a given index enter the first-occurrence term. The known fixed-gap theorem of F.57 does not bound this mass across distinct primes.
+
+Using the unweighted cutoff B=100 from section 7.4, the following is a rigorous sufficient condition for H:
+
+    liminf_{h->0} [h sum_{p>100} sum_{r in R_p} r^(-1-h)
+                  + h zeta(1+h) sum_{p>100} q_p m_p^(-h)] < 35/39.
+
+Indeed the odd tail indicator is bounded by the number of tail events, so its normalized Abel mass is bounded by the expression; the positive truncated density is 35/39. This unsigned bound is stronger than the signed-tail criterion of section 7.3 and may be infinite or fail even if H holds. It is provided as a concrete test of a possible proof by density estimates, not a conjecture of its truth. In particular the second sum is not assumed finite for h near zero.
+
+### 8.3 Signed prime-increment expansion and domain (Proved)
+
+A more appropriate target retains sign cancellations. For each qualifying prime p set W_{<p}(n)=product_{5<=q<p}(1-2 X_q(n)). The exact finite telescoping at each n gives
+
+    C(s) = C_B(s) - 2 sum_{p>B} sum_{n>=2} b(n) W_{<p}(n) X_p(n) n^(-s).
+
+As a double series this is absolutely and locally uniformly convergent for Re(s)>3: by the canonical height of nP, log |F_n|=O(n^2), so the number of its distinct prime divisors is O(n^2), and the sum of absolute values is majorized by O(sum n^(2-Re(s))). The identity for Re(s)>1 is still valid if the sum is taken as a limit of finite prime blocks after forming each Dirichlet series, by dominated convergence in n. Absolute convergence of the double sum down to 1 is not claimed.
+
+Split each inner series at n=r and n=r+j m_p, j>=1, as above, but retain W_{<p}. This gives a precise decomposition of the continuation problem into signed first-apparition and signed repeat contributions. Each finite prime increment is periodic and Hurwitz-zeta continuable; what is missing is uniform control of the total signed first-apparition series (and the repeat series when the local masses are nonsummable). Height bounds give an initial domain but cannot exclude the abstract first-apparition obstruction. A new arithmetic bound linking the first residues r to p, m_p, and the old signs is necessary. No such bound is proved here, no independent human review or CI run.
