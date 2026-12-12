@@ -234,3 +234,68 @@ A more appropriate target retains sign cancellations. For each qualifying prime 
 As a double series this is absolutely and locally uniformly convergent for Re(s)>3: by the canonical height of nP, log |F_n|=O(n^2), so the number of its distinct prime divisors is O(n^2), and the sum of absolute values is majorized by O(sum n^(2-Re(s))). The identity for Re(s)>1 is still valid if the sum is taken as a limit of finite prime blocks after forming each Dirichlet series, by dominated convergence in n. Absolute convergence of the double sum down to 1 is not claimed.
 
 Split each inner series at n=r and n=r+j m_p, j>=1, as above, but retain W_{<p}. This gives a precise decomposition of the continuation problem into signed first-apparition and signed repeat contributions. Each finite prime increment is periodic and Hurwitz-zeta continuable; what is missing is uniform control of the total signed first-apparition series (and the repeat series when the local masses are nonsummable). Height bounds give an initial domain but cannot exclude the abstract first-apparition obstruction. A new arithmetic bound linking the first residues r to p, m_p, and the old signs is necessary. No such bound is proved here, no independent human review or CI run.
+
+
+## 9. Order-sorted first appearances: exact coefficient cancellation (12 December 2026)
+
+Status: identities and convergence on Re(s)>1 Proved; boundary control Open. Derived with ChatGPT; no human independent review.
+
+### 9.1 Sort by order, not prime size
+
+Use the exact qualifying indicators X_p(n) on the nP branch. Order primes by the pair (m_p,p) lexicographically, where m_p=ord(P mod p). For every fixed bound M there are only finitely many primes with m_p<=M: they divide the product of the nonzero denominator integers of x(jP) for 1<=j<=M (omit j=1 denominator 1). Thus this ordering defines finite initial blocks. Let W_prec(p)(n) denote the product of qualifying signs strictly preceding p in this ordering. At each fixed n only finitely many qualifying primes occur, independently of order.
+
+Define V_M(n)=product_{m_p<=M}(1-2X_p(n)). For n>=2 put V(n)=V_n(n). The first occurrence of a qualifying residue r in 1,...,m_p-1 is at n=r precisely when X_p(n)=1 and m_p>n. These primes form a terminal block among the active primes at n in the new ordering. For any finite order cutoff M, telescoping in that terminal block gives
+
+    sum_{n<m_p<=M} W_prec(p)(n) X_p(n)
+      = (V_min(n,M)(n)-V_M(n))/2.
+
+As M tends to infinity this is exactly (V(n)-W_n)/2, of absolute value at most 1. This cancellation is independent of the number of first occurrences at n and holds without assumptions on prime densities.
+
+Consequently the order-regrouped first-appearance series
+
+    A_ord(s)=lim_{M->infty} sum_{m_p<=M} sum_{r in R_p,r>=2}
+                b(r) W_prec(p)(r) r^(-s)
+
+exists locally uniformly for Re(s)>1, with
+
+    A_ord(s)=sum_{n>=2} b(n)(V(n)-W_n)/(2 n^s).
+
+The convergence follows from the uniform bound on each grouped coefficient and dominated convergence. This improves the elementary Re(s)>3 domain for absolute convergence of the *individual* prime contributions. It does not assert absolute convergence of the prime-residue double sum for Re(s)>1, nor equality with the previous prime-size-ordered first series: the signed allocation between first and repeated appearances depends on the ordering. The total C(s) is invariant under that allocation.
+
+The complementary repeat contribution telescopes to b(n)(1-V(n))/2. Thus if B_0(s)=sum_{n>=2} b(n)n^(-s)=(1+3^(-s))zeta(s)/2-1/2, then
+
+    C(s)=B_0(s)-2 A_ord(s)-2 R_ord(s),
+    R_ord(s)=sum_{n>=2} b(n)(1-V(n))/(2 n^s).
+
+Both regrouped series converge absolutely as index series for Re(s)>1; R_ord has nonnegative coefficients. If H fails, A_ord also has eventually nonnegative coefficients, but Landau's theorem alone gives no contradiction because R_ord can provide the complementary mass.
+
+### 9.2 Reflection-primitive variant
+
+Symmetry R_p=-R_p and the exclusion of y=0 at a qualifying point imply that neither r=0 nor r=m_p/2 is qualifying. For the latter exclusion, the possible x coordinates of 2-torsion are 0,1+i,1-i, so t=1,±i; f(1)=-54, f(±i)=-8, nonzero at p>=5. Define V*(n)=V_{2n}(n). Ordering by m_p gives the stronger reflected-first-occurrence decomposition
+
+    A_*(s)=sum_{n>=2} b(n)(V*(n)-W_n)/(2 n^s)
+          =lim_{M->infty} sum_{m_p<=M} sum_{r in R_p,2<=r<m_p/2}
+                  b(r)W_prec(p)(r)r^(-s).
+
+Again all grouped coefficients have absolute value <=1 and the limit is locally uniform for Re(s)>1. A prime contributes to V*(n) iff it qualifies at n and the same reduced x-coordinate occurs at some earlier positive j<n (not merely some earlier qualifying point). Proof: x(nP)=x(jP) mod p iff n=±j mod m_p for finite reduced points. If m_p>2n no such j exists; if m_p<2n, the least positive representative of ±n modulo m_p lies in [1,m_p/2) and is <n unless n itself is that least representative, which would imply m_p>2n. The equality case m_p=2n is excluded by 2-torsion. Thus the reflection-primitive signs are precisely the events whose parameter is genuinely new modulo p along the positive orbit, even if a different qualifying root occurred at an earlier index.
+
+An exact arithmetic encoding follows. Let D_j be the positive denominator of x(jP) in lowest terms and L_n=product_{j=1}^{2n-1} D_j. A good prime p divides D_j iff jP reduces to O, equivalently m_p divides j. Hence p divides L_n iff m_p<=2n-1. For qualifying primes m_p=2n is impossible. Thus V*(n) is the qualifying-prime parity of gcd(|F_n|,L_n); multiplicities are irrelevant and no claim of easy factorization is made. The remaining signs are those of qualifying primes not dividing L_n. This relates the analytic split to an exact denominator gcd, without estimating a first occurrence by its local density.
+
+### 9.3 A sharp sufficient inequality and limits
+
+Let V*=V*(n). If H fails then W_n=-1 eventually, hence the coefficients of A_* eventually equal b(n)1_{V*=+1}. In general the pointwise identity
+
+    b(n)1_{W_n=+1} = b(n)1_{V*=+1} - b(n)(V*-W_n)/2
+
+gives the sufficient condition
+
+    limsup_{h->0+} h sum_{n>=2} b(n)1_{V*(n)=+1} n^(-1-h)
+                       - h A_*(1+h) > 0,
+
+where the limsup applies to the whole difference. It is stronger than H and proves positive upper density. For example, a strict lower bound on the first mass together with an upper bound on the second smaller than that lower bound would suffice. An unnormalized unbounded positive difference also proves H. The coefficient bound alone supplies neither strict inequality. Under eventual negativity A_* is not forced to vanish, and regularity at 1 is not proved. No unjustified interchange of order limit and s->1 is made.
+
+For a fixed order cutoff M, V_M is periodic with period dividing lcm(1,...,M), so the Abel approximation from section 7 works with O(h M), irrespective of the sizes of primes in this cutoff. This does not approximate V*(n)=V_{2n}(n) uniformly near s=1. It permits the finite-prime cutoff to be replaced by a finite-order cutoff when estimating the low-order baseline.
+
+### 9.4 Finite exact regression
+
+Direct JavaScript finite-field walks at all primes 5<=p<=2000 on J, with the qualifying tests of F.56 (including 23), found 17 active primes. For every n=2,...,500 the two order-sorted telescoping identities were checked against the full sign truncated at p<=2000, sorting the available primes by (m_p,p). Both coefficient sums before multiplication by b(n) had absolute value <=1, and both identities passed. The doubled weighted sums over these indices were 38 for the first-residue series and 21 for the reflection-primitive variant. For this sample the prime-size-ordered first-residue coefficients happened to coincide with the order-sorted ones; no general identity is asserted. The truncated computation is not a proof of an arithmetic boundary bound. No full CI or independent human review.
