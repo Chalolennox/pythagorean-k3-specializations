@@ -73,3 +73,40 @@ since irrationality excludes lambda_k=-1. The growing peaks are near theta=1/2 a
 Accordingly the fixed-mode criterion in section 4 is sufficient but stronger than merely infinitely many positive signs, even for sequences having both signs with density 1/2. It is not a necessary target for Problem H. A useful enlargement is the family of frequencies k alpha+j/m, including k=0 and j/m nonintegral. These detect periodic biases; the same geometric-series argument establishes infinitely many of both signs if a single such nonintegral frequency gives an unbounded sum. No arithmetic bias at a specified frequency is proved by this observation.
 
 The remaining obstacle is to find an independent arithmetic lower bound on one mode, or on the uniform normalized spectrum above. The energy identity alone simply measures the unknown sign changes and cannot create them. No new computational or CI checks are claimed for this elementary argument. No human independent review.
+
+
+## 6. Period-six extremal harmonic and its exact Dirichlet defect (Proved identities; arithmetic bound Open)
+
+F.24 and F.40 of the canonical paper give W_n=epsilon_n a_n, a_n=delta_n kappa_n, for n>=2 on the nP branch. The corrected bit a_n includes even-valuation contributions; dropping kappa_n is not permitted. For n mod 6=0,1,...,5, epsilon=(+,+,-,-,-,+). Put c(n)=cos(pi n/3). An exact six-class calculation gives
+
+    epsilon_n = (4/3)c(n) - (1/3)(-1)^n = sign(c(n)),
+    |c(n)| = (1+1_{3|n})/2.
+
+The discrete Fourier coefficients of epsilon at j=0,...,5, with the normalization 1/6 and negative exponent, are (0,2/3,0,-1/3,0,2/3). There is no zero of c(n) on integral n. Consequently the first real harmonic alone tests the entire eventual sign obstruction:
+
+    D(N) := sum_{2<=n<=N} [a_n c(n)+|c(n)|]
+          = sum_{2<=n<=N,W_n=+1}(1+1_{3|n}).
+
+If A_+(N)=#{2<=n<=N:W_n=+1}, then A_+(N)<=D(N)<=2A_+(N). Problem H is exactly D(N)->infinity. In particular, it suffices to establish an unbounded one-sided deficit from the minimum allowed Fourier value, not absolute cancellation:
+
+    sum_{2<=n<=N} a_n c(n) >= -sum_{2<=n<=N}|c(n)| + L(N)
+
+on an unbounded subsequence, for any L(N)->infinity. The deterministic baseline is (N-1+floor(N/3))/2 = (2/3)N+O(1). If H fails then the harmonic sum equals -(2/3)N+O(1); any limsup of its normalized value strictly above -2/3 gives positive upper density of positive signs. No lower bound on the defect is supplied by the period-six law alone. The sequence a_n=-epsilon_n is consistent with that law and saturates the minimum.
+
+Analytic formulation: define the single cosine-twisted corrected arithmetic Dirichlet series C(s)=sum_{n>=2} a_n c(n)n^(-s), initially Re(s)>1. Then
+
+    D(s) = C(s) + (1/2)(1+3^(-s)) zeta(s) - 1/2
+         = sum_{n>=2,W_n=+1}(1+1_{3|n}) n^(-s).
+
+This is a nonnegative-coefficient Dirichlet series. If H fails, D(s) is a Dirichlet polynomial and C(s) has meromorphic continuation with its only pole a simple pole at s=1 of residue -2/3. Therefore either a different residue, or any other nonremovable singularity of C(s) reached by continuation, is sufficient to prove H. In particular analytic continuation of C(s) holomorphically through s=1 would prove H (indeed along real s>1, (s-1)D(s)->2/3). Conversely if H holds, the abscissa of ordinary and absolute convergence of D(s) is real sigma_c in [0,1], because infinitely many coefficients are at least 1, and at most 2. By Landau's nonnegative Dirichlet-series theorem, D(s) is singular at sigma_c. Thus H is equivalent to existence of a nonremovable real singularity of the *defect* at some point of [0,1] (in the continuation from its initial domain along the real axis). For clarity, the elementary proof of Landau's assertion: if the series were holomorphic in a disk about sigma_c, choose a real b>sigma_c sufficiently close that the Taylor series about b converges at b-h<sigma_c with h>0. Its Taylor expansion evaluated to the left has nonnegative terms sum_{j>=0} h^j/j! sum_n d_n (log n)^j n^(-b); monotone interchange yields sum_n d_n n^(-(b-h)) finite, a contradiction. This uses the union of the right half-plane and a disk at the real boundary point to obtain the required Taylor radius.
+
+An analogous ordinary generating identity for |z|<1 is
+
+    sum_{n>=2} a_n c(n) z^n + (z+z^2+2z^3)/(2(1-z^3)) - z/2
+      = sum_{n>=2,W_n=+1}(1+1_{3|n}) z^n.
+
+If H holds the right-hand series has radius 1 and is unbounded as z increases to 1 by monotone convergence; if H fails it is polynomial. This makes the necessary subtraction of the deterministic harmonic explicit.
+
+Exact finite consistency test on the already completely factored nP rows n=2..9 in F.31: W=(-,-,-,-,+,+,-,+), positive indices 6,7,9. The harmonic sum is -1/2, baseline 11/2 and defect 5 = 2+1+2. Recomputed with integer doubled cosines, no new factorizations. This is not asymptotic evidence of a spectral gap.
+
+Relation to earlier work: F.40 already reduces H to unbounded counts by residue class, and F.51(d) considers cancellation of the corrected bit at all rational modes. This section extracts a single extremal cosine mode and an exact nonnegative analytic defect. It is a reformulation, not an independent arithmetic estimate. The known geometric continuation theorem does not apply to C(s). No new full CI or independent human review.
