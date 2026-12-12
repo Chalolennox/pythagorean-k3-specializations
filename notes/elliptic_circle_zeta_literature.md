@@ -299,3 +299,75 @@ For a fixed order cutoff M, V_M is periodic with period dividing lcm(1,...,M), s
 ### 9.4 Finite exact regression
 
 Direct JavaScript finite-field walks at all primes 5<=p<=2000 on J, with the qualifying tests of F.56 (including 23), found 17 active primes. For every n=2,...,500 the two order-sorted telescoping identities were checked against the full sign truncated at p<=2000, sorting the available primes by (m_p,p). Both coefficient sums before multiplication by b(n) had absolute value <=1, and both identities passed. The doubled weighted sums over these indices were 38 for the first-residue series and 21 for the reflection-primitive variant. For this sample the prime-size-ordered first-residue coefficients happened to coincide with the order-sorted ones; no general identity is asserted. The truncated computation is not a proof of an arithmetic boundary bound. No full CI or independent human review.
+
+
+## 10. The denominator gcd, reduced orders and exact exclusion through order six (12 December 2026)
+
+Status: algebraic reduction Proved; finite modular classification Certified subject to exact computations below; global tail Open. Derived with ChatGPT, no independent human review.
+
+For a qualifying p at index n put m=ord(P mod p) and ell=ord(nP mod p)=m/gcd(m,n). The repeat sign V*(n) of section 9 only uses m<2n. The reduced order ell provides an independent second filter: it is the order of one of the points of the degree-12 discriminant divisor D, not necessarily the order of P. No qualifying point has order 1 or 2 (section 9).
+
+### 10.1 Non-torsion and independence certificate
+
+Write h(x)=f(1-x), with f(t)=t^6-30t^4-24t^2-1. The irreducibility of the 12-point divisor, including the quadratic extension for y, is established in F.57 and the gap-three review. Here is a short independent certificate of non-torsion, used in F.11/F.27. At p=7 the point (5,1) lies on D and on J mod p, f'(1-5)=6 mod 7, and #J(F_7)=12. At p=163 the point (116,68) lies on D and J mod p, f'(1-116)=99 mod 163, and #J(F_163)=166. Both roots are simple and y nonzero, so Hensel gives embeddings of the degree-12 point field K into Q_7 and Q_163. Torsion injects into the good reductions over these unramified p-adic fields (p>=5). Its order would divide gcd(12,166)=2, impossible because D has no 2-torsion. All points Q of D are thus non-torsion by conjugacy. The quadratic conjugation over Q(x(Q)) fixes P and sends Q to -Q; subtracting the conjugate of any relation aP+bQ=O shows b=0, then a=0. The same proof excludes a nontrivial relation modulo torsion.
+
+Let D_j(P) be the positive denominator of x(jP); let den_j(Q) denote the integral denominator ideal of x(jQ) in K. For p away from the finite bad primes of J and the discriminant of the point field, a qualifying reduction nP is the reduction of a Q in D at a suitable prime ideal over p (choose its x and y lifts via Hensel). Therefore that ideal divides both D_m(P) and den_ell(Q), and also den_m(Q), as ell|m. Conversely common divisibility alone does not imply qualification or nP=Q; the congruence and split test must remain. This makes the repeat gcd a subpopulation of common prime divisors of two independent elliptic divisibility sequences over K. The number-field context is Silverman, Generalized Greatest Common Divisors, Divisibility Sequences, and Vojta's Conjecture for Blowups, https://arxiv.org/abs/math/0407415. The function-field gcd results cannot be transferred to our fixed number field. Even an o(m^2) bound on the logarithm of the diagonal gcd would not directly control its parity or its sum over m<=2n. No conditional or purported newly announced Vojta theorem is used.
+
+### 10.2 Exact finite classification for ell<=6
+
+Let x be a variable, f_J=x^3-2x^2+2x and h=f(1-x). Standard division polynomials on this integral Weierstrass model give
+
+    psi2=2y,
+    psi3=3x^4-8x^3+12x^2-4,
+    q4=psi4/psi2=2x^6-8x^5+20x^4-40x^2+32x-16,
+    psi5=16 f_J^2 q4-psi3^3,
+    psi6=psi3 psi2 (psi5-q4^2).
+
+For exact orders 3,4,5,6 use respectively psi3,q4,psi5,psi5-q4^2 (the excluded lower orders are already treated). These vanish at the relevant reduced points by the multiplication law, including at primes dividing the index if a point of that order exists. Exact integer resultants with h give absolute values
+
+    ell=3: 2^6 * 19 * 797 * 7351
+    ell=4: 2^15 * 7 * 103 * 257 * 96001
+    ell=5: 2^18 * 23 * 1303 * 109386611 * 129482728939
+    ell=6: 2^18 * 3^6 * 4073 * 5273 * 4573216980961.
+
+All listed factors checked prime by SymPy isprime (all below 2^64). For each p>=5 factor gcd(h, polynomial) modulo p, take all linear roots x, test that f_J(x) and g(1-x)=2(1-x)(1-(1-x)^2) are nonzero squares. Exact output (ell, p, x, character of f_J, character of g):
+
+    3 19 18 - +
+    3 797 219 - -
+    3 7351 4295 - -
+    4 7 4 - -
+    4 103 38 - -
+    4 257 112 + +
+    4 96001 56138 + -
+    5 23 6 + -
+    5 1303 1145 - +
+    5 109386611 3016047 + +
+    5 129482728939 118739708957 - -
+    6 4073 344 - -
+    6 5273 4145 - +
+    6 4573216980961 2330679909894 + +
+
+Thus only three candidate pairs survive the split test. To test accessibility in <P>, use a baby-step giant-step search for a multiple M of the order in the integer Hasse interval [p+1-floor(2 sqrt(p)),p+1+floor(2 sqrt(p))]. Verify [M]P=O and remove each prime factor q of M whenever [M/q]P=O. Verify exact order of Q by the corresponding divisor tests and check membership by enumerating the multiples of [m/ell]P when ell|m. Computed output:
+
+    p=257: M=240, m=30=2*3*5; Q=(112,105) order 4; not accessible.
+    p=109386611: M=109402750, m=54701375=5^3*43*10177;
+      Q=(3016047,39605448) order 5; accessible residues n=10940275,43761100 mod m.
+    p=4573216980961: M=4573218518052, m=1143304629513=3*1483*256980137;
+      Q=(2330679909894,1709055264717) order 6; not accessible.
+
+For the last case m is odd, and in the first case 4 does not divide m. At the middle case the two listed indices give Q or -Q. The same prime 109386611 occurs in the existing PR #92 diagonal investigation; no claim that this prime is newly discovered is made. The classification here concerns *all* qualifying reduced points of exact order <=6 on the nP branch, not every qualifying point at that exceptional prime.
+
+Therefore, outside that explicitly periodic order-five population, every qualifying prime has ell>=7. In particular every reflected repeat outside it satisfies
+
+    gcd(m_p,n) <= m_p/7 < 2n/7.
+
+The exceptional contribution can be peeled off as a periodic sign with period 54701375, restricting only to the two specified residues (other qualifying roots of this prime are not removed by this assertion). This is exact, not a density approximation. Its ordinary density is 2/54701375.
+
+### 10.3 General small-reduced-order exclusion and remaining limit
+
+For any fixed L the primes for which a point of D reduces to order <=L are finite: outside the finite bad set they divide the norms of denominator ideals of x(jQ) for 1<=j<=L, with Q running through the finite divisor. None of the characteristic-zero multiples is O by 10.1. The height bound h(x(jQ))=O(j^2) bounds the logarithm of the product of these norms by O(L^3), and for an individual p with reduced order ell, log p=O(ell^2). Thus for all sufficiently large qualifying p,
+
+    ell >= c sqrt(log p),
+    gcd(m_p,n) <= C m_p/sqrt(log p).
+
+These estimates are unconditional; the finite excluded primes can be absorbed in a constant if needed. They remove a large-gcd regime but leave reduced orders tending to infinity, including gcd(m_p,n)=1, and do not bound the signed first-appearance contribution. Neither the above gcd inequalities nor the order-six classification proves the residue gap at 1. A uniform signed estimate in the remaining regime is still required. Finite computations above were run locally using exact Python integer operations and SymPy resultant, modular polynomial gcd, factorint and isprime; Hasse-interval search and scalar multiplications implemented directly. No full CI run or human review.
