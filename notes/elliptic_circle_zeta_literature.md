@@ -40,3 +40,36 @@ Hence |S_k(N)| <= 2 A_+(N)+2/|1-e(k alpha)|. Replacing W by -W gives the same in
 The actionable spectral question is whether a nonzero fixed mode is unbounded (or has a nonzero normalized limsup). If W_n is eventually constant all nonzero fixed modes are bounded, so exhibiting one such mode would solve Problem H. This is a sufficient test, not necessary: pseudorandom or other nonperiodic signs can have vanishing normalized Fourier–Bohr coefficients. None of the cited works establishes the needed arithmetic spectral statement for this orbit.
 
 No new numerical computations or CI checks are claimed in this literature follow-up. Paper revision remains unchanged.
+
+
+## 5. Sign-change spectrum: exact energy and the fixed-frequency obstruction (Proved)
+
+For a real angle theta put S_N(theta)=sum_{n=1}^N W_n exp(2 pi i n theta) and D_N(theta)=(1-exp(2 pi i theta))S_N(theta). Telescoping gives
+
+    D_N(theta)=W_1 e(theta) - W_N e((N+1)theta)
+               + sum_{n=2}^N (W_n-W_{n-1}) e(n theta).
+
+Let C_N=count{2<=n<=N: W_n!=W_{n-1}}. The polynomial coefficients have distinct exponents, so Parseval gives the exact identity
+
+    integral_0^1 |D_N(theta)|^2 dtheta = 2+4 C_N.
+
+Because alpha is irrational, Weyl equidistribution for the sequence k alpha gives for each fixed N
+
+    lim_{K->infty} (1/K) sum_{k=1}^K |(1-lambda_k)S_k(N)|^2 = 2+4 C_N.
+
+In fact the supremum over k>=1 equals the maximum over all theta by density and continuity. Therefore
+
+    sup_{N>=1,k>=1}|(1-lambda_k)S_k(N)| = infinity
+        iff W_n changes sign infinitely often.
+
+Proof of the forward direction: if C_N is bounded, the triangle inequality in the telescoping identity bounds the supremum by 2+2 sup_N C_N. For the reverse direction the mean-square identity bounds the supremum from below by sqrt(2+4 C_N). This is equivalent to infinitely many occurrences of each sign, not a proof of that arithmetic statement.
+
+Crucial limitation: the order of limits cannot be switched. As an explicit counterexample to inferring an unbounded fixed irrational mode from growing spectral energy, take W_n=(-1)^n. Then C_N=N-1, the energy is 4N-2, but for every fixed nonzero k
+
+    |S_k(N)| <= 2/|1+lambda_k| < infinity,
+
+since irrationality excludes lambda_k=-1. The growing peaks are near theta=1/2 and require varying k. The same phenomenon holds for every periodic W by finite Fourier decomposition, since k alpha is not rational for k!=0.
+
+Accordingly the fixed-mode criterion in section 4 is sufficient but stronger than merely infinitely many positive signs, even for sequences having both signs with density 1/2. It is not a necessary target for Problem H. A useful enlargement is the family of frequencies k alpha+j/m, including k=0 and j/m nonintegral. These detect periodic biases; the same geometric-series argument establishes infinitely many of both signs if a single such nonintegral frequency gives an unbounded sum. No arithmetic bias at a specified frequency is proved by this observation.
+
+The remaining obstacle is to find an independent arithmetic lower bound on one mode, or on the uniform normalized spectrum above. The energy identity alone simply measures the unknown sign changes and cannot create them. No new computational or CI checks are claimed for this elementary argument. No human independent review.
