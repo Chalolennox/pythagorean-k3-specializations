@@ -110,3 +110,63 @@ If H holds the right-hand series has radius 1 and is unbounded as z increases to
 Exact finite consistency test on the already completely factored nP rows n=2..9 in F.31: W=(-,-,-,-,+,+,-,+), positive indices 6,7,9. The harmonic sum is -1/2, baseline 11/2 and defect 5 = 2+1+2. Recomputed with integer doubled cosines, no new factorizations. This is not asymptotic evidence of a spectral gap.
 
 Relation to earlier work: F.40 already reduces H to unbounded counts by residue class, and F.51(d) considers cancellation of the corrected bit at all rational modes. This section extracts a single extremal cosine mode and an exact nonnegative analytic defect. It is a reformulation, not an independent arithmetic estimate. The known geometric continuation theorem does not apply to C(s). No new full CI or independent human review.
+
+
+## 7. Standard continuation techniques, a moving cutoff and an Abel transfer bound (Proved; tail Open)
+
+12 December 2026. The finite-prime correlations note on main (notes/problem_h_finite_prime_correlations.md) gives CRT means and signed flip identities. The following is the corresponding uniform Dirichlet-series transfer, specific to the nP branch.
+
+Write b(n)=|cos(pi n/3)|=(1+1_{3|n})/2 and W_B(n)=product_{5<=p<=B}(1-2 X_p(n)), using the exact qualifying indicator from F.56 and F.28; include repeated sextic roots, since the sign uses distinct primes, not squarefreeness. For n>=2, W_n=lim_B W_B(n), pointwise, with eventual equality at each fixed n. Define C_B(s)=sum_{n>=2} b(n) W_B(n) n^(-s). The target C(s) of section 6 is exactly sum b(n) W_n n^(-s), because a_n cos(pi n/3)=W_n b(n).
+
+### 7.1 Finite cutoffs (Hurwitz zeta)
+
+Let L_B=lcm(3, ord(P mod p): 5<=p<=B with X_p not identically zero). All primes p>=5 are good for J. The sequence v_B(n)=b(n)W_B(n) is periodic of period L_B, with |v_B|<=1. Its mean m_B=(1/L_B)sum_{r=1}^{L_B} v_B(r) is a rational CRT quantity. For Re(s)>1,
+
+    C_B(s)= L_B^(-s) sum_{r=1}^{L_B} v_B(r) zeta(s,r/L_B) - v_B(1).
+
+The classical Hurwitz zeta continuation (NIST DLMF section 25.11, https://dlmf.nist.gov/25.11) gives meromorphic continuation with at most a simple pole at 1, residue m_B. This handles each cutoff exactly. It does not justify interchange of cutoff limit and continuation.
+
+### 7.2 Uniform real-axis approximation for moving cutoffs
+
+For 0<h<=1 and a period-L sequence v of modulus <=1 with mean m, put R(x)=sum_{n<=x}(v(n)-m). Complete periods cancel, so |R(x)|<=2L. Then
+
+    |sum_{n>=1}(v(n)-m)n^(-1-h)| <= 2 sum_{n<=L} 1/n + 2L*(L^(-1-h)) <= 4+2 log L.
+
+Indeed the first period is bounded absolutely and the tail is bounded by summation by parts, since R(L)=0. Omitting n=1 contributes at most 1 to C_B(s)-m_B zeta(s). Thus uniformly in B,
+
+    h C_B(1+h) = m_B + O(h log(2 L_B)).
+
+Here h zeta(1+h)=1+O(h), and |m_B|<=1. By Hasse, ord(P mod p)<=#J(F_p)<=p+1+2 sqrt(p). For p<=B all these orders are at most M=floor(B+1+2 sqrt(B)). Hence L_B divides lcm(1,...,max(3,M)), whose logarithm is Chebyshev's psi(max(3,M))=O(B) by the classical Chebyshev estimate. In particular
+
+    h C_B(1+h) = m_B + O(h B)
+
+with an absolute implied constant for B>=5. Taking B(h)=h^(-gamma), 0<gamma<1, yields an o(1) error without needing a uniform complex analytic continuation of C_B.
+
+### 7.3 Signed tail criterion
+
+Define F_B(n)=1 when the number of qualifying primes p>B is odd, zero otherwise (a finite number at each fixed n). Then W_n=W_B(n)(1-2F_B(n)). Set
+
+    T_B(h)=h sum_{n>=2} (1+1_{3|n}) W_B(n) F_B(n) n^(-1-h).
+
+Absolute convergence for h>0 gives the exact transfer
+
+    h C(1+h) = m_B - T_B(h) + O(h B).
+
+This is also valid with a moving cutoff. Consequently, it suffices to find a sequence h_j down to zero with h_j B_j->0 and liminf_j (m_{B_j}-T_{B_j}(h_j)) > -2/3. If H fails then h C(1+h)->-2/3, by section 6. No holomorphic continuation, RH or GRH is needed for this sufficient criterion. A uniform bound for the *signed* tail below m_B+2/3 by a fixed positive margin suffices; absolute tail vanishing is stronger than necessary. The criterion gives positive upper density of positive signs: use h times the Dirichlet defect and summation by parts to compare with limsup D(N)/N. It remains an open arithmetic inequality, not an assertion that tails are negligible. A union bound by all individual prime events is not justified over unbounded cutoffs without uniform estimates.
+
+### 7.4 Exact small-cutoff baseline (Certified finite calculation)
+
+Using a direct finite-field walk from O adding P at every step for every prime 5<=p<=100 (including 23), evaluate f(t)=t^6-30t^4-24t^2-1 and g(t)=2t(1-t^2) at all nonidentity points of the orbit; test nonzero quadratic residuosity by enumerating squares. The only active prime is 83, with period 39 and qualifying residues 12,16,23,27 mod 39. The point at O is nonqualifying. This agrees with the period and count reported in the finite-prime correlations note. The sum of W_100 over one period is 31. Of the four qualifying indices, two are divisible by 3, so the weighted sum of v_100 is 26-2*(1+1/2+1/2+1)=20. Thus
+
+    L_100=39, m_100=20/39,
+    m_100+2/3=46/39.
+
+If H fails, necessarily T_100(h)->46/39. To refute this it would be enough to bound liminf T_100(h)<46/39; e.g. an unweighted logarithmic tail-odd density with liminf less than 23/39 suffices, using |(1+1_{3|n})W_100|<=2. An alternative unweighted root-number comparison improves the sufficient tail-odd density threshold to 35/39: the positive truncated indices have density 35/39, and every true positive survives unless flipped. Thus if liminf_{h->0} h sum_{n>=2} F_100(n)/n^(1+h)<35/39 then H holds, by periodic logarithmic density of W_100=+1 and the pointwise indicator inequality. Neither threshold is presently established. The positive truncated density must not be confused with the full sign density.
+
+The modular computation was carried out independently in JavaScript with integer operations on p<=100; no factorization or large-prime tail calculation. Reproducibility algorithm: start Q=O,n=0; repeatedly add P by affine chord/tangent law with modular inverse (handle Q=O and Q=-P separately), increment n, test f and g for Q!=O, stop at the next O. Compute period means directly over 1..39. No full CI or independent human review.
+
+### 7.5 Other standard methods and limits
+
+Partial summation: if sum_{n<=x} b(n)W_n=O(x^(1-delta)) for delta>0 then C(s) is holomorphic for Re(s)>1-delta. Even a signed bound O(x/log^(1+eta)x) makes the real-axis series at 1 converge (not necessarily holomorphic across 1), which already suffices. An o(x) estimate gives h C(1+h)->0, also sufficient. These require arithmetic estimates not currently proved. Mellin transforms of the exponential generating sum are equivalent to the same estimates. Selberg–Delange and classical Euler-product continuation cannot be used without a multiplicative structure in the index n; W_n is a product over primes dividing an elliptic-orbit value, not over primes dividing n. Helfgott's ambient parameter averages (https://arxiv.org/abs/math/0305435) do not transfer automatically to this thin orbit.
+
+The new moving-cutoff estimate removes the analytic approximation issue on the real axis; the signed tail bound in 7.3 remains the precise unclosed step.
