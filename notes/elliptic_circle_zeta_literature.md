@@ -371,3 +371,65 @@ For any fixed L the primes for which a point of D reduces to order <=L are finit
     gcd(m_p,n) <= C m_p/sqrt(log p).
 
 These estimates are unconditional; the finite excluded primes can be absorbed in a constant if needed. They remove a large-gcd regime but leave reduced orders tending to infinity, including gcd(m_p,n)=1, and do not bound the signed first-appearance contribution. Neither the above gcd inequalities nor the order-six classification proves the residue gap at 1. A uniform signed estimate in the remaining regime is still required. Finite computations above were run locally using exact Python integer operations and SymPy resultant, modular polynomial gcd, factorint and isprime; Hasse-interval search and scalar multiplications implemented directly. No full CI run or human review.
+
+
+## 11. Coprime-order relation lattices and a quantitative repeat bound (12 December 2026)
+
+Status: elementary height/lattice estimates Proved; numerical regression Observed; boundary cancellation Open. Derived with ChatGPT; no human review. The canonical paper's F.27 already notes independence of the algebraic divisor points from P; section 10 gives a certificate. PR #92's geometric Sidon and multiplication-square results were consulted: the restriction below concerns short linear relations with P, not pair sums in the divisor. The underlying lower bound on the order via two independent marked points is not claimed as a new general theorem.
+
+### 11.1 Local relation lattice and rational resonance exclusion
+
+Discard a fixed finite set of primes at which the divisor has bad reduction or its point field ramifies. For each qualifying occurrence choose a point Q of the discriminant divisor D and a prime of its number field above p where Q reduces to nP. Let m=ord(P mod p). The lattice
+
+    Lambda_(m,n) = {(a,b) in Z^2 : a+bn=0 mod m}
+
+has basis (m,0),(-n,1), determinant m. Every nonzero (a,b) in this lattice yields aP+bQ reducing to O. By the characteristic-zero independence proved in 10.1 this point is not O (nor torsion). The denominator ideal of its x-coordinate is divisible by the chosen prime above p. The canonical-height quadratic form on the fixed rank-two subgroup, together with h(x(R))=2 hat h(R)+O(1), gives uniformly over the finite set D
+
+    log p <= C (a^2+b^2)
+
+for nonzero relation vectors, absorbing the fixed additive height constant. Here C is a fixed positive curve/divisor constant; no effective numerical value is asserted. In particular the Euclidean shortest squared length lambda_1^2 is >= c log p. The elementary two-dimensional Hermite bound lambda_1^2 <= (2/sqrt(3))m (or the weaker Minkowski bound) yields m >= c' log p. Unlike the separate one-point height bounds in 10.3, this bound is linear in log p.
+
+For any integers k,j with k>=1, choose a=jm-kn and b=k. Then
+
+    (kn-jm)^2+k^2 >= c log p.
+
+For fixed k this excludes qualifying residues near the rational fraction j/k of the period:
+
+    |n/m-j/k| >= sqrt(max(0,c log p-k^2))/(k m).
+
+This is a simultaneous restriction for every denominator k, including growing k below sqrt(c log p). It is not a fixed-width forbidden arc as m grows; the width can shrink to zero. It concerns residues modulo m (take 0<n<m for representatives).
+
+If gcd(m,n)=1, both marked reductions generate the same cyclic group. The lattice after exchanging a and b is Lambda_(m,n^{-1}), so the shortest relation length is unchanged by inversion of the residue. For a primitive integer relation (a,b), gcd(a,m)=gcd(b,m)=1: a prime dividing m and either coefficient divides both, contradicting primitivity. For a nonprimitive shortest vector (a,b)=g(a0,b0) with gcd(a0,b0)=1, the order of a0P+b0Q modulo p is exactly g, since a smaller positive order would give a shorter lattice vector. Thus g divides m. The distinction matters: one cannot assume a shortest vector is primitive in Z^2. None of these restrictions by itself implies a parity bias.
+
+### 11.2 Counting small-order accessible primes via short relations
+
+For each qualifying prime with M<=m<2M, choose a shortest nonzero relation. Both coordinates have absolute value O(sqrt(M)); there are O(M) possible integer vectors. For each vector and each of the fixed twelve Q, the denominator of aP+bQ has logarithmic norm O(M). Taking the product of the corresponding nonzero denominator ideals, or their positive absolute norms, gives total logarithm O(M^2). Every prime in the dyadic order stratum divides one of these norms; counting each rational prime once gives
+
+    sum_{p qualifying somewhere, M<=m_p<2M} log p << M^2.
+
+This bound is valid even without gcd(m,n)=1; it uses existence of one accessible point. Finite exceptional primes can be absorbed in constants. It is a rank-two improvement over the O(M^3) logarithmic product bound using only the denominators of jP for j<=2M. It is not a new estimate of the unrestricted number of qualifying primes by size. In particular for X>=3,
+
+    #{p>=X qualifying somewhere: M<=m_p<2M} << M^2/log X.
+
+The stratum is empty when log X exceeds C' M, by 11.1.
+
+For the reflected-repeat population at n<=N one has m_p<2n<=2N, and there are at most 12 qualifying residues per m_p. The number of occurrences of one prime at indices 2<=n<=N is at most 12(N/m_p+1)<=36 N/m_p when m_p<=2N. Dyadically summing the preceding count yields, for any 1<=U<=2N,
+
+    sum_{2<=n<=N} sum_{p>=X, m_p<=U, m_p<2n} X_p(n)
+       << N U/log X.
+
+There are no such occurrences when log X>C'' U. In particular, for all repeat events U=2N,
+
+    total repeated events from p>=X << N^2/log X.
+
+Any signed repeat increment restricted to these primes is bounded in absolute value by this estimate (b(n)<=1). This is a partial, unsigned tail bound, not a bound on the full parity sum. For X=exp(N^beta) with beta<1 it is weaker than a linear saving; at beta=1 it reaches O(N), with no small explicit constant; beta>1 gives emptiness from the separate height restriction for large N. Equivalently all sufficiently large qualifying primes p>exp(C''' n) must be genuinely new reflected appearances at index n. This narrows the repeat population but does not control the dominant first-appearance primes, which can have order much larger than n.
+
+For the smaller order region U=o(log X), emptiness already follows from 11.1; the counting bound alone cannot produce a nontrivial asymptotic saving across the whole transition U comparable with log X. To improve the O(M^2) logarithmic product bound one would need information about how the denominator prime factors are allocated among distinct short vectors, not just upper bounds on their heights. Counting the same relations again with their inverses is not an independent restriction.
+
+### 11.3 Exact finite-field regression
+
+Direct JavaScript integer modular arithmetic over all primes 5<=p<=10000, walking the orbit of P and evaluating f(t), g(t), found 74 active primes and 85 qualifying reflection representatives 0<2n<m. Of these, 52 satisfied gcd(m,n)=1. For each of the 52, the shortest lattice vector was computed exactly by scanning positive b with b^2<=the current best squared length (initial best m^2), choosing the centered residue a=-bn mod m, and including (m,0). All passed the Hermite bound. The minimum of lambda_1^2/log p in this finite sample was approximately 0.598619 (p=4241, m=1029, n=2, vector (-2,1), squared length 5). The largest lambda_1^2/m was approximately 1.011084 (p=9749, m=1624, n=83, vector (11,39), squared length 1642). No asymptotic constant inferred. The two Hensel points in section 10.1 were also checked directly: both curve equations and sextic vanish modulo their primes, with derivatives 6 and 99 respectively. No full CI or human review.
+
+### 11.4 Remaining barrier
+
+The lattice gives a concrete arithmetic restriction on the coprime and noncoprime repeat regions. It does not exclude eventual negativity: the first-appearance mass for m_p>2n is still uncontrolled. A strict residue gap in section 6 would need an independent signed estimate, or a bound on the first-appearance mass relative to the positive low-order product. The linear borderline in 11.2 makes explicit why the height argument alone cannot supply that estimate. No analytic continuation at s=1 is claimed.
