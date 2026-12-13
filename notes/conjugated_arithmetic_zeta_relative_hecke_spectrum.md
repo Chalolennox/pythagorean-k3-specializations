@@ -722,3 +722,81 @@ The last two quantities cannot both tend to zero by this estimate alone: the fir
 The precise next problem is to improve the signed first-failure tail in (16.2) beyond the trivial O(X) bound for y>X^beta, or equivalently control the family uniformly as z tends to zero on a fixed s-neighborhood of 1. For example a uniform power-saving estimate for Theta_y(X) for all y would give full continuation, while a uniform logarithmic saving O(X/log^(1+eta) X) in the large-y sector would give boundary convergence. This is weaker than asserting an unsigned Lang–Trotter density for every local condition, but no such signed estimate is proved here.
 
 Literature checked: Jones–Pappalardi–Stevenhagen, Locally imprimitive points on elliptic curves, https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/locally-imprimitive-points-on-elliptic-curves/FBEB9EA77B0CBC3EF462666C911C7E8E, explicitly distinguishes the still largely open infinite splitting-condition problem for a marked elliptic generator from the multiplicative and cyclicity cases under GRH. Benoist–Perucca, Two variants of the Lang–Trotter conjecture on primitive points for elliptic curves, https://orbilu.uni.lu/handle/10993/64259 (published April 2026), also treats the distinct generator-order/exponent formulations. Neither gives the requisite uniform signed first-failure bound. The Abel family above exploits the specific all-level cancellation already proved and does not claim to resolve those conjectures. No numerical experiment, full CI, or independent human review; no main or PR83 change.
+
+
+## 17. Diagonal boundary-layer reconstruction at z=0 (13 December 2026)
+
+Status: new boundary reconstruction theorem and countermodel Proved, using the conditional signed small-support estimate of section 16 and the unconditional height bound of section 14. The actual diagonal vanishing is Open. No repeat of finite group calculations. Derived with ChatGPT; independent human review pending.
+
+### 17.1 Signed scaling measures
+
+Work with degree-one primes of F, fixed exceptional primes omitted. For h>0 write w(q)=psi(q)(1-chi(q)), p=Nq, and lambda(q) the least failed prime (infinity for accessible points). Define a finite signed measure on [0,infinity)^2 by
+
+    nu_h = h sum_(lambda(q)<infinity) w(q) log p / p^(1+h)
+                     delta_(h log p,h log lambda(q)).
+
+Use coordinates u=h log p and v=h log lambda. Its total variation is bounded uniformly as h decreases, by the rational prime number theorem and the at most 12 degree-one ideals with |w|<=2. In fact every weak subsequential limit nu has total variation marginal in u bounded by 24 exp(-u) du: for each nonnegative continuous compactly supported test of u apply partial summation and the rational PNT to the positive majorant. This also gives tightness in u; since lambda<=#J(F_p)<<p, the support satisfies v<=u+O(h), giving tightness in v. No positivity of the signed measure is assumed. Standard weak compactness for bounded tight finite signed measures gives subsequences.
+
+Assume the conditional estimate (16.1), with beta=6/25 and delta=1/100. Any weak limit nu is supported in
+
+    beta u <= v <= (2/3)u.
+
+For the lower bound, take a closed rectangle a<=u<=b, c<=v<=d with a>0, d<beta a. For p in [exp(a/h),exp(b/h)], the signed mass of points with lambda<=exp(d/h) has cumulative sum given by the difference of the unrestricted degree-one signed prime sum and the cutoff sum Theta_y, with y=exp(d/h). Both satisfy O(X^(1-delta)) uniformly for X in this interval, by (16.1), since y<=X^beta. Subtract the analogous lower cutoff at exp(c/h); partial summation against h p^(-1-h) shows that the weighted rectangle sum tends to zero exponentially in 1/h. The same bound applies with strict or nonstrict cutoffs (take a limit in the cutoff); the proof also handles c=0. Finite rectangle approximations to continuous functions supported strictly below beta u, with the uniformly bounded total variation, imply that nu vanishes there. At u=0 there is no limiting mass by the marginal bound. This excludes signed mass, not absolute mass of small failures.
+
+For the upper bound, for every fixed eps>0, lambda>p^(2/3+eps) implies I_p>p^(2/3+eps), so section 14.3's height estimate gives O(X^(1-3eps)) log-weight in each dyadic range (X,2X]. After multiplication by h p^(-1-h) and summation it is O_eps(h), tending to zero even in absolute variation. The same proof with an additional factor exp(C v) works for any fixed C as h->0 because lambda<=Cp and the fixed power saving absorbs p^(Ch). Therefore every limit vanishes strictly above v=(2/3)u. The endpoints are not excluded.
+
+### 17.2 Diagonal analytic normality
+
+Define for c>=0
+
+    F_h(c)=h D(1+h,ch),
+
+where D is the degree-one regularized derivative of section 16, and at c=0 use the full-accessibility series on Re s>1. Let W_h=h sum_q w(q) log p/p^(1+h). The fixed-field relative prime sum has zero residue (or (16.1) with y=1), so W_h->0. The exact identity
+
+    F_h(c)=W_h-integral exp(-c v) d nu_h(u,v)
+
+also defines F_h for complex c wherever the series converges; for Re c>-1 it converges absolutely for every h>0. It extends, for any fixed compact subset of Re c>-3/2 and sufficiently small h, by the same absolutely convergent series split at lambda>p^(2/3+eps), choosing eps small enough that (2/3+eps) max(0,-Re c)<1 throughout the compact set. On the complementary primes exponential moments are bounded uniformly by the PNT; the high-lambda exceptional tail tends to zero uniformly by the weighted height estimate above. These estimates show that every weakly convergent nu_h subsequence yields locally uniform convergence of F_h on Re c>-3/2 to the holomorphic function
+
+    F(c)=-integral exp(-c v) d nu(u,v).
+
+Use truncation to compact u,v and uniform exponential tails to justify convergence, including complex parameters. Thus the rescaled boundary layer is a normal family on every compact subdomain as h tends to zero, unlike the original s,z family at (1,0). Higher prime powers contribute o(1) to these diagonal limits, by absolute convergence with a small negative Re z allowed for sufficiently small h, since lambda is bounded by a constant times the residue-field norm.
+
+In particular a sufficient condition for zero Abel residue of the full unregularized derivative is that F_h(c)->0 at every c in any fixed set with an accumulation point in Re c>-3/2. Indeed every subsequential analytic limit then vanishes by the identity theorem, including at c=0. The condition is NOT implied by the bound O(1/(1+beta c)) from section 16.
+
+### 17.3 Finite diagonal reconstruction with quantitative remainder
+
+A second useful criterion requires only positive integer rays. For N>=1 define
+
+    P_N(v)=1-(1-exp(-v))^N
+          =sum_(j=1)^N (-1)^(j+1) binom(N,j) exp(-j v).
+
+The exact diagonal identity gives
+
+    F_h(0)-sum_(j=1)^N (-1)^(j+1) binom(N,j) F_h(j)
+       = -integral (1-exp(-v))^N d nu_h,
+
+because the binomial coefficients sum to 1 in this expression and W_h cancels. Along any subsequential limit the marginal bound and v<=2u/3 give
+
+    |integral (1-exp(-v))^N d nu|
+       <= 24 integral_0^infinity exp(-u)(1-exp(-2u/3))^N du
+       = 36 B(3/2,N+1)
+       = O(N^(-3/2)).
+
+Here B is the beta function and the constants are uniform over subsequences. By tightness this bounds the limsup of the exact reconstruction error as h->0. Consequently
+
+    limsup_(h->0) |F_h(0)|
+      <= sum_(j=1)^N binom(N,j) limsup_(h->0)|F_h(j)| + O(N^(-3/2)).
+
+In particular, if the signed analytic estimates can be improved to h D(1+h,jh)->0 separately for every positive integer j, zero Abel residue follows without a uniform bound in j or a power-saving bound on the entire rough prime sum. More precisely one can use the absolute value of the signed binomial combination rather than the sum of absolute values. This is a new finite-diagonal criterion for the boundary. It proves neither these diagonal limits nor analytic continuation across s=1; residue cancellation alone is weaker.
+
+### 17.4 Sharpness obstruction: explicit prime-series countermodel
+
+To test whether the existing small-support bounds, fixed-level cancellation and analytic wedge can force the missing diagonal estimate, construct an abstract example on actual rational primes (not the elliptic orbit). Enumerate primes p_1<p_2<... and assign coefficient +1 to even-indexed primes, -1 to odd-indexed primes. Declare the positive primes accessible, and at each negative prime set lambda to the largest prime <=p^(1/2), ignoring finitely many small primes. Bertrand's postulate ensures lambda is between constant multiples of p^(1/2). The total unmasked signed weighted sum is O(log X) by monotonicity of the logarithms in consecutive pairs (the sum of the disjoint pair gaps of log p is bounded by log X). The sum of positive prime log weights is asymptotic to X/2 by PNT.
+
+For any cutoff y, the signed masked sum differs from the unmasked one only by removal of negative primes with lambda<=y; these satisfy p<<y^2. Hence uniformly for y<=X^(6/25), its magnitude is O(log X+y^2)=O(X^(12/25)+log X), stronger than (16.1). Every fixed finite set of primary masks removes only finitely many negative primes, so all finite-level signed residues vanish. The first-failure scale is <=p^(2/3), and higher prime powers can simply be absent. The regularized derivative is the unmasked signed series plus sum over negative primes of lambda^(-z) log p/p^s, and hence is holomorphic for Re s>max(0,1-Re z/2) for Re z>0 (the unmasked signed partial sums are O(log X)). Nevertheless its fully accessible derivative has Abel residue 1/2 by PNT. Its diagonal limits are explicitly F_h(c)->1/[2(1+c/2)] for fixed c>=0: lambda/p^(1/2) is bounded between positive constants, so lambda^(-ch) differs from p^(-ch/2) by a relative O_c(h), and the negative-prime log sum is X/2+o(X). The resulting boundary-layer function is nonzero at 0, although it decays to zero as c increases and every fixed positive z gives zero residue.
+
+This is a logical counterexample to deducing the desired boundary result from the ESTIMATES alone, not to the elliptic arithmetic cancellation conjecture, and does not simulate the detailed finite Galois distributions. It explains why neither the analytic wedge nor diagonal normality by itself is a proof. Additional arithmetic information distinguishing the signed measure nu from this nonzero type is necessary.
+
+### 17.5 Remaining target
+
+The original uniform power-saving estimate would be sufficient for full holomorphic continuation. For the weaker intermediate target of zero Abel residue, the new exact reconstruction allows focusing on the signed binomial combinations of diagonal values h D(1+h,jh), then taking N large. No existing finite-level calculation needs repeating. A proof of their limiting vanishing (or of the vanishing of the limiting signed measure's total mass) remains missing. No numerical experiment or independent review; no change to main or PR83.
