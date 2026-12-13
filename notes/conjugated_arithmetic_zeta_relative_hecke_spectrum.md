@@ -419,3 +419,77 @@ The involution of 10.1 applies at each finite level. The proof does not require 
 ### 12.4 Scope for the conjugated zeta function
 
 At every finite level the normalized logarithmic derivative in section 9 is regular at s=1, and the linear main term of the relative explicit formula vanishes exactly. The corrected conclusion is that the sufficient ramification list {2,3,23} leaves NO exceptional modulus for this finite-level zero-residue criterion. It does not say that the ramified Euler factors disappear or that local torsion is maximal at 2. In particular, all-level vanishing does not imply normal convergence of the relative functions or their logarithmic derivatives in a neighborhood of 1, and does not justify transfer to arithmetic prime averages for full accessibility. The next analytic issue is uniform control of the false-positive mask tail and the signed zero spectrum. No H proof and no change to main or PR83.
+
+
+## 13. Uniform truncated-prime accessibility and conditional analytic continuation (13 December 2026)
+
+Status: conditional theorem under Dedekind zeta GRH for the finite joint division fields, and all-level cancellation of section 12; full large-prime support tail Open. Derived with ChatGPT, no independent human review. Consulted PR92 PROBLEM_H_GRH_WEIGHTED_ACCESSIBLE_QUOTIENT_SIEVE_2026-12-07.md (adelic Kummer openness) and KUMMER_ODD_SUPPORT_AVERAGE_CHEBOTAREV_2026-11-28.md (the cyclic support obstruction). This is a signed small-support estimate, not an unsigned density theorem.
+
+### 13.1 Quantitative ingredients
+
+Write F=H_0. At a degree-one good prime ideal q over p write C_p=J(F_p)/<Pbar> and u=Qbar mod <Pbar>. Omit the fixed bad set including 2,3,23 and p<7 throughout. For each prime l and k>=0 set a_(l^k)=1[u in l^k C_p], a_1=1. This definition is meaningful also for l=p; the p-primary part of C_p is trivial at the retained rational primes by Hasse and Pbar != O (section 9.1). Define Delta_(l^k)=a_(l^(k-1))-a_(l^k), k>=1. This is 0 or 1; at most one k per l gives 1. If Delta_(l^k)=1 then l|#C_p and l^k divides #J(F_p). Indeed the l-primary quotient has exponent >=l^k, else the two consecutive subgroups are equal. All these tests at primes not dividing their levels are finite Frobenius tests.
+
+The adelic affine image for P over F has finite index in GL2(Zhat) semidirect Zhat^2. This needs only the rank-one case of the Kummer openness proof archived in PR92's PROBLEM_H_GRH_WEIGHTED_ACCESSIBLE_QUOTIENT_SIEVE_2026-12-07.md: over full torsion the translation subgroup is a closed Zhat-submodule; Serre openness gives the supported central scalar at each l and supported -I for almost all odd l. Sah's lemma and the Kummer injection show the l-adic translation is of finite index at each l and full mod l for almost all l (P non-torsion and nondivisible by l for almost all l in the finitely generated group J(F)). Nakayama then gives full translations at those l. CRT gives finite index globally. Only the rank-one statement for P is used in the probability estimates, so no assumption about a maximal joint image or conditional independence of Q translations. Write C_0 for a fixed bound on the index. Haar probability on the image of any event pulled back from the unrestricted affine group is at most C_0 times unrestricted Haar probability.
+
+For unrestricted local affine Haar at l, let g be the linear action and v the P-translation. The event l|#C_p is tested by v failing to generate coker(g-I) mod l. Its probability is O(l^-2): rank one of g-I occurs with probability O(1/l), conditional failure probability 1/l; rank zero occurs with probability O(l^-4); rank two has no failures. The event l^k|#J(F_p) has probability O(l^-k), uniformly in l,k: for a random 2x2 matrix over Z/l^k, stratify the first row by its minimum valuation j<k. Probability of divisibility by l^j of both coordinates is l^(-2j); given exact j the determinant equation on the second row has probability l^(-(k-j)). Sum the geometric series and add the zero row probability l^(-2k). Conditioning g=(g-I)+I invertible loses only a bounded factor. Consequently for distinct l and any k_l>=1, the joint probability of the events Delta_(l^k_l)=1 is at most
+
+    C_0 prod_l [C_1 min(l^(-2),l^(-k_l))].                       (13.1)
+
+This uses the CRT product Haar of the unrestricted affine group for the upper bounds, not independence of actual arithmetic primes or Q translations. It applies to the finite Galois group carrying the joint mask by projection onto the P-affine data.
+
+For d>=1 let K_d be the joint field over F of section 9 including the two quadratic characters. Its relative degree is <=4 d^8 (linear action <=d^4, two translations <=d^4, characters <=4). It is unramified outside the fixed set and primes dividing d. The standard local different bound v_p(Disc L)<= [L:Q](1+v_p([L:Q])) gives log|disc K_d| <<_F d^8 log^2(2d), by summing over O(log(2d)) ramified primes. Assume GRH for the Dedekind zetas of all K_d. The effective Chebotarev theorem of Lagarias-Odlyzko/Serre, in the form stated in equation (2) of "Distribution of Frobenius elements in families of Galois extensions" (J. Inst. Math. Jussieu, https://www.cambridge.org/core/journals/journal-of-the-institute-of-mathematics-of-jussieu/article/distribution-of-frobenius-elements-in-families-of-galois-extensions/5DEB85B5D91B31200AE600ECEFC8F10E), gives for a conjugacy class C the error O((|C|/|G|) sqrt(X) log(|disc K_d| X^[K_d:Q])). Summing with bounded class weights and partial summation gives the deliberately coarse uniform estimate for any class function h of absolute value <=2,
+
+    sum_(degree-one q, Nq<=X) h(Frob_q) log Nq
+       = E_Haar(h) X + O_F(sqrt(X) d^8 log^C(2dX)).              (13.2)
+
+Here and below C is an absolute fixed exponent which may be enlarged. Higher-degree ideals cost at most O_F(sqrt(X) log^2(2X)); omitted primes dividing d cost O_F(log(2d)) in the degree-one weighted sum. Thus (13.2) also holds if the arithmetic masks are evaluated there by the group definition (and the fixed bad primes still omitted). No Artin holomorphy or zero correlation hypothesis.
+
+### 13.2 Signed sieve with a polynomial cutoff
+
+For X large put T=X^(1/100), D=T. Let S be ANY subset of the primes <=T, possibly depending on X, and let e_l be any positive integer or infinity for l in S. Let a_S be the corresponding product of local accessibility tests a_(l^e_l), where infinity means exact accessibility in that primary component. First truncate each e_l at floor(log T/log l). A discrepancy can only occur if l^(floor(log T/log l)+1) divides #J(F_p) for some l<=T. Each such prime power lies in (T,T^2] and has exponent >=2. The determinant probability bound and (13.2), applied at that prime power, give an aggregate weighted error
+
+    << X sum_(l<=T, j=floor(log T/log l)+1) l^-j
+         + sqrt(X) T^17 log^C(2X)
+    << X T^(-1/4) + sqrt(X) T^17 log^C(2X).
+
+For the second inequality use Rankin: the first sum is <=T^(-1/4) sum_(l prime,j>=2) l^(-3j/4), a finite absolute constant. The error bound uses at most T moduli, each <=T^2.
+
+Now each truncated factor is 1-sum_(k<=e'_l) Delta_(l^k), a 0/1 number. Expand their product in increasing order of l, stopping a branch immediately after its selected modulus d=prod_l l^k exceeds D. The exact main terms are (-1)^omega(d) prod Delta_(l^k), for d<=D supported on the selected powers; each d occurs once. The stopped remainder has absolute value bounded pointwise by the sum of prod Delta_(l^k) over D<d<=DT, with distinct prime bases (the unexpanded later factors are 0/1). This follows by induction on the ordered factor list; it is a finite inclusion-exclusion identity with a remainder, not an independence approximation.
+
+For the signed weight v=psi(1-chi), each main term v prod Delta has Haar mean zero: expand the differences into products of a_(l^k) for distinct primes, and use CRT to turn each such product into a_m for a divisor m of d. Each signed mean mu_m is zero by section 12. Alternatively the character-flipping involution fixes all local masks in the product. The signed main terms therefore cost only O(sqrt(X) D^9 log^C(2X)) by (13.2) and their number <=D.
+
+For the absolute remainder use (13.1), (13.2) and Rankin with exponent theta=1/4. The total normalized mean for d>D is
+
+    <= C_0 D^(-1/4) prod_l (1+C_1 sum_(k>=1) l^(k/4) min(l^-2,l^-k))
+    << D^(-1/4).
+
+The Euler product converges: the k=1 term is l^-7/4, the k=2 term l^-3/2, and the k>=3 terms sum to O(l^-9/4), uniformly. The sum of Chebotarev errors over d<=DT is O(sqrt(X)(DT)^9 log^C(2X)). The weight v has magnitude <=2, so the same estimate applies to the signed remainder. At p dividing d use the earlier p-primary triviality and the O(log d) allowance in (13.2).
+
+Combining, for all such S and depths, uniformly,
+
+    |sum_(degree-one q, Nq<=X) v(q) a_S(q) log Nq|
+       << X T^(-1/4)+sqrt(X) T^18 log^C(2X)
+       << X^(1-1/400).                                          (13.3)
+
+Indeed 1/2+18/100=0.68<399/400, absorbing fixed logarithms. The constant is independent of S and depths, though depends on the fixed curve, fields and affine index. This is conditional on GRH and on the exact algebraic cancellation proved in section 12. No GRH for an infinite field is required. The choice of exponent 1/100 is conservative, not optimized. The signed estimate includes all l<=X^(1/100) and arbitrary powers, whereas applying Chebotarev directly to their least common multiple incurs exponentially larger degree.
+
+### 13.3 Actual infinite-depth analytic continuation at fixed prime support
+
+Fix a finite set S, use exact primary restrictions a_S, and group degree-one prime ideals over each rational p into B_S(p), as in section 9. For X sufficiently large S is contained in primes<=T. Hence (13.3) gives Theta_S(X)=sum_(p<=X) B_S(p)log p << X^(399/400), uniformly also over finite approximating depths supported on S. By partial summation,
+
+    D_S(s)=sum_p B_S(p)log p p^-s
+          = s integral_1^infty Theta_S(x) x^(-s-1) dx
+
+extends holomorphically to Re s>399/400. Finite-depth prime Dirichlet sums converge locally uniformly there to D_S: pointwise convergence of the coefficients (primary exponent finite at each prime), uniform bound on cumulative sums, dominated convergence in this integral on compact subsets. For the uniform bound at X below the fixed threshold max(S)^100 use the trivial bound independently of the depths. Ramified primes are omitted consistently from all series; other excluded primes are fixed because S is fixed. The full unramified relative Euler logarithmic derivative, using the same primary mask over the residue field of each prime ideal and its finite extensions, differs from D_S by a series absolutely and locally uniformly convergent on Re s>1/3: only odd residue degrees f and odd powers k survive, with f k>=3 outside degree-one prime terms, and all coefficients bounded by 2. The same dominated convergence applies to higher-power coefficients. Therefore the full infinite-depth, fixed-support normalized logarithmic derivative has holomorphic continuation through s=1 under GRH. On this simply connected half-plane it may be integrated and exponentiated with a fixed normalization at a real s>1 to give a nonvanishing holomorphic relative zeta function (not an assertion about a single-valued root globally). This is a genuine analytic limit, but not yet unrestricted accessibility.
+
+### 13.4 Remaining large cyclic quotient obstruction, precisely separated
+
+Let B_acc(p) be the full degree-one signed coefficient with exact accessibility, and define Theta_acc(X)=sum_(p<=X) B_acc(p) log p. Use all primes l<=X^(1/100) in (13.3). The discrepancy is supported on false-positive roots with nonzero class u in C_p whose primary components at every l<=X^(1/100) are zero. In particular some l>X^(1/100) divides the order of u (and the index I_p=#C_p). Let E(X) be the sum of log p over these false-positive degree-one roots (each signed point/prime ideal counted separately). Then
+
+    |Theta_acc(X)| << X^(399/400)+2 E(X).
+
+The constant 2 is for weight v per degree-one ideal; if counting x-coordinates instead it is 4. For a signed refinement the exact error is -sum v log p on those roots; no unsigned estimate is necessary if its signed version is controlled.
+
+A power saving E(X)<<X^(1-delta) for some delta>0 would prove holomorphic continuation of D_acc and the full unramified relative logarithmic derivative to Re s>max(1/3,1-min(delta,1/400)). The higher prime-power part is harmless as above. The weaker E(X)<<X/log^(1+eta)(2X) for eta>0 proves convergence of the logarithmic derivative at s=1 and a finite continuous right boundary value on Re s>=1 by the partial summation integral, not holomorphic continuation across it. E(X)=o(X) suffices for zero Abel residue at s=1, not convergence. These distinctions matter. All finite residues zero without an arithmetic tail estimate cannot justify interchange of limits: even finite Dirichlet polynomials have no poles, yet their limit on Re s>1 can be zeta with its pole at 1.
+
+This unresolved large-prime sector is a variant of the Lang-Trotter primitive-point/support problem, not merely the convergence of a series of Haar probabilities. For comparison, Akbary-Ghioca-Murty, Reductions of points on elliptic curves (https://personal.math.ubc.ca/~dghioca/papers/lt_revision.pdf), discuss high-rank hypotheses for GRH density results; Campagna-Stevenhagen, Cyclic reduction densities for elliptic curves (https://doi.org/10.1007/s40993-023-00463-9), handle the different cyclic-group condition via full torsion, not the single-generator index. See also Stevenhagen's Primitive points on elliptic curves (FoCM 2023, https://focm2023.pages.math.cnrs.fr/files/confirmed/I2-05503-Stevenhagen.pdf) for the general primitive-point density problem unresolved even under GRH. The support estimates in PR92 do not already give the required tail for the false-positive (not necessarily accessible) roots. The new small-support sieve uses absolute remainders and zero signed means for every composite modulus; it does not solve that large-prime issue or claim a new unconditional primitive-point theorem. No numerical computation needed for the derivations; no full CI or independent human review. No change to main or PR83.
