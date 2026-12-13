@@ -290,3 +290,74 @@ For the second statement adjoin J[n] first, preserving nonsquareness, then J[3^b
 ### 10.5 Consequence and remaining item
 
 At every certified level the main term in section 9.3 vanishes exactly. Under GRH for the finite permutation-field zetas, its signed relative prime spectrum therefore oscillates around zero after the stated removal of central bias by a signed test function. This says nothing yet about uniformity of the estimates as m grows. The sufficient full-level target is nonsquareness of gamma in the joint dyadic division tower after adjoining the relevant odd torsion fields and sqrt(-3). In particular the next finite test is C_16 (or E_8 with J[3] and higher exceptional torsion), not the already-certified P-only tower. Even if that sufficient field criterion fails, direct averaging of the mask may still give mu_m=0. No proof or counterexample for all m, no full accessibility transfer and no Problem H proof.
+
+
+## 11. All-depth dyadic cancellation by quadratic subfield separation (13 December 2026)
+
+Status: Proved, relative to the signed Galois certificate of section 12.1 in elliptic_circle_zeta_literature.md (also independently archived in PR92); finite arithmetic replay PASS. All-level including odd exceptional primes remains Open. Derived with ChatGPT; no independent human review. This is a direct deduction from the ingredients in PR92 KUMMER_TORSION_AND_P_DISJOINTNESS_2026-11-27.md and KUMMER_TWO_PRIMARY_WEIGHTED_CONSTANT_2026-11-28.md; the new application concerns the unweighted signed residue and adjoining sqrt(-3), not the weighted Haar constant. We give an independent proof of the single-target full translation image, so the asserted exact simultaneous index 65536 is not an input.
+
+### 11.1 Field setup and independence
+
+Let K be the splitting field of all twelve signed points above the sextic, F=Q(Q) the single-point field of this note, Q=(x,y), x=1-t, c=x-1-i and gamma=2t(1-t^2). Let T_infty be the full 2-power torsion field over Q and L_infty=T_infty(2^(-infty)P) the full rational P-affine tower. It contains i and sqrt(2) by the Weil pairing. The notation L_infty here is the P-only tower, not the joint E_m of section 10.
+
+The extension L_infty/Q is Galois pro-2 (the mod-2 linear image has order 2 and every higher layer is a 2-group) and unramified outside 2 by good reduction and the finite etale division schemes. K and L_infty are linearly disjoint: a nontrivial Galois intersection would contain a quadratic subfield unramified outside 2, among Q(sqrt(-1)), Q(sqrt(2)), Q(sqrt(-2)). The completely split primes 2621 and 93491 in K have respective character vectors (+,-,-) and (-,-,+) on these three constants; they exclude every possibility. Independent finite replay below verifies these splitting and character data. This is the previous disjointness theorem, not an assumption of independence of the joint P,Q division tower.
+
+If alpha in K(i)^* becomes square in K L_infty, its square class in K(i) is invariant under the lifts of Gal(K/Q) fixing L_infty. Indeed Gal(K L_infty/K(i)) identifies with Gal(L_infty/Q(i)); by disjointness, lifts of Gal(K/Q) fixing L_infty commute with this group. The quadratic extension K(i)(sqrt(alpha)) then corresponds to a character unchanged by these lifts, proving square-class invariance. Nonconstant quadratic symbols of the conjugate alpha at one completely split prime of K(i), with i fixed, refute such invariance. All finite radicands tested below are nonzero units at the places in question.
+
+### 11.2 Exact descent classes over the P-only tower
+
+Write Q' for the marked point above -t, with ordinate y', so y'^2=(1+t)(1+t^2). Put u=t^4-29t^2-26. The sextic relation gives t^2 u^2=27(t^4-1), hence
+
+    2x=-6*(t u/(9 y'))^2.
+
+Also the product of the six chosen signed ordinates has square
+    prod_i ((1-t_i)(1+t_i^2)) = f(1) f(i) f(-i) = -3456 = -6*24^2.
+Thus sqrt(-6) belongs to K and sqrt(-3) belongs to K L_infty, since sqrt(2) belongs to L_infty. In particular x becomes square in K L_infty.
+
+Nevertheless x is nonsquare in F L_infty. By the signed Galois kernel (six independent point sign flips), choose a sign flip of a point other than Q and Q'. It fixes F, y' and t, and negates the product of the six ordinates. By disjointness it lifts fixing L_infty. Applied to the explicit square root sqrt(-6/2)*t u/(9 y') of x, this automorphism negates it, proving it does not belong to F L_infty. This distinguishes the single-point field from the full signed splitting field.
+
+At p=125329, a completely split prime of K(i), the quadratic symbols of c at the six x-coordinates are (-,+,+,+,+,-) with i=32773 fixed. Noninvariance as in 11.1 shows c is nonsquare in K L_infty. Thus x and c are independent square classes over F L_infty: x is nonsquare there, and neither c nor xc can be square there since x becomes square and c does not over K L_infty.
+
+The field F L_infty contains full 2-torsion. The usual full 2-descent on the curve with roots 0,1+i,1-i identifies the halving extension of Q with adjoining sqrt(x),sqrt(c) (the third class is their product because y^2=x c (x-1+i)). The extension degree is 4 by the preceding independence. Now let A=F L_infty and U=A(2^(-infty)Q). Since A contains all 2-power torsion, Gal(U/A) is a closed additive subgroup of T_2 J = Z_2^2 via the compatible division cocycles. Its reduction modulo 2 is the entire (Z/2)^2 by the halving computation. Nakayama (or iterative lifting of the two independent generators) gives Gal(U/A)=Z_2^2. In particular EVERY quadratic subextension of U/A is already in the halving extension, since every homomorphism Z_2^2 -> C2 kills 2Z_2^2. No stabilization-level search and no simultaneous seven-point index assumption are needed.
+
+### 11.3 Exclude the eligibility class at all dyadic depths, including the -3 conjugation
+
+At the completely split prime p=136057, i=8190, the six symbols of gamma are (-,+,-,-,+,-), and all six symbols of c are negative. Hence gamma and gamma*c are both noninvariant over K(i) and are nonsquares in K L_infty by 11.1.
+
+All quadratic subfields of U(sqrt(-3))/A have square classes in span{x,c,-3}; this follows from the previous description of the quadratic subfields of U and the elementary character theory of a compositum with a quadratic extension (including the case where that extension is already in U). If gamma were in this span, extending scalars to K L_infty would make x and -3 squares and force gamma or gamma*c to become square there, contradiction.
+
+Therefore gamma remains nonsquare in the full joint 2-primary division tower after adjoining sqrt(-3):
+
+    gamma notin (F L_infty(2^(-infty)Q,sqrt(-3))^*)^2.
+
+By the involution of section 10.1 this proves
+
+    mu_(2^a)=0 for every a>=0.
+
+This closes all dyadic depths at once, including level 16 and every higher level, without a new level-16 Frobenius search.
+
+### 11.4 Extension to all dyadic depths times nonexceptional odd levels
+
+There exists a fixed finite set S of rational primes containing 2,3,23 such that the result also holds at every level 2^a n with n supported outside S. Proof: by Serre open image for this non-CM J over F, choose N such that all levels n coprime to N have image GL2(Z/n), and enlarge S by its prime divisors, the ramified primes of F, and the finite support of gamma and -3. Let B be the infinite joint dyadic tower over F with sqrt(-3) and sqrt(gamma) both adjoined. It is Galois pro-2 over F and unramified away from the fixed S: the dyadic division schemes of the integral points at all good odd primes are finite etale, and the two quadratic extensions have fixed finite ramification. For each n supported outside S, the intersection B intersect F(J[n]) is a finite Galois 2-extension of F, and its Galois group is a quotient of GL2(Z/n) of 2-power order. Every such quotient for odd n prime to 3 factors through determinant: SL2(Z/l^e) for l>=5 is perfect, as follows by generation by elementary matrices over the local ring and writing each elementary matrix as a commutator with diag(2,1/2) (3 is a unit). CRT handles composite n. Hence the intersection is contained in F(zeta_n). At each l|n, F is unramified there, and cyclotomic inertia at l gives the full factor (Z/l^e)^*, acting trivially on the prime-to-l cyclotomic part. Because F(zeta_n)/F has full cyclotomic group by the determinant image and these inertia factors generate it, no nontrivial subextension can be unramified at every l|n. B is unramified at all such l, so B intersect F(J[n])=F.
+
+In particular adjoining F(J[n]) to the joint dyadic tower with sqrt(-3) does not absorb sqrt(gamma): the degree-two extension remains degree two by disjointness. After adjoining n-torsion, the n-division fibres of P and Q generate a Galois extension of odd degree (translation subgroup of J[n]^2), so cannot absorb the quadratic extension either. This proves gamma remains nonsquare in C_(2^a n), uniformly for all a and all n supported outside S. Consequently mu_(2^a n)=0 in this entire range. No effective list of S is claimed. The argument does not prove compatibility of the new all-depth dyadic statement with 3-primary torsion or other exceptional odd torsion. The earlier section 10.3 remains valid in its own range.
+
+### 11.5 Reproducible finite arithmetic checks
+
+Independently enumerated the roots of f(1-x) at the following four primes by direct integer JavaScript arithmetic (trial division primality, modular Euler criterion, sextic derivative, and enumerating a square root of -1 where applicable). Each prime has six distinct simple roots with nonzero square ordinate-square x(x^2-2x+2). At the first two primes the constant characters (-1,2,-2) are as given above. At the last two the smaller square root i and the rootwise symbols are:
+
+    p=125329, i=32773
+    x:      10263 37280 45627 79704 88051 115068
+    c:       -     +     +     +     +      -
+    gamma:   +     -     -     -     -      +
+
+    p=136057, i=8190
+    x:      10781 49139 53012 83047 86920 125278
+    c:       -     -     -     -     -      -
+    gamma:   -     +     -     -     +      -
+
+The first two split-root lists are (65,271,1072,1551,2352,2558) and (6819,14743,42222,51271,78750,86674). All checks passed. The symbolic identity in 11.2 follows by reducing t^2*(t^4-29t^2-26)^2-27*(t^4-1) modulo the monic sextic (or polynomial division); it is the corrected partner-ordinate identity of the prior weighted constant note. This argument is independent of the numerical rank or degree of the higher simultaneous candidate field. No full CI or independent human review.
+
+### 11.6 Scope
+
+All-depth dyadic vanishing is now proved, and the odd-prime extension outside a fixed finite exceptional set is proved. The complete all-m statement still requires exceptional odd torsion compatibility, particularly 3. Even after all finite residues vanish, no uniform zero-spectrum bound, infinite-level analytic continuation or arithmetic parity transfer follows automatically. No change to main or PR83.
