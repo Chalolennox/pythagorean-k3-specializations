@@ -642,3 +642,83 @@ All six valuation states also passed the direct boolean identity check. No prime
 ### 15.5 Exact boundary of the finite analysis
 
 All local cyclic one-prime, repeated-prime and two-distinct-prime configurations are now classified, with exact mixed-level terms and their signed Haar cancellation. The new algebra does not imply a power saving for the signed arithmetic sum L1-L2. The termwise degree costs above do not cross the quarter-power range even in the first-level single-prime case. Moreover a finite group character involution is not an involution pairing the actual rational primes p<=X. The remaining task is a uniform prime-distribution estimate for these explicitly described finite masks, not another local square-class or Smith invariant identity. The full infinite-level analytic continuation and orbit parity remain open. No main or PR83 change.
+
+
+## 16. Norm-circle conjugation and an all-prime Abel-regularized analytic family (13 December 2026)
+
+Status: geometric identities Proved; uniform sieve refinement and analytic wedge Conditional under the same finite-field Dedekind GRH and finite residue cancellation as sections 12–14. Removal of the regularization remains Open. No numerical zero positions or independent human review. Derived with ChatGPT. Consulted notes/elliptic_circle_zeta_transform.md (PR93), PR92 KUMMER_RELATIVE_CHARACTER_COST and KUMMER_ODD_SUPPORT_AVERAGE_CHEBOTAREV, and the literature below. This section gives an actual infinite-support analytic family, not another finite-level local identity or a proof of unregularized continuation.
+
+### 16.1 Side inquiry: circle conjugation
+
+The recurrence t_(n+1)=(2t_n-4)/t_n^2-t_(n-1) on the orbit admits the scaled conjugate v_n=sqrt(3)t_n, with v_(n+1)=6/v_n-12sqrt(3)/v_n^2-v_(n-1). The Cayley map V_n=(1+iv_n)/(1-iv_n)=(1+sqrt(-3)t_n)/(1-sqrt(-3)t_n) has absolute value one for real t_n and norm one from Q(sqrt(-3)) for rational t_n. Exceptional affine coordinates use the original projective elliptic orbit. The constant negative control norm from PR92's ROOT_PARITY_CONSTANT_CONTROL_NORM_TRANSLATION_2026-12-08 has G(t)=1323t^6+38416=49(28^2+27t^6) for v=1 in its homogeneous formula. This supplies another circle coordinate C_n=(28+3sqrt(-3)t_n^3)/(28-3sqrt(-3)t_n^3). The real cube root recovers t from the inverse Cayley coordinate, giving an exact conjugate algebraic second-order recurrence on its image. These are geometric norm-compatible changes of observable, not a proof that the relative Hecke quotient is the dynamical zeta of this recurrence. In particular no conclusion about orbit parity or the arithmetic tail follows from them.
+
+### 16.2 Improve the uniform small-support constants
+
+In section 13.2 the Rankin exponent 1/4 can be replaced by any fixed theta<1/2, theta>0. Indeed the high-power bound uses the convergent sum over prime powers l^j with j>=2 of l^(-j(1-theta)), and the inclusion-exclusion tail uses the convergent product with local sum sum_(k>=1) l^(k theta) min(l^-2,l^-k): the k=1 term is O(l^(-2+theta)), k=2 is O(l^(-2+2theta)), and k>=3 is O(l^(-3+3theta)). All are summable over l for theta<1/2. The same finite-index comparison and Chebotarev estimates apply with constants depending on theta.
+
+Take T=D=X^(1/40), theta=2/5. The high-power and stopped-product errors of section 13.2 are respectively bounded by
+
+    X T^(-theta) + sqrt(X) T^17 log^C X,
+    X D^(-theta) + sqrt(X) (DT)^9 log^C X.
+
+The powers in the GRH errors are 37/40 and 19/20, both below 99/100. Consequently section 13.3 holds with 99/100 in place of 399/400 uniformly over any set of primes <=T and arbitrary primary depths. Section 14.1 then bounds the absolute difference from adding any set of primes in (T,Y], with Y=X^(6/25), by
+
+    X/T + sqrt(X) Y^2 log^C X = O(X^(99/100)),
+
+since the exponents are 39/40 and 49/50. Thus for all real y with 1<=y<=X^beta, beta=6/25, the all-depth small-support prime sum satisfies
+
+    Theta_y(X)=sum_(degree-one q,Nq<=X) v(q) a_(<=y)(q) log Nq
+       << X^(1-delta),  delta=1/100,                            (16.1)
+
+with a constant independent of y (and also for arbitrary subsets and depths at primes <=y). Here v(q)=psi(q)(1-chi(q)) and the fixed bad rational primes are omitted consistently. For y<T apply the refined section 13 directly to the smaller set. For all y, |Theta_y(X)|<< X by bounded coefficients and the elementary prime upper bound. These are conservative exponents, not an optimized boundary. No new arithmetic distribution input beyond sections 13–14 is used. In particular this does not treat the unregularized large-prime tail.
+
+### 16.3 Exact first-failure Abel regularization
+
+For each good degree-one prime ideal q, let lambda(q) be the least prime dividing the order of the class of Qbar in J(F_p)/<Pbar> if this class is nonzero, and infinity if it is zero. Then a_(<=y)(q)=1[lambda(q)>y]. For complex z with Re z>0 define
+
+    a_z(q)=1-lambda(q)^(-z), with infinity^(-z)=0.
+
+It equals 1 at every fully accessible point, and tends to 0 on each inaccessible point as positive real z tends down to zero. It involves all possible prime obstructions; there is no finite modulus cutoff in the definition. The exact Laplace/Mellin identity is
+
+    a_z(q)=z integral_1^infty a_(<=y)(q) y^(-1-z) dy.             (16.2)
+
+For lambda finite, integrate up to lambda; for infinity integrate to infinity. Complex powers use real logarithms. No statistical independence of primes or of failure events is assumed. For Re z>0 put
+
+    Theta_z(X)=sum_(degree-one q,Nq<=X) v(q) a_z(q) log Nq.
+
+There are only finitely many terms for each X, so 16.2 gives Theta_z(X)=z integral_1^infty Theta_y(X)y^(-1-z)dy. Splitting the integral at Y=X^beta and using 16.1 below Y and the elementary bound above Y proves
+
+    |Theta_z(X)| << (|z|/Re z) [X^(1-delta)+X^(1-beta Re z)].    (16.3)
+
+This bound is uniform on compact subsets of Re z>0. For real positive z the prefactor is exactly one. In particular every positive regularization parameter gives a power-saving signed arithmetic estimate involving the FULL infinite set of local tests. Unlike applying Chebotarev to an enormous lcm, the tail is suppressed by a built-in analytic weight. The estimate is conditional under the same GRH assumptions as 16.1.
+
+Define the all-prime degree-one logarithmic derivative D(s,z)=sum_q v(q)a_z(q) log(Nq)(Nq)^(-s) for Re s>1 and Re z>0. Partial summation and 16.3 give the holomorphic integral
+
+    D(s,z)=s integral_1^infty Theta_z(x) x^(-s-1) dx
+
+on the joint open region
+
+    Re z>0,  Re s>1-delta,  Re s>1-beta Re z.                  (16.4)
+
+Joint holomorphy follows from dominated convergence on compact subsets (finite prime sums are entire in z on Re z>0, and the integral converges uniformly). The underlying Dirichlet series converges locally uniformly in this region via the same partial summation bound on its tails. Equivalently, the Abel integral of the fixed-cutoff derivatives D_y(s) converges there, with the interchange justified first on Re s>1 and then by uniform estimates, not by an unproved analytic limit at z=0.
+
+For the full relative Euler logarithmic derivative apply the same definition of lambda to the class over each finite residue extension at a prime ideal and its Frobenius power. Outside the fixed ramified set chi(q)^k=1 cancels the even powers, and even residue degrees also cancel. The additional series beyond degree-one first powers is absolutely and locally uniformly convergent on Re s>1/3 and Re z>0, since |a_z|<=2 there. This gives the same region (16.4) for the full unramified normalized logarithmic derivative. Integrate in s and exponentiate, with the normalization obtained from the absolutely convergent Euler logarithm at Re s>1, to construct a nonvanishing holomorphic regularized relative zeta R(s,z) on this region. Each s-slice is a simply connected half-plane, and joint holomorphy follows by locally uniform integration (one can use the straight segment to a fixed real s0>1 within the convex slice). The fixed omitted factors are not claimed to satisfy a new global reflection equation.
+
+### 16.4 Quantify the removal problem instead of assuming normality
+
+For real z>0, the full prime series D(s,z) tends to D_acc(s) for Re s>1 by dominated convergence, including the absolutely convergent higher-power part. For any complex z with Re z>=0 on the initial half-plane the difference in the degree-one terms satisfies
+
+    |D(s,z)-D_acc(s)| << |z| sum_p (log p)^2 p^(-Re s)
+                     << |z|/(Re s-1)^2
+
+for 1<Re s<=2. Here |1-exp(-z log lambda)|<=|z| log lambda when Re z>=0, and lambda<=#J(F_p)<<p by Hasse. Chebyshev and partial summation give the last inequality. The higher powers have a locally bounded difference O(|z|) near s=1 since the logarithm of the group order over the extended field is O(log of its norm).
+
+For real 0<z<=1, (16.3) implies |D(1,z)|<<1+1/z, and the integral in s from 1 to a fixed s0>1 yields log R(1,z)=O(1+log(1/z)) in the real Euler normalization. Thus R(1,z) has at most polynomial growth or decay as z decreases, but need not have a finite nonzero limit. At s=1+h, h>0, the regularized bound and the comparison give schematically
+
+    h|D_acc(1+h)| << h + h/(h+beta z) + z/h.
+
+The last two quantities cannot both tend to zero by this estimate alone: the first would require z/h->infinity, the second z/h->0. This demonstrates exactly why the proven analytic wedge does not by itself establish even zero Abel residue of the unrestricted derivative. Holomorphy at all z>0 is not holomorphy at (s,z)=(1,0); no Hartogs or normal-family principle applies across that missing boundary without further bounds.
+
+The precise next problem is to improve the signed first-failure tail in (16.2) beyond the trivial O(X) bound for y>X^beta, or equivalently control the family uniformly as z tends to zero on a fixed s-neighborhood of 1. For example a uniform power-saving estimate for Theta_y(X) for all y would give full continuation, while a uniform logarithmic saving O(X/log^(1+eta) X) in the large-y sector would give boundary convergence. This is weaker than asserting an unsigned Lang–Trotter density for every local condition, but no such signed estimate is proved here.
+
+Literature checked: Jones–Pappalardi–Stevenhagen, Locally imprimitive points on elliptic curves, https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/locally-imprimitive-points-on-elliptic-curves/FBEB9EA77B0CBC3EF462666C911C7E8E, explicitly distinguishes the still largely open infinite splitting-condition problem for a marked elliptic generator from the multiplicative and cyclicity cases under GRH. Benoist–Perucca, Two variants of the Lang–Trotter conjecture on primitive points for elliptic curves, https://orbilu.uni.lu/handle/10993/64259 (published April 2026), also treats the distinct generator-order/exponent formulations. Neither gives the requisite uniform signed first-failure bound. The Abel family above exploits the specific all-level cancellation already proved and does not claim to resolve those conjectures. No numerical experiment, full CI, or independent human review; no main or PR83 change.
