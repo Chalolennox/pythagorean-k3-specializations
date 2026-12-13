@@ -493,3 +493,84 @@ The constant 2 is for weight v per degree-one ideal; if counting x-coordinates i
 A power saving E(X)<<X^(1-delta) for some delta>0 would prove holomorphic continuation of D_acc and the full unramified relative logarithmic derivative to Re s>max(1/3,1-min(delta,1/400)). The higher prime-power part is harmless as above. The weaker E(X)<<X/log^(1+eta)(2X) for eta>0 proves convergence of the logarithmic derivative at s=1 and a finite continuous right boundary value on Re s>=1 by the partial summation integral, not holomorphic continuation across it. E(X)=o(X) suffices for zero Abel residue at s=1, not convergence. These distinctions matter. All finite residues zero without an arithmetic tail estimate cannot justify interchange of limits: even finite Dirichlet polynomials have no poles, yet their limit on Re s>1 can be zeta with its pole at 1.
 
 This unresolved large-prime sector is a variant of the Lang-Trotter primitive-point/support problem, not merely the convergence of a series of Haar probabilities. For comparison, Akbary-Ghioca-Murty, Reductions of points on elliptic curves (https://personal.math.ubc.ca/~dghioca/papers/lt_revision.pdf), discuss high-rank hypotheses for GRH density results; Campagna-Stevenhagen, Cyclic reduction densities for elliptic curves (https://doi.org/10.1007/s40993-023-00463-9), handle the different cyclic-group condition via full torsion, not the single-generator index. See also Stevenhagen's Primitive points on elliptic curves (FoCM 2023, https://focm2023.pages.math.cnrs.fr/files/confirmed/I2-05503-Stevenhagen.pdf) for the general primitive-point density problem unresolved even under GRH. The support estimates in PR92 do not already give the required tail for the false-positive (not necessarily accessible) roots. The new small-support sieve uses absolute remainders and zero signed means for every composite modulus; it does not solve that large-prime issue or claim a new unconditional primitive-point theorem. No numerical computation needed for the derivations; no full CI or independent human review. No change to main or PR83.
+
+
+## 14. Power-saving reductions for the large-primary false-positive tail (13 December 2026)
+
+Status: conditional on Dedekind zeta GRH and the preceding finite-level cancellation / small-support theorem; height and Hasse counting arguments unconditional. Full signed cyclic tail Open. Derived with ChatGPT; independent human review pending. Reopened PR92 notes/KUMMER_ODD_SUPPORT_AVERAGE_CHEBOTAREV_2026-11-28.md, KUMMER_JOINT_SUPPORT_BOUNDED_COFACTOR_REDUCTION_2026-12-02.md, KUMMER_JOINT_SUPPORT_FROBENIUS_CYCLE_RANK_2026-12-02.md and KUMMER_PROJECTIVE_OCCUPANCY_AND_CYCLIC_OBSTRUCTION_2026-12-02.md. The previous joint-index support bounds must not be substituted for the P-only index on false-positive roots. Here the old small-prime support estimate is transferred to the signed relative zeta sum, full-torsion events are discarded with a power saving rather than just a density-zero assertion, and the remaining signed tail is written using both indices and at most two rough factors.
+
+### 14.1 Move the lower boundary to the quarter-power cutoff
+
+For p in the good set let G_p=J(F_p), H_p=<Pbar>, I_p=[G_p:H_p]. Work over F=H_0 and count degree-one primes of F (at most 12 over each rational p); sums over these primes of log p are used throughout. The bound below also holds for rational primes by using the corresponding affine tower over Q. For prime l consider the finite Galois set over F of pairs (f,[V_P]_f), where f:J[l]->Z/l is a nonzero linear functional with trivial target action and [V_P]_f is a coset in the l-division fibre of P modulo ker f. Its degree is l(l^2-1). The affine image has bounded index by section 13.1, and the full affine action is transitive, so the number of Galois orbits is O_F(1). Each orbit gives a point field inside the finite Galois field K_l of section 13.1. If l divides I_p there are at least l-1 nonzero functionals factoring through G_p/H_p, each giving l fixed cosets, by the finite-field Kummer isomorphism. Thus the number of fixed pairs is at least l(l-1). These fixed pairs correspond to degree-one primes in the point fields relative to F. The sum of the point-field degrees is O_F(l^3), their ramification support is contained in {2,3,23,l}, and the usual discriminant bound gives total logarithmic discriminant O_F(l^3 log(2l)). GRH for these Dedekind zetas gives by the weighted prime ideal theorem, after dividing by l(l-1),
+
+    sum_(p<=X, l|I_p) log p << X/l^2 + sqrt(X) l log^C(2lX).       (14.1)
+
+Here p represents a degree-one prime ideal of F. The estimate is uniform; GRH for the Galois K_l also implies GRH for its intermediate point fields by Aramata-Brauer since K_l is Galois over them. One can simply assume GRH for all indicated finite fields. Fixed bad primes and p=l are omitted; p-primary quotient is trivial for retained p. This is the known PR92 odd-support estimate rederived using point fields rather than a Hecke character conductor calculation.
+
+Taking the union over T<l<=Y gives weighted count O(X/T + sqrt(X) Y^2 log^C(2X)), using integer sums (no PNT saving needed). Therefore using T=X^(1/100), Y=X^(1/4-eps), fixed 0<eps<1/100, the difference between the exact all-depth primary masks up to T and up to Y has signed weighted sum of this size. A failure requires l|I_p regardless of which l-power test first fails. Combined with 13.3, this proves
+
+    Theta_(<=Y)(X) <<_eps X^(1-delta_eps),
+
+for example delta_eps=min(1/400,eps) (absorbing logarithms). This strengthens the lower boundary of the residual for the actual signed relative series; it does not claim Chebotarev for a single enormous lcm.
+
+### 14.2 Eliminate all rough full-torsion events with a power saving
+
+Suppose l>Y and J(F_p)[l] has dimension 2 over F_l. Then p splits completely relative to F in F(J[l])/F, p=1 mod l by the Weil pairing, and l^2 divides N_p=#J(F_p). For l<=X^(1/3), count degree-one primes of F splitting completely in that torsion field by the prime ideal theorem there, divided by the relative degree. By torsion openness [F(J[l]):F] >>_F l^4; the root discriminant has logarithm O_F(log(2l)) from the fixed ramification support and elementary different bound. Under GRH for these fields, the weighted count is
+
+    << X/l^4 + sqrt(X) log^C(2lX).
+
+Sum over Y<l<=X^(1/3), giving O(X/Y^3+X^(5/6) log^C X).
+
+For l>X^(1/3), necessarily l<<sqrt(X). Write N_p=j l^2 with 1<=j<<X/l^2. Hasse gives |p+1-j l^2|<=2sqrt(X), and p=1 mod l. For each j the number of integers p in this interval and progression is O(sqrt(X)/l+1). Since l<<sqrt(X), the total number of (p,l) pairs is bounded by
+
+    sum_(l>X^(1/3), l<<sqrt X) O(X^(3/2)/l^3)
+       = O(X^(5/6)),
+
+even summing over all integers l and counting composite p. Multiply by O_F(log X) for the desired log weight. Thus the full rough dimension-two stratum contributes
+
+    << X/Y^3+X^(5/6) log^C X
+
+with a power saving. This is a GRH refinement of the Hasse/noncyclic estimates in the archived notes; it does not imply a saving for the case dim J(F_p)[l]=1, where p need not be 1 mod l.
+
+### 14.3 Remove extremely large indices, and distinguish P-only and joint indices
+
+Let d_p=ord(Pbar). For I_p>X^(2/3+eps) Hasse gives d_p<<X^(1/3-eps). Since P is fixed nontorsion, every such good prime divides the denominator of x([j]P) for some j<=C X^(1/3-eps). The logarithm of the product of these denominators is O(sum j^2)=O(X^(1-3eps)), by canonical height. Thus these primes have power-saving total logarithmic weight, without using accessibility. This discards ALL extremely large I_p, not only those with an extremely large prime factor. In particular, since 3(1/4-eps)>2/3+eps for eps<1/48, for our choice eps<1/100 there are at most two prime factors of I_p greater than Y, counted with multiplicity, on the retained population.
+
+For a rational discriminant point Qbar let
+
+    R_(p,Q)=[G_p:<Pbar,Qbar>],
+    h_(p,Q)=ord(Qbar+H_p)=I_p/R_(p,Q).
+
+Then exact accessibility is h=1, not the condition that R has no rough prime factors. In fact a false positive can have R=1 and very large I. For each l, the primary failure is precisely v_l(I)>v_l(R). This distinction is essential.
+
+By the rank-two relation-lattice argument of sections 10-11 of elliptic_circle_zeta_literature.md, if R_(p,Q)>X^(1/2+eps) then the generated subgroup has size <<X^(1/2-eps). The independent characteristic-zero points P,Q give a nonzero relation with both coordinates O(X^(1/4-eps/2)) reducing to O. There are O(X^(1/2-eps)) such vectors; each logarithmic denominator norm is O(X^(1/2-eps)). Therefore the total log weight of these candidate incidences is O(X^(1-2eps)). This uses fixed F and the finite target pool and is valid whether or not Q is accessible. The result applies to the joint index R, not I. For fully accessible Q, R=I, so their total weight at I>X^(1/2+eps) is O(X^(1-2eps)).
+
+In particular a rough prime l>X^(1/2+eps) dividing I must fail accessibility for every candidate outside this negligible joint-index stratum. Its signed contribution is therefore the negative of the small-support masked sum on the P-only large-index primes, rather than an accessible rank-two population. More generally for I>X^(1/2+eps), the fully accessible coefficient has power-saving total weight, but the small-support masked coefficient on the same primes need not. One cannot delete that masked coefficient in the signed subtraction without an independent estimate.
+
+### 14.4 Exact two-factor residual and analytic criterion
+
+Let T_p=a_(<=Y)(p,Q), retain p with I<=X^(2/3+eps) and no full rational l-torsion at l>Y dividing I. Omit from all sums the exceptional candidate incidences above (including R>X^(1/2+eps)); their weighted cost is a power saving. Define
+
+    b_l(p,Q)=1[v_l(I)>v_l(R)] = 1[l|h].
+
+Outside the discarded population there are at most two rough prime factors in I and h counted with multiplicity, so exact primary inclusion-exclusion gives
+
+    a_acc = T_p*(1 - sum_(l>Y) b_l + sum_(Y<l<r) b_l b_r).
+
+The squares of a rough prime require only one factor b_l but it tests the entire l-primary component. The possible rough parts of I are 1, l, l^2, l r with distinct l,r>Y. In the two-factor cases each factor is <=X^(5/12+2eps) since I<=X^(2/3+eps) and the other exceeds Y. In the single-factor case l<=X^(2/3+eps). For every such l the rational l-torsion dimension is one, so the l-primary part of G_p and of its quotient C_p is cyclic (finite abelian l-group of generator rank one). Neither l|p-1 nor l^2|N_p is automatic in the single-factor case.
+
+Use the signed weight v=psi(1-chi) on each degree-one ideal. Set
+
+    L_1(X)=sum_retained v T_p log p sum_(l>Y) b_l,
+    L_2(X)=sum_retained v T_p log p sum_(Y<l<r) b_l b_r.
+
+Then
+
+    Theta_acc(X) = Theta_(<=Y)(X) - L_1(X)+L_2(X)
+                    + O_eps(X^(1-delta'_eps)),
+
+where delta'_eps>0 (one may decrease min(1/400,eps) to absorb all logarithms). This is an exact reduction up to the explicitly estimated tails. To continue holomorphically across s=1, it suffices to show L_1(X)-L_2(X)=O(X^(1-delta)) for some fixed delta>0. For boundary convergence of the logarithmic derivative it suffices to show O(X/log^(1+eta) X), eta>0. The high-I sector of this signed difference can alternatively be written as the small-support coefficient sum restricted to I>X^(1/2+eps), up to power-saving errors by 14.3. For the remaining I<=X^(1/2+eps) sector the same two-factor formula holds with the upper prime bound X^(1/2+eps) (and two rough factors bounded by X^(1/4+2eps)). These are two different remaining analytic tasks: a signed rank-one order distribution term and the near-critical cyclic accessibility difference.
+
+For each fixed tuple of rough primes and depth the signed class averages vanish by the character flip of section 12. But the varying moduli can be as large as X^(2/3+eps); the finite-level symmetry is not a pairing of actual rational primes. The effective estimates of 14.1 have aggregate errors at and beyond the quarter-power boundary, and the rank-two estimate cannot be applied to I for false positives. No uniform signed estimate found here for L_1-L_2. This is the remaining gap, not a claimed theorem of analytic continuation.
+
+Literature crosscheck: Akbary-Ghioca-Murty, Reductions of points on elliptic curves, https://personal.math.ubc.ca/~dghioca/papers/lt_revision.pdf (high-rank subgroup hypotheses); Campagna-Stevenhagen, Cyclic reduction densities for elliptic curves, https://link.springer.com/article/10.1007/s40993-023-00463-9 (cyclicity of the full group, not the index of a marked generator); Benoist-Perucca, Two natural variants of the Lang-Trotter conjecture on primitive points for elliptic curves, https://orbilu.uni.lu/bitstream/10993/64259/1/LangTrotter.pdf (distinct order/exponent condition); Jones-Pappalardi-Stevenhagen, Locally imprimitive points on elliptic curves, Cambridge 2026, DOI source https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/locally-imprimitive-points-on-elliptic-curves/FBEB9EA77B0CBC3EF462666C911C7E8E. None supplies the required signed growing-modulus estimate for our non-CM rank-one P. No new numerical experiment or full CI, no independent human review. No change to main or PR83. Full continuation of the unrestricted relative zeta, and the separate orbit parity transfer, remain open.
