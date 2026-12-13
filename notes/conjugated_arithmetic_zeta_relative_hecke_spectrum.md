@@ -574,3 +574,71 @@ where delta'_eps>0 (one may decrease min(1/400,eps) to absorb all logarithms). T
 For each fixed tuple of rough primes and depth the signed class averages vanish by the character flip of section 12. But the varying moduli can be as large as X^(2/3+eps); the finite-level symmetry is not a pairing of actual rational primes. The effective estimates of 14.1 have aggregate errors at and beyond the quarter-power boundary, and the rank-two estimate cannot be applied to I for false positives. No uniform signed estimate found here for L_1-L_2. This is the remaining gap, not a claimed theorem of analytic continuation.
 
 Literature crosscheck: Akbary-Ghioca-Murty, Reductions of points on elliptic curves, https://personal.math.ubc.ca/~dghioca/papers/lt_revision.pdf (high-rank subgroup hypotheses); Campagna-Stevenhagen, Cyclic reduction densities for elliptic curves, https://link.springer.com/article/10.1007/s40993-023-00463-9 (cyclicity of the full group, not the index of a marked generator); Benoist-Perucca, Two natural variants of the Lang-Trotter conjecture on primitive points for elliptic curves, https://orbilu.uni.lu/bitstream/10993/64259/1/LangTrotter.pdf (distinct order/exponent condition); Jones-Pappalardi-Stevenhagen, Locally imprimitive points on elliptic curves, Cambridge 2026, DOI source https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/locally-imprimitive-points-on-elliptic-curves/FBEB9EA77B0CBC3EF462666C911C7E8E. None supplies the required signed growing-modulus estimate for our non-CM rank-one P. No new numerical experiment or full CI, no independent human review. No change to main or PR83. Full continuation of the unrestricted relative zeta, and the separate orbit parity transfer, remain open.
+
+
+## 15. Finite algebraic closure of the cyclic one- and two-factor configurations (13 December 2026)
+
+Status: exact local algebra and fixed-tuple identities Proved; explicit finite lift replay PASS; local probabilities under full affine Haar Proved; growing-modulus signed estimate Open. Derived with ChatGPT, no independent human review. Reopened PR92 KUMMER_RELATIVE_CHARACTER_COST_2026-11-29.md, KUMMER_REPEATED_ROUGH_LINEAR_STRATUM_2026-12-02.md and KUMMER_REPEATED_ROUGH_HASSE_CONGRUENCE_SIEVE_2026-12-02.md. The new calculation includes the mixed P-depth-two/Q-depth-one term and describes the precise difference between finite local closure and the remaining analytic estimate.
+
+### 15.1 Complete valuation classification
+
+Use section 14's retained cyclic rough-primary population. At a rough prime l set e=v_l(I), f=v_l(R), where I=[G:<P>], R=[G:<P,Q>]. Thus 0<=f<=e<=2, and the l-part of the order of Q+<P> is l^(e-f). Let A_j=1[e>=j], B_j=1[f>=j]. For a cyclic primary quotient, the l^j accessibility mask is 1[f>=min(e,j)]; this follows immediately from writing Q+<P> in Z/l^e. The complete table of states (e,f,a_1st,a_exact) is
+
+    (0,0,1,1)
+    (1,0,0,0)
+    (1,1,1,1)
+    (2,0,0,0)
+    (2,1,1,0)
+    (2,2,1,1).
+
+Hence on e<=2 the exact local success and failure identities are
+
+    a_l=1-A_1+B_1-A_2 B_1+B_2,
+    b_l=A_1-B_1+A_2 B_1-B_2.
+
+In particular the first failure at depth two is precisely A_2 B_1-B_2, a nonnegative 0/1 indicator on this stratum, not A_2-B_2. For two DISTINCT rough primes l,r, both have e<=1, so b_l=A_l-B_l and b_r=A_r-B_r, with A,B denoting first-level index indicators. The full two-prime success is (1-A_l+B_l)(1-A_r+B_r); its cross correction is
+    b_l b_r=A_l A_r-A_l B_r-B_l A_r+B_l B_r.
+Together with the no-rough-factor case and the one-prime table, these identities exhaust section 14's finite algebraic cases, without silently treating a cyclic group of order l^2 as an elementary abelian group. They remain identities after multiplying by the small-support mask and the signed quadratic weight. The sign-flip involution makes each fixed finite-level signed polynomial term have Haar mean zero, including the mixed term.
+
+### 15.2 Exact fixed-tuple realization and degree costs
+
+For a modulus n=l^j and a primitive functional lambda:J[n]->Z/n (surjective; target trivial), take the quotient coset of a division point V_P modulo ker lambda. A fixed pair under Frobenius is equivalent to a fixed primitive functional killing the P division cocycle, with n possible fixed cosets. Including the analogous Q coset imposes that the same functional kills Q's cocycle, with n^2 fixed pairs of cosets. This is the quotient-fibre construction of PR92; no assertion that a single division point torsor alone tests accessibility. The total geometric cardinalities are n*J_2(n) and n^2*J_2(n), where J_2(l^j)=l^(2j)-l^(2j-2).
+
+In the cyclic rational l-primary stratum the number of such primitive functionals on G/<P> is phi(n) if n|I and zero otherwise; on G/<P,Q> it is phi(n) if n|R and zero otherwise. Thus divide the corresponding fixed-tuple counts by n phi(n), respectively n^2 phi(n), to obtain A_j and B_j exactly there. Their normalized permutation-character degree is in each case
+
+    J_2(n)/phi(n)=l^(j-1)(l+1).
+
+For the mixed term A_2 B_1 use primitive lambda at n=l^2, the coset of V_P at l^2, and the coset of a level-l division point of Q for the reduction of lambda modulo l. The reduction is the induced primitive functional on J[l] under multiplication by l, not restriction of lambda to the subgroup J[l] followed by reduction of its values (which would be zero). All l^2*l coset choices are fixed when the corresponding translations vanish. The mixed Galois set therefore has geometric degree J_2(l^2) l^3 and fixed multiplicity phi(l^2) l^3 in the cyclic stratum precisely when e>=2 and f>=1. Divide to realize A_2 B_1, with normalized degree l(l+1). This avoids erroneously requiring Q divisible at level l^2 in the mixed term.
+
+For distinct l,r the product of two such normalized permutation functions is the normalized fixed count of the product Galois set; degrees multiply, giving cost (l+1)(r+1) for first-level terms. These constructions realize all local finite terms with explicit rational permutation characters on the cyclic stratum. Off that stratum the normalized fixed counts can exceed one; one must either insert the appropriate rank mask in the class function or bound those weighted exceptional contributions separately. The unweighted noncyclic estimate of section 14 is not by itself an estimate of every normalized fixed-count correction.
+
+Twisting any of these permutation characters by psi or psi*chi gives an induced degree-one character of the stabilizer of a tuple, hence its Hecke L-function over the point field (or a Dedekind zeta quotient for the quadratic character). The all-level separation theorem of section 12 implies that the character flip fixes the tuple and chi while changing psi; both twists are therefore nontrivial on every stabilizer, giving no pole at 1. With GRH for the relevant finite fields, a termwise prime ideal theorem for such twisted normalized permutation functions has the natural absolute degree cost O(sqrt(X) l^j polylog(lX)), or O(sqrt(X) l r polylog(lrX)) for first-level products. This refers to the raw normalized functions, not a new uniform estimate after inserting all rank and small-support masks. In particular the mixed term's finite algebra does not make its cost independent of l, and summing over the remaining moving moduli is still beyond the available error budget.
+
+### 15.3 Exact Haar probabilities and sign balance
+
+Assume unrestricted full affine Haar for the two marked translations at l. This holds in the local finite model for all sufficiently large l under the joint finite-index adelic openness discussed in section 13 and PR92 PROBLEM_H_GRH_WEIGHTED_ACCESSIBLE_QUOTIENT_SIEVE; for finitely many exceptional l no unrestricted probability assertion is needed. Condition on g-I of rank one mod l. The probability of this rank is r_l=(l^3-2l-1)/|GL2(F_l)|, by counting nonidentity unipotents and matrices with eigenvalues 1 and d!=1. A primitive pivot column of g-I reduces the cokernel to one cyclic coordinate. Each additional determinant digit is a nonzero linear equation, so Pr(v_l(det(g-I))>=k | rank one)=l^(-(k-1)). Given the linear action, the translations of P and Q project independently uniformly onto the cyclic coordinate. Consequently
+    Pr(e>=k | rank one)=l^(1-2k), k>=1,
+    Pr(e=k | rank one)=(1-l^-2) l^(1-2k), k>=1,
+    Pr(f=j | e=k, rank one)=(1-l^-1)l^-j, 0<=j<k,
+    Pr(f=k | e=k, rank one)=l^-k.
+The determinant-zero set has Haar measure zero. The rank-one conditional probability of failure at some depth is thus
+    sum_(k>=1) (1-l^-2) l^(1-2k)(1-l^-k)
+       = l/(l^2+l+1).
+After multiplying by r_l this is O(l^-2). Failure first at depth two has conditional probability (1-l^-2)^0 * l^-3 * (l^-1-l^-2) = l^-4(1-l^-1) if e>=2 is allowed (indeed f=1 regardless of whether e>2); for e exactly two multiply by 1-l^-2. Thus the mixed correction has unconditional Haar probability O(l^-5). Repeated rough factors e>=2 have probability O(l^-4), independent of Q.
+
+For distinct sufficiently large l,r, the unrestricted joint product model gives probability O(l^-2 r^-2) for both failures, and the finite-index adelic comparison also gives that upper bound without assuming exact independence. Summing over l>Y gives O(1/Y) for the one-factor Haar tail, O(1/Y^2) for the double-failure Haar tail, and O(1/Y^3) for a repeated rough factor. The signed average of each event is exactly zero (not just bounded by these probabilities) by the involution of section 12. These are probability statements in the finite/infinite Galois Haar model, not arithmetic estimates for a cutoff growing with X.
+
+In particular there is no local algebraic contradiction in any of the failure states. For sufficiently large fixed l,r the full joint affine image over a fixed finite extension containing the character fields and small-support division data contains every local configuration at l,r (adelic openness contains a principal congruence kernel). All displayed states with e<=2 have positive finite Haar mass in rank-one configurations. Taking the complex-conjugation class at the fixed small-support data ensures a_small=1 and chi=-1; the character-flip involution supplies both signs of psi. This gives positive Chebotarev densities of prime IDEALS for each such fixed local pattern, not a uniform growing-prime statement. These patterns cannot be discarded just from their finite algebra.
+
+### 15.4 Independent finite replay
+
+Executed Python 3 exhaustive lift enumeration in the container for l=3,5, with g0=diag(1,2) or nonidentity upper unipotent, and P,Q translations initially in the image of g0-I. For all l^8 lift digits of the four linear and four translation coordinates, selected a primitive pivot column, evaluated all determinant conditions modulo l^2, and independently checked 1-A1+B1-A2*B1+B2=1[e=f]. Here e,f denote their truncated values at level two. The exact counts for (e,f)=(1,1),(2,1),(2,2) are respectively l^8-l^6, l^6-l^5, l^5, the latter agreeing with the earlier archived joint lift count. Both linear types gave:
+
+    l=3: 5832,486,243 PASS (6561 lifts per type)
+    l=5: 375000,12500,3125 PASS (390625 lifts per type).
+
+All six valuation states also passed the direct boolean identity check. No prime-distribution experiment or full CI. No independent human review.
+
+### 15.5 Exact boundary of the finite analysis
+
+All local cyclic one-prime, repeated-prime and two-distinct-prime configurations are now classified, with exact mixed-level terms and their signed Haar cancellation. The new algebra does not imply a power saving for the signed arithmetic sum L1-L2. The termwise degree costs above do not cross the quarter-power range even in the first-level single-prime case. Moreover a finite group character involution is not an involution pairing the actual rational primes p<=X. The remaining task is a uniform prime-distribution estimate for these explicitly described finite masks, not another local square-class or Smith invariant identity. The full infinite-level analytic continuation and orbit parity remain open. No main or PR83 change.
