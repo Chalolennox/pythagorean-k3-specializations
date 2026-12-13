@@ -800,3 +800,99 @@ This is a logical counterexample to deducing the desired boundary result from th
 ### 17.5 Remaining target
 
 The original uniform power-saving estimate would be sufficient for full holomorphic continuation. For the weaker intermediate target of zero Abel residue, the new exact reconstruction allows focusing on the signed binomial combinations of diagonal values h D(1+h,jh), then taking N large. No existing finite-level calculation needs repeating. A proof of their limiting vanishing (or of the vanishing of the limiting signed measure's total mass) remains missing. No numerical experiment or independent review; no change to main or PR83.
+
+
+## 18. First-failure exponent: negligible smooth cofactor and fixed-observable angular reduction (13 December 2026)
+
+Status: conditional power-saving reductions under the same finite-field Dedekind GRH as sections 13–17, unconditional group identities and height estimates. No full signed angular cancellation, zero Abel residue, or continuation at z=0. Derived with ChatGPT; independent human review pending. This section does not redo finite affine lift enumeration or assert a new primitive-point distribution theorem. The P-only quotient must be used for false positives, as distinguished in section 14.3. The previous bounded-cofactor result in PR92 KUMMER_JOINT_SUPPORT_BOUNDED_COFACTOR_REDUCTION_2026-12-02.md concerns the JOINT index; the following power-scale argument is for the P-only index.
+
+### 18.1 Composite quotient-divisor bound for the P-only index
+
+At a retained degree-one prime of F write C=J(F_p)/<Pbar> = Z/a x Z/b with a|b, I=ab and d=ord(Pbar). For any m>=2, use the P-only quotient tuple (f,[V_P]_f) of section 14.1, now with f:J[m]->Z/m surjective. There are m J_2(m) geometric tuples, J_2(m)=m^2 prod_(l|m)(1-l^-2). The full affine group acts transitively; the actual image has fixed finite index by section 13.1, hence the number of orbits is uniformly bounded. If m|b, there are at least phi(m) surjective homomorphisms C->Z/m, each giving m fixed tuples. This is true even if C is not cyclic. The converse is not needed for the bound.
+
+The point fields have sum of relative degrees m J_2(m) and ramification in the fixed set and primes dividing m. The ordinary GRH weighted prime ideal theorem in these fields, divided by m phi(m), gives
+
+    sum_(p<=X, m|b) log p
+      <<_F X/[m phi(m)]
+           + sqrt(X) [J_2(m)/phi(m)] log^C(2mX)
+      <<_(F,xi) X m^(-2+xi)+sqrt(X) m^(1+xi) log^C(2mX)       (18.1)
+
+for each fixed xi>0. Here p indexes degree-one ideals of F and primes dividing m are excluded. For the application m is a small power of the dyadic scale X, so those exclusions do not occur at p in (X,2X]. The final inequality uses J_2(m)/phi(m)=m prod_(l|m)(1+1/l) and elementary m/phi(m)<<_xi m^xi. GRH for the point fields follows from GRH for the enclosing Galois division field by Aramata-Brauer, or can be assumed directly. No signed estimate for composite moduli is claimed in (18.1).
+
+### 18.2 Small invariant and the smooth cofactor are negligible on the power scale
+
+Fix 0<epsilon<1/100 and work on X<p<=2X. Choose Y=X^(1/4-epsilon) (replacing X by p changes only bounded factors). We prove that, after discarding a set of total log-prime weight O_epsilon(X^(1-c_epsilon)) for some c_epsilon>0, the P-only index can be written
+
+    I=c t, c<=X^epsilon, every prime factor of t>Y,
+    Omega(t)<=2.                                              (18.2)
+
+All constants may depend on the fixed field and epsilon; the assertion is for each fixed epsilon, not uniform as epsilon tends to zero.
+
+First discard a>X^(epsilon/2). Since C is a quotient of a group of rank at most two, its smaller invariant a divides the smaller invariant of J(F_p) (e.g. compare the dimensions of every l-primary filtration), so J[a] is rational, p=1 mod a, and a^2|N_p. The rational a-torsion assertion is used only for p coprime to a, automatic since a<=sqrt(N_p)<<sqrt X. For X^(epsilon/2)<a<=X^(1/3), use complete splitting in F(J[a]) and the prime ideal theorem divided by its degree. Torsion openness gives degree >>_xi a^(4-xi); the root log-discriminant is O(log^C(2a)) from the fixed ramification support and the elementary different bound. Summing over all INTEGER moduli a in the displayed interval gives log-prime weight
+
+    << X^(1-(3-xi)epsilon/2)+X^(5/6) log^C X.
+
+For a>X^(1/3), a<<sqrt X, use the Hasse argument of section 14.2 for all integer a: N_p=j a^2, at most O(X/a^2) possible j, and at most O(sqrt X/a) candidate integers p in each Hasse interval satisfying p=1 mod a. Summing gives O(X^(5/6) log X) weighted cost. Thus a<=X^(epsilon/2) outside a power-saving exception. This argument handles the whole smaller invariant, including composite smooth a, not merely full rational torsion at a single prime.
+
+Next discard primes p with a prime l|I in X^(epsilon/4)<l<=Y. Section 14.1 gives weighted cost
+
+    << X^(1-epsilon/4)+X^(1-2epsilon) log^C X.
+
+Let s be the part of b supported on primes <=Y. On the retained set it is supported entirely on primes <=X^(epsilon/4). If s>X^(epsilon/2), greedily multiply its prime factors with multiplicity until the product first exceeds X^(epsilon/2). This produces m|b in
+
+    X^(epsilon/2)<m<=X^(3epsilon/4).
+
+By (18.1), summing over every such integer m gives cost
+
+    <<_xi X^(1-(1-xi)epsilon/2)
+          + X^(1/2+(2+xi)3epsilon/4) log^C X.
+
+Choose xi small fixed, e.g. 1/10. All exponents are below 1. Therefore s<=X^(epsilon/2). Since a<=X^(epsilon/2)<Y, a divides s; taking c=a s and t=b/s proves the cofactor statement. Finally discard I>X^(2/3+epsilon) by section 14.3's rank-one height bound O(X^(1-3epsilon)). Because Y^3>X^(2/3+epsilon) for epsilon<1/48, t has at most two prime factors with multiplicity. This proves (18.2). Replacing X by p in the cofactor and rough-threshold exponents is harmless with an arbitrarily small fixed slack; one may run the proof with slightly smaller epsilon for the cofactor and slightly larger margin for the threshold, or keep the exact dyadic convention.
+
+In particular the exponent log c/log p is at most epsilon+o(1) off a power-saving set. This is a power-scale cofactor result, not tightness at a fixed bounded cofactor. Since epsilon is arbitrary, c has no positive limiting logarithmic exponent in the scaled boundary-layer measure of section 17.
+
+### 18.3 Improve the limiting angular interval and separate its upper sector
+
+Use alpha=log lambda/log p for inaccessible points. The lower support boundary of section 17.1 can be improved from 6/25 to 1/4 by applying section 14.1 with any fixed beta<1/4 in place of 6/25; it gives a power-saving signed cutoff sum uniformly for y<=X^beta (combine with 13.3 or 16.1). The same rectangle argument then excludes every v<u/4. The rank-one height bound still gives v<=2u/3. Thus every signed subsequential limit has angular support in [1/4,2/3], with endpoints not excluded.
+
+On the retained set (18.2), if t=l^2 then the only possible rough first failure is l and its exponent is <=1/3+epsilon/2+o(1). If t=l r with distinct primes and BOTH primary tests fail, the first failure is min(l,r), again with exponent <=1/3+epsilon/2+o(1). If exactly one fails, its exponent can be larger, but is <=5/12+2epsilon+o(1), since the other prime exceeds Y and I<=X^(2/3+epsilon). Consequently above any fixed angular threshold alpha>5/12+margin, for epsilon small enough only a single rough factor t=l to the first power remains. On that stratum, if all small tests pass and the rough test fails,
+
+    alpha = log l/log p
+          = log I/log p + O(epsilon)
+          = 1-log d/log p + O(epsilon)                         (18.3)
+
+by Hasse. The distinction between I and R matters for whether the test fails.
+
+Above 1/2 with any fixed positive margin, the failure is automatic if the unique rough prime is that large: if the test passed then l|R, where R=[J(F_p):<Pbar,Qbar>]. The rank-two height bound discards R>X^(1/2+eta) with weighted cost O(X^(1-2eta)) for any fixed eta>0. Choose eta smaller than the margin. Hence on this upper angular sector the only surviving Q-dependent condition is that all smaller primary tests pass; the large-prime statistic is a function of P alone. This is stronger than the earlier statement about high-I subtraction because we now also have (18.3) and a way to freeze the small mask.
+
+### 18.4 Freeze the small-primary observable at fixed level, uniformly for the angular limit
+
+Fix beta<1/4 (e.g. beta=1/4-epsilon) and L>=2. Compare the all-depth mask a_(<=X^beta) with a_(<=L) on X<p<=2X, using X^beta as the small/rough threshold. A discrepancy requires a prime l|I with L<l<=X^beta. By 14.1 its log-weight is
+
+    << X/L + X^(1/2+2beta) log^C X.                             (18.4)
+
+This upper bound is unsigned, independent of Q, and holds after multiplying by any other bounded function, including a normalized first-failure exponent test. If the moving threshold is p^beta rather than X^beta use (2X)^beta in the upper bound. For the Abel-scaled signed measure, multiply each dyadic bound by O(h X^(-1-h)) and sum dyadically. The first term is O(1/L) uniformly as h decreases; the second is O_beta(h) for fixed beta<1/4. Initial bounded p ranges contribute O(h). This proves that the growing small-primary mask can be replaced by a fixed finite set of primes at error O(1/L) in every bounded angular statistic. Crucially this does NOT assert a small probability of primes exceeding X^beta: that tail is retained in the observable.
+
+For any fixed L, truncate primary depths at k_l for each l<=L and let m=prod_(l<=L) l^k_l. A difference between a_(<=L) and a_m requires l^(k_l+1)|N_p for some l<=L. The determinant divisibility probability estimate of section 13.1 and fixed-level Chebotarev give upper limiting weighted density O(sum_(l<=L) l^(-k_l-1)), with fixed degree and modulus at each step. Partial summation gives the same bound for the limsup Abel-scaled absolute mass. Thus one may first choose L large and then k_l sufficiently large to make this error as small as desired. All moduli used for the remaining finite observable are now FIXED, independent of p and h.
+
+### 18.5 Exact high-angular target in terms of a fixed-level observable and a P-only statistic
+
+For a continuous test phi compactly supported in (1/2,infinity), put alpha_P(p)=log P^+(I_p)/log p, where P^+(1)=1 and P^+ denotes the largest prime factor. Let
+
+    U_h(phi)= integral phi(v/u) d nu_h(u,v),
+
+with the sum interpretation from section 17, so no ambiguity at u=0. Choose a positive margin eta with supp(phi) contained in [1/2+2eta,infinity), and beta sufficiently close to 1/4 from below. If alpha_P lies in the support, then outside the power-saving exceptional sets of section 14 there is a unique rough prime and it occurs once: any second rough prime would force I>p^(1/2+2eta+beta)>p^(2/3+epsilon) with epsilon sufficiently small. The rough prime necessarily fails by the rank-two height argument above. The first failure is this prime iff all small primary tests pass. Conversely, a first failure in supp(phi) is necessarily this largest prime, since two rough factors cannot include any prime >p^(1/2+2eta). Thus on this retained set the angular statistic is exactly the product of the small-primary mask and phi(alpha_P), including when phi is zero. All discarded power-saving sets give o(1) in the Abel normalization by dyadic summation. Using 18.4 and the fixed-depth truncation,
+
+    limsup_(h->0) | U_h(phi)
+       - h sum_q w(q) a_m(q) phi(alpha_P(p)) log p / p^(1+h) |
+        << ||phi||_infty [1/L + sum_(l<=L) l^(-k_l-1)].         (18.5)
+
+Here w=psi(1-chi), p=Nq, and the degree-one prime sum uses the usual fixed bad-prime omission. The finite mask a_m is evaluated arithmetically, with finitely many primes dividing m irrelevant to the limit. By (18.3) one can equivalently use the exponent 1-log d/log p in place of alpha_P on the unique-rough-prime population, with error controlled by the modulus of continuity of phi at O(epsilon), letting epsilon decrease after the prime limit. Do not replace alpha_P by the order exponent on arbitrary two-factor indices: a two-factor index can have large total exponent but no prime factor exceeding 1/2.
+
+Equation (18.5) is a reduction to a fixed finite Galois observable of mean zero times a P-only large-index-prime statistic. It no longer requires estimating a product of arbitrarily many growing-modulus masks. If one proves asymptotic signed decorrelation of that fixed observable from alpha_P on this upper sector, its entire angular measure vanishes. Such decorrelation is NOT implied by finite-level independence of psi from the P division fields: alpha_P depends on a moving prime divisor of the index, not a fixed finite quotient. At lower angles the two-factor configurations and genuine joint-index tests remain.
+
+Literature check this turn: Gupta and Murty, Primitive points on elliptic curves (https://mast.queensu.ca/~murty/Gupta-Murty2.pdf), treats the rank-one CM case under GRH and uses higher-rank hypotheses for non-CM results; Akbary-Ghioca-Murty, Reductions of points on elliptic curves (https://personal.math.ubc.ca/~dghioca/papers/lt_revision.pdf), gives subgroup-size results under rank hypotheses. The exponent of the full finite group is not the order of the marked P (Duke, Almost all reductions modulo p of an elliptic curve have a large exponent, https://www.numdam.org/articles/10.1016/j.crma.2003.10.006/). No theorem found in these sources that proves the new signed rank-one target. The prior finite-level calculations have not been repeated; no numerical experiment or full CI. No changes to main or PR83.
+
+### 18.6 Scope and next step
+
+The lower angular boundary is 1/4 in the limiting measure, the smooth cofactor is negligible on the power scale, and all angles above 1/2 reduce to the finite-observable P-only statistic (18.5). The exact target is a signed distribution theorem for log P^+(I_p)/log p with a fixed finite Galois weight; below 1/2 the joint index remains necessary. Neither the high-angle signed distribution nor its lower-angle counterpart is proved here. This is new arithmetic reduction, not a proof of the diagonal limits or the unregularized Abel residue.
