@@ -229,3 +229,64 @@ As in section 7, reflection pairs unmatched zeros and guarantees a nonreal unmat
 ### 9.5 Remaining transfer
 
 To replace B_m by the truly accessible coefficient B_acc, choose m=m_L and bound the discrepancy. For unramified p>L it is supported on roots whose class in Q_p=J(F_p)/<Pbar> is nonzero but belongs to m_L Q_p. In particular it can only occur when exp(Q_p) does not divide m_L (and it is not necessarily itself an accessible prime). The PR92 weighted accessible quotient sieve bounds certain populations of already-accessible primes, not these false-positive roots, so it does not directly bound this discrepancy. A sufficient fixed-scale oscillation transfer would require a bound on the signed difference sum at scale o(sqrt(X)), together with control of the finite-level spectral sum and bias when m grows. Density-level o(X/log X) false-positive counts are not enough for this square-root goal. Neither a uniform bound nor vanishing of mu_m for all m is proved. The infinite-level parity of W_n is a further separate issue even if the fully accessible signed prime oscillation is obtained. No numerical G_m enumeration, no actual zeros, no full CI or independent human review.
+
+
+## 10. Exact zero-residue certificates at levels 8 and 4 times arbitrary powers of 3 (13 December 2026)
+
+Status: unconditional finite-level certificates and extension outside a fixed finite exceptional set Proved; all-level cancellation Open. Derived with ChatGPT; independent human review pending. Consulted the PR92 KUMMER_TORSION_AND_P_DISJOINTNESS, KUMMER_TWO_PRIMARY_LAW_CLOSURE, KUMMER_INFINITE_HAAR_CANCELLATION, KUMMER_ADELIC_ODD and KUMMER_GLOBAL_ODD_SATURATION notes. Those include independence of the P-only tower and weighted Haar statements; neither by itself proves independence of the unweighted joint P,Q mask used here. We do not rely on the provisional full odd-image or two-primary joint translation claims.
+
+### 10.1 Sufficient involution
+
+Put E_m=F(J[m],[m]^{-1}P,[m]^{-1}Q), with all division points included, and C_m=E_m(sqrt(-3)). If gamma is not a square in C_m, the nontrivial automorphism of C_m(sqrt(gamma))/C_m fixes all accessibility data and chi while flipping psi. Left multiplication by it is a bijection on G_m, and pairs v_m(g) with -v_m(g). Hence mu_m=0 exactly. This is sufficient, not necessary. The same witness works for all divisors of m since their division fields are subfields.
+
+### 10.2 Explicit level-eight witness
+
+The following finite-field data use J:y²=x³-2x²+2x, P=(1,1). At p=976177, prime, t=235175 is a simple root of f, f'(t)=629206 mod p. Q=(741003,195074) satisfies the curve equation with x=1-t. The square root i of -1 is 197418 mod p, so T0=(0,0) and T1=(1+i,0) are independent 2-torsion points. The values -3 and gamma=14996 have quadratic characters +1 and -1 respectively. Exact modular multiplication gives
+
+    [8](43393,555355) = P
+    [8](193722,607395) = Q
+    [4](210727,93841) = T0
+    [4](5416,386678) = T1.
+
+The last two points generate the full J[8] in J(F_p): their order-eight generators reduce under [4] to independent 2-torsion, hence form a basis by the elementary criterion modulo 2 in (Z/8)^2. The two division witnesses, together with full rational torsion, imply that the full P and Q division fibres are rational modulo p. The prime is good, away from the ramification of the point field, and odd. Hensel for the simple t root and nonzero y gives a degree-one prime of F, and finite etale good reduction for the torsion and division schemes ensures that its Frobenius fixes E_8. It fixes sqrt(-3) and negates sqrt(gamma). Thus gamma is nonsquare in C_8, and mu_1=mu_2=mu_4=mu_8=0.
+
+### 10.3 A simultaneous dyadic/3-primary witness
+
+At p=753937, prime, t=302941 is a simple root of f with derivative 321224. Q=(450997,282856), i=164055, gamma=120042 mod p. Again -3 is a nonzero square and gamma a nonsquare. Exact modular multiplication verifies
+
+    [4](129878,17628) = P
+    [4](293785,718814) = Q
+    [2](294493,104897) = T0
+    [2](386598,279237) = T1
+
+where T0=(0,0), T1=(1+i,0). In addition the four points
+
+    (198978,235110), (438244,181163),
+    (459578,19623), (662389,225305)
+
+have distinct x coordinates, nonzero y, and are killed by [3]. Together with their negatives and O they give all nine points of J[3]. Thus gamma is not square in B=E_4(sqrt(-3),J[3]). For any b>=1, adjoining J[3^b] to B is an extension of 3-power degree (principal congruence kernel), and adjoining the two 3^b-division fibres after torsion is rational is a Galois extension with group a subgroup of J[3^b]^2, also of 3-power order. Neither extension, nor their composite of odd degree, can make a nonsquare in B square: otherwise the quadratic field would be an intermediate field of odd degree. For coprime n1,n2, the joint torsion and division field E_(n1 n2) is the compositum E_n1 E_n2 (Bezout on division points and on torsion). Therefore gamma remains nonsquare in C_(4*3^b), for every b>=0, giving
+
+    mu_(2^a 3^b)=0  for 0<=a<=2 and all b>=0.
+
+No assertion is made for 8*3^b with b>=1, or for m divisible by 16.
+
+Computational verification: Python SymPy factor/root search with elementary finite-field halving formulas produced these witnesses. Independently replayed the listed certificates using only isprime, modular Euler criterion, curve equation, modular derivative and ordinary chord/tangent scalar multiplication, with assertions for each of the displayed relations. All passed. The data are directly reproducible without running the search. An attempted stronger search for full rational 3-division fibres was unnecessary and is not used; full rational 3-torsion plus the odd-degree argument suffices. No full CI or human independent review.
+
+### 10.4 Infinitely many composite levels, unconditionally
+
+Use Serre's adelic open image theorem (J is non-CM as independently checked in notes/elliptic_circle_zeta_literature.md section 12.3; equivalently j=128 is not a rational CM j-invariant). For any fixed number field B in which gamma is nonsquare, let B'=B(sqrt(gamma)). By the theorem the torsion image over B' contains the principal kernel modulo some integer N. Consequently, for every n coprime to N its projection modulo n is the full GL2(Z/n), even for composite n and arbitrary prime powers. The torsion image over B is then also full, so
+
+    [B'(J[n]):B']=[B(J[n]):B]=|GL2(Z/n)|.
+
+It follows that B' intersects B(J[n]) exactly in B. When n is odd, adjoining the n-division fibres of the two fixed B-points P,Q after adjoining torsion has odd degree, by the translation embedding into J[n]^2. Hence gamma remains nonsquare through this entire extension. This argument uses only torsion openness, not Kummer openness or a conjectural arithmetic tail.
+
+Apply first to B=C_8, using the certificate in 10.2, and second to B=C_4(J[3]), using 10.3. Choose a fixed finite set S containing 2,3 and the prime divisors of the two integers N supplied by Serre for the respective B'. Then for every n with no prime factor in S,
+
+    mu_(2^a n)=0                 (0<=a<=3),
+    mu_(2^a 3^b n)=0             (0<=a<=2, b>=0).
+
+For the second statement adjoin J[n] first, preserving nonsquareness, then J[3^b] (3-power relative degree), then the odd 3^b n-division fibres (odd degree). All extensions are over the fixed field B or its stated composita; E_m for the indicated m is contained therein. No effective or explicit list of S is obtained in this argument. It gives exact vanishing for infinitely many composite levels but not for every m. In particular it would be invalid to infer a cofinal sequence of levels from these results. Source for Serre's theorem and explicit open image context: D. Zywina, Explicit open images for elliptic curves over Q, arXiv:2206.14959. The archived odd adelic note discusses stronger explicit local image claims, but its classification input was not reverified here and is not needed.
+
+### 10.5 Consequence and remaining item
+
+At every certified level the main term in section 9.3 vanishes exactly. Under GRH for the finite permutation-field zetas, its signed relative prime spectrum therefore oscillates around zero after the stated removal of central bias by a signed test function. This says nothing yet about uniformity of the estimates as m grows. The sufficient full-level target is nonsquareness of gamma in the joint dyadic division tower after adjoining the relevant odd torsion fields and sqrt(-3). In particular the next finite test is C_16 (or E_8 with J[3] and higher exceptional torsion), not the already-certified P-only tower. Even if that sufficient field criterion fails, direct averaging of the mask may still give mu_m=0. No proof or counterexample for all m, no full accessibility transfer and no Problem H proof.
