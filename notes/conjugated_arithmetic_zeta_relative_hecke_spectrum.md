@@ -986,3 +986,86 @@ Ran SymPy factorint(limit=10000) plus ECM B1=1000, B2=10000, max_curve=30, seed=
 ### 20.5 Next objective
 
 Obtain scalable certificates of residual prime-count parity and, where needed, a single norm/residuosity bit. The two-channel table eliminates repeated ideal-count computations in the semiprime case, but certifying the factor count and finding or excluding a modular norm witness remain costly for hundreds of digits. The proof neither resolves general quadratic residuosity nor guarantees a new exact orbit value at every step. No analytic transfer conclusion.
+
+
+## 21. Recursive extraction of forced squares and low-discriminant norm witnesses (15 December 2026)
+
+Status: exact two-branch square-class reduction, conditional-on-a-root lattice certificate algorithm, and bounded-formula obstruction Proved; exact finite replay PASS. Discovery of the remaining unknown modular root and scalable cofactor parity certification Open. Derived with ChatGPT; independent human review pending. Continues section 20 and the half-height recurrence in notes/elliptic_circle_zeta_transform.md. Consulted PR92 SECOND_REVERSE_NORM_CONGRUENT_TWIST_2026-12-06.md, ROOT_PARITY_RING_NORM_LIFTING_2026-12-06.md and ROOT_PARITY_NORM_TRANSLATION_RECURRENCE_SIEVE_2026-12-08.md. No repeated factorization experiment.
+
+### 21.1 Universal removal of a known square factor, at every power of every good hit
+
+Let r=a/b be the signed half-height coordinate, s the next coordinate, u=b²-a², w=2b²-a², K_n=2uw. Here a,b are primitive integers. Put x=r² and obtain the actual ordinate directly from consecutive coordinates:
+    y=[x(x²-2x+2)+1-(x-1)²(s²+x-1)]/2.
+This is the rearranged chord addition formula for Q+P, including n=1 by direct substitution. On the translated branch the coordinates are z=2/x, Y=-2y/x²; on the original they are z=x,Y=y. Set t=1-z. The archived reverse discriminant identity, independently checked in section 21.4, is
+    -3z D(t)=(9tY)²-3(z-2)[z²(z-2)]².
+For C any positive divisor of the prime-to-6 part of the corresponding homogeneous sextic (one may also omit 23), all denominators in these expressions are units modulo C. Indeed a,b,u,w are units at every good hit: the possible exceptional x coordinates 0,1,2, or poles give D(1),D(0),D(-1) or the nonzero leading coefficient, and these are units at p>=5. The same applies to the translated branch. Define q=9tY/[z²(z-2)] mod C. The identity implies q²=3(z-2) mod C, including arbitrary positive valuations, because it is an exact rational identity with unit denominators at the hits.
+
+On nP set k=b q. Then k²=-3w mod C and
+    K_n = (-6u)(k/3)² mod C,
+    -3K_n = (2u) k² mod C.
+On nP+T set k=a q. Then k²=6u mod C and
+    K_n = (3w)(k/3)² mod C,
+    -3K_n = (-w) k² mod C.
+All displayed square factors are invertible. Hence for the three semiprime queries of section 20, the exact replacement radicands are
+    query       original    translated
+    chi         -3          -3
+    psi         -6u         3w
+    chi*psi     2u          -w.
+This supplies the known square root recursively from two consecutive half-height coordinates and elementary modular operations, without any factorization or unknown residuosity test. The unknown square root is that of the REPLACEMENT radicand. Its existence is exactly equivalent to that of the former query. It is not proved by the forced square identity itself.
+
+If H=max(|a|,b), the replacement variable radicands are O(H²), whereas K_n=O(H⁴); the bound for the discriminant of the corresponding quadratic field improves from O(H⁴) to O(H²) (after squarefree reduction it may be smaller still). For the positive-discriminant real cases use a real quadratic lattice norm, not the imaginary-only exhaustive Minkowski search of section 20.2. No assumption about the sign of t is needed for the modular identities.
+
+### 21.2 Construct a small multiplier directly from a modular root, without searching multipliers
+
+Let d be a nonsquare nonzero integer, C>1 coprime to d, and suppose s0²=d mod C. Form the rank-two lattice
+    L={(A,B) in Z²:A=s0 B mod C}.
+Its determinant is C. In the weighted positive metric A²+|d|B² the determinant of the rescaled lattice is C sqrt(|d|). Exact Gauss reduction in this metric produces a shortest nonzero vector with
+    A²+|d|B² <= (2/sqrt(3)) C sqrt(|d|).
+Its signed norm is A²-d B²=kC, with
+    0<|k| <= (2/sqrt(3)) sqrt(|d|).
+Nonzero follows from nonsquare d. This bound holds for positive and negative d and does not require constructing the quadratic maximal order, class group, fundamental unit, or enumerating multipliers. If gcd(B,C)=1, the resulting identity is a complete compact norm certificate. If gcd(B,C) is proper and >1 it instead yields a nontrivial factor (useful partial-factor progress). If gcd(B,C)=C then both coordinates are multiples of C; the lower bound C² min(1,|d|)=C² contradicts the displayed short-vector bound when C>(2/sqrt(3))sqrt(|d|). Thus for large C compared to sqrt(|d|), the algorithm always supplies either a compact certificate or a proper divisor. This is polynomial-time lattice reduction given the root, not a method for finding a root of an arbitrary composite. Norm coordinates have upper bounds |A| << sqrt(C)|d|^(1/4), |B| << sqrt(C)|d|^(-1/4).
+
+At 4P+T, r=31/20, u=-561,w=-161, K_n=180642, C=8252146034155787. The chi*psi query becomes d=161 rather than -541926. The recursively obtained forced root k=7275842966226869 modulo C has k²=6u mod C. Transport the independently archived section 20 root 705292683626666 for -3K_n by division by k, giving s0=2294859731102645, s0²=161 mod C. Exact weighted Gauss reduction from basis (C,0),(s0,1) yields the compact norm identity
+    290690805² - 161*10714817² = 8*8252146034155787.
+gcd(10714817,C)=1. The certificate uses multiplier 8 rather than the previous 163 in the -60214 field. This is a new certificate derived from the OLD positive modular root; it is not an independent discovery of that unknown root. No factor of C supplied. The improvement is radicand reduction and direct lattice construction of a small multiplier.
+
+### 21.3 Why no fixed rational-expression witness generator can solve the remaining bit
+
+This is a bounded-complexity limitation, not a general impossibility of a new recursive arithmetic state.
+
+Write R for the indeterminate half-height coordinate, c²=R^4-2R²+2, which is the function field of the signed consecutive-coordinate invariant (c=(R²-1)s+R). The two discriminant polynomials, before harmless powers of 2 are stripped, are
+    H_+(R)=h(R²),
+    H_-(R)=R^12 h(2/R²),
+    h(X)=X^6-6X^5-15X^4+100X³-189X²+162X-54.
+Both degree-12 polynomials are irreducible over Q by exact SymPy factorization. H_-=-54R^12+324R^10-756R^8+800R^6-240R^4-192R²+64. At a simple root R=2 mod7 of EACH H, the quartic value is 3 mod7, a nonsquare. Hence the quartic is nonsquare in Q[R]/(H) for either branch, by Hensel and the degree-one completion. The corresponding residue fields after adjoining c have degree 24.
+
+The three reduced query radicands as functions of R are -3, -6(1-R²), 2(1-R²) on the original and -3, 3(2-R²), R²-2 on the translated branch. The following exact modular witnesses prove that each is nonsquare in its degree-24 residue field. In each row R is a simple root of the appropriate H, the quartic value q is a nonzero square, and d is a nonsquare (all mod p):
+    branch    query       p    R     q     d
+    original  chi        83   36    11    80
+    original  psi        113  34    61    37
+    original  chi*psi    83   36    11    66
+    translated chi       83   24    37    80
+    translated psi       83   30    31    45
+    translated chi*psi   83   24    37    76
+Thus none of these missing roots is an algebraic rational function of the existing two-dimensional recurrence state on the discriminant divisor. This extends the earlier function-field norm obstruction to the signed half-height orbit cover and all three queries.
+
+More quantitatively take polynomial expressions A(R,c),B(R,c) of any FIXED bounded degrees with integer coefficient absolute values <=M (M>=1), reducing powers of c by its quartic. Suppose their evaluation gives A²=d(R)B² mod C and B is a unit mod C, for C>1 a divisor of the good discriminant integer, with all evaluation denominators units. Multiplying by the rational denominator b as necessary converts an integer-radicand witness into the corresponding d(R) witness; the bound here concerns coefficients of these rational-function expressions, not their evaluated rational heights.
+
+Put G=A²-d(R)B², and take its quadratic norm G(R,c)G(R,-c)=N(R) in Z[R]. The norm vanishes mod C at r. Since d is nonsquare in the degree-24 residue field, G cannot vanish there unless A and B both vanish there. In the latter case the two coefficients of B in the basis 1,c are divisible over Q[R] by H, so B evaluates to zero mod C (clear only powers of the leading coefficient of H, a unit at all retained primes). This contradicts B being a unit. Therefore Res(H,N) is a NONZERO integer. The resultant Bezout identity and H(r)=N(r)=0 mod C imply
+    C | Res(H,N).
+The degree of N is bounded, and its coefficients are O(M^4) with constant depending only on the fixed degree bounds and query. The resultant is homogeneous of degree deg H=12 in the coefficients of N. Consequently
+    C <= const * M^48.
+For expressions involving R alone, take G directly, obtaining C <= const * M^24. The statements include varying coefficient choices and a finite library of fixed rational expressions after clearing denominators, provided the denominators used in the certificate are units. In particular a fixed finite library has a uniform bound on the cofactors on which it can certify a missing root. Even variable bounded-degree expressions must have log M >= (log C)/48-O(1). For C comparable on a logarithmic scale to the full discriminant H(a,b)^12, this means coefficient height of order at least a quarter of the half-height coordinate's log size (half for one-variable expressions). This does not rule out a genuine additional arithmetic recurrence with growing coefficients or unbounded complexity, selective cofactor extraction, or other algorithms. Nor does it forbid generating witnesses on bounded support or propagating known roots. It shows why the existing two rational coordinates cannot simply be substituted into a fixed rational formula to obtain the missing norm certificate on arbitrarily large new cofactors.
+
+### 21.4 Executed checks
+
+Python 3 Fraction and SymPy: both H irreducibility tests; exact modular search for the quartic and six query witnesses with nonzero derivatives and Euler tests; reconstruct r,s and ordinates through n=20 on both branches, verify forced-root square congruences and all radicand transport identities modulo the entire prime-to-{2,3,23} discriminant value, without factoring it; transport and exact weighted lattice reduction of the section 20 witness at 4P+T. All checks passed. For n=1 no certificate is needed when the good part equals 1. Actual outputs:
+    H irreducible [True, True]
+    Hminus -54*X**12 + 324*X**10 - 756*X**8 + 800*X**6 - 240*X**4 - 192*X**2 + 64
+    original quartic (7,2,3); chi (83,36,11,80); chi*psi (83,36,11,66); psi (113,34,61,37)
+    translated quartic (7,2,3); chi (83,24,37,80); chi*psi (83,24,37,76); psi (83,30,31,45)
+    n4 translated 8252146034155787 K 180642 d 161 forcedroot 7275842966226869 newroot 2294859731102645
+    reduced norm -290690805 10714817 8 gcd 1
+    20 both branch checks PASS
+
+The next target is the additional arithmetic state that finds or certifies the unknown root of the smaller radicand, or computes its requisite parity without this root. No new complete orbit root number, no full CI or independent human review. No main or PR83 change.
