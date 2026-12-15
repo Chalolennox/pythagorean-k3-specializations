@@ -1069,3 +1069,90 @@ Python 3 Fraction and SymPy: both H irreducibility tests; exact modular search f
     20 both branch checks PASS
 
 The next target is the additional arithmetic state that finds or certifies the unknown root of the smaller radicand, or computes its requisite parity without this root. No new complete orbit root number, no full CI or independent human review. No main or PR83 change.
+
+
+## 22. Integer bilinear norm state, exact multiplicative differences, and divisor-index blocks (15 December 2026)
+
+Status: exact integer recurrences, endpoint identities, divisibility and primitive-block decomposition Proved; Python replay through 121 PASS. This constructs a factorization-free multiplicative state for the radicands, NOT the missing independent modular-residuosity bit. Generically finite translation-invariant radical cover obstruction Proved. No new complete root numbers or claim of efficient general quadratic residuosity. Derived with ChatGPT; independent human review pending. Consulted PR92 ROOT_PARITY_ADDITION_NORM_SEPARATION_2026-12-06, ELLIPTIC_INVARIANT_SQUARECLASS_NO_GO_2026-12-06, SECOND_REVERSE_NORM_CONGRUENT_TWIST_2026-12-06. The new positive identity concerns the smaller radicands on BOTH branches and a reusable integer factorization by index, not the earlier no-go for products of discriminant sextics.
+
+### 22.1 An exact coupled integer recurrence
+
+Use signed integers A_n,B_n with r_n=A_n/B_n, seeds (A_1,B_1)=(1,1), (A_2,B_2)=(-1,2). These signs are a different convention from the preceding sections' a/b with b>0; the squared quantities and radicands agree. For every n>=2,
+    B_(n+1) B_(n-1)=B_n²-A_n²,
+    A_(n+1) A_(n-1)=A_n²-2B_n².
+In particular the divisions are exact in Z, and gcd(A_n,B_n)=1.
+
+Proof: the signed-r invariant of elliptic_circle_zeta_transform.md section 7 gives
+    r_(n+1)r_(n-1)=(r_n²-2)/(1-r_n²)
+                  = -(2B_n²-A_n²)/(B_n²-A_n²).
+The final fraction is primitive because gcd(A_n,B_n)=1. There can be no cross cancellation between the numerator of r_(n-1) and denominator of r_(n+1), or conversely. At any odd prime p (good reduction of J), such cancellation would imply one of (n-1)P,(n+1)P reduces to T and the other to O. Hence 2P reduces to T, which is impossible since x(2P)=1/4. At 2 the given integral model is minimal (v_2 Delta=8), P reduces to the nonidentity smooth point of the special fiber, and the smooth F_2 group has order two. Its multiples therefore reduce either to O (even n, negative x-valuation) or to (1,1) (odd n, x a unit), so every numerator A_n is odd. This excludes cross cancellation at 2 too. Thus the absolute numerator and denominator products of the neighbors equal the absolute primitive numerator and denominator of the displayed fraction. Choose B_(n+1)=(B_n²-A_n²)/B_(n-1) with its indicated sign. It is an integer of the required absolute size. Then set A_(n+1)=r_(n+1)B_(n+1), also an integer; the product identity gives the second recurrence. Induction proves all assertions. None of these terms vanish, as nP is never O or T and x(nP) !=1 for n>=2. The r-sum identity gives in addition
+    A_(n+1) B_(n-1)+A_(n-1) B_(n+1)=2 A_n B_n.
+B agrees with the usual signed division-polynomial sequence with B_1=1,B_2=2 (standard identity x(P)-x(nP)=psi_(n+1)(P)psi_(n-1)(P)/psi_n(P)^2), but the elementary proof above does not need that identification.
+
+The exact two orbit parameters are now
+    t_n=B_(n-1) B_(n+1)/B_n²,
+    t'_n=A_(n-1) A_(n+1)/A_n².
+In particular the section 21 reduced radicands are already products of two neighboring HALF-HEIGHT integers, with constant factors:
+    query         original                         translated
+    chi          -3                               -3
+    psi          -6 B_(n-1) B_(n+1)                -3 A_(n-1) A_(n+1)
+    chi*psi       2 B_(n-1) B_(n+1)                   A_(n-1) A_(n+1).
+This factors the radicands, not the discriminant integer C; no prime-factor extraction is asserted.
+
+### 22.2 A multiplicative arithmetic state and the endpoint norm identity
+
+Put xi_n=(B_(n+1)/B_n,A_(n+1)/A_n), seed xi_1=(2,-1). Then xi_n=(t_n,t'_n) xi_(n-1) componentwise for n>=2. More generally for either sequence Z=A or B and 2<=m<=n,
+    prod_(j=m)^n (Z_(j-1) Z_(j+1)/Z_j²)
+       = Z_(m-1) Z_(n+1)/(Z_m Z_n).
+This is a literal rational identity, not just a squareclass identity. In particular the variable radicand d_n=c Z_(n-1)Z_(n+1) (constant c given above) equals
+    d_n=Z_n² * eta_n/eta_(n-1),  eta_n=c^n Z_(n+1)/Z_n.
+Thus its squareclass is the multiplicative difference of successive endpoint states. A block product's squareclass is just the corresponding constant power times the four endpoint factors. One may reduce the factors modulo a fixed C wherever the relevant denominators are units, or use the rational identity before clearing denominators. Given modular lifts of the two endpoint states to the same squareclass representative, their quotient gives the required modular root: if eta_n=e*s_n² and eta_(n-1)=e*s_(n-1)² modulo C, with all quantities units, then Z_n s_n/s_(n-1) is a root of d_n. This is the precise norm-witness transport identity.
+
+Important: the rational xi_n is determined by the integer recurrence and is not itself an independent solution of the unknown modular bit. Equality of two endpoint squareclasses modulo the NEW discriminant integer is still unknown. In particular, a witness at C_n cannot simply be transported to C_(n+1) when the moduli differ. The actual new arithmetic content is the multiplicative difference structure and the exact factorization of the variable radicands into reusable integer blocks below; this does not yet generate all required modular lifts.
+
+### 22.3 Strong divisibility, odd divisibility, and exact primitive blocks
+
+For positive m,n let g=gcd(m,n). Then
+    gcd(B_m,B_n)=|B_g|,
+    gcd(A_m,A_n)=|A_g| if m/g and n/g are both odd, otherwise 1.
+Proof prime by prime using the formal-group filtration J_j at p (points reducing to O with local parameter valuation >=j). The condition v_p(B_n)>=j means nP lies in J_j, so the set of such indices consists of multiples of an integer m_(p,j). This holds at 2 as well for the nonsingular-reduction group. The condition v_p(A_n)>=j at an odd good prime means nP+T lies in J_j: x has a double zero at T and after translating to O its inverse x-coordinate is proportional to the square of the formal parameter with unit coefficient (the exact formula x(nP+T)=2/x(nP) also proves it). In the cyclic group generated by P in J(Q_p)/J_j, the nonzero class of T, if present, is its unique order-two element. Thus the index condition is n=e_(p,j) times an odd integer; if T is absent there are no such indices. Intersecting these divisibility conditions gives the two gcd laws at every valuation threshold. At 2 all A_n are odd. In particular gcd(B_(n-1),B_(n+1))=2 for odd n, 1 for even n, and gcd(A_(n-1),A_(n+1))=1 always. Therefore a known square factor 4 can be removed from the original radicand whenever n is odd.
+
+Define positive integer divisor-index blocks by Möbius inversion,
+    Bprim_n=prod_(d|n) |B_d|^mu(n/d),
+    Aprim_n=prod_(d|n,n/d odd) |A_d|^mu(n/d).
+Equivalently compute each by exact division by all already constructed proper blocks of the indicated divisor type. They are integers: for each prime p, write the valuation of B_n as the sum over thresholds j of 1[m_(p,j)|n]. Möbius inversion places each such unit contribution in exactly one block Bprim_(m_(p,j)). The A argument is the same with odd-multiple divisibility; each threshold appears in Aprim_(e_(p,j)). Thus
+    |B_n|=prod_(d|n) Bprim_d,
+    |A_n|=prod_(d|n,n/d odd) Aprim_d.
+The blocks may still contain composite factors and need not be pairwise coprime or squarefree. Only repeated whole blocks with even exponent are canceled automatically in the radicand squareclass. This is an exact factorization into reusable index blocks WITHOUT prime factorization. It uses only factoring the small index n (or listing its divisors) and integer divisions of the recurrence values.
+
+As an example at 4P+T the reduced query d=161 is A_3 A_5=(-7)(-23): it is generated directly by the integer recurrence, without factoring the earlier quartic eligibility numerator. This does not reproduce the unknown modular root of 161 at the section 21 cofactor. The factorization instead enables separate smaller-factor arithmetic and cached certificates when available.
+
+### 22.4 Executed exact replay
+
+Python 3 standard library, /tmp/third_state.py, executed in the container; archived source code/verify/pr93_integer_norm_state.py (only explanatory header/comment added, commit 5ba79be2f95326793a2162b5e174c59144a7026f). Generated all signed A_n,B_n through n=121 by exact integer divisions, checked primitivity, bilinear sum and rational invariant, all 7,381 unordered pair gcd cases including equal pairs for both sequences, both primitive block product identities at every index, and telescoping products on five intervals up to n=120. All passed. No prime factorization or modular-root oracle was called. Actual sample digit counts (absolute integer d=2B_(n-1)B_(n+1) or A_(n-1)A_(n+1), largest retained block after repeated-block square cancellation including constant 2):
+
+    n      P radicand    P largest    T radicand    T largest
+    4          4             3             3            2
+    10        20            12            19           12
+    16        48            27            48           28
+    20        76            37            75           36
+    30       170            90           169           91
+    50       470           222           469          220
+    60       676           349           676          350
+    90      1521           758          1521          757
+    100     1878           958          1878          958
+    120     2704          1364          2704         1364
+
+At n=50 the original query uses Bprim blocks with indices 7,49,3,17,51 plus constant 2, and the translated query uses the corresponding Aprim indices. At n=100 the indices are 3,9,11,33,99,101. This reduces the size of the largest arithmetic block, not the total bit length of the product, and does not guarantee a smaller residual discriminant or a faster general norm solver. No comparison of run times against factoring arbitrary C is asserted.
+
+### 22.5 Limit on a fixed algebraic radical state, stronger than bounded rational expressions
+
+A natural attempt is to adjoin one extra algebraic coordinate carrying a variable radicand root, with a generically finite cover of the original elliptic invariant on which translation by P lifts to a self-map. There is a geometric obstruction for the literal root identities on a fixed finite-degree cover.
+
+Work over Qbar on J. The functions t(Q)=1-x(Q), t'(Q)=1-2/x(Q) have divisors modulo two supported respectively on {P,-P} and {P+T,-P+T}; their poles are of even order at O and T. Translation shifts of the first pair lie on the free integer orbit of P, and shifts of the second on the disjoint T+Z P orbit (P is nontorsion, T is nonzero torsion). For any finite nonempty combination of distinct shifts in either family, the extreme occupied point of that orbit has odd valuation: in Laurent-polynomial notation the support is the product of the nonzero two-term polynomial with the nonzero finite shift polynomial over F2. These products cannot vanish. The two supports cannot cancel each other. Thus the 2m squareclasses t(Q+jP), t'(Q+jP), 0<=j<m, are independent over Qbar(J). Constants and squared denominators do not change this result. Pullback to the half-height cover preserves independence: r²=x defines an unramified quadratic cover in characteristic zero, since div(x)=2T-2O; odd valuations remain odd at every point above. The same conclusion follows using the dual-isogenous curve.
+
+Consequently adjoining the literal variable square roots for m successive indices on both branches has degree 2^(2m) over the geometric function field; for one branch the degree is 2^m. If a fixed finite extension of that function field carries a lift of translation and a rational-function square root of one variable radicand, iterating the lift supplies roots at all shifts, contradicting the degree bound. This applies also to a dominant rational self-map on a generically finite curve cover (the induced field embedding suffices). It strengthens section 21.3's fixed bounded-degree formula obstruction to finite algebraic translation-invariant radical covers. It does NOT rule out modular witnesses on particular arithmetic specializations, a growing or nonalgebraic extra state, or an algorithm computing the sign without finding roots. The constant -3 query alone is not subject to this variable-radical obstruction.
+
+### 22.6 Precise next target
+
+The genuine positive advance is the exact bilinear recurrence and its factorization-free reusable divisor-index blocks, which provide a concrete multiplicative norm state. The unresolved independent arithmetic state would have to track the relative squareclass of successive endpoints modulo the changing C_n, or compute its parity by a different mechanism. It cannot be assumed to come from adjoining one fixed algebraic radical and iterating the original translation. The new identity removes large products from that task but does not yet generate their requisite modular roots or establish their existence. No new complete root signs, no full CI, independent review pending. No main or PR83 modification.
