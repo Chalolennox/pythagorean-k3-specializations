@@ -82,3 +82,81 @@ Exact local Python checks using fractions.Fraction and sympy (12 December 2026) 
 - Ψ(t_n,t_{n+1})=0 for every consecutive pair, and the Vieta recurrence for all interior triples where defined.
 
 The finite checks support the algebraic setup only. The Fourier and natural-boundary statements follow from the analytic proofs above, not the checks. No full repository CI suite has been run locally. Paper text and revision remain unchanged. No human independent review has been performed.
+
+
+## 7. Half-height rational recurrence and exact sign-only certificates (15 December 2026)
+
+Status: recurrence, height identities, two-branch arithmetic and resultant bounds Proved; exact finite replay PASS. No new complete large sextic factorization or proof of infinite sign compression. Derived with ChatGPT, independent review pending. Owner asks whether conjugation by the two constant-root-number controls can shrink rational coordinates and isolate only the part affecting the sign. Reopened main paper F.24, F.25, F.28, F.57 and PR92 CONSTANT_ROOT_NUMBER_SHARED_ORBIT_2026-12-06.md, ROOT_PARITY_CONSTANT_CONTROL_NORM_TRANSLATION_2026-12-08.md, SPARSE_ELIGIBLE_MASS_COMPRESSION_2026-12-04.md, ROOT_PARITY_RESIDUAL_NORM_FILTRATION_2026-12-08.md. The previous finite-prime modular scans and sparse witness searches are not repeated here.
+
+### 7.1 The controls increase height, and cannot cancel moving bad primes by a gcd
+
+For the absolute logarithmic Weil height h, the control circle coordinates C+=(4+3t^3 sqrt(-3))/(4-3t^3 sqrt(-3)) and C-=(28+3t^3 sqrt(-3))/(28-3t^3 sqrt(-3)) are degree-three maps of P^1 over Q(sqrt(-3)), so h(C+)=3h(t)+O(1) and similarly for C-. Their quotient is a degree-six map (no numerator/denominator common root), so h(C+/C-)=6h(t)+O(1). These are heights of algebraic circle coordinates, not ordinary real absolute values, which are one. The orbit has h(t_n)=2 n^2 hat h(P)+O(1), in the usual canonical-height convention. Thus growth is quadratic in n on the logarithmic scale.
+
+Write D(U,V)=U^6-30U^4V^2-24U^2V^4-V^6. Exact SymPy resultants at t=U/V are
+
+    Res(D(t,1),27t^6+16)=4301330706489961=4657^2*14083^2,
+    Res(D(t,1),1323t^6+38416)=3159840016625933533880589969980809
+                            =7^12*101^4*46838347^2.
+
+For primitive U,V, gcd(D(U,V),G_+(U,V)) and gcd(D(U,V),G_-(U,V)) divide the respective constants, by the resultant Bezout identities (a prime dividing V cannot divide the monic D). So multiplying or dividing by these controls cannot cancel an unbounded population of moving prime factors by ordinary common-factor cancellation. This is not a no-go theorem for every possible norm or arithmetic sign construction. The controls have different reduction types and their constant global signs do not identify the original eligible support.
+
+### 7.2 Signed square-root recurrence
+
+Choose r_1=1, r_2=-1/2 and
+
+    r_(n+1)=2 r_n/(1-r_n^2)-r_(n-1).
+
+The invariant for consecutive r,s is
+
+    (r^2-1)(s^2-1)+2rs+1=0.
+
+Indeed substituting t=1-r^2, u=1-s^2 into the original invariant Psi gives the product of the two factors (r^2-1)(s^2-1)+1 +/- 2rs. The displayed factor holds at r_1,r_2; Vieta preserves it with the new recurrence. Squaring neighbors therefore gives the original t recurrence: the two squared neighbors are distinct, since the two r-neighbors have sum 2r/(1-r^2) nonzero (r!=0) and the discriminant of the quadratic in the neighbor is 4((r^2-1)^2+1)>0. Starting at t_1=0,t_2=3/4, induction identifies t_n=1-r_n^2 with the original nP orbit. Non-torsion P ensures r_n is never zero, and never +/-1 for n>=2 (these would be x=0 or x=1). Thus the finite recurrence after the two initial values has no zero denominator. Equivalently on the dual-isogenous curve J':Y^2=X^3+4X^2-4X, R=(2,4), the map x=Y^2/(4X^2) gives the rational square root coordinate Y/(2X); the signs selected by the recurrence agree in the finite replay.
+
+Since h(r^2)=2h(r) and translation by 1 changes height by at most log 2, h(r_n)=h(t_n)/2+O(1). This exactly halves the leading quadratic height coefficient. The translated branch is t'_n=1-2/r_n^2 by the 2-torsion addition law, so one smaller sequence suffices for both branches. The height result applies to the stored coordinates, not necessarily the intermediate arithmetic of an implementation.
+
+### 7.3 Exact sign computation with the smaller coordinates, and its limit
+
+For r=a/b primitive, b>0, set
+
+    H(a,b)=a^12-6a^10 b^2-15a^8 b^4+100a^6 b^6
+           -189a^4 b^8+162a^2 b^10-54b^12,
+    K(a,b)=2(b^2-a^2)(2b^2-a^2).
+
+Then H(a,b)=D(b^2-a^2,b^2), exactly the original sextic value, not a smaller integer. The translated raw pair is (a^2-2b^2,a^2), with common divisor g=1 or 2; its sextic is D(a^2-2b^2,a^2)/g^6. The corresponding polynomial before dividing is a^12 h(2b^2/a^2), where h(x)=D(1-x,1). For p>=5 dividing either sextic the original ab Legendre character is exactly (K(a,b)/p). This follows from the exact identities on the raw coordinate pairs:
+
+    2 U V (V^2-U^2) = K(a,b)*(ab)^2  on nP;
+    2 U V (V^2-U^2) = K(a,b)*(2ab)^2 on nP+T.
+
+Primitivity and the sextic value exclude p|a or b on either branch, so the square factors are nonzero. Normalizing the translated pair by g or normalizing the Pythagorean triple changes the character only by a nonzero square at these primes. Thus both branches share the smaller character numerator K, with separate discriminant prime supports and the existing local factor f(t) from F.28.
+
+The degree-twelve H(a,1) was factored in exact SymPy arithmetic over Q and over Q(sqrt(-1)), Q(sqrt(-3)), Q(sqrt(2)), Q(sqrt(3)), Q(sqrt(-6)), Q(sqrt(69)); it was irreducible in all seven cases. In particular the common norm field does not split this pullback into smaller polynomial factors. The half-height coordinate trades degree six for degree twelve, preserving the actual integer to factor.
+
+The exact eligible support integer E=prod_(p>=5,p|H,(K/p)=+1) p is a sign-only invariant: W=f(t)*(-1)^omega(E). E can be much smaller than H. The previous residual norm filtration gives another exact description of a smaller prime support plus Jacobi factors, but its support extraction is not known to be factorization-free. The existence of a short witness or the small size of E after computation does not imply an efficient method for finding E.
+
+### 7.4 Exact cofactor certificate that can avoid splitting a semiprime
+
+After stripping the entire powers of all primes <=B from the relevant sextic (and handling 2,3 by f(t)), let C>=1 be the positive remaining integer, with all prime factors >B. Keep the known eligible parity. If C<B^3, it contains at most two prime factors counting multiplicity. This gives an exact sign-only certificate requiring no factorization into the two distinct primes:
+
+- C=1 contributes +1.
+- If C is proven prime, the contribution is -(K/C).
+- If C is proven composite and is not a perfect square, it has exactly two distinct primes; its contribution is the Jacobi symbol (K/C).
+- If C is a perfect square, its positive square root is prime under these hypotheses, and the contribution is -(K/sqrt(C)), counted ONCE, not twice.
+
+Here parentheses denote the Jacobi symbol for odd positive denominator; K is coprime to C by the preceding good-prime identity. The strict bound and complete small-prime stripping must be verified. A probable-prime test alone is not a proof for arbitrarily large C. Outside the bound, the Jacobi symbol does not determine the distinct-prime parity. The test can also be applied to separately certified cofactors of a partially factored integer. It avoids needing the individual large prime factors of a certified squarefree semiprime, but does not give a practical certificate for every large index.
+
+For many orbit values, one can combine the half-height recurrence for exact values where needed with the existing prime-side modular scans (calculate nP mod p without ever constructing the growing rational numbers). Only the contributing eligible primes enter the parity. Such scans give truncated signs unless a certificate for the remaining support is obtained; the previously archived million-index scan is not a complete root-number computation. For exact work, use partial factoring and the cofactor criterion rather than asserting that an unobserved large-prime tail is neutral.
+
+### 7.5 Executed exact checks
+
+Independent Python Fraction chord/tangent orbit generation and the new signed recurrence verified r_n^2=x(nP), the consecutive invariant, both sextic identities (including translated gcd normalization), and the two exact square-factor identities at every n=1..100. The seven exact polynomial factorization tests above passed, and both control resultants were independently recomputed by SymPy. The decimal digit length of H(t) here means length of max(abs(numerator),denominator), not the logarithm itself. Measured table:
+
+    n   digits(t)  digits(r)  digits(X on J')  digits(|D|)  digits(G+)  digits(G-)
+    10      19        10          10              113          115         116
+    20      76        38          38              451          452         454
+    30     169        85          85             1014         1015        1017
+    50     470       235         235             2817         2816        2820
+    100   1878       939         939            11267        11267       11270
+
+On the original branch, replaying archived complete factorizations (main:data/factorizations.json, no new primality test) gives n=3: D ten digits, E=307; n=9: D 91 digits, E=1; n=12: D 163 digits, E=83*18397*3022285517285783321 (25 digits). Verified prime products equal the reconstructed D values and Euler character checks using K. These illustrate why sign support can be much smaller than the coordinates, but the examples are not new factorizations or evidence of a proved infinite compression theorem.
+
+No numerical zero experiment or new analytic tail estimate. Full CI and human independent review pending. No main or PR83 change.
