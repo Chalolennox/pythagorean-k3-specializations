@@ -160,3 +160,50 @@ Independent Python Fraction chord/tangent orbit generation and the new signed re
 On the original branch, replaying archived complete factorizations (main:data/factorizations.json, no new primality test) gives n=3: D ten digits, E=307; n=9: D 91 digits, E=1; n=12: D 163 digits, E=83*18397*3022285517285783321 (25 digits). Verified prime products equal the reconstructed D values and Euler character checks using K. These illustrate why sign support can be much smaller than the coordinates, but the examples are not new factorizations or evidence of a proved infinite compression theorem.
 
 No numerical zero experiment or new analytic tail estimate. Full CI and human independent review pending. No main or PR83 change.
+
+
+## 8. What the two constant sextic controls actually isolate: quadratic-twist channels (15 December 2026)
+
+Status: exact normalized sign identities Proved using canonical F.28 and the standard unramified quadratic-twist law at multiplicative reduction; archived-factor replay PASS. No factorization-free full sign computation or H proof. Derived with ChatGPT, independent review pending. Consulted PR92 CONSTANT_ROOT_NUMBER_COMPARISON_FAMILIES, CONSTANT_ROOT_NUMBER_SHARED_ORBIT, ROOT_PARITY_CONSTANT_CONTROL_NORM_TRANSLATION, REVERSE_DISCRIMINANT_VARIABLE_QUADRATIC_NORM, COMPOSED_REVERSE_NORM_FIELDS, ROOT_PARITY_RESIDUAL_NORM_FILTRATION, JOINT_BRIDGE_RAY_CLASS_NORM_OBSTRUCTION. User asks whether the two constant sextics should identify the sign-varying part of the original.
+
+Both controls are norms from Q(sqrt(-3)), with the same normalized higher-prime correction; they do not supply two independent character measurements. The exact published formula (2.2) of Desjardins–Naskrecki, https://doi.org/10.5802/aif.3635, verified in the published article text at https://www.researchgate.net/publication/380682634_Geometry_of_the_del_Pezzo_surface_y_2_x_3_A_m_6_B_n_6, gives normalized correction 1 for valuations 0,1,3,5 mod6, and (-3/p) for valuations 2,4 mod6, at p>=5. The norm identity ensures the latter is also +1 for these controls, including the fixed prime 7 of the negative control. This is not a claim that all unnormalized local signs equal +1. The original has multiplicative bad fibers with local sign -psi at EVERY positive valuation, where psi=(gamma/p), gamma=2t(1-t²). The earlier exact variable norm identity -3xD=(9ty)^2-3(x-2)[x²(x-2)]² supplies the variable radicand -3(1+t). At every p>=5 hitting D along nP, (3(x-2)/p)=+1, so psi=(-6t/p) and ((1+t)/p)=(-3/p). This explains how the constant-field splitting bit and the variable part enter, but does not evaluate the split-multiplicative prime parity. These norm identities are prior results, not newly discovered here.
+
+### 8.1 Actual twist as a diagnostic, with a small exact parity formula
+
+At each p>=5 dividing the original homogeneous sextic F_n, put chi=(-3/p), psi=(gamma/p). For the original E_t and its quadratic twist E_t^(-3), the normalized multiplicative factors at that prime are -psi and -chi*psi respectively. Indeed twisting by the p-adic unit -3 preserves multiplicative reduction and changes the split character by chi. The same holds at p=23, where the point-field discriminant ramifies but the elliptic multiplicative local formula still applies. Define the two channel products S_+ and S_- by partitioning the original distinct discriminant primes according to chi=+1 and chi=-1, taking product of -psi in each. Then
+
+    U = S_+ S_-,
+    U_tw = S_+ S_- (-1)^(number of distinct inert discriminant primes),
+    U_tw/U = (-3/rad|F_n|).
+
+Here U,U_tw are products ONLY over original discriminant primes p>=5, not the full global root numbers. Other local factors for the original are the paper's f_n, and those of the actual twist would have to be evaluated separately for a global comparison. The equality uses no conjecture and handles arbitrary positive valuations. The two constant controls themselves are not these twists.
+
+On nP, F_n is prime to 6 by the paper's F.20. Let E_even be the product of the distinct primes dividing F_n with even positive valuation. Then exactly
+
+    U_tw/U = (-3/|F_n|) * (-3/E_even)
+           = sign(F_n) * (1 if 3|n else -1) * (-3/E_even).
+
+For the first equality compare prime exponents mod 2; the quadratic character of a squareful odd integer is evaluated by Jacobi. For the second, J has good reduction at 3 and P mod 3 has order 3: x(2P)=1/4 and y(2P)=-5/8 reduce to -P. If 3|n, nP reduces to O, hence its primitive t denominator v is divisible by 3 and u a unit. Otherwise x reduces to 1, hence u=0 mod3 and v a unit. F=u^6-30u^4v²-24u²v^4-v^6 is therefore +1 or -1 mod3 respectively. For positive odd N prime to 3, (-3/N)=+1 if N=1 mod3, -1 if N=2 mod3. Apply to |F|. In particular for all-odd valuations (including squarefree F), the normalized twist ratio needs no factorization at all. This only determines parity of ALL inert discriminant primes, not parity of eligible inert primes. The difference is essential. No claim for the translated branch's 3-adic factor in this formula.
+
+The relative Hecke logarithmic derivative of PR93 notes/conjugated_arithmetic_zeta_relative_hecke_spectrum.md uses psi(1-chi) with finite accessibility masks. It is identically zero at unramified split primes with chi=+1 (also all powers); thus that conjugation does not directly measure S_+, and even its inert signed coefficient is not the distinct eligible count in a single orbit value. Inert eligible and split eligible channels can each be nonconstant, so neither can be assumed neutral just because the controls are constant.
+
+### 8.2 Executed channel replay
+
+Fetched main:data/factorizations.json, reconstructed t_n by exact BigInt recurrence, divided out every multiplicity and verified each complete nP factorization product, then evaluated Euler eligibility and p mod 3. No new primality tests; archived certified factors used. Counts of eligible split and inert primes (including 23 if eligible), the signs of S_+,S_-, and normalized twist ratio:
+
+    n   split eligible  inert eligible   S_+ S_-  U_tw/U
+    2          0              1           +   -      +
+    3          1              0           -   +      -
+    4          0              1           +   -      +
+    5          0              1           +   -      +
+    6          2              0           +   +      -
+    7          1              1           -   -      -
+    8          0              1           +   -      +
+    9          0              0           +   +      -
+    12         1              2           -   +      -
+
+All nine rows had odd multiplicities and all nine twist-ratio comparisons with the factorization-free formula passed. At 2P the inert eligible prime is 4241, while at 3P the split eligible prime is 307. At 7P both channels are negative and cancel collectively. At 12P the split eligible prime is 18397; inert eligible primes are 83 and 3022285517285783321. These examples demonstrate both channels' actual variation, not their asymptotic distribution.
+
+### 8.3 Scope
+
+The controls isolate a structural distinction (fixed vs variable norm squareclass and additive vs multiplicative reduction). The new twist diagnostic removes one normalized relative parity from factorization on all-odd-valuation indices, but cannot recover U itself: the original and twisted factors agree at split primes, and the ratio at inert primes is independent of eligibility. In particular no new small rational recurrence for the original sign alone, nor a proof of neutrality for either channel, follows. A useful additional computational target is to extract or certify the split and inert eligible radicals separately using the existing reciprocity filtration, retaining the even-valuation correction. The two controls are not independent probes of those radicals. No changes to main or PR83.
