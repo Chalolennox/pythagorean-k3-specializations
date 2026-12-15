@@ -896,3 +896,43 @@ Literature check this turn: Gupta and Murty, Primitive points on elliptic curves
 ### 18.6 Scope and next step
 
 The lower angular boundary is 1/4 in the limiting measure, the smooth cofactor is negligible on the power scale, and all angles above 1/2 reduce to the finite-observable P-only statistic (18.5). The exact target is a signed distribution theorem for log P^+(I_p)/log p with a fixed finite Galois weight; below 1/2 the joint index remains necessary. Neither the high-angle signed distribution nor its lower-angle counterpart is proved here. This is new arithmetic reduction, not a proof of the diagonal limits or the unregularized Abel residue.
+
+
+## 19. Complementary split-prime conjugation and exact parity-count target (15 December 2026)
+
+Status: algebraic identities and finite-level mean cancellation Proved using section 12; unrestricted arithmetic transfer and efficient extraction of orbit prime-count parities Open. Derived with ChatGPT, independent review pending. Continues the control comparison in notes/elliptic_circle_zeta_transform.md sections 7–8. No repeated finite-prime or lift calculation.
+
+### 19.1 The complementary product, with its necessary even-power correction
+
+Keep the degree-12 point field F, quadratic characters psi for gamma and chi for -3. All Euler products in this section omit the fixed bad primes and, for finite division levels, primes dividing the modulus. Put
+
+    R_- = L_F(s,psi)/L_F(s,psi chi),
+    R_+ = L_F(s,psi)L_F(s,psi chi)/zeta_F(2s).
+
+For an unramified prime ideal and x=Nq^(-s), direct multiplication gives
+    R_- local = (1+psi*x)/(1-psi*x) if chi=-1, otherwise 1;
+    R_+ local = (1+psi*x)/(1-psi*x) if chi=+1, otherwise 1.
+Indeed the product of the two Hecke factors has even-power terms, including at inert primes, which are exactly removed by multiplication by 1-x^2. Equivalently, for M=F(sqrt(-3)), Artin induction gives L_M(s,psi restricted to M)=L_F(s,psi)L_F(s,psi chi); the split-prime conjugation is a quadratic base change followed by the even-power correction. This is not a second arbitrary quadratic twist. The two channels have disjoint prime-ideal support in their Euler logarithms and R_+ R_-=L_F(s,psi)^2/zeta_F(2s). Both are regular and nonzero at s=1 for this fixed field. No reflection equation asserted for the corrected product.
+
+At finite joint division level m, set v_+(g)=a_m(g) psi(g)(1+chi(g)). The character-flipping automorphism in section 12 fixes a_m and chi and negates psi, so its Haar average is zero exactly at every m, just as for v_-. The finite rational class-function realization in section 9.2 applies. To remove the even powers from the v_+ logarithmic derivative D_v(s)=sum_(q,k>=1) v(Frob_q^k) log Nq (Nq)^(-ks), use
+    D_(+,odd)(s)=D_(v_+)(s)-D_(v_+ composed with square)(2s).
+The second class function is 2 a_m(g^2). It is again rational and constant on generators of cyclic subgroups. It is NOT in general the unmasked zeta correction at 2s. For m=1 it gives precisely the logarithmic derivative of the denominator zeta_F(2s). At the Euler-logarithm level the second log series is subtracted with coefficient 1/2. This gives exact complementary support on prime ideals and odd powers. Degree-one rational-prime coefficients are
+    B_(m,+)(p)=4*1[p=1 mod3] sum_(t: D(t)=0, delta(t) nonzero square) (gamma(t)/p)*a_m(p,Q).
+Unlike the inert channel, higher residue degrees f even can survive in this split channel, and the error beyond degree-one first powers is only guaranteed absolutely convergent for Re s>1/2, not 1/3. This does not affect continuation near 1. The small-support sieve of sections 13 and 16 uses only a bounded class weight with zero mean after every finite mask and therefore applies unchanged to v_+. Its fixed-support infinite-depth continuation and all-prime Abel regularization also follow under the same GRH assumptions, with the higher-degree correction just stated. No new bound on the moving cyclic tail, and no claim that the two arithmetic tails cancel.
+
+### 19.2 What must be counted to recover the actual orbit sign
+
+At a good discriminant hit on the nP branch, let chi=(-3/p), psi=(gamma/p)=(-6t/p). For each channel sign c in {+1,-1}, let T_c count ALL distinct discriminant primes with chi=c and A_c be the sum of psi over those distinct primes. Then the number of eligible primes in that channel is (T_c+A_c)/2. In particular its sign is determined by T_c+A_c modulo FOUR, not just the sign of an ordinary quadratic character product. The Hecke weight psi(1+c chi) measures signed prime incidence, not the individual orbit's count by itself. The exact eligible channel indicator is (1+psi)(1+c chi)/4. The unsigned channel cannot be discarded without justification. This distinguishes the user's sign-only computational objective from spectral cancellation.
+
+Here is an exact algebraic ideal-count realization on the pencil, without keeping the large sextic as the only representation. To avoid the two ordinate signs, use the sextic root field K=Q(theta), D(theta)=0, rather than F. Omit S={2,3,23}. Let a be the radical of the principal ideal (u-v theta) outside S (equivalently its finite prime support). At every good rational discriminant prime there is exactly one prime of K dividing this ideal, of residue degree one, by monogenic reduction away from the discriminant of D, with v a unit. The quadratic characters of the ideal are chi and psi. Put K_psi=K(sqrt(gamma)), K_chi=K(sqrt(-3)), B=K(sqrt(gamma),sqrt(-3)); both squareclasses independent since they are already independent in F by section 2 (or the finite witnesses of the relative construction). The extensions are unramified outside S by the resultant and discriminant bounds. For a field L above K let r_L be the number of DISTINCT prime ideals dividing a O_L, outside S, with r=r_K.
+
+Each prime of a with both characters positive contributes 4 to r_B, every other prime contributes 2 (nonidentity Frobenius in a biquadratic group has order 2). Each prime with psi=+1 contributes 2 to r_(K_psi), otherwise 1. Consequently the exact channel counts are
+
+    c_+ = (r_B-2r)/2,
+    c_- = r_(K_psi)-r-c_+.
+
+Thus the split channel's sign is (-1)^((r_B-2r)/2), and the inert channel's sign is (-1)^(r_(K_psi)-r-(r_B-2r)/2). These identities use radicals, not valuation parities; arbitrary positive multiplicities are allowed. The local factor at 23, omitted from the ideal formula, is handled separately by F.28, together with f_n. The ideal-count representation does not prove an efficient way to obtain the counts modulo 4 without factoring or equivalent arithmetic information. It gives a precise target for a compressed recurrence or a parity oracle, rather than asserting a new small rational representative or a factorization-free algorithm. In particular fixed norm membership alone cannot distinguish the completely split primes, by the earlier principal-ideal perturbation obstruction in PR92 JOINT_BRIDGE_RAY_CLASS_NORM_OBSTRUCTION.
+
+### 19.3 Next computational objective
+
+The control-inspired decomposition now has both exact analytic channels and their exact orbit-level count targets. An efficient sign-only algorithm must obtain the three ideal counts r_K, r_(K_psi), r_B to the required modular precision, or equivalent separate eligible parity certificates, without reconstructing every prime divisor of the sextic. No such algorithm is proved here. The new identities do not remove the existing infinite-level arithmetic transfer gap. No new numerical experiment or full CI; no main or PR83 change.
