@@ -1156,3 +1156,69 @@ Consequently adjoining the literal variable square roots for m successive indice
 ### 22.6 Precise next target
 
 The genuine positive advance is the exact bilinear recurrence and its factorization-free reusable divisor-index blocks, which provide a concrete multiplicative norm state. The unresolved independent arithmetic state would have to track the relative squareclass of successive endpoints modulo the changing C_n, or compute its parity by a different mechanism. It cannot be assumed to come from adjoining one fixed algebraic radical and iterating the original translation. The new identity removes large products from that task but does not yet generate their requisite modular roots or establish their existence. No new complete root signs, no full CI, independent review pending. No main or PR83 modification.
+
+
+## 23. Constant-control triad identity and modular witness transport (15 December 2026)
+
+Status: exact identity on any good shared composite modulus, squareclass and witness transport Proved; executed finite replay PASS. This is a new positive arithmetic identity for the conjugated eligibility state, not a claim of a complete sign recurrence. Derived with ChatGPT; independent human review pending. Continues sections 19–22. Consulted PR92 JOINT_BRIDGE_SECOND_CHARACTER, ROOT_PARITY_THREE_COMPONENTS and ROOT_PARITY_ADDITION_NORM_SEPARATION (the squared roots' cubic relation is prior input); the new step is the norm identity for the three eligibility radicands and explicit transport of even mixed squareclasses on a shared composite modulus.
+
+### 23.1 Exact three-root identity
+
+Let D(t)=g(t²), g(s)=s³-30s²-24s-1, gamma(t)=2t(1-t²), and define the conjugated radicand d(t)=-3 gamma(t). Use gamma itself on BOTH branches. The simplification gamma ~ -6t is only valid on nP; on nP+T the extra class of 2 must be included. In what follows the symbol d(t) denotes the new conjugated radicand, not the integer orbit order of section 14.
+
+In the ring R=Z/CZ with gcd(C,2*3*23)=1, suppose a,b are roots of D and a²-b² is a unit. They are units. Divide the monic cubic g(s) first by s-a² and then by s-b² (the second division is exact since the difference is a unit). The third linear factor has root (ab)^(-2) by the constant coefficient -1. Thus c=(ab)^(-1) is a third root of D, with abc=1. The three squared roots are pairwise distinct modulo every p|C, since the cubic discriminant 3^9*23 is a unit. The six signed roots are likewise pairwise distinct. All gamma values are units (D(0)=-1 and D(±1)=-54).
+
+Since g(1)=-54, exactly in R,
+    gamma(a) gamma(b) gamma(c)=8 abc g(1)=-432=-3*12²,
+    d(a) d(b) d(c)=108².
+For the opposite representative -c the product is instead -108². These identities also hold in characteristic zero in the splitting field with the same choice of signs.
+
+In the squareclass group R*/R*² we have [d(c)]=[d(a)][d(b)], and [d(-t)]=[-1][d(t)]. Hence two seed classes and the constant -1 class determine all six classes. No prime factors or quadratic extension construction is required for the identities. At a prime p|C write chi=(-3/p) and psi(t)=(gamma(t)/p); then
+    psi(c)=chi psi(a) psi(b),
+    (-psi(a))(-psi(b))(-psi(c))=-chi.
+The analogous product for the conjugated multiplicative local factors -chi psi is exactly -1. Thus the common control field governs a CONSTANT triple relation across the three oriented roots, even though the individual local factors vary. This is a statement about three roots at the SAME prime, not three complete global root numbers or necessarily three consecutive orbit indices.
+
+### 23.2 Actual witness generation, including nonsquare state transport
+
+If s_a²=d(a) and s_b²=d(b) mod C are known, then
+    s_c=108/(s_a s_b) mod C
+is a root of d(c), with no further square-root decision. More generally a SINGLE square-root witness s_a suffices to transport the entire squareclass of d(b), even if d(b) is not a square:
+    d(c)=d(b) * [108/(s_a d(b))]² mod C.
+Thus d(b) and d(c) have exactly the same local Legendre values at EVERY prime dividing C, not just the same aggregate Jacobi symbol. This gives a new witness for equality of squareclasses rather than requiring a square root of each nonsquare state. Both formulas use invertible denominators. They are directly useful for the prior smaller radicands: on nP, with integer recurrence A=a0,B=b0, u=b0²-a0², the relation gamma(t)=K_n*(a0/b0³)² holds; on nP+T it is gamma(t)=K_n*(2b0/a0³)². Combining with section 21's explicit forced root k gives
+    d(t)=d_reduced*(k*a0/b0³)² on nP,
+    d(t)=d_reduced*(k*2b0/a0³)² on nP+T,
+where d_reduced=2u or A_(n-1) A_(n+1), respectively. Thus an existing reduced norm witness transports to the conjugated d state and back with known unit factors. The new identity acts on the actual reduced query, not on an unrelated squareclass.
+
+### 23.3 Changing moduli: exact shared-support decomposition
+
+Given two orbit parameters u/v and u'/v' with good discriminant parts C_n,C_m, put G=gcd(C_n,C_m). Set
+    G_same=gcd(G,u v'-u' v),
+    G_opp=gcd(G,u v'+u' v),
+    G_other=G/(G_same G_opp).
+For p|G, the two D-roots modulo p either agree, are opposite, or have distinct squares. Since the D-roots are simple away from 2,3,23, Hensel uniqueness gives agreement (or opposition) to the whole power of p in G whenever it holds modulo p. Consequently the three blocks are pairwise coprime and contain the entire corresponding prime-power portions of G. On the first block reuse the same d state, on the second multiply by -1, and on the third apply the triad completion of 23.1. After two different squared roots are cached on a common block, every further D-root on that block lies among the six known signed roots prime by prime; for a new root t, gcd(C,t-t_i) for the six signed candidates partitions C into pairwise coprime blocks with the corresponding states. Fractions are cleared by their unit denominators.
+
+One can extend a shared block G to the full portion supported on its primes in a NEW modulus C_n by gcd(C_n,G^k) with k>=ceil(log_2 C_n). Compute the power modulo C_n if needed. The result H contains all powers of those primes in C_n and is coprime to C_n/H. This requires no factoring. If an old D-root or square-root witness is known mod G, Newton iteration in Z/HZ (invert D'(t) or 2s) doubles the valuation of the error at each p|H and eventually lifts it to H. A witness of equality of d squareclasses can be lifted in the same way; use the actual new D-root in its target ratio. The initial root need only agree modulo each p, not have the full valuation. The algebraic transport works on prime powers, and repeated-state cache entries can therefore be reused at larger valuations. This is partial transport across changing moduli, not across coprime, genuinely new support. The new gcd decomposition is distinct from the earlier denominator-gcd encoding of reflected repeats in elliptic_circle_zeta_literature.md section 9: it specifically handles DIFFERENT squared roots at shared primes and produces modular witness identities.
+
+### 23.4 Executed exact replay
+
+Python 3 standard library /tmp/pr93_triad_state.py, archived as code/verify/pr93_triad_state.py with only explanatory comments adjusted (commit 742c6d7a671d5a0ef1bd32d707cbb5d550104270). Generated 118 orbit values n=2..60 on both branches using section 22's integer recurrence, stripped 2,3,23, compared all unordered pairs by gcd and classified every shared block. The replay used no factorization of the orbit sextics. Output:
+    rows,shared,same,opposite,other,distinct blocks 118 91 16 18 57 13
+The counts refer to pairs with nontrivial blocks of each type (a pair can in principle have multiple types). All 57 different-squared-root cases passed the exact triad completion identity. In this small scan all observed individual shared blocks happened to be small primes; a constructed composite modulus test below verifies that the algebra is not restricted to prime blocks.
+
+At p=83 the actual parameters at 3P+T, 12P, 16P reduce to 65,33,51 respectively. All three have product 1 mod 83. Their d values are 59,39,45, with local classes (+,-,-). A seed witness 15²=59 mod83 produces the squareclass transport factor 27, and indeed
+    45 = 39*27² mod83.
+The new state at 16P is certified to have the same local squareclass as that at 12P without computing a new modular square root of either nonsquare. Their original eligibility values are gamma=8,70,68 with Legendre signs (-,+,+); using -6t alone on the translated first parameter would give the wrong sign. The earlier n=12P+T hit p=811 remains eligible (gamma and K_n agree there), despite -6t being nonsquare on that branch. No new full sign at an unresolved index is claimed.
+
+At p=307 the two actual root parameters 132 (3P) and 268 (37P) complete to 160. Their conjugated d values are 287,133,304; root witnesses 139,146 generate the third witness 272. At p=823 the roots 816 (2P+T),459 (22P) complete to 698; d values 453,189,697; witnesses 251,59 generate 143. The third synthetic roots need not occur in the sampled orbit and are not claimed as new specializations. For a constructed CRT test on C=83*307*823=20970863, used two seed roots assembled from the preceding examples (known primes used only for constructing test inputs). Without referring to the factors in the transport formula, obtained:
+    composite 20970863 roots 15341536 314022 1608840 seed 4585184 ratio root 18642989 PASS
+The second and third d classes are mixed across this composite, and equality of their squareclasses is certified by the ratio witness. Newton lifts of the same three examples modulo p² also passed. No full CI, independent human review or new primality certificate.
+
+An independent elementary reciprocal endpoint check performed this turn as well: for either branch take its own integer sequence Z, z=Z_(n±1), raw signed sextic F, C a positive divisor of |F| prime to 6, R0=|F|/C, z=sign(z)*2^e q with q positive odd. Since F=-v^6 mod q and gcd(q,v)=1,
+    Jacobi(z,C)=Jacobi(-1,C)^[z<0] Jacobi(2,C)^e
+                Jacobi(-sign(F),q) Jacobi(R0,q)
+                (-1)^(((q-1)/2)*((C-1)/2)).
+This follows from quadratic reciprocity and evaluates the endpoint Jacobi using sign, powers of 2, small residues and removed part. Checked 480 cases for n=2..121 on both branches after stripping 2,3,23. It provides aggregate endpoint information, NOT their independent local classes at new primes. The triad identity above is stronger on overlapping support because it transports the entire squareclass, not just its Jacobi product.
+
+### 23.5 Remaining target
+
+This is a genuine constant-control identity and a reusable arithmetic state on shared support. It supplies the third root state exactly after two seed classes, or transfers a second class to the third using one square witness. It does not yet determine the initial classes on primes appearing for the first time, and does not evaluate distinct-prime counts for arbitrary unfactored composite blocks. The first-apparition component remains the central obstacle to a full sign recurrence; the existing asymptotic tail gap is unchanged. No main or PR83 changes.
