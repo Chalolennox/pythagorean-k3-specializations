@@ -5098,3 +5098,106 @@ Mean delta over the odd classes is 0.19301566142276952....
 For each h, let B_h be the actual complementary product w/L_h. For ANY periodic B0_h with period coprime to the product of the selected j-periods, define what=L_h B0_h, vhat=G what. CRT gives both signs of what conditional density >=delta_h. The real sign is independent of these periodic factors, so the simultaneous positive PREDICTOR event G=+1, what=+1 has conditional density >=(1-gamma)delta_h. Taking the three classes (each global density1/6), the global predictor joint-positive density from odd indices alone is >=(1-gamma)(delta_1+delta_3+delta_5)/6 >0.0890906570 using the safe rational gamma upper bound. Equivalently >17.8181% conditional on odd indices. The guarantee is uniform over all fixed coprime-period B0_h, including constant signs. No requirement that the actual complementary product be independent, periodic or approximable is assumed in this predictor calculation.
 
 Let e_N be the fraction of ALL n<=N that are odd, G=+1 and have B_h != B0_h in their class. Actual global joint-positive count divided by N is >=0.0890906570-e_N-o(1). In particular limsup e_N<0.08909 would establish positive lower joint-positive density, and liminf e_N<0.08909 suffices for positive upper density. Only discrepancy on equal-sign odd indices matters, and it is enough to control it on the predictor-positive subset alone. Under absence of any positive upper joint-positive density the actual complement must equal -L_h on the equal-sign odd population outside a density-zero set, forcing at least the stated discrepancy for any chosen coprime-period predictor. The scan proves an explicit available margin on a much larger index set than section84, NOT a bound on e_N. Other local factors may share clock periods or reproduce the clocks through their full arithmetic dependence. No full global root-number computation or tail estimate in this turn, and no proof of actual positive joint density. No full CI or independent review.
+
+
+## 88. Complete finite clock-interaction absorption and a phase-resampling tail criterion
+
+Status: actual Python finite-field scan of ALL primes 5<=p<10000 except23, exact CRT phase-state calculation and rational Bonferroni optimization executed. Every interacting local factor in that finite range is incorporated rather than discarded. Uniform finite-product joint-positive density >7.3954% of all indices, and a new sufficient comparison bound on tail changes (not tail signs). Full untruncated simultaneous positive density remains open. Independent review pending. Read sections53,75,77,83,84,87 and canonical local formula. Main and PR83 unchanged.
+
+### 88.1 Full interacting set for the period-13 coordinate
+
+On n=h+6j, h=1,3,5, enumerate local multiplicative negative hits at every p<10000, p>=5,p!=23 (not just p=3 mod4 as in section87). The formula is -1 precisely when D(t)=0 and gamma(t)=2t(1-t²) is a square unit; at odd hypotenuse primes the local sign is +1 by the square-hypotenuse first-branch law, and at a pole t the original has good reduction. The local factors at2,3 and23 can be treated separately as period-coprime to the coordinates selected below; at23 the multiplicative local sign has period dividing10 in n (eligibility depends on t mod23, not on positive valuation). Constant factors can always be absorbed in an arbitrary multiplier.
+
+For the prime coordinate q=13, write each nonconstant j-period d=q^a k, gcd(k,q)=1. The COMPLETE list with a>0 and nonempty negative hit sets from the scan is:
+    h=1:
+     (p,d,hits)=(83,13,[9]),(631,169,[11,45]),(1187,611,[95,312]),(5639,481,[61]),(7867,3913,[546,758])
+    h=3:
+     (83,13,[4,8]),(631,169,[67,101]),(1187,611,[108,502]),(7867,3913,[1850,2062])
+    h=5:
+     (83,13,[3]),(631,169,[123,157]),(1187,611,[298,515]),(5639,481,[419]),(7867,3913,[3154,3366]).
+All k=1,47,37,301 are pairwise coprime apart from repeated1. Conditional on j modulo the prime-to-13 part of the complete period, the 169 possible 13-phases are uniform. For each p, its negative phases are determined by the hits agreeing with the conditioned j mod k. Take their symmetric difference over p. The exact distribution of the number Z of negative phases is:
+    h=1,5: Z=2,15,28,41 with probabilities (13457,485140,24770,72)/523439.
+    h=3: Z=2,15,28 with probabilities 2/14147,16/329,13457/14147.
+In particular Z<169/2 on EVERY conditioned phase fibre, and Z>0 on every fibre. Multiplying by any sign of period coprime to13, irrespective of its dependence on all k coordinates, cannot reduce the positive fraction below Z/169 in that fibre. The exact averaged worst-case positive densities are 8000526/88461191=0.09044108393250097 for h=1,5 and 387120/2390843=0.16191778381098215 for h=3. Both exceed the respective single-clock margins 1/13,2/13. This includes all other local factors below the cutoff, rather than neglecting the shared-period ones. It is not a claim of independence from every actual local factor of arbitrarily large prime.
+
+### 88.2 Multiple-coordinate bound that absorbs ALL finite interactions
+
+For any finite set Q of prime coordinates, write d=a k for each local j-period, with a supported on Q and k coprime to all Q. Retain the entire collection I_Q of nonconstant local factors with a>1 below the cutoff, not just a selected independent subcollection. Condition on j modulo the Q-free part K of their common period, enlarged to incorporate any desired Q-free multiplier. The Q-primary part A of the common period is coprime to K. CRT makes the A phases uniform. For each p let c_p be the maximum, over residues v mod k, of the number of its negative hit residues that reduce to v. Its conditional negative duty is at most c_p/a. For the product L of ALL interacting signs, its conditional negative fraction f satisfies
+    0<=f<=C=sum_(p in I_Q)c_p/a.
+If C<=1/2, the minority phase density is exactly f in each fibre. Multiplication by any Q-free periodic sign cannot decrease the positive (or negative) fraction below f. Let b_p be the marginal negative frequency #hits/d and b_pq the exact joint negative frequency, obtained by summing 1/lcm(d_p,d_q) over compatible pairs of hit residues (compatibility mod gcd). The elementary pointwise inequality 1_(number of negative factors odd)>=k-2*binom(k,2) for every nonnegative integer k gives
+    E f >= D=sum b_p-2 sum_(p<q)b_pq.
+This is an exact second Bonferroni bound; no independence of the interacting factors is required.
+
+Executed search over every nonempty subset of {13,17,163,71,109,139,283,509,547,761}, retaining only C<=1/2 and maximizing this lower bound D on each odd class. Actual best certificates in this restricted search:
+ h=1,5: Q={13,163,71,109,139,283,509,547,761};
+ I_Q={83,307,631,823,1187,1319,1483,4463,4639,5639,6247,7867,9283};
+ D=134708098564243374437879231/930071281379272265585882257=0.14483631659336332;
+ C=696169575810131043799/1776847505400385270463=0.39180040700975066.
+ h=3: Q={13,17,163,283,509,547,761};
+ I_Q={83,307,631,1187,1483,2393,4463,4639,6247,7517,7867};
+ D=64572820854805625191/338085012196797178040=0.1909958102999792;
+ C=13450234911154900/28080150514684151=0.4789944022601045.
+These are lower bounds for every product of the interacting factors times any Q-free multiplier. In particular the ENTIRE finite local root-number product below10000 has both signs at these lower densities. By real equidistribution on every fixed congruence cylinder, the predictor joint-positive density on all odd indices with G=+1 is at least (1-gamma)(2D_1+D_3)/6 >0.07395439 of ALL indices. The new margin is smaller than the section87 independent-clock predictor (0.08909) but does not omit interacting factors within the finite cutoff. The geometric gamma upper bound is inherited from section83/87; not recomputed this turn. The same proof allows any finite further multiplier with Q-free period, but not arbitrary full infinite q-free pointwise products unless approximation in density is established.
+
+### 88.3 A different sufficient comparison: tail PHASE changes instead of its absolute sign
+
+For each class choose fixed A,K as above for the ENTIRE finite local product T_h (including any fixed extra Q-free periodic multiplier), and consider shifts j->j+sK for s=0,...,A-1. In the average over s these shifts resample the Q-primary phase uniformly, preserving the complementary residue. The exact averaged density of pairs on which T_h reverses is 2 E[f(1-f)]>=2(1-C)D, since the Q-free multiplier is unchanged. Denote this lower bound by M_h. For each fixed s, both endpoint real signs G=+1 have joint Haar mass at least1-2gamma by the union bound, regardless of the real rotation displacement of 6sK. Real equidistribution on each congruence class makes this joint arc independent of the finite sign-reversal event. Therefore the average density of pairs with both G=+1 and T_h reversed is at least (1-2gamma) M_h, measured within class h.
+
+Write full w=T_h Z_h, where Z_h is the actual complementary product. On such a pair, if Z_h agrees at both endpoints then the full original signs are opposite, and since both endpoints have R=G=+1 one of the two has simultaneous positive original/reflected signs. Let e_h(N) be the average over s of the fraction of class-h starts j<N (in that class's coordinate, with finitely many shifted endpoints outside the prefix harmless) satisfying G_j=G_(j+sK)=+1, T_h(j)!=T_h(j+sK) and Z_h(j)!=Z_h(j+sK). Counting pairs by the at-most-two endpoint incidences of a fixed shift and averaging yields the finite-prefix lower bound, after o(1) boundary and equidistribution errors,
+    d_h(joint positive) >= ((1-2gamma)M_h - e_h)/2-o(1).
+For common original-index prefixes define e=(e_1+e_3+e_5)/6 with each e_h evaluated at its corresponding class prefix length. The resulting global lower bound from odd indices is
+    d(joint positive) >= (1-2gamma)(2 M_1+M_3)/12 - e/2 - o(1).
+Actual exact Fraction calculation with the safe gamma upper bound gives M_1>=0.17617877760458095, M_3>=0.1990197726223127 (decimal displays), and global margin >0.03888536. Thus limsup e<0.07777073 suffices for positive lower simultaneous-positive density, and liminf e below the same threshold suffices for positive upper density. Only tail changes on finite-product reversal pairs with both real signs positive matter; neither the full tail mean nor its absolute sign needs approximation. The phase family is finite, though potentially very large; all shifts and moduli are fixed before taking N to infinity. Under zero upper joint-positive density the tail must compensate essentially every such pair. This is not a proved bound on e. In particular disjoint prime supports, or the finite calculation alone, do not imply e small. Compared with section53 the test averages all phases and does not require a near-real-return shift; compared with section77 it is on a fixed positive-density equal-sign sector, but its finite cutoff is fixed rather than growing.
+
+### 88.4 Reproducible executed scan and arithmetic
+
+The following core was executed in Python with exact modular and Fraction arithmetic. It reproduces the selected sets and lower bounds (the single-coordinate phase distribution above was separately computed by enumerating the small prime-to-13 residue-state choices and XORing 169-bit masks).
+~~~python
+from sympy import primerange
+from fractions import Fraction as F
+from math import gcd
+from itertools import combinations
+pool=[]
+for p in primerange(5,10000):
+    if p==23:continue
+    x=y=1;r=1;hits=[]
+    while True:
+        t=(1-x)%p
+        if (t**6-30*t**4-24*t*t-1)%p==0 and pow(2*t*(1-t*t)%p,(p-1)//2,p)==1:hits.append(r)
+        if x==1:
+            if (y+1)%p==0:break
+            l=(3*x*x-4*x+2)*pow(2*y,-1,p)%p
+        else:l=(y-1)*pow(x-1,-1,p)%p
+        z=(l*l+1-x)%p;y=(l*(x-z)-y)%p;x=z;r+=1
+    r+=1
+    if hits:pool.append((p,r,hits))
+qs=[13,17,163,71,109,139,283,509,547,761]
+for h in [1,3,5]:
+    rr=[]
+    for p,r,hs in pool:
+        d=r//gcd(r,6);js=[j for j in range(d) if (h+6*j)%r in hs]
+        if 0<len(js)<d:rr.append((p,d,js))
+    pairs={}
+    for i,(p,d,js) in enumerate(rr):
+        for pp,dd,jjs in rr[i+1:]:
+            g=gcd(d,dd);v=F(sum((j-jj)%g==0 for j in js for jj in jjs),d*dd//g)
+            if v:pairs[p,pp]=v
+    best=None
+    for l in range(1,len(qs)+1):
+        for Q in combinations(qs,l):
+            inc=[];cap=F(0)
+            for p,d,js in rr:
+                k=d
+                for q in Q:
+                    while k%q==0:k//=q
+                a=d//k
+                if a==1:continue
+                by={}
+                for j in js:by[j%k]=by.get(j%k,0)+1
+                cap+=F(max(by.values()),a);inc.append((p,d,js))
+            if cap>F(1,2):continue
+            D=sum(F(len(js),d) for p,d,js in inc)-2*sum(pairs.get((p,pp),F(0)) for i,(p,d,js) in enumerate(inc) for pp,dd,jjs in inc[i+1:])
+            if best is None or D>best[0]:best=(D,Q,cap,inc)
+    print(h,best[0],best[1],best[2],[p for p,d,js in best[3]])
+~~~
+No full global root-number calculation, full CI, proof of the complementary phase-change inequality, or independent review.
