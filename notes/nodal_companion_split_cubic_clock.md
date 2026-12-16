@@ -1,0 +1,39 @@
+# Split-cubic bridge: replace the 631 clock by 547 and remove transposition multiplicity parity globally
+
+2026-12-16. Continues 03d31f9 and 3c7cf77. Uses existing PR92 JOINT_BRIDGE_CUBIC_NORM_2026-12-05.md at 6e4ad161d3d333ff71b695426bc921a94c93b124 and canonical F.56. New application of exact cubic reciprocity to clock selection, new all-raw-hit finite scan at unchanged cutoff999983, and exact square-lift incidence budget. No proof of the remaining full-tail bound or joint-positive infinitude. Main and PR83 unchanged.
+
+## 1. The arithmetic correction to the earlier clock choice
+
+For odd n, p23 is absent (the only F hits are +/-2 mod10). The existing cubic-norm identity gives
+ w_n=C(n) lambda_+(|F_n|) (-1)^(c_n^+),
+where C=epsilon*(69/|F_n|)=epsilon*(F_n/3)*(F_n/23), epsilon is the known period6 reciprocity factor, lambda_+ counts multiplicities of primes with (69/p)=+1, and c^+ counts eligible primes with positive even valuation. C is period30 on odd n. Thus the entire transposition population's ODD-valuation effect in this weighted bridge is already absorbed into C, regardless of prime size. Only its eligible even-valuation correction remains. This is the prior cubic reciprocity theorem, not a new identity.
+
+Local factors of the reduced product: at split-cubic p, (-1)^e times (-1) if e>0 even and eligible; at transposition p, only -1 for eligible positive even e. Hence eligible split hits always give -1, ineligible split hits give (-1)^e, and transposition valuation-one hits do not contribute. For shifts preserving n mod30, the full C factor cancels, even across arbitrarily large primes.
+
+631 has (69/631)=-1. Independently replayed its full finite-field orbit, order338, raw hits (h,t,eligible)=(6,489,0),(67,142,1),(271,142,1),(332,489,0). If its valuation is odd at one endpoint and zero at the other, the multiplicity parity of OTHER transposition primes necessarily reverses to preserve the total transposition Jacobi sign on the mod30 cylinder. This is not a proof of compensation in the distinct eligible root sign; rather the previous clock isolates a factor whose multiplicity contribution is already constrained. It motivates selecting a clock in the actual unknown split-cubic population.
+
+547 has (69/547)=+1, exact order51, raw hit residues10,41, both t=284 and eligible. Independently verified by direct group enumeration through O. Thus its reduced local sign ell is -1 on these two residues regardless of exponent. The prime17 itself has no D-root (checked all17 residues), so q-free valuation clocks never acquire a 17-primary period from p=17.
+
+## 2. Exact split-cubic scan and optimized two-cylinder interference budget
+
+Actually modified the archived BSGS scanner to enumerate EVERY raw split-cubic discriminant hit, rather than eligible hits only, retaining an eligibility bit. Compiled and ran through999983. Output3831 active primes,11918 hit residues, of which5862 eligible,6056 ineligible; eligible triples match the previous scanner exactly for its components2,3. All primes with r divisible17 other than547:226 active split-cubic primes,704 raw hit residues. Compare n=163 and463 mod510, both odd, same residue13 mod30, first clock negative, second positive. These phases were selected by minimizing the sum of exact conditional raw split hit duties over all compatible residue pairs with same n mod30 (within this finite cutoff). For a raw hit h mod r, its duty on n=z mod510 is gcd(510,r)/r if compatible and zero otherwise. Exact Fraction outputs:
+ split raw duty at163 = .00887014543081885...;
+ split raw duty at463 = .002951023245624154...;
+ total = .011821168676443004...
+This upper-bounds interference without any valuation assumptions on those split primes.
+
+For transposition primes with 17|r, use only eligible square hits, which bound all possible even-valuation contributions. There are167 included active eligible primes and386 eligible residue rows. Executed exact projective Kummer ladder modulo p^2 to compute D(t_(h+jr))/p modp at j=0,1,2 (denominator normalized); all386 affine lift checks passed. For nonzero slope, the unique p^2 hit has h'=h+r*(-a0/slope modp), period p*r, verified by direct homogeneous evaluation at h'. A zero-slope nonzero-base row would give no hits; a zero-slope zero-base row must retain period r as an upper bound. No exceptional zero-slope zero-base lifts found in the executed list. Sum of conditional square-hit duties:
+ at163 = 5.241748684002063e-8;
+ at463 = 1.6273621586174334e-7;
+ total = 2.1515370270176396e-7.
+Combined exact incidence duty D_0 < .0118214, decimal .011821383830145707. These are union bounds, not independence estimates and not asymptotic bounds on omitted primes. They apply after conditioning on G=+1 by real equidistribution on fixed residue classes. The new bridge model is NOT the old truncated root-number dataset; the whole transposition multiplicity parity has been handled by the all-prime reciprocity identity.
+
+## 3. Two-cell joint-positive bound
+
+Work on A={n=163 mod510,G=+1} and B={n=463 mod510,G=+1}, each natural density beta=(1-gamma)/510. On each w=v. Decompose w=C ell S J U where S is the product of included q-free reduced factors (plus any fixed extra q-free reduced factors), J is the included 17-interacting reduced factors other than547, U the remaining full reduced product. S has identical limiting conditional mean on A and B: each fixed local valuation factor can be approximated in density by periods r*p^k (outside deepest root discs), which are prime to17 if 17 does not divide r and p!=17. The root-disc tails have vanishing density by the simple-target local analytic law. The same holds for a fixed finite collection, and CRT with real equidistribution then proves equality of means. This does not permit interchanging an infinite prime product with that approximation. J negative conditional frequencies are bounded by the two incidence duties in section2, even when its factors are dependent. Let e_A,e_B be limiting conditional negative frequencies of U along any convergent subsequence (extract further subsequences for all bounded empirical means if necessary).
+
+The baseline C ell S gives one unit of conditional positive-frequency sum across the two cells since ell reverses and C is constant. At each cell replacing S by SJU changes the positive frequency by at most the union of J-negative and U-negative events. Thus along the subsequence
+ lower joint-positive frequency on all indices >= beta*max(0,1-D_0-e_A-e_B).
+For either eventual negativity hypothesis, or eventual absence of joint positivity, necessarily e_A+e_B>=1-D_0>.9881786. For the reduced finite model U=1 the lower joint density exceeds .00178869 (using certified gamma bounds and exact D_0; safe rounded lower .0017886). For the actual signs this is conditional on the omitted multiplier, not a proof of positive density. The full odd-valuation transposition population has been removed before defining U; only its eligible even corrections remain, together with the unknown split-cubic reduced factors. This is the substantive change from the 631 compensation test.
+
+A compatible moving translation is k=300 mod510, chosen also divisible by increasing 17-free moduli of the known coarse factors and near-real-return. CRT and irrational rotation give such k on a diagonal prefix construction, retaining G=+1 with negligible boundary loss. Support separation still applies to these pairs, but does not by itself bound U. The next target is the true all-prime split-cubic tail plus transposition square corrections; further prime-cutoff enlargement not necessary for the identity. Reproducible code code/verify/pr93_split_cubic_clock.py uses the archived C++ scanner; actual scanner and arithmetic analysis were executed separately in the local container, consolidated script not rerun after packaging. Output raw.csv and transposition_lifts.csv supplied in chat. No full CI or independent review.
