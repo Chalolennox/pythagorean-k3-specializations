@@ -3214,3 +3214,81 @@ for n in range(1,25):
 print('weighted Jacobi law n=1..24 PASS')
 ~~~
 The alpha lower bound .4086 follows directly from the computed rational lower endpoint (the executed assertion used the weaker .4084). No new factorization, full root-number engine computation, full CI or independent review. The new proof does not assert that the large-prime tail is o(N) or that the original H is solved.
+
+
+## 59. High-order exceptional baseline: smooth-order absorption by elliptic logarithms and an all-prime small-target integer tail
+
+Status: two unconditional sector reductions Proved using David's elliptic-logarithm theorem and the archived local depth and fixed-target height results. The first enlarges section58's periodic-baseline cutoff; the second transfers a small-target exceptional-baseline sector to actual integer indices with NO prime ceiling, including r_p>N. The generic high-order sector, high-high rare tail and Problem H remain Open. AI-derived; independent review pending. Owner selects the projected 010 exceptional baseline for p=5,7 mod12. Consulted PR92 (head 6e4ad161d3d333ff71b695426bc921a94c93b124) TORUS_EXCEPTIONAL_LIFTING_SIMULTANEOUS_DEPTH, TORUS_EXCEPTIONAL_MASK_AND_RARE_ORDER_TAIL, TORUS_EXCEPTIONAL_ORDER_CERTIFICATE, TORUS_MASK_TARGET_ORDER_RESULTANT, TORUS_PRIMARY_AWARE_TARGET_ORDER_TAIL, TORUS_PRIMARY_PHASE_AND_TARGET_RARE_TAIL, TORUS_GROWING_ORDER_FULL_CORRECTION, TORUS_LIFTED_LATTICE_GCD_COLLISION_REPULSION; no repetition of their finite scans. Main and PR83 unchanged.
+
+### 59.1 The baseline population and its two independent order coordinates
+
+Keep the scalar projected decomposition from section58: B_p=C_p R_p for p=5,7 mod12. A negative baseline at index n requires s_p>=2 and a discriminant hit of depth at least two in its fixed residue class modulo r_p. Let A be the corresponding simple Hensel target with correct ordinate (one of a fixed finite collection of algebraic points, over its degree-one place above p), and set
+    r=r_p, g=gcd(r,n), m=r/g.
+Then m is the exact order of the target reduction. The archived simultaneous-depth lemma gives
+    [r]P=O mod p^2, A=[n]P mod p^2,
+    [m]A=[n/g][r]P=O mod p^2.
+The nontorsion of the target points and independence of P,A are prior certified inputs. For a fixed p, there are at most twelve hit classes h modulo r. For a hit class the target order m=r/gcd(r,h) is fixed. These facts are necessary conditions for a negative baseline, not sufficient: the parity of min(s_p,e0) must also be even. The previous order<=450 and target order<=6 certificates exclude simultaneous square hits regardless of prime magnitude. This section does not recompute them or assert a new prime-bounded scan.
+
+By rational 2-torsion and Hasse (p>=7), and direct #J(F_5)=8 for p=5, r<=#J(F_p)<2p. Also p does not divide r. For every m>=2 the set of primes and target-hit incidences with target order exactly m is finite and
+    sum_(p,h: target order m, C_p(h)=-1) log p << m^2.       (59.1)
+Indeed [m]A reduces to O, so p divides the norm of the x-denominator ideal of [m]A in its fixed field. Its log norm is O(m^2) by canonical-height comparison for this fixed nontorsion target. Count the at most twelve hit classes per p by a fixed factor, and sum over the fixed finite set of algebraic targets. At simultaneous depth two the valuation is at least two, but the present bound does not use a fictitious extra power saving from that fact. In particular the bound is valid with no prime ceiling and no assumed distribution of exceptional primes. This is the previously established fixed-target height input, not a new Vojta or Wieferich estimate.
+
+### 59.2 Strengthen the absorbed order range using a verified elliptic logarithm lower bound
+
+Let theta be the normalized real elliptic logarithm of P on the connected real group. For this fixed rational elliptic curve and fixed nontorsion P, David's theorem gives, for integer q>=1,
+    ||q theta|| >= exp[-C log(3q) (log log(10q))^3]           (59.2)
+with a constant C depending only on J,P (enlarge it for small q). Reference: P. Ingram, Multiples of integral points on elliptic curves, arXiv:0802.2651v2, Lemma 10, equation (9), printed p.12, https://arxiv.org/pdf/0802.2651#page=12 . The exact formula was checked on the PDF page image on this turn. Choose V1,V2 fixed for J,P and the fixed real and complex periods in that lemma; the nearest integer coefficient of the real period is O(q), so log B=O(log(3q)). The linear form is nonzero by nontorsion. Divide by the fixed real period. The lemma itself is not conditional on integrality of qP (the later proposition of Ingram is). No numerical value of C evaluated here.
+
+Suppose an arbitrary periodic binary multiplier D_N has period dividing L_N, with
+    log(3 L_N) (log log(10 L_N))^3 = o(log N).               (59.3)
+For every fixed positive integer auxiliary modulus L0 and fixed nonzero Fourier mode k, on every residue class of L=L0 L_N the mean of exp(2 pi i k n theta) over n<=N is bounded uniformly by
+    O((L/N)/||k L theta||)=N^(-1+o(1)).
+This uses the geometric sum and (59.2), with L=N^o(1) from (59.3). Approximation by trigonometric polynomials implies real Haar equidistribution uniformly over ALL residue classes of L for a fixed Riemann-integrable real sign observable. In particular G=sign(d) from section58 is balanced in the sense that either sign of G D_N occurs with lower frequency at least min(alpha,1-alpha)-o(1)=alpha-o(1), uniformly in the arbitrary choice of D_N. Additional fixed finite-local factors are handled by the same congruence approximation argument as section58. No limiting distribution of D_N needed.
+
+Take, for sufficiently large N,
+    T_*(N)=floor(log N/(log log N)^4),
+    L_*(N)=lcm(1,...,max(1,T_*(N))).
+Section58's elementary bound log L_*<=4(log 2)T_* implies (59.3). This replaces the former floor(log log N/16) bound by a nearly logarithmic order bound without any unknown constant in the chosen asymptotic rate. A sufficiently small fixed multiple of log N/(log log N)^3 also works by the same geometric-sum estimate (constant depending on (59.2)), even though the little-o formulation (59.3) is stronger than needed.
+
+More importantly include ALL exceptional masks with r_p | L_*(N), not just r_p<=T_*(N). The set of primes is finite because every included prime divides the denominator of x([L_*]P). Their product is periodic modulo L_*. Equivalently the largest prime power dividing each included order is <=T_* (with r=1 vacuous). Thus some much higher smooth composite orders are absorbed at no extra period cost. This is the smooth-order refinement of section58, using the stronger elliptic-log bound to retain its full constant sign margin. Any additional set of exact orders whose joint lcm meets (59.3) may be absorbed instead or together. The high-order baseline residual must have a prime power dividing r greater than T_* for this specified choice of multiplier. This is a uniform equidistribution theorem about a periodic multiplier, not an assertion that omitted exceptional primes are sparse.
+
+### 59.3 Unconditional integer-tail estimate for large r relative to target order
+
+This section addresses the integer-transfer gap of the previously archived summable small-target sector. Fix 0<=beta<1. Define the sector S_beta of exceptional negative hit classes by
+    r >= m^4/(log(2m))^beta.                                (59.4)
+For every cutoff T=T(N) tending to infinity, the number of n<=N at which ANY negative baseline from this sector with r>T occurs is o(N). No ceiling on p or r is imposed.
+
+Proof, first r<=N. Count a hit class by N/r+1<=2N/r. If m<=Z, where Z>=2 is a splitting parameter, r>T implies p>T/2, so (59.1) bounds the sum of 1/r over all these classes by O(Z^3/(T log(2T))) for large T. If m>Z, (59.4) and p>r/2 give log p >> log(2m) and the sum is at most
+    O(sum_(m>Z) m^(-2) (log(2m))^(beta-1))
+      = O(Z^(-1) (log(2Z))^(beta-1)).
+Taking Z of order T^(1/4) (log(2T))^(beta/4) proves the index count in this range is
+    O(N T^(-1/4) (log(2T))^(3beta/4-1)).
+If T>N the range is empty; the displayed bound remains harmless.
+
+For r>N, a hit class contains at most one index n<=N, so the +1 in periodic counting cannot be replaced by N/r. Instead use the target relation at that actual index: r/m=gcd(r,n)<=N. In (59.4) this yields
+    m^3 <= N (log(2m))^beta,
+hence m<=O(N^(1/3) (log(2N))^(beta/3)); the elementary inversion follows for large N by m^3/log^beta(2m) increasing and evaluating at a sufficiently large constant times the proposed bound. Also p>r/2>N/2. By (59.1) the total number of prime-hit classes in this range, and therefore the number of covered integer indices, is at most
+    O((1/log N) sum_(m<=O(N^(1/3)log^(beta/3)(2N))) m^2)
+     = O(N/(log N)^(1-beta))=o(N).
+Combining,
+    #{n<=N: a negative exceptional baseline with r>T in S_beta}
+      << N/[T^(1/4) (log(2T))^(1-3beta/4)]
+            + N/(log N)^(1-beta).                            (59.5)
+Constants depend on fixed target data and beta. This counts even the union of individual negative factors, stronger than a bound on their negative parity. It does not rely on cancellations between different primes.
+
+There is a limiting logarithmic refinement, useful to locate the boundary. Replace (59.4) by
+    r >= m^4 lambda(m)/log(2m),                              (59.6)
+where lambda(m)>=1 tends to infinity, e.g. lambda(m)=max(1,log log(3m)). For r<=N, the sum of 1/r over all such classes converges by (59.1): for fixed m it is O(1/m^2) (since r>=m^4/log(2m), log p>>log(2m)). Each fixed m has only finitely many primes by (59.1), hence the tail r>T tends to zero by dominated convergence. For r>N, m^3 lambda(m)<=N log(2m); initially m=O((N log N)^(1/3)), and then uniformly among those m one has m^3=o(N log N): for bounded m this is immediate, while on m above any fixed large bound lambda(m) is uniformly large. Thus the largest possible m, if any, has cube o(N log N), so (59.1) gives o(N) classes, exactly as above. With the displayed log-log lambda, split m<=N^(1/4) and m>N^(1/4); in the latter log log(3m)>>log log N, giving the explicit r>N bound O(N/log log N). For r<=N a quantitative bound O(N T^(-1/4)(log(2T))^(-1/4)) follows by the preceding Z split using beta=1 and lambda>=1. This is an unconditional all-index transfer of (59.6). The archived small-target Haar summability sector near exponent 3 is wider; no claim that its entire r>N integer tail is controlled. These are new integer-tail results, not a new finite-order scan.
+
+### 59.4 Refined projected residual and the unchanged geometric threshold
+
+Use the enlarged periodic product of C_p over r_p|L_* from 59.2, together with K_23 epsilon and the rare hybrid of section58.4. For either sign the same lower limiting frequency alpha>.4086 holds by uniform real equidistribution and the previously proved rare hybrid discrepancy bound. Any remaining negative baseline satisfying (59.6) has r_p>T_* because r_p<=T_* would divide L_*. Its incidence is o(N) by 59.3. Thus removing the whole small-target sector (59.6) from the OMITTED product changes the actual-vs-hybrid comparison only on o(N) indices.
+
+The residual deterministic projected factors may now be restricted to
+    p=5,7 mod12,
+    s_p>=2, [m]A=O mod p^2,
+    r_p has a prime-power divisor >T_*(N),
+    r_p < m^4 lambda(m)/log(2m),
+with m=r_p/gcd(r_p,n) for a contributing hit. In addition retain the actual even baseline parity requirement. The rare high-high sector p>N sqrt(log N), r_p>sqrt(N)(log N)^(1/4) remains as before, including the separate target-order reductions archived in PR92. No assertion that the residual generic sector (e.g. m comparable to r_p) has negligible density. If the combined remaining projected tail is negative on a relative liminf fraction below .4086, opposite-sign rank-bearing pairs occur infinitely often; the original E alone is not selected by that result. If V2 is eventually constant, the remaining projected tail must still be negative on a lower limiting fraction >=alpha. The present theorem narrows that necessary compensation; it does not exclude it.
+
+No new numerical prime scan, CAS execution, full CI or independent review claimed. The new inequalities are deductions from the cited fixed-target height inputs and the verified published elliptic-logarithm estimate, with no GRH or conjectural distribution of exceptional primes used.
