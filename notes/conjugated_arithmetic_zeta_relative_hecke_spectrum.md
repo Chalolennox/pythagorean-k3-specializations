@@ -5399,3 +5399,60 @@ for k in range(1,9):
 The actual resultant is exactly the exceptional prime, D(6)=6911, the eight local valuation rows repeat mod4, and all assertions passed. These checks are symbolic and congruence checks, not direct global root-number computations or an executed squarefree sieve through large H.
 
 Restriction to original orbit remains a separate obstruction. The height of t_n grows exponentially in n^2, hence only O(sqrt(log H)) indices have rational height <=H, versus order H^2 rational points on the full circle. Moreover section28's Fermat argument excludes reflection of any nonzero first-branch point back to J(Q). The positive-t sector (6,7) used here itself lies outside the real range t_n<1; its negative reflection need not have a rational lift. The intermediate conic 1+t^2 square is reflection invariant but thin and pulls the degree-six discriminant back to degree12, outside the direct Greaves theorem used above. Accordingly no inference to H, no claim of a positive density on the conic, and no assertion that an arbitrary positive-density circle population intersects the orbit infinitely. No full CI or independent review.
+
+
+## 92. Rigidity of fixed elliptic-parameter correspondences preserving the full-circle discriminant squareclass
+
+Status: unconditional fixed-map and fixed-curve correspondence obstructions, extending section36 from P1 to the full function field Q(J) and from a single-valued transformation to arbitrary fixed algebraic curves linking two J-lifts. Actual independent SymPy and finite-field verification executed PASS. No proof of positive-sign infinitude on J, no exclusion of parity-only or genuinely moving correspondences. Independent review pending. Read sections27–28,36–39,60,67,71,76,91 and canonical F.57. Main and PR83 unchanged.
+
+### 92.1 Fixed rational functions of both elliptic coordinates
+
+Let J:y²=z³-2z²+2z, t=1-z (degree2), D=t^6-30t^4-24t²-1, and Z the geometric divisor consisting of the 12 discriminant points on J. The canonical F.57 transitivity certificate was independently checked as follows: D is irreducible over Q, has precisely two real roots +/-alpha, alpha>1; the norm of (1-t)(1+t²) in Q[t]/(D) is Res(D,(1-t)(1+t²))=-3456, not a rational square. Thus adjoining its square root gives a field of degree12, and Z is a single rational Galois orbit of distinct points. In particular there is a real point of Z above t=-alpha (in fact two), because (1+alpha)(1+alpha²)>0. These assertions hold over the actual J, not only its x-line.
+
+Let s in Q(J) be a nonconstant rational function, degree d=[Q(J):Q(s)]>=2, and Z_s the set of points at which D(s) has odd valuation. Poles of D(s) have even order. Each of the six root fibers of s has total local degree d, and an index e contributes e-1_(e odd)<=2(e-1) to the loss in the odd support. Riemann-Hurwitz for s:J->P1 gives total ramification 2d, hence |Z_s|>=6d-4d=2d.
+
+If the preimage of the D-root set under s meets Z at ANY point, the intersection is rational Galois stable and contains all Z by transitivity. At a real point above -alpha, s is finite and real and is one of +/-alpha. Thus s=t or s=-t at that point and the SAME corresponding difference s-t or s+t vanishes at all 12 points by Galois transitivity. If the difference is nonzero, its total pole degree is at most d+2, impossible when d<=9. It follows that for s!=+/-t of degree <=9, the full preimage of D-roots under s is disjoint from Z (not just the odd support).
+
+If D(s)/D(t) is a constant times a square in Q(J), equality of odd supports requires 2d<=12, so d<=6. The preceding argument forces s=+/-t. This is an exact all-function-degree obstruction, not a bounded-coefficient search.
+
+Stronger specialization result: for any fixed c in Q*, the normalized double cover
+    W²=c D(s)/D(t)
+is geometrically connected and ramified whenever s!=+/-t. For 2<=d<=9 the odd branch count is >=12+2d, hence genus>=d+7>=9. For d>=10 the odd branch count is >=2d-12, hence genus>=d-5>=5. The bounds use the symmetric difference of the odd support sets and Riemann-Hurwitz over genus1. Therefore Faltings yields only finitely many rational points Q of J with D(s(Q))/D(t(Q)) in c Q*². Poles or zeros excluded in the formula add at most finitely many points. A constant s in Q (D(s)!=0) likewise yields genus7 and finitely many such points. For any fixed finite rational prime set S the same holds if the ratio is only required to have even valuation outside S, since there are finitely many signed rational squareclasses supported on S. For 2<=d<=9 and s!=+/-t, disjointness of the full zero loci also implies that common discriminant numerator primes (using homogeneous D for the rational t and s) belong to a fixed finite set by properness and spreading out; no quantitative uniformity in s asserted. This extends section36's fixed rational self-maps of P1 to functions of both z and y on J.
+
+### 92.2 Arbitrary fixed algebraic correspondences between two lifted original parameters
+
+Let C/Q be a geometrically integral smooth projective curve, with two nonconstant Q-morphisms phi,psi:C->J. This covers any fixed irreducible algebraic relation between the two circle parameters once both elliptic lift equations are imposed and the resulting curve components normalized. Assume infinitely many rational points of C satisfy
+    D(t(psi(Q)))/D(t(phi(Q))) in c Q*²
+for one fixed c in Q*. If genus C>=2, Faltings already excludes infinitely many rational points; genus0 cannot map nonconstantly to J by Riemann-Hurwitz. Thus C has genus1 and a rational point, so choose it as origin. Every nonconstant morphism C->J is an isogeny followed by a rational translation; both maps are etale in characteristic zero. If the two pullbacks of Z differ, the normalized double cover imposing the squareclass condition is geometrically connected and ramified above the symmetric difference, hence genus>=2. This again gives finiteness by Faltings. Thus infinitely many rational points imply equality phi^*Z=psi^*Z of the reduced pullback divisors, and taking degrees yields deg phi=deg psi.
+
+The Q-homomorphism group Hom_Q(C,J) has rank1: compose with the dual of any fixed Q-isogeny C->J to inject it into End_Q(J), and End_Q(J)=Z (the differential of a rational endomorphism acts on the rational invariant differential by a rational algebraic integer, hence an integer; the differential map is injective in characteristic0). Equivalently their rational homomorphism spaces are one-dimensional. Since degree scales by the square of a rational multiple, the equal-degree isogeny parts differ only by sign. Thus psi=+/-phi+R for some R in J(Q). Because Z is invariant under elliptic negation, the equality of pullback divisors implies Z+R=Z (up to sign of R, which is immaterial). A translation preserving a nonempty finite set has finite order, so R is torsion.
+
+Independent direct finite-field point counts gave #J(F_3)=6 and #J(F_5)=8, both good reduction. Prime-to-p torsion reduction injections rule out 3-primary and 5-primary torsion using the other prime and bound the remaining torsion order by gcd(6,8)=2. With the known T=(0,0) this proves J(Q)_tors={O,T}. Translation by T changes t to (t+1)/(t-1), since z->2/z. The homogenized numerator of D((t+1)/(t-1)) is
+    -54t^6+54t^4+64t^3+54t²-54.
+Its gcd with D is1, and its resultant with D is 25506531517000712192 (actually computed). Thus T does NOT preserve Z, and R=O. It follows that psi=+/-phi and hence
+    t(psi)=t(phi).
+This is the only possible infinite fixed-curve correspondence with two rational J lifts and constant discriminant squareclass ratio. A finite set of allowed exceptional primes makes no difference, by the finite squareclass pigeonhole argument. If an initially reducible relation is used, pass to one of its finitely many irreducible components with infinitely many rational points; rational points on a non-geometrically-integral Q-component not lying in its intersections are absent, so such components do not affect the conclusion. Singular points add only finitely many exceptions.
+
+In particular no fixed algebraic relation between two DISTINCT lifted parameters, with finitely many choices per source parameter, can reproduce the full-circle section91 squareclass-matching mechanism on infinitely many rational pairs. This is not a theorem of finiteness over ALL pairs in J(Q)xJ(Q): allowing the pair to vary freely gives a surface after imposing the ratio-square condition, not a fixed curve, and Faltings for curves alone does not decide its rational points. Also the theorem does not say squareclass matching is necessary for equal/opposite root numbers; much weaker sign-only correlations remain possible.
+
+### 92.3 Executed replay and implications
+
+Actual local Python/SymPy computations:
+~~~python
+import sympy as s
+t=s.symbols('t');D=t**6-30*t**4-24*t*t-1
+assert s.Poly(D,t).is_irreducible
+assert s.Poly(D,t).count_roots(-s.oo,s.oo)==2
+assert s.resultant(D,(1-t)*(1+t*t),t)==-3456
+N=s.Poly(s.expand((t+1)**6-30*(t+1)**4*(t-1)**2
+    -24*(t+1)**2*(t-1)**4-(t-1)**6),t)
+assert s.gcd(s.Poly(D,t),N).degree()==0
+assert s.resultant(D,N.as_expr(),t)==25506531517000712192
+for p in [3,5,7]:
+    n=1+sum(1 if (a:=(z**3-2*z*z+2*z)%p)==0
+            else 2 if pow(a,(p-1)//2,p)==1 else 0 for z in range(p))
+    print(p,n)
+~~~
+Output 3 6; 5 8; 7 12. In addition independently verified section91 resultant 767397887, modulus 10608508389888, D(6)=6911, D(7)=44442 and discriminant 2^6*3^18*23². No new root-number engine computation. These finite checks verify polynomial and torsion inputs; the genus argument is exact.
+
+The user's desired arithmetic parametrization must therefore either preserve the elliptic lift but abandon fixed full discriminant squareclass transport in favor of a weaker parity-only mechanism, or use a genuinely moving/higher-dimensional correspondence. Exact reflection on the first branch is already excluded by section28's Fermat argument, and same-t matching yields no opposite sign between two original curves. The already proved full-circle density in section91 cannot be transported by any of these fixed-curve mechanisms. A precise alternative surface target is the normalization of the double cover of J x J defined by w²=c D(t(Q2))/D(t(Q1)), with Q1,Q2 rational, distinct parameters and appropriate local/real conditions; even infinitely many off-diagonal points there would only reproduce the shared squareclass, not by itself the local sign opposition or positive-sign infinitude. No claim of its rational-point distribution. No proof of H, no full CI, independent review pending.
