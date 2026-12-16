@@ -1222,3 +1222,76 @@ This follows from quadratic reciprocity and evaluates the endpoint Jacobi using 
 ### 23.5 Remaining target
 
 This is a genuine constant-control identity and a reusable arithmetic state on shared support. It supplies the third root state exactly after two seed classes, or transfers a second class to the third using one square witness. It does not yet determine the initial classes on primes appearing for the first time, and does not evaluate distinct-prime counts for arbitrary unfactored composite blocks. The first-apparition component remains the central obstacle to a full sign recurrence; the existing asymptotic tail gap is unchanged. No main or PR83 changes.
+
+
+## 24. Scalar quartic seed state, exact relative rank two, and block criterion for infinitude (15 December 2026)
+
+Status: algebraic resolvent and transport identities Proved; exact rank-two certificate and finite tests PASS; existence of infinitely many global positive certificates Open. Derived with ChatGPT; independent human review pending. Owner explicitly emphasizes the target: an infinite subsequence with certified positive global root number suffices; a universal state is NOT necessary. An infinite subsequence of computable signs alone does not suffice if all are negative. An infinite sequence of disjoint finite index blocks whose root-number product differs from (-1)^(block size) would also suffice for H on the original branch. Consulted the preceding sections and PR92 JOINT_BRIDGE_SECOND_CHARACTER, ROOT_PARITY_EVEN_MULTIPLE_MULTINORM, ROOT_PARITY_PROJECTIVE_SPHERE_DOUBLING_LAW, PROBLEM_H_FIXED_DEPTH_DYADIC_AUXILIARY_SIEVE. No repeat of those sieves, no new full orbit factorization.
+
+### 24.1 Scalar quartic for the conjugated triad
+
+Use section 23's oriented roots a,b,c with abc=1 and d_i=-3 gamma(t_i)=6(t_i^3-t_i), product d_1 d_2 d_3=108^2. In an algebraic closure choose u^2=d_1,v^2=d_2,w^2=d_3, uvw=108. Write S=d_1+d_2+d_3,T=d_1 d_2+d_1 d_3+d_2 d_3. The four even-sign sums
+    u+v+w, u-v-w, -u+v-w, -u-v+w
+are the roots of
+    Q(X)=X^4-2 S X^2-864 X+S^2-4 T.
+This follows by multiplying the two quadratic factors associated to u:
+    Q(X)=(X^2-2u X+d_1-d_2-d_3-216/u)
+         (X^2+2u X+d_1-d_2-d_3+216/u).
+The identity xi^2+d_1-d_2-d_3=2u xi+216/u gives
+    u=(2d_1 xi+216)/(xi^2+2d_1-S)
+and the analogous formulas for v,w, whenever xi is one of the even-sign sums (choose the signs accordingly). This produces all three witnesses from ONE scalar root. It does not assert a faster way of finding the root.
+
+Use the good prime exclusions {2,3,23,257,347} for this section. Besides the old exclusions, these ensure that d_i and even d_i² are pairwise distinct. Indeed if s_i=t_i² then
+    d_i²=36 s_i(1-s_i)²=36(28s_i²+25s_i+1),
+    d_i²-d_j²=36(s_i-s_j)(865-28s_k).
+The product of the last three factors 865-28s_k is
+    28³ g(865/28)=2407833=3³*257*347.
+The formula is interpreted as a polynomial identity even when 28 is not a unit. Thus all indicated differences are units in any modulus coprime to these primes. If the recovery denominator were zero at a retained prime, the numerator would also vanish, giving xi=-108/d_i. Substitution into the zero denominator gives (d_i-d_j)(d_i-d_k)/d_i=0, impossible. The quartic has distinct roots since equality of two even-sign sums forces equality of two d_i. These facts justify recovery over arbitrary good composite moduli by reduction prime by prime, and also over prime powers by Hensel.
+
+### 24.2 A quartic quadratic factor always gives one square seed when the triad is available
+
+Over F_p where the oriented triad is rational, Frobenius acts by even sign flips of (u,v,w). On the four sums it acts as a translation in C2². If all d_i square, the quartic splits completely. Otherwise exactly two d_i are nonsquares, and the Frobenius permutation is two disjoint transpositions. The quartic then factors into two irreducible quadratics. The linear coefficient L of either monic quadratic factor satisfies L²/4=d_i for the unique square d_i. In the completely split case, ANY monic degree-two divisor also has L²/4 equal to one of the d_i. This is because any two distinct even-sign sums have exactly one common signed radical. Thus for a good composite C with the oriented triad already available, there always exists a monic quadratic factor of Q over Z/CZ, including if the square seed lies in different slots at different primes. Prove prime-power existence by Hensel factor lifting from the separable polynomial and combine by CRT. Given any such factor, compute G_i=gcd(C,L²-4d_i) to partition the modulus; to recover the full support of G_i use saturation as in 23.3 if necessary. In fact the congruence holds to full prime powers: by lifting the roots to an unramified splitting algebra over each Z/p^e, monic degree-two factors correspond to two-root subsets and their traces give the exact squares. Thus the G_i are already whole prime-power blocks and their product is C. The residue -L/2 is a certified square seed on each block. This uses no integer factorization AFTER the factor is supplied. Finding a degree-two factor over an unfactored composite is itself an open computational task here; this is not an unconditional algorithm that does so efficiently.
+
+The quartic can even be DEFINED from a single current root a of D modulo C, without earlier orbit roots. Set z=b+c formally. Then bc=1/a, z²=30-a²+2/a, and
+    d_b+d_c=6z(29-a²-1/a)=U,
+    d_b d_c=108²/d_a.
+Use S=d_a+U,T=d_a U+108²/d_a in Q over the explicit quadratic algebra (Z/CZ)[z]/(z²-30+a²-2/a). This provides a fixed-degree algebraic description from the first-appearance state. It does not imply z has a scalar root mod C, or that a root found only in an extension algebra certifies squareness in the base. In particular non-split complementary roots cannot be treated as already rational. The scalar seed extraction of 24.1-2 applies when the oriented triad is defined over the base ring. A useful next computational goal is finding a quadratic factor of this quartic with linear coefficient in the base ring, selecting the current radicand d_a. Such a factor with coefficient squared equal to 4d_a is equivalent to a square witness for that radicand, by the explicit quadratic product identity. No claim of solving that equivalence in general.
+
+### 24.3 Exactly two independent seed bits remain even over the full candidate field
+
+Let L be the normal number field generated by all six roots t of D, all their sqrt(1-t) and sqrt((1-t)(1+t²)), and i,sqrt(2),sqrt(-3). This includes the full signed target-point field and the half-height candidate radicals and constant control fields. By the triad identity [L(sqrt(d_a),sqrt(d_b)):L]<=4, and all six signed d radicals belong to this extension since i is in L. The degree is exactly four. Here is a small exact certificate.
+
+p=125329 is prime (trial division through its integer square root), p=1 mod24. The oriented triad is (10262,37279,45626) with product 1 mod p, six roots including their negatives are simple. The data for all six:
+    t       1-t       (1-t)(1+t²)    d(t) mod p
+    10262   115068    93491          10936
+    37279   88051     24097          114068
+    45626   79704     26678          22187
+    115067  10263     96408          114393
+    88050   37280     2354           11261
+    79703   45627     7696           103142
+The first two residue columns after t are nonzero squares at all six roots, and the constant radicals split. Thus the entire L embeds into Q_p by Hensel: it is the splitting field generated by these simple roots and their square roots, all of which can be chosen in Q_p. The oriented d signs are (+,-,-) by Euler criterion. In particular one d is nonsquare in L. The normal extension L/Q acts transitively on the six roots by irreducibility of D; with i in L this shows every d_i nonsquare in L. The product relation shows that the product of any two has the class of the third, also nonsquare. Hence the two seed classes are independent. The resulting normal extension over Q has relative group C2² over L. By Chebotarev, among rational primes splitting completely in L, the all-square quartic state has relative density 1/4, and the nontrivial states together relative density 3/4. This is a rigorous fixed-field density, NOT the density of accessible primes, nor a density of orbit indices at which every prime of C_n has that state. In particular geometric candidate rationality and the two constant controls do not alone force the missing state.
+
+A direct affine walk at p=125329 found order(P)=31309 and original-branch discriminant hits n=238,787,5216,9934 and their negatives modulo the order. The corresponding t=45626,88050,79703,37279 all have nonsquare d; chi=+1, so that prime is ineligible at every original-branch hit. This finite local conclusion does not fix the other prime factors of those orbit values.
+
+### 24.4 Global block certificates, weaker than determining every root number
+
+Let I be a finite set of distinct original orbit indices n>=2. Retain the exact local factors f_n (equal +1 here) and handle 2,3,23 separately as appropriate. At a good p dividing at least one F_n, count one hit per n regardless of valuation. If two distinct squared roots occur then all three signed pairs are available by section 23. Choose their oriented representatives a,b,c with product one. Let m_i be the hit counts in pair +/-t_i, N_p=sum m_i, o_p the number of hits at the negative representatives, and e_i=(d_i/p), chi=(-3/p), j=(-1/p). Then exactly
+    product_(n in I,p|F_n) w_p(E_tn) = (-chi)^N_p * j^o_p * product_i e_i^m_i.
+Since e_1 e_2 e_3=1, the unknown seed factor cancels whenever the three m_i have the same parity. When all are even the product is j^o_p, with no prime-count bit. When all are odd it is -chi*j^o_p; the remaining sign across such primes includes their DISTINCT prime-count parity and must not be dropped. If only one squared root occurs, even count within that pair suffices for the even-profile cancellation (the same formula on that pair, with arbitrary choice of orientation). If every signed root occurs an even number of times, the whole good-prime product is +1, independent of all valuations, seeds and prime counts. More generally an even profile with odd opposite-count requires only the local -1 squareclass; it can be certified by an explicit square root on the relevant entire composite block, or its distinct-prime Jacobi contribution by a separately certified odd-valuation representation. Ordinary Jacobi on an arbitrary squareful block is not automatically the required radical symbol.
+
+Thus there is a concrete sufficient block-certificate route: obtain infinitely many finite disjoint blocks I_j (or simply with min I_j->infinity) for which the seeded contributions, the exceptional local factors, and seed-free even or odd profiles above give product W != (-1)^|I_j|. In particular an odd-size block with product +1 contains a positive sign, or an even-size block with product -1 does. No need to identify which n in the block is positive; this proves H if repeated infinitely often. For odd-profile blocks a separate count-parity certificate remains necessary. This route is weaker than a universal seed generator. It is NOT established that such blocks exist infinitely often.
+
+The overlap structure cannot simply be assumed to provide these blocks. New exact audit of all 118 orbit values (n=2..60 on both branches, strip 2,3,23): for each row, remove full powers of all primes shared with another row by repeated gcd/division. 117 of 118 retain a nontrivial private cofactor; the only exception is 2P+T. In particular every original-branch row in this sample has at least one prime that occurs in no other sampled row, without factoring any of the sextics. No nonempty block within those original-branch rows has all unseeded hit profiles balanced merely by overlap. An unknown singleton can of course be settled by a seed or other independent sign certificate. The audit is finite and cannot disprove existence of moving blocks with the needed property. It identifies why a genuine new-support step, rather than a repeat-only recurrence, is still needed.
+
+### 24.5 Exact computation this turn
+
+Executed /tmp/pr93_seed_resolvent.py in Python/SymPy, using trial division to check the four sample primes, polynomial factorization over the SAMPLE PRIME fields only, exact scalar reconstruction and gcd-based private-support audit. All passed. Data (p; triad; d values; quartic factors mod p):
+    83; (65,33,51); (59,39,45); (X²+30X+6)(X²-30X+27)
+    307; (132,268,160); (287,133,304); (X+13)(X+57)(X-42)(X-28)
+    823; (816,459,698); (453,189,697); (X+167)(X+335)(X+370)(X-49)
+    125329; (10262,37279,45626); (10936,114068,22187); (X²+15786X-33573)(X²-15786X+33593).
+At 307 the scalar root xi=250 reconstructs the witnesses (139,146,272), whose product is 108 mod307. At 83 the quadratic factor X²-30X+27 gives seed 15. A constructed CRT example, with the two unique square seeds in DIFFERENT slots, uses C=83*125329=10402307, triad=(3797149,2516842,1048258), d=(6380518,3018832,8043243). The quartic factors as
+    (X²-2uX+4294779)(X²+2uX+4478271), u=9532897 mod C.
+Then gcd(C,u²-d_i)=(83,125329,1). The factors of the test C were used to CONSTRUCT the example, not discovered by a general quartic factoring algorithm. This confirms that the one quadratic-factor certificate can allocate different seed slots across a composite. It is not a new full orbit root-number computation.
+
+Next target: use the explicit single-root quadratic algebra and quartic to construct seed certificates on genuinely new support, or prove infinitely many global block certificates as above. The scalar state and its exact degree-four obstruction sharpen the problem; no proof of the required infinitude, no complete new root number, no full CI or human review. No main or PR83 change.
