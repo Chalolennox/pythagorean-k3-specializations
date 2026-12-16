@@ -1748,3 +1748,65 @@ These are multiplicity-weighted characters of the unique residual candidate at e
 On the depth-one primary index fiber with all prime-to-163 components kept at 3, a new p with v_163(r_p)=1 and an accessible target in this residual envelope can be hit by AT MOST ONE residue alpha mod163. Indeed the oriented solution [163]A=[489]P is unique since [489]P is not 2-torsion, and CRT gives a unique residue alpha if A belongs to the appropriate cyclic fiber. For v_163(r_p)=0, the original source is unchanged, so no new hit. For higher primary exponent the layer-one construction does not control hits in a changed first digit. Thus the residual first-layer primes with exact primary order depth one partition into disjoint buckets indexed by alpha, with each p assigned once or inaccessible. Literal reflection or any alternative choice of a different local root cannot pair them at the same prime: there is no second root in that fiber. An involution on q-digits would instead need equality of the *aggregate residual parity* of its two buckets. Source alpha=3 has empty new depth-one bucket. A desired target alpha=23 (or 140 or another ineligible p307 residue) would need an independently certified even eligible-prime count in its bucket. The scalar root xi and gcd verifier simplify the arithmetic of this classification; no such bucket parity certificate is yet established. In particular the equality of weighted Jacobi characters of two buckets would not suffice without additional valuation and prime-count information.
 
 This analysis concerns the mod-p single-163-primary projection, not the all-precision reflection at 307 which also changes a 307-adic component. Ordinary integer approximants can introduce non-primary interference and higher depth hits. The actual compatible global reflection remains Open; this result rules out a specific same-prime residual pairing mechanism and produces a constructive composite representation of all potential first-depth targets. It does not prove H or any new global W. Reproduction uses /tmp/reflection_collision.py, /tmp/unique_coeffs.py, /tmp/unique_fiber.cpp, /tmp/unique_root.cpp and /tmp/root_chars.cpp (not archived standalone on this turn; precise formulas and output above). No main or PR83 modifications; no full CI or human review.
+
+
+## 35. Signed composite torsion point and primary-bucket assignment by divisibility (16 December 2026)
+
+Status: exact signed reconstruction and order-filter criteria Proved; full composite signed-point verification PASS; small-prime bucket audit Certified; large small-envelope cofactor example Conditional on primality. Actual first-layer parity and global rational reflection Open. Derived with ChatGPT; independent human review pending. Continues section34. Consulted PR92 PROFINITE_599_FROBENIUS_RESTRICTIONS and PROFINITE_599_TORSION_LAYER_RESULTANT (previous sections) and current PR93 head. Do not identify the depth of a difference point with the q-primary depth of the order of P. No old giant norm regeneration.
+
+### 35.1 Recover the signed target without a square-root algorithm
+
+Let C=E' of section34 and xi be its unique scalar x-target. Define f_k as the Kummer rational map x([k]A)=f_k(x(A)). Since [k] pulls back the invariant differential dx/(2y) to k times itself, at finite points with unit ordinate and k invertible modulo C,
+    y([k]A)=f_k'(x(A))*y(A)/k.
+This identity over the rational function field extends modulo every good prime power wherever the denominators are units. The derivative can be calculated by running the exact Kummer ladder over dual numbers (v,d), product (v1*v2,d1*v2+v1*d2), starting base x with derivative one. It is important to differentiate the actual multiplication map, NOT a polynomial reduced modulo h before differentiation.
+
+Compute x([qn]P),y([qn]P) from f_(qn)(1),f'_(qn)(1)/(qn). Since f_q(xi)=x([qn]P) and this target is finite non-2-torsion at every p|C, the derivative is a unit (multiplication by q etale at p!=q and both x-coordinates etale at non-2-torsion points). Set
+    A=(xi, q*y([qn]P)/f_q'(xi)).
+Then [q]A=[qn]P in the entire ring of section34, with the chosen orientation. This signed reconstruction avoids extraction of a square root modulo a large composite. In particular R=A-nP is killed by q; because xi differs from x(nP) modulo every p|C (all original source primes were removed), R is not O at any such p. Its reduction has exact order q. This is a uniform algebraic q-torsion certificate, not a claim that R lies in the reduction of <P>.
+
+Executed GMP C++17 code/verify/pr93_signed_target.cpp (commit ab816c3b632aee7f0ae0fec1f4a6104a4281abc7) on the actual 1066090-bit residual C and xi files from sections31,34. Output:
+    oriented 489P PASS
+    signed target PASS
+    exact order 163 at every prime PASS
+Checked the elliptic equations, equality of multiplied x and signed derivative identity, the units required for chord subtraction from 3P, and [163]R=O projectively with unit numerator. Output coordinates retained locally /tmp/pr93_signed_target.hex; the program, not the huge input/output files, is committed. It expects the earlier /tmp hex files; no claim of a self-contained regeneration script or full CI.
+
+### 35.2 Exact bucket tests; primary depth of P versus depth of the collision
+
+At a known good prime p let ord(P)=q^b s, gcd(s,q)=1. Let A=nP+R with R of exact order q. For an oriented profinite index with prime-to-q components n, the accessible hits in this first collision layer have the following necessary and sufficient characterization. If b=0 then R cannot belong to <P>. If b>=1, write P_q for the q-primary projection of P, of order q^b. There is a hit precisely when R is in <P_q> and
+    (alpha-n)P_q=R,
+where alpha is the q-adic index component. If this holds, v_q(alpha-n)=b-1 and the required residue alpha modulo q^b is unique. In particular changing the FIRST q-adic digit only selects b=1 primes of the first collision layer; first-layer primes with b>1 belong instead to changes of higher digits. This is an exact consequence of the order of R and the CRT decomposition, not an estimate for the number of primes.
+
+A finite-field alternative to computing the whole reduction order: let q^d kill the q-primary subgroup of J(F_p). For any point T, T lies in [q^d]J(F_p) iff its q-primary projection is zero, because multiplication by q^d is an automorphism on the prime-to-q subgroup and zero on the primary subgroup. Hence for the oriented candidate A, membership in the bucket alpha is equivalent to
+    A-[alpha]P in [q^d]J(F_p).
+The prime-to-q components already agree because [q](A-nP)=O. This test does not need the full group cardinality or the full discrete logarithm, if a certified primary exponent is available. It can be implemented at known p by rational preimage tests under the appropriate isogenies or multiplication maps. For q=3, p=2 mod3, the primary subgroup is cyclic: otherwise the full rational 3-torsion would give a primitive third root of unity by the Weil pairing. If R has order3 and has no rational preimage under [3], the primary exponent is exactly3. In that case three degree-nine preimage tests classify the candidate exactly. For q=163, p unknown, do NOT claim that rational preimages can be tested by X^C-X in place of X^p-X; such an operation does not implement componentwise Frobenius in a general composite ring.
+
+There is a factorization-free verifier for an order-bounded part of C: choose a positive S with q not dividing S, and compute the primitive Kummer denominator Z([qS]P) modulo C. The gcd G=gcd(C,Z([qS]P)) contains exactly the primes where ord(P) divides qS (up to their retained prime powers). For those primes [S]P is either O (inaccessible) or has exact order q. In the latter case compare R to [jS]P for j=0,...,q-1, using signed point equality or its projective cross determinants. The matching bucket is alpha=n+jS mod q. A signed equality comparison rather than x alone is necessary to distinguish j from -j. If a complete prime-to-q annihilator S for all b<=1 components were available, these gcds would give the entire b=1 bucket partition without factoring C. Finding such a manageable exponent is still a separate problem; an enormous factorial Hasse bound is only a theoretical verifier, not an efficient procedure. Even an exact bucket modulus would still leave the unweighted distinct-eligible-prime parity.
+
+Executed /tmp/pr93_order_filter.cpp with the actual C and S=lcm(3872025,1,2,...,64)=20345630808525468401603021774400, qS of bit length112. Exact output gcd(C,Z([qS]P))=1. Thus none of the residual primes has a reduction order dividing this particular q-smooth/order modulus. No conclusion for other prime-to-q orders, which need not be small or smooth. This is an exact order filter, not a sieve by rational prime size.
+
+### 35.3 Small auxiliary-prime experiment exposes the depth distinction
+
+Independent exact integer norm computation for source n=2 and q=3 (the auxiliary prime 3 is already exceptional for h but all tested residue primes are good), after removing 2,3,23 and all original source support:
+    residual envelope = 11093 * 60209480449036912135582732680180908092521816707.
+Bit length169; both factors occur with exponent1. SymPy isprime proves the small prime (deterministic range) and returns probable-prime status for the 156-bit cofactor. No rigorous certificate for the latter obtained: its p-1 has an unfactored 129-bit composite part. Do not claim a certified complete prime factorization. Exact product division was checked.
+
+At the proven prime p=11093, direct affine walk and point count give:
+    #J(F_p)=11016, ord(P)=5508=68*3^4;
+    unique oriented candidate A=(9416,4710)=[3674]P;
+    R=A-2P nonzero of order3, gamma(t(A)) square.
+Here 3674-2=3672=136*27, with v3=3. The candidate is accessible but belongs to alpha=29 mod81, not a changed first digit (source alpha=2 mod81). The exact difference order3 is consistent with the fourth primary digit. Rational preimage test under [3] confirms R is divisible by3 and P is not. Thus simply assigning every prime of a depth-one envelope to a first-digit bucket is demonstrably wrong. The previous section34 restricted its claim to v_q(ord P)=1, so this example clarifies why the restriction is essential.
+
+For the 156-bit probable prime p=60209480449036912135582732680180908092521816707, finite-field calculations are CONDITIONAL on primality. p=2 mod3. Unique signed candidate
+    A=(15619302796706960030344365962106748004750798425,
+       14540162290332545375192428377647622398257943154).
+Here [3]R=O, R nonzero, no rational [3]-preimage of R and no rational [3]-preimage of P. Conditional on primality, q-primary exponent exactly3, and only alpha=0 mod3 gives A-[alpha]P in [3]J(F_p). Candidate ineligible. So the small envelope has no eligible first-digit residual hit IF the large factor is prime. This is not a proved complete first-layer parity certificate, and no full root-number inference is made. At p11093 the proven exclusion from first-digit buckets stands independently.
+
+Reproduction: /tmp/pr93_small_bucket.py (integer norms using earlier ladder), /tmp/pr93_q3_bucket_test.py (exact polynomial arithmetic and affine point checks). For the degree-nine preimage calculation use
+    f=x³-2x²+2x, psi3=3x^4-8x³+12x²-4,
+    G=2x^6-8x^5+20x^4-40x²+32x-16,
+    phi3=x psi3²-4 f G.
+For finite target T find the linear factors of gcd(phi3-x(T)psi3², X^p-X) over F_p; lift ordinates and verify [3] of each point equals T. Handle T=O separately. The rational root gcd uses modular polynomial powering. The small prime point count was direct Euler-character summation. The initial implementation had an erroneous factor 8 rather than 4 in phi3; corrected and reran both cases, and independently checked the small case by full walk. Only corrected output is reported.
+
+### 35.4 Remaining reflection objective
+
+The full residual composite now has an oriented exact torsion displacement; the next useful algebraic target is to obtain a compact primary projection or annihilator certificate at its unknown primes, then neutralize the eligible parity of a chosen bucket. The small example is evidence of why depth classification matters, not a density argument. Neither the full 163-bucket partition nor unweighted parity is certified; no rational integer global reflection, infinite neutral-defect suborbit or new complete W established. No main or PR83 changes; full CI and independent review pending.
