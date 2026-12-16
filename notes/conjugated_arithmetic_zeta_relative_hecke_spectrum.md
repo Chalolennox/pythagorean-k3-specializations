@@ -4459,3 +4459,38 @@ In particular the corresponding modified hybrid V_hyb=-W_hyb reverses too. This 
 Write W(E_n)=W_hyb(n) Z_N(n), with
     Z_N=prod_(r_p not dividing L_T) (A_p C_p) * prod_(p>Y AND r_p>U) R_p.
 On the retained even/positive sector W(V_n)=-W_hyb(n) Z_N(n). Thus if at any retained reversal pair Z_N(n)=Z_N(n+L), the original root numbers at the two endpoints are opposite, and one has W(E)=+1 (equivalently one modified root number is negative). It suffices for H that such pairs occur with unbounded starting indices; a positive fraction of pairs infinitely often is stronger than necessary. Under H^- all sufficiently late pairs must have opposite tail signs, and the tail must be negative on the endpoint having W_hyb=+1. The total forced negative-tail incidence is >>N/T. The same necessary burden as in the PR92 bridge, now on n divisible by8 and d_*>0, holds at the larger N/T scale and with the larger rare cutoffs. It is enough to show actual tail-sign discrepancy count on the retained positive-hybrid endpoints smaller than their count, or to prove equal tail at infinitely many escaping pairs. No proof of either. The full rough support factor A_p C_p may already be nontrivial at valuation1, so rare/square-divisor estimates alone cannot resolve the criterion. In particular the absolute k=0 truncated signs of section47 cannot be substituted for W(V) of k=12: their multiplicative contributions differ. This is a rigorous growing truncated contribution statement and exact transfer condition, not an infinite untruncated product claim or an absolute sign theorem. No full CI or independent review this turn.
+
+
+## 78. Exact geometric recursion for the relative root-number transfer and a finite-memory obstruction
+
+Status: direct identities and unconditional non-eventual-periodicity of the relative sign sequence, deduced from section75 and irrational real elliptic rotation. Exact rational replay through n=12 PASS. No new absolute root-number recursion or tail bound. Independent review pending. Main and PR83 unchanged.
+
+On J:y²=z³-2z²+2z, write Q_n=nP=(z_n,y_n), t_n=1-z_n. For n>=2 (t_n nonzero), chord addition with +/-P gives
+    t_(n+1)=(t_n-2+2y_n)/t_n²,
+    t_(n-1)=(t_n-2-2y_n)/t_n².
+Using y_n²=(1-t_n)(1+t_n²), their sum and product give
+    t_(n+1)=2/t_n-4/t_n²-t_(n-1),
+    t_(n+1)*t_(n-1)=(4t_n-3)/t_n².
+Use additive recurrence with initial values t1=0,t2=3/4 (the product alone cannot be solved by division by t1 at n=2). Next terms -40/9,-561/400. It is valid for every n>=2 since a second zero t_n would imply nP=+/-P. The signed relative transfer R_n=W(V_n)/W(E_n)=(-1)^(n+1) sign(d_n) C_*(n) from section75 satisfies
+    R_(n+1)=-R_n sign(d_n*d_(n+1))*C_*(n)*C_*(n+1).
+All factors are rational geometry, parity and one fixed-prime local computation; no integer factorization. This is a closed recursion on the augmented state (t_(n-1),t_n,parity) with C_* evaluated from t_n and the exceptional local formula of section75; not a closed recursion on the binary signs alone. Evaluating exact rational parameters can still have substantial height cost.
+
+In fact R_n is NOT eventually periodic. For odd n, section75 gives C_*=1 and R_n=sign(d_n). The real elliptic group J(R) is connected and P is nontorsion, so nP on every infinite fixed arithmetic progression is dense and Haar equidistributed. The continuous parameter d(t) is positive on a neighborhood of t=0 (d(0)=144³+576), negative for t approaching 1 from below (xs=144-12t/(1-t²) tends to minus infinity); both are nonempty open arcs away from singularities. If R were eventually periodic of period h, choose any fixed odd index residue modulo 2h; on this progression the sign would be eventually constant, contrary to both real arcs being visited infinitely often. In particular no autonomous deterministic finite-order recursion R_(n+1)=G(R_n,...,R_(n-k+1)) on a fixed number of binary signs, nor such a recursion with finitely periodic coefficients, can describe the entire eventual sequence: a finite deterministic state space necessarily yields eventual periodicity. This rules out a finite-memory SIGN-ONLY recurrence, not a recurrence involving the continuous/rational orbit state.
+
+Executed exact replay:
+~~~python
+from fractions import Fraction as Q
+P=(Q(1),Q(1)); S=P; ts=[]; rs=[]
+for n in range(1,13):
+    z,y=S;t=1-z;ts.append(t)
+    A=(1-t*t)/(1+t*t);B=2*t/(1+t*t)
+    x=144-6*B/A;d=x**3+4*A*x-8*B
+    rs.append((-1)**(n+1)*(1 if d>0 else -1))
+    m=(3*z*z-4*z+2)/(2*y) if S==P else (1-y)/(1-z)
+    zz=m*m+1-z;S=(zz,m*(z-zz)-y)
+for i in range(1,11):
+    assert ts[i+1]+ts[i-1]==2/ts[i]-4/ts[i]**2
+    assert ts[i+1]*ts[i-1]==(4*ts[i]-3)/ts[i]**2
+print(ts[:4],rs)
+~~~
+Output relative signs [1,-1,1,-1,-1,-1,1,-1,1,-1,1,-1]; no exceptional indices here. The all-index theorem is proved by the chord identities, not finite fitting. The section77 hybrid pairs do provide an independent *truncated* cross-index sign recurrence on their retained pairs; writing W(E_n)=H_N(n)Z_N(n) with H_N the controlled hybrid, their actual cross-index product is -Z_N(n)Z_N(n+L). Consequently the missing binary factor is exactly the tail-sign change, not R_n. If the tail agrees at infinitely many escaping pairs then H follows as stated in section77. Neither that agreement nor a recursive law for it is obtained by the geometric recurrence. No full CI or independent review.
