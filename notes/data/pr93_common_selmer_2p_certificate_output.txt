@@ -1,0 +1,13 @@
+Minkowski ideal-relation rank: 30/31; all small generators zero modulo 2
+Class group modulo 2: trivial
+Common Kummer image at 7: zero
+Common nonzero class c, local vectors: {3: 1, 5: 3, 23: 1, 4241: 1}
+witness: (-40, -40, 18, 102400) obstruction mask: 4
+witness: (-40, -32, 22, 11923200) obstruction mask: 1
+witness: (-40, -32, 40, 106168320) obstruction mask: 34
+witness: (-40, -8, 11, 1884160) obstruction mask: 60
+witness: (-40, -6, 6, 81920) obstruction mask: 59
+witness: (-40, 7, 1, 16560) obstruction mask: 12
+Ambient dimension <=7; obstruction rank 6; common dimension 1; reduced dimension 0
+PASS
+elapsed seconds: 0.002
