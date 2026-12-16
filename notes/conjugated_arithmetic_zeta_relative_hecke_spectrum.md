@@ -4378,3 +4378,84 @@ Writing R_n=(-1)^(n+1) sign(d_n) C_*(n), section75 gives W(V_n)=R_n W(E_n). Cons
 Every R is computable without factoring, but no new information about the original cross-index products has appeared. All equations comparing twists at one fixed index are invariant under simultaneous reversal of all signs at that index; adding more same-index twists cannot remove that free bit. The distinct-multiplier squareclass theorem rules out simple shared-ramification cancellation by square identities but is NOT a no-go theorem for arbitrary arithmetic relations between root numbers. In particular an arithmetic parity relation does not require any rational function to be square.
 
 Next meaningful target: cross-index arithmetic relation controlling the private-prime contributions, not repeating a rational-function squareclass search or a generic-isogeny search. Alternatively a certified absolute sign on an independently identifiable infinite subsequence of the modified family would combine with section75's transfer factors. The new theorem does not supply such a certificate. No new factorization, Magma calculation, full CI or independent review this turn.
+
+
+## 77. Even-index truncated-sign reversal on the positive nodal-twist arc
+
+Status: exact new regular prime clock at149 certified by executed modular group arithmetic; growing hybrid reversal and transfer to the modified reflected family derived from the archived weighted torus identity, rare lifting/height bounds, and the elliptic-logarithm estimate of section59. Full tail transfer and Problem H remain open. No new factorization or Magma run. Independent review pending; main and PR83 unchanged.
+
+### 77.1 A new even seed compatible with the universal reflection formula
+
+Consulted PR92 notes/TORUS_HYBRID_DIRECT_PROBLEM_H_BRIDGE_2026-12-07.md and TORUS_SMOOTH_ORDER_HYBRID_PRIME_BURDEN_2026-12-07.md, on research/geometric-sidon-20261125. Their explicit clock at599 has odd indices n=9 mod306. Use their weighted identity W(E_n)=A(n)K(n), where A=prod_(p|F_n) (-(3/p)), K=prod B_p, and B_p=(-2t_n/p) at positive even valuation of the original primitive sextic and +1 otherwise. Use their exact baseline/rare decomposition B_p=C_p R_p (C_p periodic mod r_p; R_p nontrivial only on at most twelve first-extra-lift classes mod p r_p). These are the PR92 torus masks, not the exceptional correction C_* of section75 and not the degree-eight F_*.
+
+Executed finite-prime search for a simple accessible hit with k_p=(-2t/p)=-1, even index compatible with n=0 mod10, and regular formal depth. First candidate p=149, r=84, h=16:
+    [16]P=(130,24) mod149; t=20; D'(20)=99 mod149; (-40/149)=-1.
+    t16 mod149²=14920; D(t16)/149=83 mod149.
+    t100 mod149²=15814; D(t100)/149=81 mod149.
+Order84 confirmed by [84]P=O and proper divisor checks at primes2,3,7. Nonzero change of D/p proves depth of [84]P is1. The simple-root regular lifting law therefore gives unique root index alpha in Z_149 on the residue branch n=16 mod84, with v_149(F_n)=1+v_149(n-alpha). The first extra lift is n=9760 mod12516 (=84*149). Actual modular binary multiplication at depth3: t9760 mod149³=296232, D(t9760) mod149³=466221=21*149², so valuation exactly2; at16 and100 valuation exactly1. Since 149 is regular, C_149=1; R_149 alternates with the parity of v_149(F_n). The normalized denominator sixth power is a unit here.
+
+Impose n=520 mod840 (equivalent to n=16 mod84 and n=0 mod40). This avoids 23 (n=0 mod10), makes n divisible by8, and avoids both exceptional classes in section75 (each is 4 mod8). Therefore whenever d_*>0 on this seed, the full relative sign of the modified reflected V and original E is exactly -1. The seed involves no unknown large-prime condition.
+
+Actually executed check:
+~~~python
+import sympy as s
+p=149;P=(1,1)
+def add(A,B,m):
+    if A is None:return B
+    if B is None:return A
+    x,y=A;z,w=B
+    if x==z and (y+w)%m==0:return None
+    l=((3*x*x-4*x+2)*pow(2*y,-1,m) if x==z else (w-y)*pow(z-x,-1,m))%m
+    X=(l*l+2-x-z)%m
+    return X,(l*(x-X)-y)%m
+def mul(n,A,m):
+    R=None
+    for bit in bin(n)[2:]:
+        R=add(R,R,m)
+        if bit=='1':R=add(R,A,m)
+    return R
+D=lambda t:t**6-30*t**4-24*t*t-1
+assert mul(84,P,p) is None and all(mul(84//q,P,p) is not None for q in (2,3,7))
+assert mul(16,P,p)==(130,24) and D(20)%p==0
+assert (6*20**5-120*20**3-48*20)%p==99
+assert pow(-40%p,(p-1)//2,p)==p-1
+for n,tt,c in [(16,14920,83),(100,15814,81)]:
+    t=(1-mul(n,P,p*p)[0])%(p*p)
+    assert t==tt and D(t)%(p*p)==c*p
+t=(1-mul(9760,P,p**3)[0])%(p**3)
+assert t==296232 and D(t)%(p**3)==21*p*p
+assert 520%84==16 and 520%40==0
+assert 12930364%8==35035124%8==4 and 47965488%8==0
+~~~
+The actual scan used modular orbit addition for primes below2500 and stopped on the first qualifying candidate; the displayed replay checks the reported certificate.
+
+### 77.2 Growing hybrid with both endpoints on the positive real twist arc
+
+This is a modification, not a repetition, of the archived 599 reversal argument. For sufficiently large N set
+    T=floor(log N/(log log N)^4), L_T=lcm(1,...,T),
+    Y=N*(log log N)^2, U=sqrt(N)*log log N.
+Write
+    W_hyb=A_sm * C_sm * R_inc,
+where A_sm and C_sm include all support/baseline factors with r_p|L_T, and R_inc includes rare factors with p<=Y OR r_p<=U; the prime23 is included in its exact prescribed factor. As in PR92 this hybrid is not an ordinary prime-cutoff product of local root numbers.
+
+Let ell=149, q=ell^h least power exceeding 2T; define E_p=max(1,ceil(4 log T/log p)) for p<=T other than ell,23 and p=2,3. Take
+    M=lcm(L_T,840,ell^(h+2),{r_p*p^E_p}).
+For large T, Hasse and rational 2-torsion give r_p<2T, and no prime factor of r_p exceeds T; thus M is T-smooth and log M=O(T), by the elementary Chebyshev estimate used in section58. The ell-part is exactly ell^(h+2). Choose a positive shift L<M with L=0 mod M/ell^(h+2), L=q mod ell^(h+2). Then L is a multiple of L_T and840, freezes all smooth-order A and C factors, and preserves the small-prime moduli r_p*p^E_p. Seed n=520 mod840, v_ell(n-alpha)=h+1. The shift reduces this depth to h, reversing R_ell. The seed residue fraction modulo M is s=(1-1/ell)/(840 ell q) >>1/T. Discard the ambiguity classes of the other small primes (total fraction O(pi(T)/T^4)=o(1/T)); then their rare factors agree at both endpoints. 23 is absent from the discriminant by the seed. Starts and ends are disjoint (different ell-depths); each surviving start in [1,N-L] gives one disjoint pair.
+
+New real constraint: let B be the real subset where d_*>0. The bound gamma_0<1/12 in section50 gives mu(B)>11/12. For any translation by [L]P the joint region B intersect (B-[L]P) has Haar mass >5/6, uniformly, by the union bound. It is a union of boundedly many arcs, since d_* is a fixed rational function. Thus no real-near-return condition on L is needed. Uniform real equidistribution in each seed class, even after bounded sieve intersections, follows from section59's David estimate: log M=O(T) satisfies log M*(log log M)^3=o(log N), and multiplying the modulus by any fixed power of T does not change this. The geometric-series Fourier bound is N^(-1+o(1)) for any fixed nonzero mode, uniformly in residues and these moduli. Standard interval discrepancy via fixed Fourier approximants gives o(1) relative discrepancy uniformly for every interval and hence the moving bounded-union joint arc.
+
+For intermediate T<p<=T³ discard the at most24 residues modulo p for the two endpoint rare events, ignoring reduction-order requirements (as in PR92). The primes are coprime to M; in each seed class the forbidden density sum is bounded by 24 sum_(T<p<=T³)1/p=O(1). Their independent CRT avoidance product is bounded below by a positive constant. A fixed sufficiently high odd Bonferroni truncation of the exclusion sieve has a positive lower main term uniformly in the seed class: the absolute symmetric tail is bounded by sum_{j>J} S^j/j! with S bounded, and choose J odd sufficiently large. Impose simultaneously the real joint arc indicator. Each CRT term has real factor equal to its Haar mass (>5/6) up to uniform discrepancy o(1), with modulus at most M*T^(3J). The sum of the absolute main density weights is bounded by exp(S); there are only T^O(J) CRT terms, each with O(1) interval endpoint error, negligible compared to X=N/M+O(1)=N^(1-o(1)). Thus the Bonferroni lower bound still gives >>X starts per surviving seed class, with both d_*>0. This step uses uniform real discrepancy, not a heuristic assumption of independence for a growing modulus.
+
+Remove the remaining included rare interference globally: the archived estimate sum_(p>Z)1/(p r_p)<<Z^(-1/3)/log Z with Z=T³, the first-lift count <=12(N/(p r_p)+1), and the rank-two bound sum_(accessible p:r_p<=U) log p<<U² give total affected indices
+    O(N/(T log T)+pi(Y)+U²/log Y)=o(N/T).
+Indeed pi(Y),U²/log Y are O(N*(log log N)^2/log N), while N/T has four log-log powers. Removing each affected index destroys at most two pairs. The surviving disjoint pairs have count >>N/T and satisfy:
+    n,n+L both divisible by8, d_*(t)>0 at BOTH endpoints,
+    W_hyb(n+L)=-W_hyb(n),
+    W(V_m)=-W(E_m) at BOTH endpoints m.
+In particular the corresponding modified hybrid V_hyb=-W_hyb reverses too. This yields a lower count >>N*(log log N)^4/log N of each hybrid sign on the certified transfer sector, with both cutoffs Y,U larger than the archived Dec7 choice. Constants ineffective/unspecified; no claim of a positive natural density of these growing-hybrid signs. This uses the same archived rank-two and regular/exceptional lifting bounds; no new proof of those inputs.
+
+### 77.3 Exact remaining criterion; no tail closure claimed
+
+Write W(E_n)=W_hyb(n) Z_N(n), with
+    Z_N=prod_(r_p not dividing L_T) (A_p C_p) * prod_(p>Y AND r_p>U) R_p.
+On the retained even/positive sector W(V_n)=-W_hyb(n) Z_N(n). Thus if at any retained reversal pair Z_N(n)=Z_N(n+L), the original root numbers at the two endpoints are opposite, and one has W(E)=+1 (equivalently one modified root number is negative). It suffices for H that such pairs occur with unbounded starting indices; a positive fraction of pairs infinitely often is stronger than necessary. Under H^- all sufficiently late pairs must have opposite tail signs, and the tail must be negative on the endpoint having W_hyb=+1. The total forced negative-tail incidence is >>N/T. The same necessary burden as in the PR92 bridge, now on n divisible by8 and d_*>0, holds at the larger N/T scale and with the larger rare cutoffs. It is enough to show actual tail-sign discrepancy count on the retained positive-hybrid endpoints smaller than their count, or to prove equal tail at infinitely many escaping pairs. No proof of either. The full rough support factor A_p C_p may already be nontrivial at valuation1, so rare/square-divisor estimates alone cannot resolve the criterion. In particular the absolute k=0 truncated signs of section47 cannot be substituted for W(V) of k=12: their multiplicative contributions differ. This is a rigorous growing truncated contribution statement and exact transfer condition, not an infinite untruncated product claim or an absolute sign theorem. No full CI or independent review this turn.
