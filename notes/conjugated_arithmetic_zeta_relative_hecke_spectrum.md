@@ -5024,3 +5024,77 @@ for n in range(2,10):
 Output: 2 [2], 3 [3], 4 [4], 5 [5], 6 [6], 7 [7], 8 [8], 9 [9]. All 200 tests performed, only the eight diagonal seeds passed. This is a finite check, not evidence of an effective uniform bound on C_t(Q) or a theorem ruling out additional rational points.
 
 The concrete next route must use a ramified, genuinely arithmetic correspondence, potentially varying with input t or involving a higher-dimensional non-product source; the Hodge and rigidity results exclude the single-valued formula shortcut. Existence of the common genus-four cover and its rank decomposition do not settle the extra square condition or independence in an original fibre. Strict H additionally requires a sign conclusion (or, e.g., an even Selmer-corank certificate), not merely an unrestricted rank jump. No full CI, new Selmer calculation, or independent review.
+
+
+## 87. Whole-first-branch joint-sign density, parity-conditioned gap, and an all-odd-index clock predictor
+
+Status: exact full relative-sign densities and deterministic joint-positive inequalities; new actual finite-field scan p<10000 on all three odd classes modulo6 and rigorous >8.9% whole-index joint-positive predictor margin. Full joint-positive density lower bound remains open: the predictor discrepancy is NOT controlled. Independent review pending. Read canonical H definition, sections53,58,75,77,83,84,86. Main and PR83 unchanged.
+
+### 87.1 Exact relative-sign density and a simple two-marginal criterion
+
+Write w_n=W(E_tn), v_n=W(V_tn), R_n=w_n v_n=(-1)^(n+1)G_n C_*(n), G_n=sign(d_*). Re-executed the entire section83.1 Sturm and directed integer-square-root quadrature in the local Python container: exactly two real F roots and certified gamma=mu(G=-1) enclosure
+    0.07685385751765493 < gamma < 0.0768556666693857
+where decimals are rounded displays of rational bounds; safe outward bounds 0.0768538575 and 0.0768556667. All assertions passed. This real density applies on EVERY fixed progression, including both parities, by real elliptic equidistribution. Let epsilon be the global density of C_*=-1 from section75.2:
+    epsilon=(2/47965488)*(1-1/(2*(767397887+1))).
+The exceptional event lies entirely among even indices, and is approximable in density by finite congruence cylinders by the section75 isometry. Thus it is independent of the real sign in the density sense: the density of its intersection with G=-1 is epsilon*gamma. The odd indices have R=+1 at G=+1, hence global mass (1-gamma)/2. The even indices have R=+1 at G=-1 except that the exceptional correction exchanges the real conditions, giving global mass gamma/2+(1-2gamma)epsilon. Therefore the exact global relative-sign densities are
+    D_+=1/2+(1-2gamma)epsilon,    D_-=1/2-(1-2gamma)epsilon.
+In particular they differ from 1/2 by <4.17e-8. This formula accounts for the exceptional correction rather than ignoring it. No absolute-sign independence is used.
+
+Let a_N,b_N,c_N be finite fractions over all n<=N of w=+1,v=+1,and (w,v)=(+1,+1). The exact pointwise counting identity is
+    2 c_N=a_N+b_N-d_N(R=-1).
+It gives liminf c_N >= (liminf a_N+liminf b_N-D_-)/2. In particular lower positive densities >=1/3 for BOTH full families would give lower joint-positive density >=1/12+(1-2gamma)epsilon/2. Lower densities >=1/4 for both would already suffice by the strictly positive exceptional correction (tiny margin); a strict sum >1/2 suffices without using the correction. Neither marginal bound is proved here. Unconditionally the union of positive member events has lower density at least D_- and at least one family has upper positive density >=D_-/2, not necessarily both families. The relative identity is compatible with w=-1 everywhere and v=-R, in which case c_N=0.
+
+### 87.2 Use the entire odd-index population, not the huge seed progression
+
+Among odd indices, R=G with no exception, so the equal-sign density is 1-gamma>0.9231443333. If b_o(N) is the fraction of odd n<=N with v_n=+1, the conditional joint-positive fraction among those odd indices is >= b_o(N)-d_o(G=-1). Hence global lower joint-positive density is >= (liminf b_o(N)-gamma)/2 (or zero if RHS negative). This makes the sufficient reflected lower-density threshold about7.6855% on ALL odd indices, with absolute index density 1/2 rather than 1/13814060544. The corresponding limsup criterion yields positive upper density. On even indices R=+1 has conditional density gamma+2(1-2gamma)epsilon; under H^- the reflected positive density there is 1-gamma-2(1-2gamma)epsilon. Thus if reflected parity-conditioned positive frequencies have limits b_o,b_e, the exact discrepancy inequality from section83 gives
+    lower original positive density >= (|b_o-gamma|+|b_e-(1-gamma-2(1-2gamma)epsilon)|)/2.
+Under zero original upper positive density the two reflected frequencies must equal the respective prescribed values; the contrast b_e-b_o then equals (1-2gamma)(1-2epsilon), about0.84629. This is another sufficient density-gap test, not a proof of parity mixing. The odd conditional criterion directly targets joint-positive signs, not just H.
+
+### 87.3 Executed expanded local-clock scan and an unconditional predictor margin on all odd indices
+
+Partition odd indices into n=h+6j, h=1,3,5. For every p<10000 with p=3 mod4, p>=7, p!=23, enumerated the complete finite-field orbit of P, using the exact local sign formula of section84.1. On each class keep nonconstant local clocks, sort by decreasing exact negative duty cycle, and greedily keep pairwise coprime j-periods. This is a reproducible selection, not an optimality assertion. The replay below was executed in the local Python container, with exact Fraction arithmetic and no factorization of orbit discriminants:
+~~~python
+from sympy import primerange
+from fractions import Fraction as F
+from math import gcd,prod
+pool=[]
+for p in primerange(7,10000):
+    if p%4!=3 or p==23:continue
+    x=y=1;r=1;hits=[]
+    while True:
+        t=(1-x)%p
+        if (t**6-30*t**4-24*t*t-1)%p==0 and pow(2*t*(1-t*t)%p,(p-1)//2,p)==1:
+            hits.append(r)
+        if x==1:
+            if (y+1)%p==0:break
+            l=(3*x*x-4*x+2)*pow(2*y,-1,p)%p
+        else:l=(y-1)*pow(x-1,-1,p)%p
+        z=(l*l+1-x)%p;y=(l*(x-z)-y)%p;x=z;r+=1
+    r+=1
+    if hits:pool.append((p,r,hits))
+deltas=[]
+for h in [1,3,5]:
+    rows=[]
+    for p,r,hits in pool:
+        d=r//gcd(r,6);js=[j for j in range(d) if (h+6*j)%r in hits]
+        if 0<len(js)<d:rows.append((F(len(js),d),p,r,d,js))
+    rows.sort(reverse=True);sel=[];q=1
+    for a in rows:
+        if gcd(q,a[3])==1:
+            sel.append(a);q*=a[3]
+    delta=(1-prod(1-2*a[0] for a in sel))/2;deltas.append(delta)
+    print(h,[(a[1],a[3],len(a[4])) for a in sel],delta)
+Ghi=F(768556667,10**10)
+assert (1-Ghi)*sum(deltas)/6>F(89,1000)
+~~~
+Actual selected triples (p, period, negative class count), h=1 and5 identical in these triples (residues differ):
+    (83,13,1),(547,17,1),(307,163,4),(823,71,1),(1319,109,1),(9283,139,1),(4639,283,2),(9391,385,2),(6247,509,2),(4463,547,2),(1483,761,2),(3539,1787,4),(1747,899,2),(2131,1031,2),(6907,1151,2),(2851,1451,2),(3347,1679,2),(4987,843,1),(4003,2003,2),(9767,2479,2),(5227,2633,2),(5779,2903,2),(7907,3967,2),(9787,4897,2).
+h=3:
+    (83,13,2),(307,163,4),(4639,283,2),(9391,385,2),(6247,509,2),(4463,547,2),(4219,703,2),(1483,761,2),(3539,1787,4),(1747,899,2),(2131,1031,2),(6907,1151,2),(6803,1153,2),(2851,1451,2),(3347,1679,2),(4003,2003,2),(5227,2633,2),(5779,2903,2),(7907,3967,2),(9787,4897,2).
+Thus the exact negative densities of the CRT products L_h, using the product formula of section84, are
+    delta_1=delta_5=0.19106609697220178...,
+    delta_3=0.19691479032390505....
+Mean delta over the odd classes is 0.19301566142276952....
+For each h, let B_h be the actual complementary product w/L_h. For ANY periodic B0_h with period coprime to the product of the selected j-periods, define what=L_h B0_h, vhat=G what. CRT gives both signs of what conditional density >=delta_h. The real sign is independent of these periodic factors, so the simultaneous positive PREDICTOR event G=+1, what=+1 has conditional density >=(1-gamma)delta_h. Taking the three classes (each global density1/6), the global predictor joint-positive density from odd indices alone is >=(1-gamma)(delta_1+delta_3+delta_5)/6 >0.0890906570 using the safe rational gamma upper bound. Equivalently >17.8181% conditional on odd indices. The guarantee is uniform over all fixed coprime-period B0_h, including constant signs. No requirement that the actual complementary product be independent, periodic or approximable is assumed in this predictor calculation.
+
+Let e_N be the fraction of ALL n<=N that are odd, G=+1 and have B_h != B0_h in their class. Actual global joint-positive count divided by N is >=0.0890906570-e_N-o(1). In particular limsup e_N<0.08909 would establish positive lower joint-positive density, and liminf e_N<0.08909 suffices for positive upper density. Only discrepancy on equal-sign odd indices matters, and it is enough to control it on the predictor-positive subset alone. Under absence of any positive upper joint-positive density the actual complement must equal -L_h on the equal-sign odd population outside a density-zero set, forcing at least the stated discrepancy for any chosen coprime-period predictor. The scan proves an explicit available margin on a much larger index set than section84, NOT a bound on e_N. Other local factors may share clock periods or reproduce the clocks through their full arithmetic dependence. No full global root-number computation or tail estimate in this turn, and no proof of actual positive joint density. No full CI or independent review.
