@@ -3002,3 +3002,108 @@ assert C==Fraction(1,911308378780800)
 print(C,float(C))
 ~~~
 The no-hit and depth assertions above agree with the actual printed rows; the group-theoretic tail comparison is a proof, not a numerical simulation of the infinite product.
+
+
+## 57. Group-algebra projection of the observable sign vector: four affinely independent real states and large compensation margins
+
+Status: exact observable vector identity from sections39,45,54; affine-rank, Fourier, quotient and compensation-margin theorems Proved for the growing hybrid and arbitrary fixed finite exceptional baseline factors. Rational integral interval certificate actually executed PASS (Python3, see below). Actual omitted-tail transfer and Problem H remain Open. AI-derived; independent review pending. Continues section56 at owner's request. The advance replaces the tiny minimum eight-state rare probability by substantial geometric margins for linear characters/affine constraints on OBSERVABLE root-number products. It does not increase the minimum probability of the bare rare correction itself. Main and PR83 unchanged.
+
+### 57.1 Observable group, rather than neutral correction
+
+On the common progression n=1 mod M, write d=(1+t)/(1-t), and define the three observable signs
+    V1=W(E_t) W(E_-t)
+    V2=W(E_t) W(E_-t^(d))
+    V3=W(C_0(t)).
+Use the moving twist of section39 for V2, not C12 or the reflected nodal-square twist. Then the exact earlier identities give V=G(t) Kvec(t) R(n) with componentwise product, where
+    G=(-sign D, sign d, sign d0),
+    Kvec=(1,1,K(t)),
+    R=((-1/U),(3/U),(-1)^omega(U)(2S/U)).
+The finite factor K is the section45 factor at 2,3. All three identities apply here since n=1 mod6; all relevant singular specializations are finite and may be discarded. No assumption that the untwisted E_-t has a rational section.
+
+With rho the unique positive real root of D, the real parameter t<1 and sign table is
+    real region     G signs   binary vector
+    0<t<1           ++-       001
+    -1<t<0          +++       000
+    -rho<t<-1       +--       011
+    t<-rho          --+       110
+The three nonzero vectors are a basis of F_2^3: 001, 011, 110 have determinant 1 mod2. Hence the support of G is an affine basis. Write the four masses in the displayed order as a,b,c,d_mass. (The last mass is not the twisting parameter d.) Numerical quadrature, executed separately with mpmath at 35 digits, gave respectively
+    0.4086402529493, 0.1827194941014, 0.2047729400298, 0.2038673129195.
+The bounds used below are rigorous rational enclosures, not this floating quadrature:
+    a in (0.40862164118,0.40865886644)
+    b in (0.18263883608,0.18273958503)
+    c in (0.20469337308,0.20490245118)
+    d_mass in (0.20380541488,0.20393985395).
+Displayed endpoints here rounded outwards; actual rational bounds computed by script below. In particular max mass <.409, min mass >.182, sum of two largest <.614. The exact interval mass bounds reuse the substitutions from section47 but compute all four disjoint regions.
+
+### 57.2 Convolution and quotient theorem
+
+Let H_N be the growing rare hybrid of section56, and let A_f be the product of any FIXED finite collection of exceptional baseline factors (possibly none). Define Z_N=Kvec A_f H_N and V_N=G(t_n) Z_N on integer indices n<=N in the common progression. The earlier joint finite-local/real equidistribution and section56 discrepancy estimate show that Z_N has a limiting group law nu and is asymptotically independent of G. Indeed for each fixed rare cutoff all factors are finite-local Riemann-integrable, including Kvec and A_f (these may depend on unbounded valuations at finitely many primes, approximated by finite congruences). The relative discrepancy bound as cutoff tends to infinity is unchanged by multiplying the same Kvec A_f. Therefore the limiting distribution of V_N is exactly mu_G * nu on G=F_2^3. No independence of the individual factors of Z_N is assumed. There is also no assumption of a uniform nu or that it is the law of H_N alone.
+
+For any affine subspace C of dimension k in F_2^3, the probability V_N in C is at most the maximal mu_G mass of an affine k-subspace. This follows by conditioning on the translating state of Z_N. Since the four supporting points are affinely independent, a k-dimensional affine subspace contains at most k+1 of them. Consequently:
+    k=0: Pr(V_N in C) < .409, escape density > .591;
+    k=1: Pr(V_N in C) < .614, escape density > .386;
+    k=2: Pr(V_N in C) < .818, escape density > .182.
+These are limiting relative natural densities, and hold uniformly in the translate, the finite baseline choice and the unknown law nu. The bounds are for observable root products, not for the bare rare H. Every nonzero linear projection to a binary group therefore takes BOTH values with positive relative natural density in V_N. The result uses the real affine-basis property and not the tiny section56 lower bound on every rare state.
+
+### 57.3 Seven explicit Fourier margins and their arithmetic tail targets
+
+For a=(a1,a2,a3) nonzero in F_2^3 put chi_a(v)=v1^a1 v2^a2 v3^a3 in sign notation. Fourier transform of the group convolution gives E chi_a(V_N)=(E chi_a(G))(E chi_a(Z_N)). Since the second factor has absolute value <=1, the smaller of the two sign densities is at least min(Pr(chi_a(G)=+),Pr(chi_a(G)=-)). The following STRICT lower bounds were certified by exact rational summation of the intervals in 57.1:
+    character a   real negative populations (a,b,c,d_mass)   lower bound on BOTH signs
+    100            d_mass                                      .2038
+    010            c,d_mass                                    .4084
+    001            a,c                                         .3864
+    110            c                                           .2046
+    101            a,c,d_mass                                  .1826
+    011            a,d_mass                                    .3873
+    111            a                                           .4086
+The seven actual lower bounds are independent of the local distribution. In particular 111 gives a new combined observable with near 40.864% margin, while 010 gives the reflected rank-bearing pair with >40.84% margin. The margins are strict relative to the fixed progression, not all integers. Neither statement gives the original individual E root-number sign variation without extra arguments.
+
+Write E_N=R/H_N/A_f for the omitted group correction (multiplication and division are identical in G). Then V=V_N E_N exactly. For any a the actual chi_a(V) has each sign's relative lower density at least its certified hybrid margin minus the relative upper density of chi_a(E_N)=-1. Thus it suffices to control a SINGLE projected tail with the corresponding threshold, not force E_N=1. If E_N belongs to a fixed proper subgroup S outside a relative density-zero set (even if nontrivial everywhere), the quotient by S retains all nontrivial quotient characters' variation, since they annihilate S. More quantitatively if actual V lies eventually, or outside density zero, in an affine k-subspace C with direction S, then the relative lower density of E_N outside S is >.591, >.386, >.182 for k=0,1,2 respectively: whenever V_N is outside C, multiplying by a member of S cannot put it inside C. This is an affine-subspace obstruction, not proof that any specific prime-side tail lies in S.
+
+For 111 the omitted-prime projection is supported only on omitted primes with negative combined local correction. At a positive even valuation of F, its local value is
+    (-1/p)(3/p)*[-(2S/p)] = -( -6 S/p).
+For 010 it is (3/p), the earlier e3 correction. For 100 it is (-1/p), for 001 it is -(2S/p). For all projections one must apply the corresponding local character to A_p,H_p separately at exceptional depth or account for both omitted factors exactly; no independence or absence of exceptional baselines is inferred. A prime of nontrivial omitted local vector may disappear completely under a chosen character. Group projection is thus a valid way to weaken the sufficient tail bound. The selection of 111 as a strong geometric margin does NOT show that its tail is easier to bound than 010; the normalized-unit character in 111 is a genuine extra arithmetic input.
+
+### 57.4 Exact arithmetic certificate
+
+Actually executed in the container with Python3. The upper/lower Riemann sums use monotonicity of g1 on [0,1], and of g2 on either side of 1/sqrt(2); on the unique crossing cell the minimum is exactly 1/2. Truncation of endpoint ranges in the positive integrals yields lower/upper enclosures. The common factor 2 from the substitutions cancels in all ratios. With the floor square-root bounds the integer sums enclose the integrals multiplied by Q*M. Script:
+~~~python
+from fractions import Fraction as F
+from math import isqrt
+from itertools import product
+M=10000; Q=10**8; den=M**4
+def g1(i): return i**4-2*i*i*M*M+2*den
+def g2(i): return 2*i**4-2*i*i*M*M+den
+def bounds(g,a,b):
+    lo=hi=0
+    for i in range(a,b):
+        x,y=g(i),g(i+1); mn,mx=min(x,y),max(x,y)
+        if g==g2 and 2*i*i<=M*M<=2*(i+1)**2: mn=den//2
+        lo+=isqrt(Q*Q*den//mx)
+        hi+=isqrt(Q*Q*den//mn)+1
+    return lo,hi
+D=lambda t:t**6-30*t**4-24*t*t-1
+assert D(F(5548,1000))<0<D(F(5549,1000))
+assert F(3907,M)**2*(1+F(5549,1000))<1<F(3909,M)**2*(1+F(5548,1000))
+assert 2*7071**2<M*M<2*7072**2
+l1,h1=bounds(g1,0,M); l2,h2=bounds(g2,0,M)
+L=l1+l2; H=h1+h2
+arcs=[(l1,h1),
+      (bounds(g2,7072,M)[0],bounds(g2,7071,M)[1]),
+      (bounds(g2,3909,7071)[0],bounds(g2,3907,7072)[1]),
+      (bounds(g2,0,3907)[0],bounds(g2,0,3909)[1])]
+states=[(0,0,1),(0,0,0),(0,1,1),(1,1,0)]
+intervals=[(F(l,H),F(h,L)) for l,h in arcs]
+for st,(l,h) in zip(states,intervals): print(st,float(l),float(h))
+for a in product(range(2),repeat=3):
+    if not any(a):continue
+    minus=[i for i,st in enumerate(states) if sum(x*y for x,y in zip(a,st))%2]
+    plus=[i for i in range(4) if i not in minus]
+    low=min(sum(intervals[i][0] for i in minus),sum(intervals[i][0] for i in plus))
+    print(a,minus,float(low))
+assert all(l>F(182,1000) for l,h in intervals)
+assert max(h for l,h in intervals)<F(409,1000)
+assert sum(sorted([h for l,h in intervals],reverse=True)[:2])<F(614,1000)
+print('CERT PASS')
+~~~
+Actual output of the seven rational lower bounds converted to float: 001 .3864442509701881; 010 .4084987879648773; 011 .3873322091717057; 100 .20380541488167986; 101 .18263883608850823; 110 .20469337308319746; 111 .408621641183537. The displayed rounded-down thresholds in 57.3 follow from these rational sums (can be asserted directly without floats). Full CI and independent review not run. No new factorization or root-number engine evaluation. Next substantive target is a projected tail bound for one character, preferably 010 where normalized-unit data cancels, or a structural subgroup restriction on the omitted factors. No claim of actual sign variation from the group algebra alone.
