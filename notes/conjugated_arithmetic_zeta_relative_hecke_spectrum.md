@@ -2268,3 +2268,71 @@ All rational singular parameters excluded from the sign formula contribute at mo
 Define the omitted-event set O_N of indices <=N avoiding p23 at which some p>=5 with positive even F_n valuation is either exceptional with p>100000 or regular with BOTH p>Y and r_p>T. These are the only ways the actual R_zero could disagree with +1 on the neutral hybrid set. If liminf #O_N/N <0.13, then along the corresponding infinite sequence of N there are linearly many neutral indices of EACH desired sign, giving positive upper density of both signs of C0 and positive upper density of R_zero=+1 on each appropriate finite-local/real sign region. If limsup #O_N/N <0.13, positive LOWER densities follow. Conversely if either actual zero-twist sign has only finitely many occurrences (or zero upper density), the omitted population must affect more than 13% of all indices in the liminf. This lower bound is stronger than the earlier >2% reflected-pair obstruction because we have not required n=1,5 mod6 or fixed K. It is a quantitative necessary condition, not a contradiction. In particular if all p>100000 exceptional even hits and the remaining high-high regular hits have o(N) incidence, both full signs follow. No unconditional proof of either estimate supplied. No inference from summable Haar measure to full integer tail.
 
 The same shared radical formula explains why an upper bound for the omitted squareful support can serve both problems, even though the two corrections have different signs. A bound <13% suffices for the zero-twist sign infinitude as above; the section39 restricted-pair theorem had its own smaller sufficient margin. The full problem is not reduced to the finite computation, and this does not establish neutrality infinitely often unconditionally or prove Problem H. No new full root-number evaluation or full CI, no main or PR83 change.
+
+
+## 47. Retain local signs instead of requiring neutrality: >38.6% absolute-sign margin and exceptional character decomposition
+
+Status: exact finite-product density interval, full growing-hybrid sign density, and exceptional baseline/rare decomposition Proved subject to the previously established section45 local formula and section40.4 rank-two accessibility estimate. Real integral enclosure independently executed with integer arithmetic. Full tail transfer and actual k=0 sign infinitude Open. AI-derived; independent human review pending. Continues section46 on PR93, no main or PR83 changes.
+
+### 47.1 Eliminate the finite-prime neutrality cost
+
+Let G=sign(d_0(t)), alpha=mu_real(G=+1), and L_p(n)=-(2*(F_n/p^e)/p) at positive even e=v_p(F_n), +1 otherwise, for p>=5. At even e this equals -(2 S_n/p), but its local dependence is on the normalized unit, not a global factorization of S_n. For any finite set of primes A (including 23 if desired), K_A=K prod_(p in A) L_p is a binary finite-local function. It is Riemann integrable on profinite indices: on each p-adic orbit coset the rational functions involved are analytic away from finitely many exceptional points; the valuation and normalized unit are locally constant away from zeros and poles; these boundary points have zero Haar measure because P is nontorsion. This applies to ramified 23 as well; no simple-root lifting law at 23 is needed. On each fixed index progression the real rotation is equidistributed. Finite congruence approximation thus gives independence of G and K_A. If beta_A=mu(K_A=+1), the exact positive sign density is alpha beta_A+(1-alpha)(1-beta_A). Both signs have density between min(alpha,1-alpha) and max(alpha,1-alpha). In particular the section46 loss of 0.2 for avoiding 23 and the 0.279 union-bound loss for requiring all regular masks individually neutral are unnecessary for the sign-infinitude question. This does not show the correction itself is +1 on that many indices.
+
+### 47.2 Exact real integral certificate
+
+For x=1-t>0, the real invariant measure is proportional to dx/sqrt(x((x-1)^2+1)). By x=u², then u=1/w on u>1, the total integral is twice the sum of integrals on [0,1] of g1^(-1/2) and g2^(-1/2), where g1(u)=u^4-2u²+2 and g2(w)=2w^4-2w²+1. The positive-G region 1<x<2 or x>1+rho becomes 1/sqrt(2)<w<1 or 0<w<1/sqrt(1+rho). Here rho is the unique positive root of D (Descartes' rule of signs). Exact Python 3 certificate executed in container; no floating arithmetic in assertions:
+
+~~~python
+from fractions import Fraction as F
+from math import isqrt
+M=10000; Q=10**8; den=M**4
+def g1(i): return i**4-2*i*i*M*M+2*den
+def g2(i): return 2*i**4-2*i*i*M*M+den
+def bounds(g,a,b):
+    lo=hi=0
+    for i in range(a,b):
+        x,y=g(i),g(i+1)
+        mn,mx=min(x,y),max(x,y)
+        if g==g2 and 2*i*i<=M*M<=2*(i+1)**2:
+            mn=den//2
+        lo+=isqrt(Q*Q*den//mx)
+        hi+=isqrt(Q*Q*den//mn)+1
+    return lo,hi
+D=lambda t:t**6-30*t**4-24*t*t-1
+assert D(F(5548,1000))<0<D(F(5549,1000))
+assert F(3907,M)**2*(1+F(5549,1000))<1<F(3909,M)**2*(1+F(5548,1000))
+assert 2*7071**2<M*M<2*7072**2
+l1,h1=bounds(g1,0,M); l2,h2=bounds(g2,0,M)
+l=bounds(g2,0,3907)[0]+bounds(g2,7072,M)[0]
+h=bounds(g2,0,3909)[1]+bounds(g2,7071,M)[1]
+print(l1,h1,l2,h2,l,h)
+assert 1000*l>386*(h1+h2)
+assert 1000*h<387*(l1+l2)
+~~~
+
+Actual output: 824715705977 824745005299 1193459043261 1193541895973 779955369805 780386679763. Each integral lies between its integer sums divided by M*Q: on a mesh cell g1 is monotone, and g2 has only the interior minimum 1/2 at 1/sqrt(2); its maximum is at an endpoint. isqrt gives downward and upward scaled reciprocal-square-root bounds. Therefore 0.386<alpha<0.387 (more precisely the certificate endpoints are about 0.38644425 and 0.38667944). Both finite-truncation signs have density >0.386.
+
+### 47.3 Exact exceptional-prime decomposition for the normalized-unit character
+
+For every p>=5, p!=23, put r=ord(P mod p), s=v_p(formal parameter([r]P)). Off the at most 12 hit classes modulo r, L_p=+1. On a hit disk n=h+kr, use section40.1's scaled isometry D(t_(h+kr)) onto its p^s ball, with the denominator in F a p-adic unit whose sixth power is a square. Write e0=v_p(D(t_h)).
+
+If e0<s, the valuation and normalized unit modulo p are constant on the disk. Define baseline A_p=L_p, rare H_p=1; nontrivial baseline requires positive even e0<s. If e0>=s, there is a unique p-adic k_* with D(t_(h+k_*r))=0, and v_p(F)=s+j, j=v_p(k-k_*). The scaled isometry gives a bijection Z_p onto Z_p after translation/scaling; conditional on any finite j, its normalized unit is uniform in F_p^*. The sixth-power denominator does not alter its quadratic character. If s is odd, set A_p=1, H_p=L_p, whose negative event requires odd j>=1. If s is even, set A_p=L_p on j=0, and A_p=1 on j>=1; this is a finite congruence function of k mod p. Set H_p=L_p/A_p. A negative H_p then requires even j>=2. In all cases L_p=A_p H_p, with A_p identically 1 for regular s=1. Off hit disks set both factors to 1. At any p-adic exact zero assign arbitrary values (null set; no rational zero of D).
+
+For a reachable-root disk with s odd the conditional negative rare mass is exactly 1/[2(p+1)], since sum_(j>=1 odd) (1-1/p)p^(-j)=1/(p+1) and half the normalized units have negative local factor. For s even it is 1/[2p(p+1)], from the sum over positive even j. For unreachable-root disks the rare mass is zero. Thus for all primes, including exceptional,
+    mu(H_p=-1)<=h_p/[2 r_p (p+1)],
+    #{n<=N:H_p(n)=-1}<=h_p (N/(p r_p)+1).
+For reachable-root even-s disks one can replace p by p² in the incidence estimate. The negative baseline at exceptional primes is a genuine unresolved population: either a constant negative even valuation e0<s, or s even with reachable root and j=0 with negative normalized-unit character. Both require s>=2 and p²|F_h (use primitive parameter at representative h). Unlike the constant (3/p) character of section40, the even-s baseline may vary with k mod p. The rare part still has the same first-lift bound. No unjustified half factor in a finite integer interval.
+
+### 47.4 Growing-hybrid sign limit
+
+Fix any finite exceptional baseline cutoff B0>=23, e.g. 100000. Include p23's complete L_23 and all A_p for p<=B0 in K. Include all H_p (regular AND exceptional, p>=5,p!=23) with p<=Y(N)=N sqrt(log N) OR r_p<=T(N)=sqrt(N)(log N)^(1/4). Let V_N(n) be this combined finite-local factor and W_hyb(n)=G(t_n)V_N(n). For a fixed finite cutoff B>=B0, replace the growing rare product by all p<=B. Its sign factor has profinite positive mass beta_B. The union bound and summability of sum h_p/(p r_p) (section40.2) show beta_B is Cauchy, tending to beta in [0,1]. In the actual integer interval, discrepancy between the growing and fixed rare products is at most
+    12N sum_(p>B)1/(p r_p)+12 pi(Y)+O(T²/log Y).
+The first term uses the first-lift bound for all rare masks, the second is o(N), and the third follows from section40.4's rank-two accessibility estimate, which counts all accessible primes including exceptional ones; p r_p>N in that sector so at most 12 indices per prime. The third is also o(N). This gives a limsup discrepancy proportion tending to zero as B->infty. For each fixed B the real-local product formula of 47.1 applies, hence the growing hybrid has an actual limiting positive sign density
+    delta_hyb=alpha beta+(1-alpha)(1-beta),
+not just a lower bound on neutral indices. Each sign has limiting density >0.386. This does not require estimating beta or total rare mass numerically, only summability and the hybrid transfer. The exceptional 23 and the finitely many baseline factors do not change the uniform density interval.
+
+### 47.5 Revised full-tail condition
+
+Let O'_N comprise n<=N with at least one negative omitted factor: A_p(n)=-1 for exceptional p>B0, or H_p(n)=-1 for p!=23 satisfying BOTH p>Y(N) and r_p>T(N). Then actual W(C0) equals the hybrid sign except possibly on O'_N (finitely many undefined parameters excluded). If liminf #O'_N/N <0.386, both actual signs have positive upper density; if limsup <0.386, both have positive lower density. Conversely if either sign is finite (or has zero upper density), liminf #O'_N/N >=min(alpha,1-alpha)>0.386. One can replace O'_N by the set where the product of omitted factors is negative, which is smaller, since even cancellation is harmless. The threshold improves the earlier 13% support-neutral margin for absolute signs to >38.6%; no conclusion of absolute R_zero neutrality on >38.6% is implied. The only exceptional terms still omitted are the specified baselines, not their rare fluctuations at controlled primes. The old all-even-valuation support estimate remains useful for simultaneous neutrality of the reflection correction on its prescribed arc.
+
+No unconditional bound below 0.386 for O'_N obtained. Summability of the rare Haar measures alone cannot bound the omitted integer events with p>Y and r_p>T, nor the nonsummable/unknown exceptional baseline masses. The arithmetic difficulty is now the incidence (or parity) of the negative omitted factors, not the finite-prime union-bound cost. No claim of Problem H, full squarefreeness, or independent root-number engine verification. Full CI not run.
