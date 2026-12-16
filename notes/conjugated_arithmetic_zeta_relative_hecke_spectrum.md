@@ -5201,3 +5201,92 @@ for h in [1,3,5]:
     print(h,best[0],best[1],best[2],[p for p,d,js in best[3]])
 ~~~
 No full global root-number calculation, full CI, proof of the complementary phase-change inequality, or independent review.
+
+
+## 89. Positive-density disjoint phase matching with growing smooth-order absorption and private far support
+
+Status: exact finite-clock parity probabilities (all intersections) independently executed; unconditional asymptotic density of disjoint matched reversal pairs with moving shifts, simultaneous positive real signs, and ALL growing Q-free smooth-order factors frozen. Improved far-sector removal at positive-density scale. Full tail agreement on these pairs remains open. Read sections59,75,77,79–82,87–88. No main or PR83 changes, no full CI or independent human review.
+
+### 89.1 Exact finite parity probabilities, not only Bonferroni bounds
+
+Re-executed the complete finite-field scan of 5<=p<10000 except23 in the local Python container (74 primes with at least one negative hit), using the code of section88.4, and independently checked its selected interacting sets and C bounds for the Q choices in section88.2. For every nonempty subset I of the interacting primes compute its joint negative-event density b_I by iterative CRT, counting compatible residues modulo the lcm. The exact parity identity, obtained by expanding the product of the local signs, is
+    fbar=E f=sum_(I nonempty) (-2)^(|I|-1) b_I.
+Here f is the conditional negative fraction in the Q-primary phase fibre. The C<1/2 bounds hold pointwise, so the exact mean minority fraction is fbar, not merely D of section88.2. Actual output:
+    h=1,5: C=0.39180040700975066;
+      order 2 truncation=0.14483631659336332,
+      order 4 truncation=0.14630311952625552,
+      order 6 truncation=0.14630464433988766,
+      exact D1=136073748256270954582246991/930071281379272265585882257
+              =0.14630464458001222.
+    h=3: C=0.4789944022601045;
+      order 2 truncation=0.1909958102999792,
+      order 4 truncation=0.1922348951046626,
+      order 6 truncation=0.19223551431421562,
+      exact D3=610924294447627675093/3177999114649893473576
+              =0.192235514362291.
+All higher intersections were evaluated, not extrapolated. Replay core after generating inc=[(p,d,js)] for the selected Q as in section88:
+~~~python
+from fractions import Fraction as F
+from itertools import combinations
+from math import gcd
+def merge(m,rs,d,js):
+    g=gcd(m,d);u=d//g;new=m*u
+    inv=pow(m//g,-1,u) if u>1 else 0
+    return new,[(r+m*(((j-r)//g*inv)%u))%new
+                for r in rs for j in js if (j-r)%g==0]
+S=[]
+for k in range(1,len(inc)+1):
+    tot=F(0)
+    for rows in combinations(inc,k):
+        m=1;rs=[0]
+        for p,d,js in rows:
+            m,rs=merge(m,rs,d,js)
+            if not rs:break
+        if rs:tot+=F(len(rs),m)
+    S.append(tot)
+D=sum((-2)**i*s for i,s in enumerate(S))
+print(D,float(D))
+~~~
+Every combined CRT residue has unique reductions to the input residues, so no duplicate-count correction is required. The full inclusion-exclusion sum is exact for odd parity by expanding (1-product(1-2 1_hit))/2. Also actually reran the section83.1 Sturm and directed-square-root quadrature; output gamma interval 0.07685385751765493,0.0768556666693857, with rational assertions using outward rounded bounds 768538575/10^10<gamma<768556667/10^10. All passed.
+
+### 89.2 Match phases, rather than resampling pairs
+
+Work separately on each n=h+6j, h=1,3,5 with its section88.2 Q. Write the common finite sign period P0=A K, where A is supported on Q and gcd(K,A)=1. Include in K the periods of the noninteracting factors, or their Q-free parts in the common lcm; constants have period1. The local factors at2,3 and23 have Q-free period here, as in section88.1. In each residue v mod K, the product L of all interacting finite factors has exactly a_v<=C A< A/2 negative A-phases. Match each negative phase to a distinct positive phase, for example the two lexicographically sorted phase lists, using the first a_v positive phases. The endpoints then have opposite full finite signs T (any Q-free multiplier is unchanged at the matching residues). Each of the fixed residue cells mod P0 is used at most once as either source or target. The density of source cells within h is exactly D_h=sum_v a_v/(AK), by 89.1. This is a finite existence construction; the huge list of P0 cells was NOT enumerated computationally.
+
+We can realize these phase pairs with moving integer shifts while freezing a growing collection of Q-free factors. Set T_*(N)=floor(log N/(log log N)^4) (at least1 for small N), L_*=lcm(1,...,T_*), and K_N=lcm(K, Q-free part of L_*). The Q-free part is obtained by removing every power of every q in Q. Then gcd(K_N,A)=1, K|K_N, log K_N=O(T_*)+O(1). For each matched source/target residue pair, choose the least positive shift s0 in the j-coordinate satisfying
+    s0=target_phase-source_phase mod A,    s0=0 mod K_N.
+The two phases differ, so 0<s0<A K_N. All shifts s=s0+b A K_N, b>=0, preserve the desired finite matching and all factors whose j-period divides K_N.
+
+Use the archived elliptic-logarithm lower bound (59.2) for the fixed irrational theta=theta(P). Take H_N=floor(exp(log N/sqrt(log log N))) for sufficiently large N. For any fixed nonzero Fourier mode k the average of exp(2 pi i k 6(s0+b A K_N)theta), 0<=b<H_N, is bounded uniformly in s0 by
+    O(1/(H_N ||6k A K_N theta||))
+      <= exp(-log N/sqrt(log log N)+O(log N/log log N))=o(1).
+Thus the available shifts are equidistributed on the real circle in the limit, uniformly over the finite residue-difference choices (A,K fixed). We may select one s=s(N) for each required difference with ||6s theta||=o(1). Existence follows by choosing a minimizing b in this finite interval and using equidistribution in any fixed neighborhood of zero. No effective David constant or explicit enormous shift values computed. All chosen shifts satisfy s<= A K_N H_N=N^o(1).
+
+For every index in a fixed source residue cell j mod P0 pair it with j+s(N); its target residue is the matched cell. Distinct sources yield distinct endpoints because translations are injective within cells and different source cells have disjoint matched target cells. No target is itself a source, so the whole matching is disjoint. Remove endpoints beyond the index prefix, at cost O(max s) per cell, hence o(N) in total (P0 fixed). Retain only pairs with G_n=G_(n+6s)=+1. Since the real shift tends to0 and G is a binary coding with finitely many boundaries, the Haar mass of this joint arc tends to 1-gamma. On each fixed residue cell, equidistribution gives actual frequency of the joint arc with o(1) discrepancy even as its endpoints move (uniform interval discrepancy on a fixed rotation progression). There are finitely many cells; thus the resulting count of disjoint pairs P_N satisfies
+    #P_N/N -> (1-gamma)*(2 D1+D3)/6.
+The exact rational computations in 89.1 give
+    0.07459695548 < (1-gamma)*(2 D1+D3)/6 < 0.07459710169.
+Without using near-real-return shifts the same construction works with lower bound (1-2gamma)*(2D1+D3)/6>0.06838644 by the union bound. This improves the previous averaged comparison's geometry/counting loss; it does not assert a new untruncated sign distribution.
+
+### 89.3 Exact cancellation of increasing Q-free local support
+
+For any p>=5 on the first branch, the local sign is periodic with period dividing r_p, by the canonical local law (multiplicative sign determined by reduction, hypotenuse sign +1, pole good); in h+6j its period divides d_p=r_p/gcd(r_p,6). Include ALL primes with d_p|K_N in a growing product, in addition to the fixed cutoff p<10000 (without double counting). This set is finite for every N because r_p|6K_N implies p divides the denominator of x([6K_N]P) at good auxiliary reduction; finitely many bad auxiliary primes are handled separately. Every newly included factor is identical at the two endpoints, exactly, with no density approximation. In particular all Q-free d_p whose largest prime power is <=T_* are included, including primes of arbitrarily large size for which this order condition holds. Every fixed prime with Q-free d_p is eventually included. No need to compute or factor the denominator to prove this cancellation.
+
+Call the enlarged local product T_N and write w_n=T_N(n)Z_N(n) for the actual full sign. On every retained pair the enlarged product reverses because the original finite phase product reverses and all newly included factors agree. Both relative signs are exactly +1 since n,m odd and G=+1. If the residual tail Z_N agrees, exactly one endpoint has (w,v)=(+1,+1). For e_N=# pairs with Z_N disagreement divided by N, disjointness gives
+    # {n<=N: (w_n,v_n)=(+1,+1)}/N >= #P_N/N - e_N.
+Thus limsup e_N<0.07459695 suffices for positive lower joint density; liminf below that constant suffices for positive upper joint density. Equivalently any fixed positive fraction of matching pairs with agreeing residual tails for infinitely many N suffices for positive upper density. Under zero upper joint-positive density, essentially ALL these disjoint matched pairs must suffer a residual reversal. Unlike section88's fixed cutoff the residual no longer includes any Q-free smooth-order factors. It consists only of primes outside the fixed cutoff for which d_p has a Q divisor or has a prime power >T_* (more precisely d_p not dividing K_N). Q varies with h as in section88.2. No claim that the residual p population, especially those with low Q-primary component and large Q-free order, is negligible.
+
+### 89.4 Far shared-prime support and enlarged target-order/short-relation sectors
+
+The shifts are N^o(1), in finitely many types. Apply section79's nonzero resultant B_L at L=6s(N), log B_L=O(1+L²). For every high-order common prime r_p>U=sqrt(N) log log N, p>Y=N(log log N)^2, the number of hit indices for that prime is <=12(N/r_p+1). Thus for each shift the number of pair starts affected by a common far prime is
+    O((1+L²)/log Y * (N/U+1))=N^(1/2+o(1))=o(N).
+Discarding all such pairs changes the density limit by zero. This is disjointness of far prime supports, not statistical independence of their parity signs.
+
+We may now use the O(N) rather than sparse N/T matching scale to enlarge the removable sectors in sections81–82. Put J_N=log log N (positive for large N; notation here not the denominator extractor in section80). For target order m_p=r_p/gcd(r_p,n), far hits with U<r_p<=N and
+    m_p³<=r_p/J_N
+affect O(N/J_N) indices: for each m use the fixed-target height budget O(m²/log N) of prime-hit incidences, each repeated <=2N/r<=2N/(m³ J_N), and sum 1/m through N. For r_p>N remove m_p³<=N log N/J_N by summing m²/log N up to the corresponding cube root, again O(N/J_N). The same calculation using section82's total short relation budget O(K^4) and dyadic r gives O(N/J_N) for
+    ell_p^4<=r_p/J_N   (U<r_p<=N);
+    ell_p^4<=N log N/J_N   (r_p>N).
+For a bounded nonzero target coefficient b the rectangle budget O_B((X+1)^3) gives identical conclusions with |a|³ in place of ell_p^4. These are genuine stronger thresholds than sections81–82 on the now fixed-positive-density pair population. For regular far primes, first-extra-lift square-divisor events (and all rare negative events under the archived local law) with m_p³<=N log N/J_N likewise affect O(N/J_N) indices because p*r_p>N gives at most one actual index per first-lift class; use the same target-order height bound. These uses of p>Y apply to all ordinary hit support in the stated order/relation sectors, and to rare/regular square hits in the stated valuation sector; no exceptional baseline square-divisor bound inferred. All discards remove o(N) disjoint pairs, preserving the exact 89.2 density and 89.3 sufficient tail test. The included-smooth signs may remain unknown absolutely but are frozen pairwise.
+
+The generic residual private support, especially Q-interacting or rough-order primes with m comparable to r and balanced relation lattice, remains. There is no new bound on e_N and no proof of actual positive joint-positive density or Problem H. Main and PR83 unchanged. Independent review pending.
