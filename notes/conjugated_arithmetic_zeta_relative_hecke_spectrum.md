@@ -3472,3 +3472,88 @@ for p in s.primerange(5,102):
     print(p,k,vals)
 ~~~
 The executed runs computed and printed k even in every row and the displayed resultant signs; the assertions combine these outputs into a standalone replay. No claim of resolving H even if both rank directions vanish, since other isogeny covers or arithmetic sign relations remain possible.
+
+
+## 63. Direction 2 rank zero: second user Magma certificate, published good-reduction criterion and targeted Cassels–Tate test for direction 1
+
+Status: user-supplied Magma V2.30-1 computation gives rank zero of direction 2 over F_101(t). Good reduction at 101 verified by the sufficient criterion of Kazalicki–Naskrecki, Lemma 3.11, using executed exact polynomial checks and minimality below. Hence direction 2 rational generic rank zero. Direction 1 rational generic rank at most one (11 or31), not yet determined. Independent review pending. No change to main or PR83.
+
+### 63.1 Actual user output (not a new agent Magma run)
+
+Continuation of section62 with identical models and prime screen, Best initialized [1,1]:
+    p      dim Sel2 E1    dim Sel2 E2      time E1     time E2
+    29          2             2             3.530       3.060
+    53          2             4             3.080       2.930
+    97          2             4             3.680       3.680
+    101         2             0             9.640       9.920
+At p101 direction2: "Abelian Group of order 1", "Selmer order: 1", "Upper bound: 0", "RANK ZERO CERTIFICATE", "FINAL UPPER BOUNDS: [ 1, 0 ]". All positive dimensions are elementary abelian groups of that dimension. Magma V2.30-1, wall40.4s, CPU39.64s, memory64.12MB, seed1780685779. Since E(K)/2E(K) injects into Sel2, and the nonisotrivial curve has finitely generated MW group over F_101(t), rank is zero there, without any Sha finiteness or Tate conjecture. These are Selmer computations, not analytic ranks.
+
+### 63.2 Strengthen the good reduction check of section62
+
+Consulted Kazalicki and Naskrecki, Diophantine triples and K3 surfaces, Lemma 3.11, printed pp12–13 (PDF page13 image inspected), https://web.math.pmf.unizg.hr/~mkazal/reprints/triples.pdf . Its statement applies to globally minimal integral polynomial Weierstrass equations over Q(t), not just K3 surfaces. For p>5, sufficient conditions are p not dividing discriminants of the primitive radicals of nonzero coefficients, discriminant and coprime numerator/denominator of j, and global minimality of the reduced Weierstrass model. The proof supplies simultaneous resolution and good reduction of the elliptic surface. Apply to E_i from section62, whose j=-1728 a^3/D is independent of twist. The equations have minimality at finite places: at each simple F root and at a root of h_i outside b, v(a4)=2 or3<4; at b, v(a4)=1 (E1) or3 (E2); away from these supports either Delta is a unit or the fibre is I1 with unit a4. At infinity use chart s=1/t and scale a4,a6 by s^(4chi),s^(6chi). Exact degrees (22,32,66) and (28,41,84) for (a4,a6,Delta) give respective chi=6,7, v(a4)=2 and0, so minimal there too. All these statements persist at tested primes with full-degree squarefree abFD and unchanged degrees.
+
+Actually executed Python3/SymPy checks for primes 7,11,17,19,29,31,53,97,101 and both directions:
+~~~python
+import sympy as s
+t=s.symbols('t');a=1-t*t;b=1+t*t;N=144*a-12*t
+F=s.expand((b*N**3+4*a**3*N-16*t*a**3)/64)
+D=t**6-30*t**4-24*t*t-1
+for p in (7,11,17,19,29,31,53,97,101):
+    for i,h in enumerate([F*(1+t),F*a*b],1):
+        A=s.Poly(4*a*b*h*h,t)
+        B=s.Poly(-16*t*b*b*h**3,t)
+        disc=s.Poly(4096*b**3*D*h**6,t)
+        checks=[]
+        for Q in [A,B,disc,s.Poly(a,t),s.Poly(D,t)]:
+            rad=Q.sqf_part().clear_denoms()[1].primitive()[1]
+            mod=s.Poly(rad,t,modulus=p)
+            checks.append(mod.degree()==rad.degree() and
+                          s.gcd(mod,mod.diff()).degree()==0)
+        degs=[s.Poly(Q,t,modulus=p).degree() for Q in (A,B,disc)]
+        print(p,i,checks,degs)
+~~~
+All five checks true for both models at 7,11,19,29,31,53,97,101, and all degrees unchanged. At17 the second (radical of a6) fails since F(0)=46665=3^2*5*17*61; this is a failure of a sufficient criterion, NOT evidence of actual bad reduction. Omit 17 from the strict criterion certificate. Upper bound 1 at11/31 remains and zero at101 is certified. Independent screen abFD confirmed degree18, derivative gcd0 at19,29,53,97,101. The earlier section62 screen did not explicitly check the t factor in the radical of a6. This section repairs that omission. No explicit resolution charts run: invoke the published criterion. Specialization of NS is injective and preserves the trivial fibre lattice, which spans the same-dimensional subspace in characteristic p; quotient and Galois invariants give rank over Q(t) <= rank over F_p(t). The specialization is Galois-equivariant, so no unjustified passage from rational rank to geometric rank zero. Hence r(d_*(1+t^2))=0, r(d_*(1-t)) in {0,1}. The exact rank gain from C2 to J' is in {0,1}.
+
+### 63.3 A targeted rank-zero test without large L-function computation
+
+At p19 and29, direction1 has Sel2 dimension2 and positive finite-function-field sign. A nonzero Cassels–Tate pairing of two Selmer classes proves that the rank of the pairing is two (alternating 2-dimensional pairing), so the image of E(K)/2E(K), contained in its radical, is zero. No Sha finiteness needed. Magma V2.30-1 handbook explicitly supports CasselsTatePairing(C,D) on locally soluble quartic 2-coverings over F_p(t), returning 0 or1. See https://docs.magma-maths.org/v2.30-1/ArithmeticGeometry/EllipticCurvesOverQAndNumberFields/mordell-weil.html and https://docs.magma-maths.org/v2.30-1/ArithmeticGeometry/EllipticCurvesOverFunctionFields/two-descent.html . TwoDescent(E) returns nontrivial Selmer classes as quartic covers plus covering maps. For dimension2 expect three nontrivial covers. It suffices to find ONE pair with pairing1, with no dependence on listing order. If all pairings zero, rank zero is not excluded (higher divisible Sha or positive finite-field rank could remain); no inference of rank one over Q(t). AnalyticRank(E) provides another rigorous upper bound but high conductor degree makes full L-function expensive. Recommended next run at19 then29 using the following unexecuted Magma script, verified against documented signatures:
+~~~magma
+for p in [19,29] do
+    printf "\nPRIME = %o\n",p;
+    K<t> := FunctionField(GF(p));
+    a := 1-t^2;
+    b := 1+t^2;
+    N := 144*a-12*t;
+    F := (b*N^3+4*a^3*N-16*t*a^3)/64;
+    h := F*(1+t);
+    E := EllipticCurve([4*a*b*h^2,-16*t*b^2*h^3]);
+    time S,mp := TwoSelmerGroup(E);
+    print "Selmer order:",#S;
+    if #S ne 4 then
+        print "Unexpected Selmer dimension: no certificate";
+        continue;
+    end if;
+    time C,maps := TwoDescent(E);
+    print "Number of nontrivial coverings:",#C;
+    found := false;
+    for i in [1..#C] do
+        if i lt #C then
+            for j in [i+1..#C] do
+                time v := CasselsTatePairing(C[i],C[j]);
+                printf "Pairing (%o,%o) = %o\n",i,j,v;
+                if v mod 2 eq 1 then
+                    found := true;
+                    break;
+                end if;
+            end for;
+        end if;
+        if found then break; end if;
+    end for;
+    if found then
+        print "DIRECTION 1 RANK ZERO CERTIFICATE";
+        break;
+    end if;
+    print "No nonzero pairing found at this prime";
+end for;
+~~~
+No new Magma execution, no direction1 zero certificate yet. User computation remains the source of the new rank-zero output. No H conclusion and no assertion that absence of rank gain implies absence of new specialization rank jumps or useful sign constraints.
