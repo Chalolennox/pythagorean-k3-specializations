@@ -4576,3 +4576,95 @@ Write Z_N(n)=Z_lo(n) Z_hi(n) by separating the omitted masks of section77 accord
 The last product can now be written as the product of the local tail masks on the DISJOINT union of the two private high-order supports. Shared high-order-prime cancellation cannot account for the recurrence; any required compensation must come from the parity of the two private populations, or the intermediate-order product. Under eventual negativity of the original signs, every sufficiently late retained pair forces
     Z_hi(n)Z_hi(n+L) = -Z_lo(n)Z_lo(n+L).
 The condition sufficient for H is equality of the full tail signs on infinitely many escaping reversal pairs, equivalently failure of this forced compensation. The private-support reduction does not prove it. Ordinary valuation-one support factors A_p=-(3/p) remain in the tail, and disjointness of their prime supports is not statistical independence or cancellation of their parity. For a squarefree private product K in a valuation-one sector, its A-product is mu(K)*(3/K); the Jacobi part is factorization-free, but the Mobius sign remains unknown. No claim that the entire tail admits a closed binary recurrence or that independent prime fields imply independent integer sign distributions. No full CI or independent review this turn.
+
+
+## 80. Single-integer Liouville reduction of the paired tail correlation
+
+Status: exact parity reduction of the section77/79 paired correlation, factorization-free extraction of the remaining integer by gcd stripping, and executed arithmetic checks at the new 149 clock. No statistical independence, positive correlation estimate, or H proof. Independent review pending. Read PR92 TORUS_HYBRID_DIRECT_PROBLEM_H_BRIDGE_2026-12-07.md and sections55,59,77-79. Main and PR83 unchanged.
+
+### 80.1 Remove included primes without factoring the discriminant
+
+Use section77 notation T,L_T,Y,U and its pairs (n,m=n+L), avoiding 23. Let D_n^+ be the positive absolute primitive homogeneous discriminant numerator with the 2- and 3-parts removed. A prime is called included here if p<=Y OR r_p<=U. This is not the same as the smooth-order support r_p|L_T, but the latter implies included for all large N since L_T=N^o(1)<U.
+
+For any fixed cutoff B>=1 put b_B=den(z([B]P)), the reduced positive x-coordinate denominator. For good p (all p>=5 here), p|b_B iff r_p|B, by reduction to O. Thus repeated gcd stripping from D_n^+ by b_(L_T) exactly removes every prime with smooth order r_p|L_T, to its full multiplicity, without factoring D_n^+ or b_(L_T). Likewise let
+    J_N = (product_(5<=p<=Y) p) * product_(1<=j<=floor U) b_j.
+The first product is over primes. At every p>=5 the support of J_N is exactly the included primes. Put M_n equal to D_n^+ after repeatedly dividing by gcd with J_N until coprime. Then
+    M_n=product_(p>Y AND r_p>U) p^(v_p(D_n^+)).
+This is an exact construction of the remaining high-high integer without factoring D_n^+. J_N is extremely large, and the extraction is an algebraic algorithm rather than a practical complexity claim. One could instead use any known integer having the same support. The extraction does not identify the individual included prime factors or their signs: evaluation of the finite included support can still be costly, e.g. enumerating the fixed denominator primes. Do not describe the entire absolute root-number algorithm as factorization-free.
+
+### 80.2 Exact Liouville/Jacobi/even-valuation split
+
+For each hit p, A_p=-(3/p), k_p=(-2t_n/p), B_p=k_p on positive even valuation and1 otherwise, and B_p=C_p R_p as in section77. On a far prime all three A_p,C_p,R_p appear in Z_N because smooth order implies included. Its full contribution is A_p B_p. For odd e this equals A_p^e. For positive even e it equals A_p^e A_p k_p. Consequently
+    Z_N(n)=I_N(n) lambda(M_n) (3/M_n) E_N(n),                  (80.1)
+where lambda is the ordinary Liouville function,
+    I_N(n)=product_(included p, r_p not dividing L_T) A_p(n) C_p(n),
+    E_N(n)=product_(p>Y, r_p>U, e_p>0 even) [-(-6t_n/p)].
+Jacobi symbols at composite M have their usual meaning, with M=1 giving1. I_N uses only the specified included prime set (its R_p factors already occur in H_N). Equation (80.1) is exact and follows prime-by-prime from section77, not from a squarefree approximation. The far even-valuation correction can be negative only at positive even exponents with (-6t_n/p)=+1. In the squarefree far sector E_N=1; the general correction remains necessary. No claim that this sector has sufficiently many integer indices.
+
+### 80.3 A single integer for each correlation
+
+Apply section79.3 with R=U=sqrt(N) log log N. Since L=N^o(1), common far primes occur on at most N^(1/2+o(1)) starts, hence o(N/T). Discard these starts from the section77 disjoint reversal pairs. There are still >>N/T pairs, with gcd(M_n,M_m)=1. Define
+    Q_(n,m)=M_n M_m,
+    w_(n,m)=I_N(n) I_N(m) (3/Q_(n,m)),
+    e_(n,m)=E_N(n) E_N(m).
+Then exactly
+    Z_N(n) Z_N(m)=w_(n,m) lambda(Q_(n,m)) e_(n,m).           (80.2)
+Even without discarding any pairs, one can replace Q by M_n M_m/gcd(M_n,M_m)^2, since lambda and (3/.) are invariant upon removing a coprime-to-6 square. The coprime private-support case makes Q literally the product of disjoint prime populations. The entire Jacobi part is computable by Euclidean arithmetic without factoring Q. Under eventual negativity of W(E), the RHS of (80.2) is forced to be -1 on every sufficiently late retained pair.
+
+For a finite pair collection P_N define C_N=mean_P Z_N(n)Z_N(m), B_N=mean_P w_(n,m) lambda(Q_(n,m)), and delta_N=fraction of pairs with e_(n,m)=-1. Then |C_N-B_N|<=2delta_N. The exact fraction of opposite original root numbers is (1+C_N)/2. In particular a sufficient new two-part criterion is
+    limsup_N (B_N - 2delta_N)>-1.
+The uncorrected signed Liouville correlation B_N alone does not suffice if the far even-valuation correction can compensate. This criterion locates the standard parity problem in a specific explicit coprime product of orbit values, with all the small/low-order contributions separated. It does not make the Liouville signs random. Standard Chowla statements for ordinary integer shifts cannot simply be applied to the elliptic-orbit integers Q_(n,m), which grow exponentially in n² and depend on moving cutoffs. No actual lower bound on B_N or upper bound on delta_N established here. For any model of two fair marginal tails, three equally weighted unordered outcomes correspond to C_N=1/3, not independence; the hypothesis needed is only limsup C_N>-1, not any of these models.
+
+### 80.4 Actual arithmetic checks
+
+Executed exact Python Fraction binary multiplication of J points, gcd stripping, Jacobi evaluation and exhaustive local sign algebra for e=1..8, A,k,C in {+1,-1}, setting B=k if e even else1, R=B*C. All checks PASS. Use a small illustrative smooth-order modulus B=84 (not the growing cutoffs), at the two 149-hit indices16,100; b_84 is divisible by149. Gcd stripping removes exactly149 at both, with output:
+    n   bitlen D_n^+  bitlen removed   bitlen remaining  Jacobi(3,remaining)  gcd iterations
+    16     955              8                 948             +1                 1
+    100  37426              8               37419             +1                 1
+Remaining pair gcd=1 and product bit length38366, Jacobi(3,product)=+1. No factorization of either discriminant or b_84 performed. These are illustrations of extraction, NOT sign-reversal pairs (both have v149=1), and no absolute sign or Liouville value for them inferred.
+
+Replay core:
+~~~python
+from fractions import Fraction as Q
+from math import gcd
+from sympy import jacobi_symbol
+P=(Q(1),Q(1))
+def add(A,B):
+    if A is None:return B
+    if B is None:return A
+    x,y=A;z,w=B
+    if x==z and y==-w:return None
+    m=(3*x*x-4*x+2)/(2*y) if A==B else (w-y)/(z-x)
+    X=m*m+2-x-z
+    return X,m*(x-X)-y
+def mul(n):
+    S=None
+    for b in bin(n)[2:]:
+        S=add(S,S)
+        if b=='1':S=add(S,P)
+    return S
+def D(n):
+    t=1-mul(n)[0];u,v=t.numerator,t.denominator
+    a=abs(u**6-30*u**4*v*v-24*u*u*v**4-v**6)
+    for p in [2,3]:
+        while a%p==0:a//=p
+    return a
+B=mul(84)[0].denominator
+assert B%149==0
+ms=[]
+for n in [16,100]:
+    a=D(n);m=a
+    while (g:=gcd(m,B))>1:m//=g
+    assert gcd(m,B)==1 and a//m==149
+    ms.append(m)
+    print(n,a.bit_length(),m.bit_length(),jacobi_symbol(3,m))
+assert gcd(*ms)==1
+assert jacobi_symbol(3,ms[0]*ms[1])==1
+for e in range(1,9):
+    for A in [-1,1]:
+        for k in [-1,1]:
+            for C in [-1,1]:
+                b=k if e%2==0 else 1;R=b*C
+                assert A*C*R==A**e*(A*k)**(e%2==0)
+~~~
+Actual runs used bit lengths and gcd checks, with additional local algebra checks. No full CI, independent review, or absolute sign computation.
