@@ -2882,3 +2882,123 @@ Any deterministic autonomous fixed-length recurrence on G alone would have finit
 ### 55.5 Next target and scope
 
 The exact arithmetic system is triangular: a prime's local valuation/leading-unit response is driven by its own additive p-adic state and by the smaller-prime coordinates deciding accessibility. Four independent clocks already produce all eight states at positive densities. The remaining problem is to control how higher primes, whose hit residues may involve the lower-prime clocks, can compensate the lower-prime character changes. The conditional Fourier formula identifies that dependence explicitly. A marginal finite-prime distribution, or an independent four-clock calculation, does not establish the distribution of the full correction. The high-high integer tail and exceptional baseline transfer of section47 remain open; no new full root-number calculation, actual three-sign recurrence on a finite state, or Problem H proof. Full CI and independent review pending.
+
+
+## 56. Solving all eight group equations: full support of the infinite rare model and growing integer hybrid
+
+Status: full eight-state positive Haar support of the infinite RARE correction and positive relative natural density of every state in the growing integer rare hybrid Proved, including simultaneous returns to arbitrary positive-measure Riemann-integrable real arcs. Exact CRT and local clock certificates executed. Full untruncated correction support Open (exceptional baselines and high-high rare tail). AI-derived; independent review pending. Owner asks whether the group structure can be exploited for solving equations. Continues sections40,46–47,54–55. No main or PR83 changes.
+
+### 56.1 A basis of the character group with compatible hit constraints
+
+Identify G={+1,-1}^3 with F_2^3 via signs (-1)^bit. Use three of the section55 certified regular primes:
+    83: choose (-,+,+), binary (1,0,0).
+    1229: choose (+,-,+), binary (0,1,0).
+    2089: choose (+,+,-), binary (0,0,1).
+Each also permits the identity state. For every desired g in G there is a unique combination of these three displayed basis states giving g, by binary addition. The relevant local conditions are not merely abstract character assignments: they can be realized simultaneously by the same profinite index.
+
+Work on n=1+M j, M=13814060544. Fix
+    j=12 mod13, j=12 mod77, j=213 mod527.
+Executed exact CRT:
+    j=384396 mod527527,
+    527527=13*7*11*17*31.
+Each selected clock is now on a hit residue. All the constrained prime coordinates (7,11,13,17,31) lie below 83. Importantly, NONE of these five primes has a discriminant hit anywhere on the fixed progression, so their forced congruences cannot introduce unwanted correction contributions. Neither do p=23 and1889, the only primes >=5 dividing M. (At 23 the original hits are even n, excluded by the progression.)
+
+Independent executed affine group walks and projective x-ladder checks:
+    p     r_p   r_p/gcd(M,r_p)    compatible j hit residues
+    7      6        1              []
+    11     5        5              []
+    13     8        1              []
+    17     5        5              []
+    31     8        1              []
+    83     39       13             [12]
+    1229   616      77             [12,20]
+    2089   527      527            [213,317,326,430]
+    23     10       5              []
+    1889   29       29             []
+All these tested orders had v_p(x([r_p]P))=-2 by the ladder (only the three selected primes need regular simple-root lifting for the basis argument). Also p=5, r=4, L=1, no compatible hits. M factorization 2^9*3^3*23^2*1889 and CRT were checked with SymPy. At each selected p, conditional on smaller coordinates and the CRT event, the desired basis contribution has probability 1/[2(p+1)], while the identity can be realized with at least p/(p+1). Thus either choice has conditional probability at least 1/[2(p+1)].
+
+### 56.2 The rare factor and exceptional baseline
+
+This theorem deliberately treats the group-valued analogue of the rare masks of section47, not every exceptional baseline. Define A_p,H_p in G with L_p=A_p H_p. At a simple accessible hit with formal depth s, if the valuation e0 of D at the representative is <s, L_p is constant on the disk (including its normalized-unit character), set A_p=L_p,H_p=1. Otherwise use the scaled analytic root with e=s+v_p(d), d the shifted p-adic clock:
+    s odd: A_p=1,H_p=L_p (nonidentity only at odd v_p(d)>=1);
+    s even: A_p=L_p on v_p(d)=0 and 1 elsewhere; H_p=L_p on positive even v_p(d)>=2 and 1 elsewhere.
+Off hits both factors are identity. At regular depth1 this is H_p=L_p, A_p=1. At p=23 or p|M no hit on the chosen progression, set both identity. This defines the rare factor H_p exactly, componentwise. At other p condition on all smaller-prime coordinates in the profinite j space; since p does not divide M, its own coordinate is uniform. By section55 triangularity, the hit residue is fixed under that conditioning. Therefore for every unselected prime, even at exceptional depth,
+    Pr(H_p=1 | smaller-prime coordinates) >= p/(p+1).
+In particular there is no uncontrolled exceptional BASELINE hiding in this inequality; those factors were explicitly separated. The rare nonidentity event requires the first additional p-lift inside a hit disk. Its unconditional n-density is <=12/(p r_p), with the interval incidence estimate <=12(N/(p r_p)+1), as in section47. The p=23 factor is trivial on this progression.
+
+### 56.3 A lower bound that beats the infinite rare-tail upper bound
+
+Fix any target g in G, and B>=2089. In the ascending prime-coordinate filtration first impose the CRT cylinder (Haar probability 1/527527), then at the three selected primes require the specific basis choices giving g; at every other prime <=B require H_p=1. The CRT restrictions on smaller prime coordinates cause no unwanted factors as proved above. At each unrestricted coordinate the conditional success bounds hold for EVERY allowed history. Hence by the tower property
+    Pr(product_(p<=B) H_p=g, with the specified choices)
+      >= C product_(p<=B) p/(p+1),
+    C=1/[527527*168*2460*4180]=1/911308378780800.
+The extra factors at selected and constrained primes in the product only weaken the bound. The exact rational C was independently evaluated. This is a joint-event construction, not an independence assumption between all the clocks.
+
+The standard Mertens product theorem gives product_(p<=B) p/(p+1) asymptotic to e^(-EulerGamma) zeta(2)/log B. Even the following elementary bound suffices:
+    product_(p<=B) p/(p+1) >= (1/100) B^(-4/15), B>=30.
+Proof: retain the factors at 2,3,5, whose product is 5/12, and replace the remaining primes by ALL positive integers <=B coprime to30 (extra factors <=1). The sum of reciprocal integers in these eight residue classes is <3+(4/15)log B: in the first block the sum over residues 1,7,11,13,17,19,23,29 is <2; each subsequent full or partial block is bounded by 8/(30 k), and sum_(k<=B/30) 1/k<=1+log B. Apply log(1+1/n)<=1/n and use (5/12)e^-3>1/100.
+
+Meanwhile section40.2's height estimate implies for B>=100000
+    sum_(p>B) 12/(p r_p) <= 200/[B^(1/3) log B].
+Haar restriction to the common progression multiplies this upper bound by at most M. Thus the total probability of ANY omitted rare nonidentity is <=200 M/(B^(1/3)log B). The bound is for all rare factors, including exceptional-depth rare factors, not their baselines. The sum is finite, so Borel-Cantelli defines an almost surely finite product H_infty=prod_p H_p in the profinite model. For each g,
+    Pr(H_infty=g) >= C/(100 B^(4/15)) - 200 M/(B^(1/3) log B).
+The right-hand side is positive for sufficiently large B because 4/15<1/3. No enumeration through such a B is required. For example B=10^480 gives first term >10^-145 and second <3*10^-151, so the bound >5*10^-146 follows (grossly conservative, not a practical estimate of the actual distribution). The Mertens version gives a stronger asymptotic comparison. This proves full support of all eight states of the ENTIRE rare Haar model, not just the three- or four-prime truncation. No claim that the full rare state distribution is uniform.
+
+### 56.4 Transfer to growing integer hybrid; arbitrary real arc
+
+Define H_N(n)=prod_(p<=Y(N) OR r_p<=T(N)) H_p(n), with Y=N sqrt(log N), T=sqrt(N)(log N)^(1/4), n<=N on the fixed progression. Section47's first-lift incidence and rank-two accessibility height estimates apply to the union of nonidentity H_p events without change (the three-vector event has the same first-lift bound). For fixed B and N sufficiently large the discrepancy set between H_N and prod_(p<=B) H_p has size
+    <=12N sum_(p>B) 1/(p r_p) + O(pi(Y)) + O(T²/log Y)
+    = O(N B^(-1/3)/log B)+o(N).
+More precisely the first term has coefficient12 as displayed; relative to the common progression use factor M. For every finite B the state event is Riemann integrable on the profinite space, by finite congruence approximation away from null p-adic roots. Its limiting natural density on the progression is therefore its Haar probability. The limiting finite-cutoff distributions converge to that of H_infty by the summable tail. Taking N->infty then B->infty proves that each g has a relative natural density in the growing integer hybrid equal to Pr(H_infty=g)>0. The same argument with any fixed real Haar-Riemann-integrable arc A of positive mass proves the joint density equals mu_real(A)*Pr(H_infty=g)>0. Independence of the real rotation and finite congruences follows from irrational rotation on every subprogression; the discrepancy bound permits the limit. For any finite set of rare factors the group equations can also be imposed on a single ordinary arithmetic progression by taking a regular open cylinder within the positive-measure solution event.
+
+### 56.5 What is not solved
+
+The exact correction on integer n is R_n=H_N(n) times the omitted group factor, including all exceptional A_p and the high-high rare factors outside the hybrid. The known finite exceptional scan through100000 (29 and797 have no hits, 23 excluded here) leaves possible higher exceptional baselines. These cannot be dropped on the basis of the summable rare estimate. Full support in the hybrid does not imply full support for R_n; a compensating tail could multiply each observed state by its inverse (or any fixed target times its inverse). If R_n were eventually constant g0, on every hybrid state g and every fixed real arc the omitted group factor would have to equal g0*g outside finitely many indices. Thus all eight distinct compensations would be required on positive-density hybrid populations, not just one global binary sign. A sufficient transfer is that the omitted group product is nonidentity on a set of relative upper density smaller than the minimum of the eight hybrid state densities; a sharper condition can be restricted to desired joint states/arcs. No such bound obtained; the explicit general lower bound is extremely small. This is a rigorous group-based existence result for the controlled arithmetic model, not Problem H, full correction infinitude, or an unconditional root-number sign theorem. No full CI or independent human review.
+
+### Reproducibility of the new finite certificate
+
+Executed in Python (standard modular affine arithmetic and SymPy CRT) with output listed in 56.1. The following is the executed check with compact printing:
+~~~python
+from math import gcd
+from fractions import Fraction
+from sympy.ntheory.modular import crt
+from sympy import factorint
+M=13814060544
+assert factorint(M)=={2:9,3:3,23:2,1889:1}
+j,L0=map(int,crt([13,77,527],[12,12,213]))
+assert (j,L0)==(384396,527527)
+for p in [7,11,13,17,31,83,1229,2089,23,1889]:
+    def add(A,B):
+        if A is None:return B
+        if B is None:return A
+        x,y=A;u,v=B
+        if x==u and (y+v)%p==0:return None
+        s=((v-y)*pow(u-x,-1,p) if x!=u else (3*x*x-4*x+2)*pow(2*y,-1,p))%p
+        z=(s*s+2-x-u)%p
+        return z,(s*(x-z)-y)%p
+    R=None;hits=[]
+    for r in range(1,2*p+1):
+        R=add(R,(1,1))
+        if R is None:break
+        t=(1-R[0])%p
+        if (t**6-30*t**4-24*t*t-1)%p==0:hits.append(r)
+    mod=p**5
+    def dbl(v):
+        x,z=v
+        return (x*x-2*z*z)**2%mod,4*x*z*(x*x-2*x*z+2*z*z)%mod
+    def diff(v,w):
+        x,z=v;X,Z=w
+        return (x*X-2*z*Z)**2%mod,(x*Z-X*z)**2%mod
+    v,w=(1,1),(1,4)
+    for bit in bin(r)[3:]:
+        v,w=(dbl(v),diff(v,w)) if bit=='0' else (diff(v,w),dbl(w))
+    l=r//gcd(M,r);js=[a for a in range(l) if (1+a*M)%r in hits]
+    print(p,r,l,js,'depth1',v[0]%p!=0 and v[1]%p**2==0 and v[1]%p**3!=0)
+    if p in [83,1229,2089]:assert j%l in js
+    else:assert not js
+    assert v[0]%p and v[1]%p**2==0 and v[1]%p**3
+C=Fraction(1,L0*168*2460*4180)
+assert C==Fraction(1,911308378780800)
+print(C,float(C))
+~~~
+The no-hit and depth assertions above agree with the actual printed rows; the group-theoretic tail comparison is a proof, not a numerical simulation of the infinite product.
