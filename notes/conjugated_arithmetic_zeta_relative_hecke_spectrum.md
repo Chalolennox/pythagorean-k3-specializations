@@ -3589,3 +3589,51 @@ for p in s.primerange(7,250):
         print(p,end=' ')
 ~~~
 Documentation consulted: https://docs.magma-maths.org/ArithmeticGeometry/EllipticCurvesOverFunctionFields/Lfunction.html and https://docs.magma-maths.org/MagmaLanguage/StatementsAndExpressions/error-handling.html . No full CI or new rank certificate.
+
+
+## 65. Both synchronized isogeny rank-gain directions vanish; complete the remaining rank profile
+
+Status: user-supplied Magma V2.30-1 certificate at149, exact good-reduction checks executed by agent at149 and101. The two rank-gain directions of section61 are zero over Q(t), using the published good-reduction criterion and specialization argument of section63. Thus no generic rational rank gain from C2 to J'. Remaining absolute ranks over C2 and Q(t) not yet computed. No H conclusion. Independent review pending. Main and PR83 unchanged.
+
+### 65.1 User's successful final direction1 scan
+
+The models and Twists[1] are exactly those of section62, with positive-sign primes screened in section64. Actual user output:
+    p     Selmer order   dim Sel2     time(s)
+    43        4              2         37.930
+    47        4              2          4.710
+    67        4              2          3.570
+    139       4              2          3.020
+    149       1              0          4.970
+At149 "Abelian Group of order 1", "Rank upper bound: 0", "DIRECTION 1 RANK ZERO CERTIFICATE", "COMPUTATION COMPLETE". Magma V2.30-1, wall55.1s CPU54.309s memory32.09MB seed2497569747. This is a genuine zero Selmer group, not a failed Cassels-Tate computation. No separate Magma run by agent. E1(F_149(t))/2E1(F_149(t))=0, hence rank zero by finite generation for this nonisotrivial curve.
+
+### 65.2 Good-reduction verification and conclusion
+
+Independently executed the following exact check in the container with Python3/SymPy (same criterion as section63, not an unverified prime list):
+~~~python
+import sympy as s
+t=s.symbols('t');a=1-t*t;b=1+t*t;N=144*a-12*t
+F=s.Poly((b*N**3+4*a**3*N-16*t*a**3)/64,t).as_expr()
+D=t**6-30*t**4-24*t*t-1
+for i,h,p in [(1,F*(1+t),149),(2,F*a*b,101)]:
+    A=s.Poly(4*a*b*h*h,t);B=s.Poly(-16*t*b*b*h**3,t)
+    disc=s.Poly(4096*b**3*D*h**6,t)
+    assert s.Poly(-16*(4*A.as_expr()**3+27*B.as_expr()**2),t)==disc
+    print(i,p,[v.degree() for v in [A,B,disc]])
+    for name,v in [('a4',A),('a6',B),('Delta',disc),
+                   ('j numerator',s.Poly(a,t)),('j denominator',s.Poly(D,t)),
+                   ('support',s.Poly(a*b*F*D,t))]:
+        rad=v.sqf_part().clear_denoms()[1].primitive()[1]
+        mod=s.Poly(rad,t,modulus=p)
+        print(name,rad.degree(),mod.degree(),s.gcd(mod,mod.diff()).degree())
+        assert rad.degree()==mod.degree() and s.gcd(mod,mod.diff()).degree()==0
+~~~
+Output: direction1 p149 coefficient/discriminant degrees [22,32,66], radical degrees respectively [12,12,17,2,6,18], all preserved and derivative gcd degree0. Direction2 p101 degrees [28,41,84], radical degrees [12,13,18,2,6,18], all preserved and derivative gcd degree0. Local minimality follows from the valuations and unchanged support in section63 (infinity a4 valuation2 or0). Thus the sufficient criterion of Kazalicki-Naskrecki Lemma3.11 applies. No explicit blowup charts rerun. Rational specialization upper bounds give
+    r(d_*(1-t))=r(d_*(1+t²))=0.
+Consequently the exact rank decomposition proves rank V(Q(J'))=rank V(Q(C2)). This rules out a new generic rational rank direction in this specific synchronized degree-two isogeny cover. It does not rule out specialization rank jumps, geometric rank gain over nonrational constants, other covers or a sign relation.
+
+### 65.3 Optional completion of the absolute generic rank profile
+
+This leaves only r0=r(d_*)>=1 (explicit Q_*) and r3=r(d_*(1-t)(1+t²))>=0 in the rank over both covers. Relative to the polynomial model E_t^b use h0=F a and h3=F b(1+t), respectively. The coefficient/discriminant degrees are [24,35,72] and [26,38,78] (chi=6,7). At good screened primes direction0 has ten I0* fibres, two III fibres and six I1, infinity good. Direction3 has nine finite I0*, one at infinity, two III* and six I1. The same finite-field root-number proof as 62.3 gives W0=(-1/p), W3=(6/p). Executed independently with SymPy, the resultants Res(D,-6t h_i) factor as
+    i=0: -2^16 * 3^54 * 767397887²
+    i=3: 2^21 * 3^51 * 767397887².
+The coefficient radicals and full support screen pass for these models at p=7,11,19,29,31,43,47,53,67,97,101,139,149. Suggest Selmer upper bound1 for direction0 at p=7,11,19,31; seek upper bound0 for direction3 at p=19,29,43,47,53,67,97,101,139,149. If found, this would prove rank V(Q(C2))=rank V(Q(J'))=1. This is only a proposed additional rank-profile test; not a new rank certificate or a proof of H. Full rank profile alone cannot contradict forced positive specialized signs under H^- (specializations can jump). The main sign target remains to force infinitely many negative signs of V on the negative d_* arc, or positive signs on the positive d_* arc. No full CI or independent review.
