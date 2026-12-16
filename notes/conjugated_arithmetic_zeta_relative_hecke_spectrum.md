@@ -4784,3 +4784,70 @@ for h,t,A in hits:
     print(h,t,A,a,b,s,s/r)
 ~~~
 These examples illustrate that full order does not imply one lattice shape; they are not statistical evidence about the moving far cutoffs. After all the removals from sections79-82, there are still >>N/T hybrid reversal pairs and the exact tail correlation equation holds on them. The remaining Liouville parity is not constrained merely by the absence of these short relations. Neither a correlation lower bound >-1, nor a bound eliminating the comparable-order balanced lattice population, has been proved. No full CI or independent review.
+
+
+## 83. Certified seed negative-arc density below 1/13 and exact density-gap criterion
+
+Status: rigorous numerical enclosure of the seed's geometric density, new two-sided density-gap inequality, and exact prime-83 one-clock predictor density. No independent full reflected positive-sign density bound proved. Independent review pending. Read sections43,45,47,49-53,75,77. Main and PR83 unchanged.
+
+On progression n=1 mod M=13814060544 let G=sign(d_*), w=W(E_t), v=W(V_t)=G w. All densities below are relative to this progression. Write gamma=mu(G=-1). The earlier coarse bound gamma<1/12 can be sharpened by exact arithmetic.
+
+### 83.1 Executed rigorous real quadrature
+
+The primitive degree-eight F_* of section73 has exactly two real roots (SymPy exact Sturm count), isolated in intervals
+    0.958646949744 < t_plus < 0.958646949745,
+    -1.041932114578 < t_minus < -1.041932114577.
+Together with the sign at zero, the poles and the sign near t=1 from below and t=-1 from below, the negative set on t<1 is precisely (t_plus,1) union (t_minus,-1). In z=1-t coordinates the two intervals are (0,1-t_plus) and (2,1-t_minus). As in section47, write g1(u)=u^4-2u²+2, g2(w)=2w^4-2w²+1, and I=2*(integral_0^1 g1^(-1/2)+integral_0^1 g2^(-1/2)). The numerator of gamma is twice the sum of integrals of g1^(-1/2) over (0,sqrt(1-t_plus)) and g2^(-1/2) over (1/sqrt(1-t_minus),1/sqrt(2)).
+
+Executed exact rational/integer code (the first assertion used an unnecessarily tight lower rounded decimal and was corrected to the valid rounded-down bound below, then rerun PASS):
+~~~python
+from fractions import Fraction as Q
+from math import isqrt
+import sympy as s
+x=s.symbols('x')
+F=s.Poly(-46647*x**8-11663*x**7+92304*x**6+11634*x**5+54*x**4+11640*x**3-92376*x*x-11665*x+46665,x)
+S=10**12
+l1,h1=Q(958646949744,S),Q(958646949745,S)
+l2,h2=Q(-1041932114578,S),Q(-1041932114577,S)
+assert F.count_roots(-s.oo,s.oo)==2
+for l,h in [(l1,h1),(l2,h2)]:assert F.eval(l)*F.eval(h)<0
+M=1000000; Qs=10**10; den=M**4
+uf=isqrt(int((1-h1)*M*M)); uc=isqrt(int((1-l1)*M*M))+1
+vf=isqrt(int(M*M/(1-l2))); vc=isqrt(int(M*M/(1-h2)))+1
+wf=isqrt(M*M//2); wc=wf+1
+assert Q(uf,M)**2<=1-h1 and Q(uc,M)**2>=1-l1
+assert Q(vf,M)**2*(1-l2)<=1 and Q(vc,M)**2*(1-h2)>=1
+assert 2*wf*wf<=M*M<=2*wc*wc
+def g1(i):return i**4-2*i*i*M*M+2*den
+def g2(i):return 2*i**4-2*i*i*M*M+den
+def bounds(g,a,b):
+    lo=hi=0; A=g(a)
+    for i in range(a,b):
+        B=g(i+1);mn,mx=min(A,B),max(A,B)
+        if g==g2 and 2*i*i<=M*M<=2*(i+1)**2:mn=den//2
+        lo+=isqrt(Qs*Qs*den//mx)
+        hi+=isqrt(Qs*Qs*den//mn)+1; A=B
+    return lo,hi
+A=bounds(g1,0,M);B=bounds(g2,0,M)
+lo=bounds(g1,0,uf)[0]+bounds(g2,vc,wf)[0]
+hi=bounds(g1,0,uc)[1]+bounds(g2,vf,wc)[1]
+glo=Q(lo,A[1]+B[1]); ghi=Q(hi,A[0]+B[0])
+assert Q(76853,10**6)<glo<ghi<Q(76856,10**6)<Q(1,13)
+print(float(glo),float(ghi))
+~~~
+Endpoint mesh indices (203354,203355,699808,699809,707106,707107).
+A=(8247302091407410,8247305021339599), B=(11935000570548172,11935008855819418), lo=1551088675091769, hi=1551124326007914. The actual enclosure is approximately (0.07685385751765493,0.0768556666693857), and the numerical midpoint-quality quadrature estimate is 0.07685480232922586 (not used in proof). Monotonicity of g1 on [0,1], the sole minimum 1/2 of g2 at 1/sqrt(2), and directed integer square-root bounds certify all mesh sums. Thus gamma<1/13 strictly, not just gamma<1/12.
+
+### 83.2 Density gap in either direction
+
+For finite prefixes of the progression denote fractions by d_N. The pointwise binary identity v=Gw implies
+    d_N(v=+1)-d_N(G=-1)
+      =d_N(w=+1,G=+1)-d_N(w=+1,G=-1).
+Hence d_N(w=+1)>=|d_N(v=+1)-d_N(G=-1)|. Since d_N(G=-1)->gamma, any independent upper or lower limit point of the reflected positive-sign frequency different from gamma proves positive upper density of w=+1. In particular a reflected upper density >=1/13 gives original upper positive density >=1/13-gamma>1/13-0.076856>0.000067. A reflected limiting density below gamma works as well, not only one above gamma. If the reflected positive density exists and is rational (or algebraic), section51's certified transcendence of gamma_0 implies it cannot equal gamma; this is sufficient for H but not an independent rationality theorem. The density comparison uses the full reflected sign, and does not require computing it at every index. Under zero upper original positive density the reflected natural density is precisely gamma, and the two-sided inequality is saturated at zero. This also clarifies why mere positive density on this progression (section43), even for all finite deformations (section50), is not a contradiction.
+
+### 83.3 Explicit 83-clock predictor and remaining obstacle
+
+Let l=w_83(E_t) from section53. On this fixed progression l=-1 exactly for j=12 mod13, relative density 1/13. Real equidistribution in each congruence class gives exact independence of l and G. The simple predictor vhat=-G l is the reflected sign obtained by replacing the complementary original product w/l by -1, not the actual full sign nor a claimed full growing hybrid. Its positive density is
+    gamma*(12/13)+(1-gamma)/13
+      =1/13+(11/13)*gamma,
+which by the exact enclosure above is between 0.1419532 and 0.1419549. The density gap from gamma is (1-2gamma)/13, about 0.0651. The predictor with opposite orientation has the complementary density, even larger. Therefore a sufficient independent approximation estimate is limsup d_N(v != vhat)<(1-2gamma)/13. Under H^- (eventual w=-1), the discrepancy is exactly the prime-83 hit class up to finitely many exceptions, hence tends to 1/13, too large. No bound on the actual discrepancy of this predictor has been proved. In particular a local density 1/13>gamma cannot be substituted for a density of full v=+1: other local signs may reverse it. The >38.6% bound of section47 concerns the hybrid of the different k=0 discriminant-absorbing twist, not this seed's absolute root numbers. The investigation sharpens the sufficient threshold and makes an explicit one-clock comparison but does not close the full arithmetic gap. No full CI or independent review.
