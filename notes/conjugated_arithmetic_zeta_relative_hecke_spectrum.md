@@ -6202,3 +6202,55 @@ assert C13==F(5829401675,9907653392)
 assert V13==F(1596799099615,2511590134872)
 ~~~
 The exact covariance bound for the actual signs is still open. We have controlled higher-order interactions, found a single-primary sufficient condition and excluded all small 13-interacting omitted orders through520. These results do not justify claiming the tail has no phase sensitivity: the countermodel w=-1, T13=-L13 has the compensating dependence, and the arithmetic task is to show that actual remaining primes cannot collectively do so. No new absolute root-number computations, no full CI or independent review.
+
+
+## 99. Kramer–Tunnell paired discriminant extension: exact local Hilbert cancellation and norm-index transfer of short-lag products
+
+Status: exact deduction from the Kramer–Tunnell theorem and the canonical local reduction formula, with fixed-gap support separation of sections71–72. Literature theorem verified from extracted text of Dokchitser–Dokchitser, Root numbers and parity of ranks of elliptic curves, arXiv:0906.1815, Theorem1.5 and §4 (https://arxiv.org/abs/0906.1815); PDF screenshot retrieval failed, so no page-image verification claimed. No new CAS computation or estimate of norm parity/covariance. Independent review pending. Owner proposes elliptic-curve norm-index transfer instead of field multinorm or prime-support counting. Main and PR83 unchanged.
+
+### 99.1 Correct formulation and the already-established nodal twist
+
+For a local field K of characteristic zero and a quadratic extension L=K(sqrt(d)), define
+    delta_K(E,d)=dim_F2 E(K)/N E(L).
+Use delta=0 and the sum norm from two copies of E(K) in the split case. The Kramer–Tunnell theorem in the above paper gives
+    w(E/K) w(E^d/K) = (-Delta_E,d)_K (-1)^delta.
+The nonsplit local BASE CHANGE root number has an extra induction factor (-1,d)_K relative to the displayed product, giving the formulation with (Delta_E,d)_K. Globally Hilbert reciprocity removes the symbols and Artin formalism identifies the product with W(E/L).
+
+For the established nodal-square d_* of section75, the quadratic algebra is split at every multiplicative prime except the known exceptional prime. Hence its norm quotient there is zero. This explains at the group level why this particular norm transfer gives the already-known relative sign G_n times the dyadic and exceptional corrections, not the absolute w_n. In particular merely invoking Kramer–Tunnell with d_* cannot decide which member of a same-sign pair is positive.
+
+### 99.2 Choose ONE quadratic algebra for two original fibres
+
+Fix k=1,...,7, let i=n, j=n+k, E_i,E_j the original fibres, and Delta_i,Delta_j their nonzero discriminants in any rational models. On the original nP branch the hypotenuse is a rational square, so the squareclasses of these discriminants equal those of F_i,F_j, the signed primitive sextic values (Delta=4096 D/(1+t²)^3). Put
+    d=-Delta_i Delta_j  (equivalently -F_i F_j modulo rational squares),
+    L=Q(sqrt(d)),
+    A=E_i x E_j.
+For every place v, the norm quotient of A is the direct sum of the two elliptic norm quotients. Write delta_v(A,d)=delta_v(E_i,d)+delta_v(E_j,d). The two Kramer–Tunnell Hilbert factors cancel PLACE BY PLACE:
+    (-Delta_i,d)_v (-Delta_j,d)_v
+        =(Delta_i Delta_j,-Delta_i Delta_j)_v=1.
+Here (a,-a)=1 identically. Thus
+    w_v(E_i) w_v(E_j) w_v(E_i^d) w_v(E_j^d)
+        =(-1)^delta_v(A,d).
+This is not just an application of the global product formula; no local Hilbert correction remains at all. The fields vary with the pair; section72's private odd prime theorem ensures d is nonsquare for all sufficiently large n at each fixed k. For exceptional square d use the split algebra, which causes no problem for the exact identity.
+
+### 99.3 Full cancellation of the pair of twisted root numbers on private odd-valuation primes
+
+For each fixed k let S_k be a finite rational prime set containing 2,3,23 and all primes where the two translated discriminant supports can meet or where either discriminant support meets the other's hypotenuse support. Existence follows by section71–72's Galois-transitive twelve-point discriminant locus and its nonzero translate, and by disjointness from the rational/small-orbit hypotenuse and pole loci under a rational translation. Spread out the disjoint loci on a proper model outside a finite set. No numerical enumeration of S_k in this section.
+
+At p outside S_k dividing F_i (the other case symmetric), E_i has multiplicative reduction and E_j good reduction. Let e=v_p(F_i)>0. The parity of v_p(d) is e.
+* If e is odd, the quadratic twist is ramified. For E_i (multiplicative) its twist has additive potentially multiplicative reduction with sign (-1/p). For E_j (good) its ramified twist has type I0* with sign (-1/p). Their product is therefore +1. By the exact local paired identity,
+    (-1)^delta_p(A,d) = w_p(E_i) = -(2t_i(1-t_i²)/p).
+  The unknown eligible sign is represented by the parity of the dimension of a norm quotient of the PRODUCT of two elliptic curves. The good-fibre part of the dimension is dim E_j(F_p)[2] (reduction of a norm from a ramified quadratic extension at odd p is doubling; the formal group contribution is surjective since multiplication by 2 is invertible). Its parity is the discriminant character (Delta_j/p), since a transposition is the only permutation of the three nonzero 2-torsion points having odd-dimensional invariant subspace. The other norm index parity includes the same cross-character: their product cancels it, as also shown directly by the local Hilbert cancellation. No independence between the two norm indices is asserted.
+* If e is even, d is a local unit squareclass; write chi=(d/p) after removing an even uniformizer power. The pair of original and twisted signs has product chi, because the multiplicative sign is multiplied by the unramified twist character and the good sign is unchanged. Thus (-1)^delta_p(A,d)=chi. This even-valuation stratum does not transfer the absolute multiplicative sign: w_p(E_i^d)=chi w_p(E_i).
+* At primes outside S_k dividing neither F, the original discriminant has even valuation (the square-hypotenuse property), d is unramified or split, and both original signs are +1 by the canonical first-branch law (at the odd hypotenuse primes p=1 mod4 the only possibilities are good or I0*; the latter sign is +1). The unramified twist preserves them, hence the combined norm dimension has even parity.
+
+Consequently the absolute pair sign has the exact expression
+    w_i w_j = C_(k,n)
+      * (-1)^(sum_(p outside S_k, v_p(F_i F_j) odd) delta_p(A,d))
+      * prod_(p outside S_k, v_p(F_i F_j)>0 even) w_p(E_i) w_p(E_j),
+where C_(k,n)=prod_(v in S_k union infinity) w_v(E_i)w_v(E_j) is a finite-local factor. In particular, on indices for which both primitive sextics are squarefree outside S_k, the ENTIRE large-prime pair product is transferred to the elliptic-group norm-index parity. Alternatively W(A^d) is then a finite-local sign, and the global pair product is W(A^d)(-1)^(sum_v delta_v(A,d)). This is an exact criterion, not a proof that such squarefree indices have positive density.
+
+This is a paired analogue of the discriminant-absorbing twist in section45, but with one common field and pointwise cancellation of both Hilbert factors and the two ramified-twist signs. It handles each of the seven fixed lags needed for A8. In the notation of section96, u_i u_j=G_i G_j w_i w_j, so the short-lag correlations can be written using these norm-index parities and the squareful correction instead of the original private eligible-prime product.
+
+### 99.4 Scope and remaining obstacle
+
+The quotient is not a single global norm quotient: the sum ranges over local groups of a varying quadratic field and varying product A. Kramer’s global parity identity relates it to the 2-infinity Selmer corank over the quadratic extension, but does not compute its distribution. Finite-dimensionality at each individual specialization does not bound how often the sum is even, and the odd private-prime calculation explicitly retains the formerly unknown sign. The result therefore provides a different algebraic target (norm-index or Selmer descent with the paired discriminant extension) and simplifies all local correction factors at the generic odd-valuation primes, but supplies no arithmetic bound on D13 or A8. Even assuming squarefreeness does not prove the needed norm parity cancellation. No claim of proof of H, new factorization, full CI or independent review.
