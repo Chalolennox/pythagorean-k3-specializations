@@ -4668,3 +4668,42 @@ for e in range(1,9):
                 assert A*C*R==A**e*(A*k)**(e%2==0)
 ~~~
 Actual runs used bit lengths and gcd checks, with additional local algebra checks. No full CI, independent review, or absolute sign computation.
+
+
+## 81. Target-order elimination of ordinary far support and rare valuation effects at the reversal-pair scale
+
+Status: unconditional actual-integer sector bounds on ALL ordinary far support, and on rare and regular square-divisor contributions, at o(N/T) rather than merely o(N) scale. Uses the archived fixed-target height bound and regular/exceptional lifting laws; no new prime scan, CAS execution, Liouville correlation estimate or Problem H closure. Independent review pending. Consulted section59, sections77-80, and PR92 TORUS_PRIMARY_AWARE_TARGET_ORDER_TAIL_2026-12-07.md and TORUS_PRIMARY_PHASE_AND_TARGET_RARE_TAIL_2026-12-07.md at head 6e4ad161d3d333ff71b695426bc921a94c93b124. The earlier notes concern exceptional baselines or rare masks, with Haar summability or o(N) integer incidence. The new statement controls full far support in the specified sectors at the sparse pair scale. Main and PR83 unchanged.
+
+### 81.1 Height bound for all target orders, including valuation-one hits
+
+Keep T=floor(log N/(log log N)^4), Y=N(log log N)^2, U=sqrt(N) log log N, as in section77. A far prime satisfies p>Y and r_p>U. On any hit h mod r_p, set m=r_p/gcd(r_p,h); at any actual n in the hit class this equals r_p/gcd(r_p,n). The target point A of the fixed twelve-point discriminant locus has order m on reduction. Every such p divides the norm of the denominator ideal of x([m]A) in its fixed number field. The target points are nontorsion by the archived rank-seven certificate. Summing over the finite target set, canonical-height comparison gives O(m²) for the sum of log p over prime-hit incidences of target order m; including a fixed factor12 for the number of residues per prime is harmless. This uses depth ONE and applies to every hit, not just exceptional baseline or rare hits. In particular, restricting p>Y>N yields
+    # {(p,h): p>Y, h a hit of target order m} << m²/log N.
+No reduction-order distribution, valuation parity, or GRH assumption is used.
+
+### 81.2 Full-support removal at the required sparse scale
+
+Fix 0<=beta<4 and write H=(log log N)^beta. Define two sectors of far prime hits:
+    (I) U<r<=N and m³ <= r H/log N;
+    (II) r>N and m³ <= N H.
+For sector I a hit class contributes at most N/r+1<=2N/r indices. Since r>=m³ log N/H, summing the bound of 81.1 over m<=N gives
+    # affected indices in I
+    << (NH/log² N) sum_(1<=m<=N) 1/m
+    << NH/log N.
+For sector II each hit class contributes at most one actual index. With m<=(NH)^(1/3), summing the same bound gives
+    # affected indices in II
+    << (1/log N) sum_(m<=(NH)^(1/3)) m²
+    << NH/log N.
+The constants may depend on the fixed beta and J/targets but not N. The inequalities count incidence unions by an upper bound on the total of all incidences, including all ordinary valuation-one primes, without requiring cancellation. Because beta<4, the sum is o(N/T). Choose beta=3 for an explicit convenient sector:
+    U<r<=N: remove all m <= (r (log log N)^3/log N)^(1/3);
+    r>N: remove all m <= N^(1/3) log log N.
+At most O(N(log log N)^3/log N) indices are affected. Removing them destroys at most that many disjoint section77/80 reversal pairs (or twice as many without disjointness). Thus >>N/T pairs remain, and no far prime divisor at either endpoint belongs to either removed sector. For example I includes a near-cubic r versus m threshold, not the fourth-power threshold of section59.3. The previous fourth-power bound concerned exceptional baselines without the large-prime cutoff; it is not contradicted or globally replaced here. II includes the fourth-power-type region r>=m^4/(log log(3m))^beta up to constants: since r/m<=n<=N, this implies m³<=N(log log(3m))^beta and m=O((N(log log N)^beta)^(1/3)). Fixed constant multiples of the stated thresholds obey the same asymptotic bound. No effective constants or finite-index guarantees.
+
+### 81.3 Rare/even-valuation separation in the remaining small-target region
+
+In addition, for every far prime p>Y, a nontrivial R_p factor is confined to at most12 first-extra-lift classes modulo p r_p by the archived local laws. This modulus exceeds N, so each class hits at most one index. For a regular prime s_p=1, every v_p(D_n)>=2 is likewise confined to such first-extra-lift classes, whether or not the ultimate rare character is negative. Summing over m<=(NH)^(1/3) proves that all negative rare factors of such small target order, and all regular far square-divisor events of such small target order, affect at most O(NH/log N)=o(N/T) indices. This is the refinement of the older o(N) target-order rare estimate to the reversal-pair scale; no change to the regularity hypotheses. After discarding these indices as well, all surviving far primes with m<=N^(1/3) log log N are necessarily in the remaining middle-order region U<r<=N with m³>r(log log N)^3/log N. Every such regular prime has valuation exactly1, so its contribution to E_N of section80 is trivial and its entire sign comes from the Liouville/Jacobi factor. No analogous square-divisor exclusion at exceptional s_p>=2 is proved: their positive even baseline can occur without first-extra-lift rarity.
+
+### 81.4 Consequence for the one-integer correlation
+
+Retain the section80 coprime high-high products M_n M_(n+L), additionally restricting to the pairs outside the incidence sets above. Still >>N/T such pairs. The actual tail equation Z_N(n)Z_N(n+L)=w lambda(M_n M_(n+L)) e holds with the same definitions and with the new exclusions on every factor of M. Alternatively one can omit the local factors in the eliminated sectors on the original pair set: the normalized correlation changes by at most twice the affected-pair fraction, which is o(1), since these are signs and the count is o(N/T). This is valid even under H^- and does not assume independent or random prime populations.
+
+The far support now has r and m constrained by either U<r<=N with m³>r(log log N)^3/log N, or r>N with m>N^(1/3) log log N. The regular even-valuation part also has m>N^(1/3) log log N. The generic region m comparable to r survives, as do possible exceptional baselines, the included rough-order multiplier I_N, and the unknown signed Liouville parity of the private product. In particular no bound away from -1 on the residual weighted correlation, nor a full bound on delta_N of section80, is obtained. This is an unconditional removal of two arithmetic sectors, not an asymptotic randomness theorem. Proof uses existing height/lifting inputs only; no new numerical experiments or independent review.
