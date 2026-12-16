@@ -5717,3 +5717,137 @@ for L in [2,4,8,16,32,64]:
     print(L,float(ll),float(hh))
 ~~~
 The remaining challenge is an arithmetic theorem for at least one finite coherent coefficient or short-window full-reflected block moment, not another precision improvement in the reference spectrum. No full CI, no independent review, no H closure.
+
+
+## 96. Finite-algebra eight-block contraction robust to arbitrary noninteracting periodic multipliers
+
+Status: actual new finite-field scan of every p<10000, exact conditional CRT seven-lag calculation, exact optimization over 1023 subsets of ten primary coordinates, and rigorous finite/growing-period predictor bound <0.563693. The full-reflected inequality of section95 is not proved: remaining tail comparison is an explicit quantitative condition. Read sections55,59,75,79,87–90,94–95 and canonical F.28. Independent review pending. Main and PR83 unchanged.
+
+### 96.1 Conditional seven-lag algebra
+
+Write w_n=W(E_tn), V_n=C_*(n) W(V_tn) and u_n=(-1)^n V_n=-G_n w_n. Then the section95 statistic is the mean square of the ordinary eight-index block average of u, since the two block averages differ only by the global (-1)^n. For any bounded binary sequence z,
+    A8(z;N)=1/8+(1/32) sum_(k=1)^7 (8-k) (1/N)sum_(n<=N) z_n z_(n+k)+O(1/N).
+Use the canonical first-branch local factors l_p(n)=-1 precisely at a discriminant-hit residue h with gamma(t)=2t(1-t²) a nonzero square, and +1 elsewhere, at p>=5 outside the fixed small exceptional set. This is the proved multiplicative formula, independent of valuation; first-branch square hypotenuse and the canonical 2,3 factors allow the remaining finite factors to be absorbed into the multiplier. The p=23 factor has period dividing10, coprime to all selected coordinates.
+
+Actually enumerated the full affine orbit at each prime 5<=p<10000 except23. There were 74 primes with a nonempty negative hit list. Use the following ten (p,r,negative residues h mod r), where r=q b with distinct q and b|6:
+    83,39,[12,16,23,27]                      q=13
+    547,51,[10,41]                           q=17
+    307,163,[3,37,126,160]                   q=163
+    823,426,[22,211,215,404]                 q=71
+    1319,654,[245,409]                       q=109
+    9283,417,[83,334]                        q=139
+    4639,566,[81,485]                        q=283
+    6247,1018,[447,571]                      q=509
+    4463,547,[18,529]                        q=547
+    1483,761,[50,711]                        q=761.
+Let Q be the set of ten q, L the product of these ten local signs. Condition on n=h mod6. For each q define S_(q,h)={a mod q:a is the reduction of a negative r-residue congruent to h mod b}. For the second index n+k the negative phases of n mod q are S_(q,h+k)-k. The conditional pair expectation is exactly
+    c_(q,h,k)=1-2 |S_(q,h) triangle (S_(q,h+k)-k)|/q.
+Actual exact arithmetic verifies c_(q,h,k)>=0 for all 420 choices q,h,k. Independent primary coordinates by CRT then give
+    c_(h,k)=prod_(q in Q)c_(q,h,k)>=0.
+Let M(n) be ANY binary periodic function of period coprime to prod Q. Enlarge its period to a multiple of6, still Q-free. On each residue of this period the ten q phases remain uniform. Also allow multiplication by the real coding -G_n (indeed any fixed binary Riemann-integrable real elliptic coding). For fixed k the two real factors are independent of the finite residue phases by equidistribution, after conditioning on the Q-free residue. Thus the pair mean of -G_n L(n)M(n) is at most (1/6)sum_h c_(h,k): the arbitrary multiplier pair sign, including real coding, has absolute value1 and c_(h,k)>=0. This is not an assumption that the full remaining arithmetic product is independent. It is a uniform bound over every FINITE Q-free periodic multiplier. The same argument works for growing periods K_N prime to all Q and with log(3K_N)(log log(10K_N))^3=o(log N), by section59's uniform real equidistribution on residues modulo 6K_N prod Q (fixed prod Q). The relative number of each residue is its uniform weight plus a total O(K_N/N) boundary error. The equidistribution error for the fixed finite-lag real coding is uniform, so arbitrary choices of multiplier on the residue cells cause no additional loss.
+
+Actual seven upper bounds c_k=(1/6)sum c_(h,k), rounded:
+    1  0.39509470659991225
+    2  0.39524966647879
+    3  0.3833690322420667
+    4  0.5469470234476042
+    5  0.39509470659991225
+    6  0.39396227420964286
+    7  0.4557844595144473.
+Consequently the exact limiting upper eight-block bound for -G L M is
+    B=1/8+sum_(k=1)^7 (8-k)c_k/32
+     =9103042102081451353397/18588558518034799752536
+     =0.4897121039939483... .
+No full global sign assumption enters this calculation.
+
+### 96.2 Include every finite interacting factor
+
+The complete scan found exactly these additional p<10000 with a nonconstant negative local factor and period r divisible by a member of Q:
+    631,338,[67,271]
+    1187,611,[40,571]
+    2393,595,[216,379]
+    2549,416,[202,214]
+    4933,2516,[432,624,1892,2084]
+    5639,2886,[367,2519]
+    7517,3808,[407,3401]
+    7867,3913,[636,3277]
+    8669,4360,[886,3474].
+Let H be their product, with negative density <=D=sum #hits/r by union bound. Exact
+    D=51972159896/2458778803845=0.021137387313867658... .
+All other local factors in this finite range have Q-free periods and can be absorbed into M. This does not ignore the nine interacting signs: their influence is rigorously bounded by a Lipschitz inequality for the eight-block energy.
+
+If one binary entry of an 8-block is flipped, the squared normalized sum changes by at most 28/64=7/16, since the integer sum changes by2 and its maximum absolute value is8. Changing any number of entries by telescoping proves
+    |A8(z;N)-A8(z';N)| <= (7/2) d_N(z!=z')+O(1/N).
+Each altered index is counted in at most eight windows. This improves the section95 constant4 for L=8. In particular for ANY allowed M, the complete finite predictor z=-G L H M satisfies
+    limsup A8(z;N) <= U=B+(7/2)D
+      =152788607399231458857783516007/271049344859102203113599972040
+      =0.5636929595924851... <0.563693.
+This remains valid for the growing Q-free periodic multipliers just described. We can therefore include all primes with Q-free reduction periods dividing the Q-free part of lcm(1,...,T_*(N)), with T_* from section89, without changing the bound. Include their periods and the fixed finite Q-free factors in K_N. Every fixed Q-free factor is eventually included; the finite prime set at each N follows from divisibility of the denominator of the appropriate multiple of P. This is an unconditional bound on a genuinely growing truncated product, not a bound on its discrepancy from the actual global signs.
+
+The executed subset optimization tested every nonempty subset of the ten listed q with its associated base primes, computed B by the above CRT formula and D by summing all other interacting p<10000, and minimized U. The full ten-coordinate choice was best in this restricted search. No global optimality asserted.
+
+### 96.3 Exact remaining arithmetic inequality
+
+For an allowed predictor z_N as above, let e_N=d_N(u!=z_N), the actual discrepancy, which is the fraction of indices where the omitted product differs from the chosen multiplier (no control on it proved). From the Lipschitz bound,
+    A8(u;N) <= U+(7/2)e_N+o(1).
+The rigorous lower reference endpoint from section95 is B8>0.73573030214. Thus
+    limsup e_N < 0.04915352
+suffices for the requested strict upper block inequality limsup A8(u)<B8. It gives positive LOWER original density. Indeed apply the sharper same Lipschitz bound between u=-G w and G: their disagreement fraction is precisely d_N(w=+1), and A8(G;N)->B8. Consequently
+    d_N(w=+1) >= (B8-U)/(7/2)-e_N-o(1)
+                 > 0.04915352-e_N-o(1).
+A liminf discrepancy below that threshold suffices for positive UPPER density. Equivalently under zero upper original positive density the actual omitted product must disagree with EVERY such allowed predictor on at least 4.915352% of indices in the lower limit. This quantifies how much of the finite contraction must be erased. It does not show this is impossible.
+
+Only pair-product discrepancy is needed for the spectral inequality itself: if e_k(N)=d_N(u_n u_(n+k) != z_N(n) z_N(n+k)), then
+    A8(u;N)<=U+(1/16)sum_(k=1)^7(8-k)e_k(N)+o(1).
+Thus weighted mean (divide the sum by28) limsup <0.09830704 also suffices, even when the individual unknown tail signs are predominantly negative or fail a sign approximation. This is a short-lag comparison, not a bound on the actual e_k. For growing predictors boundary counts over seven lags remain O(1/N).
+
+The finite algebra alone cannot bound the full moment: the assignment u_n=G_n (equivalently w_n=-1, V_n=(-1)^n G_n) satisfies the all-index relative identity and gives A8=B8, while for every chosen predictor the complementary signs u_n/z_N(n) are well-defined binary signs. This is a logical countermodel to inference from the relative identity and finite-period information alone, not a construction of actual arithmetic primes with these signs. Private discriminant support for fixed gaps in sections71–72 does not supply cancellation of the parity of the number of private split primes. No use of unproved stochastic independence or Chebotarev passage from finite to full products.
+
+### 96.4 Actual executed reproducible finite algebra
+
+The complete local scan and the following core rational calculations were executed in the Python container. The subset search and full candidate results were printed and independently recomputed in the same run.
+~~~python
+from sympy import primerange
+from fractions import Fraction as F
+from math import prod
+from itertools import combinations
+pool=[]
+for p in primerange(5,10000):
+    if p==23:continue
+    x=y=1;r=1;hs=[]
+    while True:
+        t=(1-x)%p;t2=t*t%p
+        if (t2**3-30*t2*t2-24*t2-1)%p==0 and pow(2*t*(1-t2)%p,(p-1)//2,p)==1:hs.append(r)
+        if x==1:
+            if (y+1)%p==0:break
+            l=(3*x*x-4*x+2)*pow(2*y,-1,p)%p
+        else:l=(y-1)*pow(x-1,-1,p)%p
+        z=(l*l+1-x)%p;y=(l*(x-z)-y)%p;x=z;r+=1
+    r+=1
+    if hs:pool.append((p,r,hs))
+assert len(pool)==74
+qs=[13,17,163,71,109,139,283,509,547,761]
+ps=[83,547,307,823,1319,9283,4639,6247,4463,1483]
+rows=[next(row for row in pool if row[0]==p) for p in ps]
+cs={}
+for q,(p,r,hs) in zip(qs,rows):
+    assert r%q==0 and 6%(r//q)==0
+    for h in range(6):
+        for k in range(1,8):
+            b=r//q
+            s={j%q for j in hs if (j-h)%b==0}
+            t={(j-k)%q for j in hs if (j-h-k)%b==0}
+            cs[q,h,k]=1-2*F(len(s^t),q)
+            assert cs[q,h,k]>=0
+best=None
+for i in range(1,len(qs)+1):
+    for idx in combinations(range(len(qs)),i):
+        Q=[qs[j] for j in idx];selected=[ps[j] for j in idx]
+        B=F(1,8)+sum(F(8-k,192)*sum(prod(cs[q,h,k] for q in Q) for h in range(6)) for k in range(1,8))
+        extra=[(p,r,hs) for p,r,hs in pool if p not in selected and any(r%q==0 for q in Q)]
+        D=sum(F(len(hs),r) for p,r,hs in extra)
+        U=B+F(7,2)*D
+        if best is None or U<best[0]:best=(U,Q,selected,B,D,extra)
+print(best)
+~~~
+The actual scan also verified the smaller choices: Q={13} gives U=0.723079816789376, Q={13,163} gives U=0.6704999835346962, Q={13,17,163} gives U=0.6075461678043557. These illustrate genuine improvement from adding independently conditioned clocks, even after bounding all finite interacting factors. The exact reference B8 was inherited from section95 (not recalculated here). No new absolute root-number evaluation, no estimate of e_N or e_k, no full CI or independent review. The requested actual A8 inequality and Problem H remain open.
