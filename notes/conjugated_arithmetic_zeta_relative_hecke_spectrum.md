@@ -2618,3 +2618,90 @@ exists with real part of strict sign and magnitude >8 gamma_m/11. Therefore prov
 A further elementary diagnostic: every finite exceptional coding has the same mean on EVERY fixed subprogression of j, by irrational equidistribution; infinity with zero upper density of one sign likewise does. Thus any proven nonzero nonconstant rational-frequency coefficient of w (or different limiting means on two index residue classes) excludes all exceptions, including infinity. It also directly proves original sign variation. Existing local prime masks by themselves do not establish such a coefficient because the omitted signs may cancel it. No original root-number density or full prime-tail estimate is claimed.
 
 Scope: exact constants checked via Fraction and SymPy, no new complete factorization or independent root-number evaluation. Full CI and independent human review pending.
+
+
+## 53. Near-real-return versus prime-83 clock: a uniform conditional shifted-parity test
+
+Status: exact finite-field clock and certified real near-return; unconditional necessary compensation estimate for EVERY finite exception in section50 (and infinity). Alternative sufficient shifted-correlation criterion proved; direct irrational-frequency Abel vanishing and actual complementary-prime correlation estimate Open. AI-derived; independent review pending. Continues section52 at owner's request. Read sections25,48–52 and earlier arithmetic zeta notes. No change to main or PR83.
+
+### 53.1 One explicit arithmetic shift
+
+Index the common progression by j>=0, n_j=1+jM, M=13814060544, w_j=W(E_(t_nj)), omega=M theta(P) mod1, theta(O)=0. Exact affine group enumeration on J modulo83 gives ord(P)=39, and the four D-root hits (n mod39,t,Legendre(gamma/83)) are (12,33,+1),(16,51,+1),(23,51,+1),(27,33,+1). This independently replays section48. M=24 mod39, so n_j=1 mod3 and the only hit on this progression is n_j=16 mod39, equivalent to j=12 mod13. Since 83=3 mod4, the hypotenuse cannot vanish modulo83, and there is no additional bad reduction at a pole of t (canonical local formula). Thus the exact local factor l_j=w83(E_tnj) is -1 on j=12 mod13, +1 otherwise, irrespective of valuation.
+
+Take q=71137=1 mod13, h=M q=982690824918528. Then l_j l_(j+q)=-1 exactly on B={j=11 or12 mod13}, of relative density 2/13. The real displacement has the following independently executed exact rational certificate:
+    nearest integer to h theta(P): 692128926092102
+    106013495/10^12 < h theta(P)-692128926092102 < 106013549/10^12.
+In particular epsilon=||h theta(P)||<1/6656, and 128 epsilon<0.013569735. Reversal of elliptic logarithm orientation changes the sign of the small displacement but not its absolute value.
+
+Certificate uses the substitutions of section47.2. With g1(u)=u^4-2u²+2, g2(u)=2u^4-2u²+1, write A=int_0^1(1-(2-g1)/2)^(-1/2)du and B analogously for g2. Common sqrt(2) factor cancels, giving theta(P)=1/2+A/[2(A+B)] on the upper increasing branch. The positive binomial series for each integrand has truncation error <=4(3/4)^201 at degree200, because 0<=(2-g_i)/2<=3/4 and binomial(2k,k)/4^k<=1. All truncated integrals are rational. Executed Python 3 (the two exact decimal enclosure assertions below follow from the printed exact integer floor and ceiling):
+~~~python
+from fractions import Fraction as F
+from math import comb
+M=13814060544
+p=83
+P=(1,1)
+def add(A,B):
+    if A is None: return B
+    if B is None: return A
+    x,y=A; u,v=B
+    if x==u and (y+v)%p==0: return None
+    a=((v-y)*pow(u-x,-1,p) if x!=u else
+       (3*x*x-4*x+2)*pow(2*y,-1,p))%p
+    z=(a*a+2-x-u)%p
+    return z,(a*(x-z)-y)%p
+R=None; hits=[]
+for n in range(1,40):
+    R=add(R,P)
+    if R is None: break
+    t=(1-R[0])%p
+    if (t**6-30*t**4-24*t*t-1)%p==0:
+        hits.append((n,t,pow(2*t*(1-t*t)%p,41,p)))
+assert n==39 and hits==[(12,33,1),(16,51,1),(23,51,1),(27,33,1)]
+assert M%39==24
+def integ(H):
+    power=[1]; s=F(1)
+    for k in range(1,201):
+        new=[0]*(len(power)+len(H)-1)
+        for i,a in enumerate(power):
+            for j,b in enumerate(H): new[i+j]+=a*b
+        power=new
+        s+=F(comb(2*k,k),8**k)*sum((F(a,2*i+1) for i,a in enumerate(power)),F(0))
+    return s
+A=integ([0,2,-1]); B=integ([1,2,-2])
+err=4*F(3,4)**201
+lo=F(1,2)+A/(2*(A+B+err))
+hi=F(1,2)+(A+err)/(2*(A+B+err))
+q=71137; h=M*q; K=692128926092102
+assert q%13==1
+assert F(106013495,10**12)<h*lo-K<h*hi-K<F(106013549,10**12)
+assert h*hi-K<F(1,6656)
+~~~
+The computed enclosure width for theta(P) was about 5.41e-26. The q was obtained by searching positive q=1 mod13 using these rational enclosures, not by approximating a huge rational nP coordinate.
+
+### 53.2 Uniform obstruction for all finite real codings
+
+For every integer m>=0 the rational sign G_m of section50 has at most 128 possible discontinuities on J(R). Indeed the numerator of e_m has degree <=62 in t (section51), hence at most124 real points on J above its roots, plus at most four points above the denominator poles and t=infinity: T, the two points above t=-1, and O (the nonreal t=+/-i do not occur). This counts possible sign changes, not assuming every zero causes one. Infinity has no discontinuities. For a binary real coding with at most128 boundary points, a translation by a real circle distance epsilon changes its sign only on the union of 128 oriented intervals of length epsilon; its symmetric-difference measure is <=128 epsilon. This bound is uniform in m, including arbitrary small gamma_m and any density-zero exceptions. By equidistribution, if ANY V_m has one sign of zero relative upper density (including m=infty), then w_j agrees up to a fixed sign with G_m(n_jP) outside a density-zero set and
+    lim_(L->infty) L^-1 #{j<L:w_j w_(j+q)=-1}
+        <=128 epsilon < 0.013569735 <1/52.
+Fixed translations of a density-zero error set remain density zero.
+
+Now put R_j=w_j/l_j, the product of all other local signs including 2,3,infinity. On B, the pair R_j R_(j+q) equals -w_j w_(j+q); outside B it equals w_j w_(j+q). Hence under ANY exception hypothesis,
+    liminf_(L->infty) #{j<L:j in B, R_j R_(j+q)=-1}/#{j<L:j in B}
+        >= 1 - (13/2)*128 epsilon > 0.9117 >7/8,
+    limsup_(L->infty) #{j<L:j notin B, R_j R_(j+q)=-1}/#{j<L:j notin B}
+        <= (13/11)*128 epsilon < 0.0161.
+The simpler upper bound for the conditional signed correlation on B is
+    limsup_(L->infty) [sum_(j<L,j in B) R_j R_(j+q)]/#{j<L:j in B}
+        < -0.8234 < -3/4.                                    (53.1)
+For example a proof that the limsup is >=-3/4 would contradict every exceptional member, including infinity. It would therefore also establish original positive AND negative upper density on this fixed progression. No such correlation bound has been established. The bound required on the complementary product is one-sided, much weaker than asking for its full equidistribution or a zero mean, but is an actual additional parity problem.
+
+There is also an asymptotic necessary condition with q varying through q=1 mod13 and ||q omega||->0 (infinitely many such q by irrational rotation). Under an exception the conditional complementary flip rate on B tends to1 and on its complement tends to0, in the iterated limit L->infty first then q. Thus a real coding forces increasingly exact reproduction of the local clock by the complement. No interchange of the two limits is used.
+
+### 53.3 Arithmetic target and scope
+
+By the section25 rank-seven gcd bound, for this fixed shift h the set of good rational primes dividing both F_n and F_(n+h) is confined to a fixed finite set, with common exponents bounded. Apart from this finite overlap and fixed local factors, R_j R_(j+q) is the parity of the eligible primes in the two disjoint discriminant supports (83 removed). The height bound alone does not prove statistical independence of these parities or of either parity from the 83-clock. In particular disjoint prime factors are not evidence sufficient to assert (53.1) false. Earlier finite-mask Chebotarev results only control first moments over primes and do not control this shifted two-index parity mean. The reviewed general root-number average literature (Helfgott arXiv:math/0305435 and math/0408141; Desjardins arXiv:1610.07440) does not supply the missing result for the thin elliptic orbit. The criterion is a different, concrete sufficient route to exclusion, not a proof that the Abel residue of section52 vanishes. It involves an explicit shift, an explicit pair of index classes, and one real inequality. The auxiliary theorem does not assume density algebraicity.
+
+For the direct Abel route there is a separate standard shift inequality. If A(r)=(1-r)sum_(j>=0) w_j r^j exp(-2 pi i j omega), then for each fixed q,
+    limsup_(r->1) |(1-exp(2 pi i q omega)) A(r)|
+      <= 2 limsup_(L->infty) L^-1 #{j<L:w_(j+q)!=w_j}.
+This follows by shifting the Abel sum (the finite initial terms and r^q factors disappear) and the Cesaro-upper-bound-to-Abel-upper-bound inequality for bounded nonnegative sequences. Consequently a sequence of q with ||q omega-1/2||->0 and upper-density shift discrepancy tending to0 proves the desired residue vanishing. Such q can be taken multiples of any prescribed finite congruence modulus, so every finite set of prime clocks with exact periodic sign factors can be fixed. The missing assertion is that the full product has small discrepancy along some such sequence. This is weaker than approximating w itself by periodic sequences, but is not inferred from finite clock control. No numerical full-root-number evaluation, full CI or independent human review.
