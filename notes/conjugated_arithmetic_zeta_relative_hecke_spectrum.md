@@ -3988,3 +3988,71 @@ where pr_A is projection parallel to B. Consequently
 These are exact for each specialization. On the infinite subprogression of section69 the known beta and eta have nonzero localization in A and B respectively at109 (the negative pairing proves this); hence G intersects each of A,B nontrivially. In particular dim(G intersect B)>=1 and rank(pr_A|G)<=delta-1. The target dim S_V=1 on this subprogression is now EXACTLY
     c=0 AND rank(pr_A|G)=delta-1.
 If H^- holds then on the negative arc dim S_V>=2 by section67, so necessarily c>=1 or rank(pr_A|G)<=delta-2. This is an explicit alternative: a common Selmer class, or an extra projection deficiency. Neither is excluded by the generic rank-one certificates. Note c is NOT just the everywhere-even-valuation kernel of section68, since common conditions at b and D may allow some odd valuations. Nor can the relaxed global G be replaced by the full local direct sum W. The duality formula supplies its dimension but not its position. A useful concrete next step is to control S_- and the projection rank, e.g. by solving the specialized cubic-field localization system of section68 with the additional common local restrictions. No specialized Magma calculation or theorem forcing these conditions infinitely often; no full CI or independent review. H remains open.
+
+
+## 71. Transfer of original disjointness laws to synchronized reflection, and the new twist-support collision law
+
+Status: deductions from canonical paper F.25 and F.57, section41 local identity, and new exact geometric fixed-gap theorem for the degree-eight twist numerator. Executed resultant/norm and modular collision checks PASS. Strict consecutive disjointness fails for the new twist-prime population on the full nP orbit. No uniform gap bound or H conclusion. Independent review pending. Main and PR83 unchanged.
+
+### 71.1 What transfers unchanged
+
+Consulted canonical paper main F.25 and F.57(a,e,f,g). For synchronized reflected parameters s_n=-t_n, D(s_n)=D(t_n) since D=t^6-30t^4-24t²-1 is even. All arithmetic assertions about the homogeneous degree-six discriminant numerator alone, including F.25 exact coprimality between nP and nP+T branches, fixed-gap resultant bounds and finite exceptional prime sets, transfer unchanged for both reflected branches. No assertion that the reflected parameters lie on the original C2 over Q. The modified reflected family V=E_-t^(-d_*) has the same multiplicative discriminant support on section41 progression: at p>=5 dividing D the square-unit identity for d_* makes V locally isomorphic to E_t. Thus eligibility, as the sign of the original multiplicative root factor, is unchanged there for V. The original discriminant-prime disjointness laws apply verbatim on that progression, including every original fixed-gap theorem whenever both indices lie on the progression. For the untwisted E_-t, the eligibility character is multiplied by (-1/p). F.57(a) gives only four possible consecutive common discriminant primes 7,103,113,13085561; the first three are inaccessible on either branch, and the last is ineligible at both ends of each actual collision. Since 13085561=1 mod4, reflection does not change this. Consecutive qualifying sets for the untwisted synchronized reflection are therefore disjoint as well. Other precise gap-specific eligibility exclusions involving p=3 mod4 require rechecking; finite-exception bounds on underlying support transfer regardless. This relies on the archived F.25/F.57 certificates, not a repeat of their full orbit computations. The new twist family is not asserted to have identical total bad-prime support.
+
+### 71.2 Fixed-gap geometry for the new degree-eight support
+
+Use F=(bN³+4a³N-16ta³)/64, a=1-t²,b=1+t²,N=144a-12t, as section68. Let Z_F and Z_D be the geometric point sets on J above the roots of F and D. Both are single rational Galois orbits, with respective sizes16 and12. Indeed the polynomials are irreducible and squarefree over Q, coprime to h=(1-t)(1+t²), and h is nonsquare in their root fields. Executed exact norm computations using the leading coefficient:
+    Norm_(Q[t]/D)(h)=-3456,
+    Norm_(Q[t]/F)(h)=41600/3759303514149
+                    =2^7*5²*13/(3³*71³*73³).
+Both are nonsquares. In particular the F-point set is one orbit, not two orbits of size8. For any nonzero integer k, Z_F intersect (Z_F-kP) is Galois stable; if nonempty, transitivity makes the finite sets equal. Translation by the infinite-order point kP cannot preserve a finite set. Thus they are disjoint. For mixed F and D, Z_F intersect (Z_D-kP) is empty for EVERY integer k, including zero, because both are transitive Galois sets of different sizes and a nonempty intersection would be both full sets. The same proof applies to translation by kP+T for mixed supports. For same-F translation by nonzero kP+T it also works for k!=0; translation by T alone is finite-order and needs a separate test. Pullback via J'->J preserves disjointness for the synchronized translation by kR since the maps commute. This proves fixed-gap finite exceptional-prime overlap for F/F and F/D by reduction of disjoint finite subschemes of the proper integral elliptic curve outside finitely many primes (or exact addition correspondences/resultants). Homogeneous numerator evaluation at O is treated via the point at infinity of P1; for p dividing leading coefficient of F, include these finitely many primes in the exception set. For each fixed k, outside the finite exceptional set the supports are disjoint on the original orbit and its isogenous parameterization. No uniform exception set in k claimed. On the fixed section41 progression use k=M*j for a fixed gap j in the progression counter; the theorem applies, but the exceptional sets may be enormous.
+
+Actually executed exact gap1 resultants via Psi(t,u)=t²u²-2tu+4(t+u)-3:
+    Res_t(F(t),Res_u(Psi(t,u),F(u))) is nonzero, negative, 175 digits;
+    Res_t(F(t),Res_u(Psi(t,u),D(u))) is nonzero, negative, 97 digits.
+The reverse mixed resultant is the same. Partial factorization with SymPy factorint limit10000 yielded known factors 2^28*3^35*17*73*379*35899 for first, and 2^10*3^30*173*1362995393 for second. Remaining cofactors NOT certified prime or fully factored. These resultants are reproducible with section71.4 code. They bound common prime powers at integral t-values by Bezout, subject to the usual denominator issues and exact unscaled equations. Not necessary to factor these integers to prove finite exceptions.
+
+### 71.3 Counterexample to transferring strict consecutive disjointness to the new twist support
+
+A direct modular orbit walk at p=379 gives ord(P)=189, n=94 and95 have t=260 mod379 and F(t)=0 mod379. The odd valuation matters for the ramified twist. Executed repeated exact group addition modulo379² (denominators in the steps are invertible) gives:
+    n    point (z,v) mod379²     t mod379²  F(t) mod379²
+    94   (112304,78072)             31338        280*379
+    95   (33851,78076)             109791        113*379
+At both indices a=242,b=139,D=17 mod379; all units. Thus v_379(F(t_n))=1 at both indices, so v_379(d_*)=1 and V is the odd ramified twist of good reduction at 379. The same holds for homogeneous F because v_n is a unit. In particular its new bad-prime supports, even restricted to odd twist valuations with nontrivial good-reduction twist sign (-1/379)=-1, are not strictly disjoint at consecutive n on the full nP orbit. This counterexample is NOT on the fixed section41 progression (gcd(M,189)=27 and 94,95 are not 1 mod27); it cannot be used to disprove any specific disjointness statement about consecutive terms of that much sparser progression. Also executed small-factor scans at p17,73,379,35899,173: at73 on the T-branch F/F hit pair7,8 mod15; at35899 on the T-branch F/F hit pair3011,3012 mod6023; at173 on T-branch mixed hits41,42 and54,55 mod96. These last examples are mod-p support checks only, not exact odd-valuation certificates.
+
+### 71.4 Reproducible checks
+
+Actually executed Python/SymPy exact irreducibility, squarefreeness, norm, resultants and modular collision arithmetic:
+~~~python
+import sympy as s
+t,u=s.symbols('t u')
+a=1-t*t;b=1+t*t;N=144*a-12*t
+F=s.Poly((b*N**3+4*a**3*N-16*t*a**3)/64,t)
+D=s.Poly(t**6-30*t**4-24*t*t-1,t)
+h=(1-t)*b
+for g in [D,F]:
+    assert g.is_irreducible and s.gcd(g,g.diff()).degree()==0
+    print(g.degree(),s.resultant(g,h,t)/g.LC()**3)
+psi=t*t*u*u-2*t*u+4*(t+u)-3
+for G,H in [(F,F),(F,D)]:
+    R=s.resultant(G,s.resultant(psi,H.as_expr().subs(t,u),u),t)
+    print(G.degree(),H.degree(),R)
+    assert R!=0
+p=379;m=p*p;P=(1,1);Q=P
+for n in range(1,96):
+    if n in (94,95):
+        T=(1-Q[0])%m
+        aa=1-T*T;bb=1+T*T;nn=144*aa-12*T
+        ff=((bb*nn**3+4*aa**3*nn-16*T*aa**3)*pow(64,-1,m))%m
+        assert ff%p==0 and ff!=0
+        assert (aa%p,bb%p,D.eval(T)%p)==(242,139,17)
+        print(n,Q,T,ff)
+    x,y=Q;X,Y=P
+    lam=((3*x*x-4*x+2)*pow(2*y,-1,m) if Q==P
+         else (Y-y)*pow(X-x,-1,m))%m
+    z=(lam*lam+2-x-X)%m;Q=(z,(lam*(x-z)-y)%m)
+~~~
+Separate exact walk over F379 verified order189 and the indicated consecutive hits. No new full Magma computation or independent review.
+
+### 71.5 Field-disjointness interpretation and limitation
+
+If by disjointness one means the original auxiliary Kummer division-field laws rather than the shifted prime-support laws, distinguish the base from the modified elliptic family. For any odd m, the rational degree-two isogeny phi:J'->J with phi(R)=P induces bijections on m-torsion and on the m-division fibres of R and P, equivariant for Gal(Qbar/Q) (kernel order2 is coprime to m; dual isogeny and Bezout give inverse on torsion, and the marked fibres have the same degree). Thus the fields Q(J'[m],[m]^-1 R) and Q(J[m],[m]^-1 P) are equal for odd m, and original P-only odd-level disjointness statements with the SAME other field transfer exactly. This does not automatically transfer dyadic disjointness or joint division-field disjointness for new marked target points, which require their own field comparisons. Nor are the original and reflected fibre 2-division fields disjoint from each other: they are identical under quadratic twisting. The new F support defines additional targets, not present in the old signed sextic field, and no disjointness of their Galois splitting fields with the old Kummer tower is claimed. The fixed-gap support theorem above is not statistical independence of root numbers and does not solve H.
