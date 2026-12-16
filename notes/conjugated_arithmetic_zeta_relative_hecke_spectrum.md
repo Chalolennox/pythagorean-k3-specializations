@@ -1977,3 +1977,52 @@ Python Fraction and SymPy script code/verify/pr93_twist_descent.py (commit 9524f
 These are consequences of the proven local formula and archived prime lists, NOT independent Tate-algorithm/global-root-number engine evaluations or new primality proofs. No full CI executed. 
 
 Next meaningful target: analyze the squareful-prime correction e3 on the negative-d real arc, or seek an independent arithmetic relation between the original and fixed 3-twist signs beyond their relative character product. The first direction gives an infinitude theorem only for the enlarged rank-bearing pair; the second is needed to return to the fixed original orbit. Do not conflate elimination of the moving twist with elimination of the absolute root-number bit. Main and PR83 unchanged.
+
+
+## 40. Explicit positive-density neutral rare correction on the negative reflection arc (16 December 2026)
+
+Status: explicit total rare-mask mass <0.273, and lower density >2% for simultaneous neutral rare masks in a growing hybrid, Proved/Certified. Full e3 neutrality Open. Derived with ChatGPT; independent human review pending. Continues section39, owner requests the even-valuation correction first. Read PR92 TORUS_EXCEPTIONAL_MASK_AND_RARE_ORDER_TAIL, TORUS_EXCEPTIONAL_LIFTING_SIMULTANEOUS_DEPTH and KUMMER_JOINT_SUPPORT_VALUATION_ENDPOINT_SIEVE. The regular/exceptional decomposition and qualitative summability are prior work; the new contribution is an explicit numerical upper bound small enough to guarantee a positive-density neutral region for the section39 residue classes and real arc, with a growing integer-index transfer. No new complete factorization.
+
+### 40.1 Adapt the exact lifting decomposition to e3
+
+Restrict to p>=5 with (3/p)=-1, equivalently p=5 or7 mod12. In particular 23 does not contribute. Put r_p=ord(P mod p), s_p=v_p(formal parameter([r_p]P)). For a sextic hit h mod r_p, the p-adic function D(t_(h+kr_p)) is an isometry up to scale p^s_p onto the corresponding ball, since the root and ordinate are nonzero and simple. Use the exact decomposition from the archived exceptional lifting note, replacing its character by the constant (3/p)=-1: let B_p=-1 on even positive valuation, +1 otherwise. Then B_p=C_p R_p with C_p depending only on the hit class mod r_p. For a disk with e0=v_p(D(t_h))<s_p, C_p=B_p and R_p=1. Otherwise C_p=(-1)^(1_(s_p even)), R_p=-1 iff v_p(k-k_*) is odd. Off hit disks both +1. At a regular p (s_p=1) C_p=1. There are at most twelve hit classes. If h_p counts them, each rare mask satisfies
+    mu(R_p=-1)<=h_p/(r_p(p+1)),
+    #{n<=N:R_p(n)=-1}<=h_p(N/(p*r_p)+1).
+Here mu is normalized Haar measure on profinite index space. Infinite valuation events have measure zero. This does not bound the deterministic masks C_p at exceptional simultaneous square hits.
+
+### 40.2 Explicit mass bound for the infinite rare tail
+
+An elementary height bound suffices, without GRH or an effective Chebotarev estimate. Let H_m=max(|X_m|,Z_m) for primitive projective x-coordinates of mP. They can be chosen nonnegative because J(R) has x>=0. The binary x-ladder of section30 has first nontrivial pair x(P)=(1:1), x(2P)=(1:4); subsequent homogeneous doubling/differential-addition operations on a pair of maximum height H have height <=8H^4. Indeed (X²-2Z²)²<=4H^4, 4XZ(X²-2XZ+2Z²)<=8H^4 on the nonnegative square, and differential addition has numerator <=4H^4 and denominator <=H^4. Primitive normalization does not increase height. For m of binary length k+1 this gives log H_m <=4^k log4 +(4^k-1) log8/3 <=m² log8. The denominator Z_m is nonzero for positive m and contains every good prime with r_p=m.
+
+For integer X>=100000 let T=floor(X^(1/3)). Split primes X<p<=2X at r_p=T. The number in the low-order group with exact order r is at most log H_r/log X. For high orders r>T, use the elementary central-binomial-coefficient bound #{X<p<=2X}<=2X log2/log X (their product divides binomial(2X,X)<=4^X). Thus
+    sum_(X<p<=2X) 1/(p*r_p)
+    <= log8*T(T+1)/(2X log X) + 2 log2/((T+1)log X)
+    <= [log8/2*(1+X^(-1/3))+2 log2]/(X^(1/3) log X).
+This bounds ALL good primes, not just the character subset. Sum over dyadic X=100000*2^j, using log X>=log(100000) and the geometric series. The contribution to sum_p mu(R_p=-1) from p>100000 is at most
+    12*[log8/2*(1+B^(-1/3))+2log2]/
+       [B^(1/3)*log B*(1-2^(-1/3))] < 0.267, B=100000.
+For conservative arithmetic use log8<2.08, log2<0.6932, B^(1/3)>46.4, log B>11.51, 1-2^(-1/3)>0.2062; substitution gives a rational upper bound 0.266843. These elementary constants can be checked without relying on the numerical quadrature of an elliptic integral.
+
+### 40.3 Executed finite mass certificate
+
+Compiled and executed /tmp/e3_bound.cpp using g++ -O3 -std=c++17, then archived as code/verify/pr93_e3_mass.cpp (commit d7e9f2ed59a94ed6043bbc7791bf0f64ddc8b233, only added input-range assertion). Integer Eratosthenes sieve, all 4819 primes p<=100000 in classes 5,7 mod12. Compute exact r via baby-step giant-step in Hasse interval and strip all factors of annihilator. Detect exceptional s>=2 by projective x([r]P) modulo p^3 (denominator has valuation 2s, primitive numerator unit). For p<=2000 and every exceptional prime, walk the complete finite orbit to count actual hit classes; for other primes use h_p<=12. Two exceptional primes 29 (r=12) and 797 (r=136), both zero sextic hits, independently reproducing the archived finite exceptional scan for the relevant subset. Thus no nontrivial C_p at any tested p. Sum upper bounds h_p/(r_p(p+1)) with exact upward rounding to denominator 10^12. Actual output:
+    exception 29 12 hits 0
+    exception 797 136 hits 0
+    count 4819 exceptions 2 smallhitpr 16
+    smallnumerator 585401025 totalnumerator 5688664888 scale 1000000000000
+Hence the finite mass is <=0.005688664888, and the total infinite mass of ALL rare masks (including those at exceptional primes above the cutoff) is <0.273. No independence assumptions; no claim of absence of exceptional masks beyond the cutoff.
+
+### 40.4 Positive-density theorem on the required negative arc
+
+Let A be the real arc t=1-x<-1, equivalently x>2. Let alpha denote its normalized real Haar measure. Since the cubic f(x)=x((x-1)²+1), the measure of x in (0,2) is proportional to integral <=2 sqrt2, while the integral over (2,infty) is >sqrt2 by f(x)<x³ there. Thus alpha>1/3 rigorously (numerical quadrature alpha≈0.40864025, not needed). The residue classes n=1,5 mod6 have measure 1/3. By the union bound, the measure of profinite indices in these classes at which EVERY R_p=+1 is at least 1/3-0.273. The real rotation is equidistributed independently of any finite congruence conditions (on each nonzero-step arithmetic progression). Consequently every finite subset of the rare masks admits joint avoidance on this arc with lower density >=alpha(1/3-0.273)>0.02. The finite p-adic masks can be approximated by finite congruences with arbitrarily small error; infinite valuation sets are null.
+
+We can transfer this to a growing hybrid on actual positive integer indices, not just a Haar statement. Put Y(N)=N sqrt(log N), T(N)=sqrt(N)(log N)^(1/4), and include all rare masks with p<=Y(N) OR r_p<=T(N). For fixed B', the number of n<=N hit by any R_p=-1 with B'<p<=Y(N) is at most
+    12N sum_(p>B')1/(p r_p) +12 pi(Y(N))=O(N*tail(B'))+o(N),
+using summability and elementary prime bounds. For p>Y(N), r_p<=T(N), use the archived rank-two accessibility height bound sum_(p accessible:r_p<=T) log p << T² (proof in TORUS_EXCEPTIONAL_MASK_AND_RARE_ORDER_TAIL, via a short lattice relation between the independent points P,A and bounded denominator norms). Number of such primes is O(T²/log Y)=o(N), each has at most twelve rare-hit indices because p r_p>N. Take N->infty then B'->infty. Therefore
+    liminf_(N->infty) (1/N) #{n<=N:n=1,5 mod6,t_n<-1,
+           R_p(n)=+1 for every p<=Y(N) or r_p<=T(N)} >0.02.
+This is stronger than even parity for the controlled rare product: every included individual mask is neutral. All deterministic masks up to p=100000 are trivial by the executed scan. It is NOT a lower density bound for e3(n) even, because higher exceptional baseline masks and high-order very-large-prime rare masks can change the sign.
+
+### 40.5 Precise remaining obstacle, and a conditional route to opposite-sign infinitude
+
+Let U(N) be the indices n<=N in the two residue classes and negative real arc having either some nontrivial C_p(n) (necessarily p>100000), or some R_p(n)=-1 with p>Y(N) AND r_p>T(N). If liminf #U(N)/N <0.02, the theorem gives infinitely many indices with e3(n)=0 mod2, and section39 yields infinitely many opposite-sign rank-bearing pairs. In particular this follows from the two sufficient estimates that the exceptional-baseline incidence is o(N) and the remaining rare-tail incidence is o(N). Conversely if full e3 is eventually odd on the specified arc/classes, these two omitted populations together must affect at least 2% of all indices asymptotically. This is a quantified obstruction, not a proof that either estimate holds. The height bound alone does not count square divisors at p>Y with r_p>T tightly enough; the presence of a p-adic lift of a hit does not control its smallest positive integer representative uniformly in p. No implication from profinite Haar convergence to the untruncated integer sequence. Neither GRH alone nor the finite exceptional scan supplies the missing bound. Even the desired opposite-sign-pair infinitude would still not identify which of the two rank-bearing families supplies infinitely many positive signs. No new full root-number evaluations, no H proof, no main or PR83 changes; full CI and independent review pending.
