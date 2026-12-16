@@ -1,0 +1,5 @@
+odd a-valuation residue checks: {'quadratic-equal': 288, 'split-zero': 144, 'split-equal': 126}
+original branch: 2 t= 3/4 p= 7 v_p(a)=1
+original branch: 3 t= -40/9 p= 31 v_p(a)=1
+PASS
+elapsed 1.32 s
