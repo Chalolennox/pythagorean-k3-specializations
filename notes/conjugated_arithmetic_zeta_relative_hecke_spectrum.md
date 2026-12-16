@@ -4494,3 +4494,85 @@ for i in range(1,11):
 print(ts[:4],rs)
 ~~~
 Output relative signs [1,-1,1,-1,-1,-1,1,-1,1,-1,1,-1]; no exceptional indices here. The all-index theorem is proved by the chord identities, not finite fitting. The section77 hybrid pairs do provide an independent *truncated* cross-index sign recurrence on their retained pairs; writing W(E_n)=H_N(n)Z_N(n) with H_N the controlled hybrid, their actual cross-index product is -Z_N(n)Z_N(n+L). Consequently the missing binary factor is exactly the tail-sign change, not R_n. If the tail agrees at infinitely many escaping pairs then H follows as stated in section77. Neither that agreement nor a recursive law for it is obtained by the geometric recurrence. No full CI or independent review.
+
+
+## 79. Growing-gap common-support envelope and private high-order tail on the reversal pairs
+
+Status: unconditional resultant/height bound for common discriminant support uniformly in a growing gap, and a new actual-integer high-order private-support reduction on the section77 reversal pairs. Exact Python Fraction/SymPy checks of 157 pairs PASS, no new factorization. No assertion of independence of private signs, no absolute-sign recursion or H closure. Independent review pending; main and PR83 unchanged.
+
+### 79.1 A uniform common-prime envelope
+
+Let D_n denote the primitive homogeneous sextic of t_n=u_n/v_n, with the sign retained if desired. Put g(z)=z^3-2z^2+2z and G(z)=D(1-z), where D(t)=t^6-30t^4-24t^2-1. For a positive integer gap L put [L]P=(a,b). Translation on J, away from its chord denominator, is
+    z' = (y-b)^2/(z-a)^2 + 2-z-a.
+Set H(z)=(z-a)^2 and N(z,y)=(z+a-1)H(z)-g(z)-b^2+2by, so t'=1-z'=N/H. Reduce
+    N^6 -30N^4 H^2 -24N^2 H^4 - H^6
+modulo y^2=g(z), giving U(z)+y V(z), with coefficients rational in a,b. Choose positive integer c clearing all their denominators and set U_0=cU, V_0=cV in Z[z]. Define the explicit positive integer
+    B_L = |Res_z(G,U_0^2-g V_0^2)| * c * den(a) * den(b).
+Here den is the positive reduced denominator. The resultant is nonzero: a common algebraic root would give a geometric discriminant target (z,y) mapped by [L]P to another target, since z=a is impossible at a root of the irreducible G. The 12-point discriminant target set is one transitive rational Galois orbit (section71). Translation by [L]P is defined over Q, so intersection with its translate would force equality of the finite sets, impossible for the nontorsion point [L]P. Thus no common geometric root.
+
+If p divides both primitive D_n and D_(n+L), t_n and t_(n+L) are p-integral: the homogeneous sextic is monic with constant -1 and coprime primitive coordinates. Hence z_n,y_n are p-integral. If p divides any excluded denominator or c it is already in B_L. Otherwise the cleared translation identity implies
+    G(z_n)=0 mod p, U_0(z_n)+y_n V_0(z_n)=0 mod p.
+This remains true if H(z_n)=0 mod p by clearing denominators before reduction; at the exact chord coincidence n=L the polynomial numerator N and H both vanish, giving the same conclusion. Taking the y-norm gives the resultant divisibility. Therefore every common prime divides B_L. No claim of divisibility of the full gcd by B_L with all multiplicities is required.
+
+Uniform size: the degrees of the polynomials in z,y and of their coefficient expressions in a,b are bounded independently of L; rational heights h(a),h(b) are O(L^2+1) by the canonical-height comparison on the fixed J. Clearing the bounded list of denominators gives log c=O(L^2+1); all integer coefficients then have logarithmic size O(L^2+1). The fixed-size Sylvester determinant yields
+    log B_L << L^2+1.
+The implied constant is independent of n,L. This strengthens the fixed-gap finite exceptional-prime result by making the envelope uniform for growing L. It does not bound the individual D_n primes or their parity.
+
+### 79.2 Exact arithmetic execution
+
+Actually executed the following code, not merely proposed:
+~~~python
+from fractions import Fraction as Q
+import sympy as s
+from math import gcd, lcm
+z,y=s.symbols('z y');g=z**3-2*z*z+2*z
+D=lambda t:t**6-30*t**4-24*t*t-1
+G=s.Poly(D(1-z),z)
+P=(Q(1),Q(1));pts=[None,P]
+for n in range(2,31):
+    x,v=pts[-1]
+    m=(3*x*x-4*x+2)/(2*v) if n==2 else (1-v)/(1-x)
+    xx=m*m+1-x;pts.append((xx,m*(x-xx)-v))
+def envelope(L):
+    a,b=map(s.Rational,pts[L]);H=(z-a)**2
+    N=(z+a-1)*H-g-b*b+2*b*y
+    expr=s.Poly(s.expand(N**6-30*N**4*H**2-24*N**2*H**4-H**6),y).rem(s.Poly(y*y-g,y)).as_expr()
+    den=lcm(*[int(c.q) for c in s.Poly(expr,z,y).coeffs()])
+    expr=s.expand(den*expr)
+    u=expr.coeff(y,0);v=expr.coeff(y,1)
+    res=int(s.resultant(G.as_expr(),u*u-g*v*v,z));assert res
+    return abs(res)*den*int(a.q)*int(b.q)
+vals=[]
+for a,b in pts[1:]:
+    t=1-a;u,v=t.numerator,t.denominator
+    vals.append(u**6-30*u**4*v*v-24*u*u*v**4-v**6)
+for L in [1,2,3,4,5,8]:
+    B=envelope(L);checks=0
+    for n in range(1,31-L):
+        rad=gcd(vals[n-1],vals[n+L-1])
+        while (h:=gcd(rad,B))>1:rad//=h
+        assert rad==1
+        checks+=1
+    print(L,B.bit_length(),checks,'PASS')
+~~~
+Output (gap, envelope bit length, pair count): (1,143,29), (2,491,28), (3,924,27), (4,1652,26), (5,2589,25), (8,6417,22). All 157 checks PASS. Repeated GCD stripping verifies support containment without factoring D or the resultant. The asymptotic bound is proved algebraically rather than inferred from these samples.
+
+### 79.3 Actual-integer consequence for the growing-gap reversal construction
+
+Let R>=2 be an order cutoff. A prime p>=5 with r_p=ord(P mod p)>R has p>R/2 by Hasse and rational 2-torsion (for p=5 check order8). Thus there are O((L^2+1)/log(2R)) candidate common primes of order>R, since they all divide B_L. Each prime outside the fixed bad set has at most 12 discriminant-hit residue classes modulo r_p. For n<=N the number of hits is at most12(N/r_p+1); requiring a second hit only decreases this. Consequently the number of starts with ANY common discriminant prime of order>R at both endpoints is
+    << (L^2+1)/log(2R) * (N/R+1).
+This is an actual integer incidence bound, no equidistribution or independence assumption, and it includes r_p>N. Fixed small bad primes are absent for sufficiently large R.
+
+In section77 T=floor(log N/(log log N)^4), L<M=exp(O(T))=N^o(1), and there are >>N/T disjoint hybrid-reversal pairs. Take
+    R=(L^2+1) T^2.
+This is N^o(1), tends to infinity and exceeds T for large N. The bound above is
+    O(N/(T^2 log(2R)) + (L^2+1)/log(2R)) = o(N/T).
+One may instead take R=N^delta for any fixed 0<delta<1, or the existing rare-order cutoff U. Removing o(N/T) starts preserves >>N/T reversal pairs, and on every retained pair the high-order discriminant supports (r_p>R) at the endpoints are disjoint. All tail masks A_p,C_p,R_p of section77 are supported on discriminant hits, so this also separates the high-order tail prime supports. This estimate is for a threshold R depending on the actual gap; it does not eliminate the intermediate-order range T<r_p<=R.
+
+### 79.4 What recurrence this does and does not provide
+
+Write Z_N(n)=Z_lo(n) Z_hi(n) by separating the omitted masks of section77 according to r_p<=R and r_p>R. On the new retained pairs,
+    W(E_(n+L))=-W(E_n) Z_lo(n)Z_lo(n+L) Z_hi(n)Z_hi(n+L).
+The last product can now be written as the product of the local tail masks on the DISJOINT union of the two private high-order supports. Shared high-order-prime cancellation cannot account for the recurrence; any required compensation must come from the parity of the two private populations, or the intermediate-order product. Under eventual negativity of the original signs, every sufficiently late retained pair forces
+    Z_hi(n)Z_hi(n+L) = -Z_lo(n)Z_lo(n+L).
+The condition sufficient for H is equality of the full tail signs on infinitely many escaping reversal pairs, equivalently failure of this forced compensation. The private-support reduction does not prove it. Ordinary valuation-one support factors A_p=-(3/p) remain in the tail, and disjointness of their prime supports is not statistical independence or cancellation of their parity. For a squarefree private product K in a valuation-one sector, its A-product is mu(K)*(3/K); the Jacobi part is factorization-free, but the Mobius sign remains unknown. No claim that the entire tail admits a closed binary recurrence or that independent prime fields imply independent integer sign distributions. No full CI or independent review this turn.
