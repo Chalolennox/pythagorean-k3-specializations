@@ -5851,3 +5851,169 @@ for i in range(1,len(qs)+1):
 print(best)
 ~~~
 The actual scan also verified the smaller choices: Q={13} gives U=0.723079816789376, Q={13,163} gives U=0.6704999835346962, Q={13,17,163} gives U=0.6075461678043557. These illustrate genuine improvement from adding independently conditioned clocks, even after bounding all finite interacting factors. The exact reference B8 was inherited from section95 (not recalculated here). No new absolute root-number evaluation, no estimate of e_N or e_k, no full CI or independent review. The requested actual A8 inequality and Problem H remain open.
+
+
+## 97. Exact nineteen-clock contraction, all-prime order-260 exclusion, and centered-tail covariance criterion
+
+Status: executed exact conditional CRT computation, independently reran section96 finite-field scan, and executed exact integer gcd certificates for all 41 interacting orders <=260 (2791 checks). Improved eight-block predictor bound <0.360247902 and discrepancy tolerance >0.10728068. A weaker signed centered-tail covariance condition avoids requiring sign approximation or periodicity of the full tail. No estimate of that full arithmetic covariance or proof of actual eight-block inequality. Read sections55,59,90,95–96 and canonical F.28. Main and PR83 unchanged. Independent review pending.
+
+### 97.1 Integrate every interacting factor, including higher intersections
+
+Use the ten selected base rows and nine extra rows of section96, with Q the same ten primary primes. The section96 full finite-field scan was actually re-executed and returned the same 74 nonempty negative-hit rows, the same 19 interacting rows, and the same previous exact bounds. All 19 periods r have exactly ONE prime q in Q dividing r (possibly to power >1). Write r=a b where a is a q-power and b is Q-free. Let A_q=lcm of the a's in group q and K=lcm of all b's. Actual output K=251250720=124320*43*47. For each lag k=1,...,7 and cofactor residue h mod K, define a bitmask on the A_q phases. For each row with period r and negative residue j, XOR the mask for n=j mod r and for n=j-k mod r, conditioning on n=h mod b. XOR over the rows in the q-group. Its popcount d_q(h,k) is precisely the number of q-primary phases with negative pair sign. The conditional mean c_q(h,k)=1-2d_q(h,k)/A_q. Given h all q-phases are independent by CRT. Thus c(h,k)=prod_q c_q(h,k) is the exact conditional pair mean of the complete 19-factor product L(n).
+
+The following exact computation averages |c(h,k)|, not just marginal sign probabilities. It integrates the private 43 and 47 coordinates by sparse mask distributions; all other cofactor coordinates are enumerated over 124320 residues. Actual output (exact fractions):
+    k=1 1657834374072114789860946483/4517489080985036718559999534
+    k=2 16466341793178694084823814813/45174890809850367185599995340
+    k=3 3216201778686739552504514181/9034978161970073437119999068
+    k=4 22673322512568024771991146399/45174890809850367185599995340
+    k=5 1665479851674929986454148159/4517489080985036718559999534
+    k=6 512147866425241941288625/1419701156814907831099937
+    k=7 522356739075190513986723/1249996978689827536956281.
+All c_q nonnegative in every conditional state tested (no negative-state output); the algorithm takes absolute values regardless. Let C_k be these seven mean absolute bounds. Then
+    U0=1/8+sum_(k=1)^7 (8-k) C_k/32
+      =51390754847745379873453790243/111199731224247057687630757760
+      =0.46214819300336263... .
+This already accounts exactly for the interactions that section96 bounded by union loss.
+
+For any periodic multiplier M of Q-free period, enlarge the conditioning modulus to include its period. The q-phases remain uniform, and the real arc pair G_n G_(n+k) is independent of these fixed congruence phases. Hence the pair mean for z=-G L M is bounded above by C_k |rho_g(k)|, not merely C_k. The same uniform growing-modulus argument of section96 applies provided log(3K_N)(log log(10K_N))^3=o(log N); the real pair functions for k<=7 are fixed Riemann-integrable functions and uniform discrepancy is available by section59.
+
+Using section95's certified arc endpoint enclosures and section94's theta interval, the midpoint real pair correlations are, rounded:
+    [0.7130349205336,0.6925807906811494,0.69258079068088,
+     0.69258079068088,0.69258079068088,0.69258079068088,
+     0.7005094114376572].
+The error per correlation is <10^-10 by section95's symmetric-difference bound; the actual computation added the rational 10^-10 to each absolute midpoint value. Exact rational output for the resulting upper bound:
+    U=2034269951165050941060885691337291713740673456770069360430482183/
+      5646861351231295898199999417500000000000000000000000000000000000
+     =0.36024790138002577... .
+Thus U<0.360247902, a margin >0.375482400 against B8>0.73573030214. With the section96 Lipschitz constant 7/2, the sufficient upper discrepancy threshold increases to 0.10728068 (strict inequality), and the sufficient weighted mean pair-product discrepancy threshold increases to 0.21456137. These are conditional transfer thresholds, NOT estimates of the full tail. Every Q-free finite clock below the cutoff can be incorporated, and every growing Q-free smooth-order clock as in section96.
+
+Replay core (rows and Q are exactly the two tables of section96; no input factorization beyond extracting the ten known q-powers):
+~~~python
+from fractions import Fraction as F
+from math import gcd,lcm,prod
+from collections import Counter
+from itertools import product
+groups={q:[] for q in Q}
+for p,r,hs in rows:
+    qs=[q for q in Q if r%q==0];assert len(qs)==1
+    q=qs[0];b=r
+    while b%q==0:b//=q
+    groups[q].append((r//b,b,hs))
+K=lcm(*(b for g in groups.values() for a,b,hs in g))
+S=K//(43*47);assert S==124320 and gcd(S,43*47)==1
+def masks(a,b,hs,A,k):
+    out=[0]*b
+    for h in hs:
+        for shift in [0,k]:
+            rr=(h-shift)%(a*b)
+            out[rr%b]^=sum(1<<x for x in range(rr%a,A,a))
+    return out
+cs=[]
+for k in range(1,8):
+    group_tables=[];den=1
+    for q,g in groups.items():
+        A=lcm(*(a for a,b,hs in g))
+        B=lcm(*(b for a,b,hs in g));Sg=gcd(B,S);priv=B//Sg
+        tables=[]
+        for a,b,hs in g:
+            m=masks(a,b,hs,A,k);s=gcd(b,S);p=b//s
+            assert gcd(s,p)==1
+            dist=[Counter(m[j] for j in range(h,b,s)) for h in range(s)]
+            tables.append((s,p,dist))
+        assert prod(p for s,p,d in tables)==priv
+        vals=[]
+        for h in range(Sg):
+            fixed=0;ds=[]
+            for s,p,d in tables:
+                ct=d[h%s]
+                if p==1:fixed^=next(iter(ct))
+                else:ds.append(ct.items())
+            v=0
+            for states in product(*ds):
+                m=fixed;wt=1
+                for x,c in states:m^=x;wt*=c
+                v+=wt*abs(A-2*m.bit_count())
+            vals.append(v)
+        group_tables.append((Sg,vals));den*=A*priv
+    cs.append(F(sum(prod(v[h%s] for s,v in group_tables)
+                    for h in range(S)),S*den))
+U0=F(1,8)+sum(F(8-k,32)*c for k,c in enumerate(cs,1))
+arcs=[(F('0.20176336024310'),F('0.20432012647469')),
+      (F('.5')-F('0.03587063493330'),F('.5')+F('0.03587063493330')),
+      (1-F('0.20432012647469'),1-F('0.20176336024310'))]
+th=F('0.295679873525343671087845236259204207')
+gam=sum(v-u for u,v in arcs)
+def rho(k):
+    z=k*th%1
+    ov=sum(max(F(0),min(y,v+z+j)-max(x,u+z+j))
+           for x,y in arcs for u,v in arcs for j in [-1,0,1])
+    return 1-4*gam+4*ov
+U=F(1,8)+sum(F(8-k,32)*c*(abs(rho(k))+F(1,10**10))
+              for k,c in enumerate(cs,1))
+print(U0,U)
+~~~
+
+### 97.2 Exact all-prime exclusion of small interacting orders
+
+For any p>10000 with exact auxiliary reduction order r, p divides the reduced denominator of x(rP) but no denominator of x((r/l)P) for l prime dividing r. From the former integer remove all common prime supports with the latter denominators by repeated gcd division; then strip all primes below10000. Call the remainder B_r. Every p>10000 of exact order r divides B_r. If p divides a primitive homogeneous F_n, then n mod r is nonzero, and by the evenness of x under elliptic negation, there is h with 1<=h<=floor(r/2) and F_h divisible by p. Hence a gcd certificate gcd(B_r,F_h)=1 for all such h excludes ALL such primes of order r, regardless of their magnitude, without factoring B_r or F_h.
+
+Executed this certificate with exact rational elliptic addition and exact integer gcds, first through160, then through260. Actual tested orders:
+    13,17,26,34,39,51,52,65,68,71,78,85,91,102,104,109,
+    117,119,130,136,139,142,143,153,156,163,169,170,182,187,
+    195,204,208,213,218,221,234,238,247,255,260.
+These are ALL 41 r<=260 divisible by some q in Q. All 2791 gcds equal1. The largest B_r bit length is 37719 (r247). No nontrivial gcd needed factorization. Therefore every p>10000 with r_p<=260 and Q-interacting period is inactive at every integer index, even for nonnegative local sign events (all D hits excluded). This removes a genuine all-prime sector from the possible interfering tail, rather than merely expanding the prime cutoff. It does not exclude p>10000 with r_p>260 or bound their aggregate density. Q-free factors can be absorbed into the allowed growing product if their periods satisfy the smooth-order condition.
+
+Executed replay:
+~~~python
+from fractions import Fraction as F
+from math import gcd
+from sympy import primerange,factorint
+P=(F(1),F(1));pts={1:P};R=260
+def add(U,V):
+    x,y=U;z,w=V
+    l=(3*x*x-4*x+2)/(2*y) if U==V else (w-y)/(z-x)
+    t=l*l+2-x-z
+    return t,l*(x-t)-y
+def point(n):
+    if n not in pts:
+        a=n//2;pts[n]=add(point(a),point(n-a))
+    return pts[n]
+Ds={}
+for n in range(1,R//2+1):
+    t=1-point(n)[0];u,v=t.numerator,t.denominator;U,V=u*u,v*v
+    Ds[n]=abs(U**3-30*U*U*V-24*U*V*V-V**3)
+small=list(primerange(2,10000));count=0
+rs=[r for r in range(2,R+1) if any(r%q==0 for q in Q)]
+for r in rs:
+    B=point(r)[0].denominator
+    for ell in factorint(r):
+        den=point(r//ell)[0].denominator
+        while (d:=gcd(B,den))>1:B//=d
+    for p in small:
+        while B%p==0:B//=p
+    for n in range(1,r//2+1):
+        assert gcd(B,Ds[n])==1
+        count+=1
+assert len(rs)==41 and count==2791
+~~~
+
+### 97.3 Signed centered-tail covariance: weaker than approximation
+
+Use L as the exact 19-factor product and T(n)=w_n/L(n) as the entire actual complement, including all other local factors, with no periodicity, small-discrepancy or independence assumption. Then u_n=-G_n L(n) T(n). For k<=7 set
+    a_{n,k}=L(n)L(n+k),
+    t_{n,k}=T(n)T(n+k),
+    g_{n,k}=G_n G_(n+k),
+    c_{n,k}=c(n mod K,k).
+The last is the exact conditional mean over the Q phases of a at the fixed cofactor residue. In particular a-c has zero mean in each such conditional fibre. Exact pointwise decomposition:
+    u_n u_(n+k)=g_{n,k} c_{n,k} t_{n,k}
+                +g_{n,k}(a_{n,k}-c_{n,k}) t_{n,k}.
+The first term has upper average <=C_k+o(1), EVEN when T is arbitrary, since |g t|=1 and the periodic |c| has mean C_k. No independence from real coding required for this bound. Define the centered signed compensation statistic
+    D_N=(1/28) sum_(k=1)^7 (8-k) (1/N) sum_(n<=N)
+                        g_{n,k}(a_{n,k}-c_{n,k}) t_{n,k}.
+Then exactly
+    A8(u;N) <= U0+(28/32) D_N+o(1).
+Actual exact Fraction computation of the sufficient threshold gives
+    (B8_lower-U0)*32/28=0.3126652675847284... .
+Thus limsup D_N<0.31266526 suffices for the full strict eight-block inequality and positive lower original density. A liminf version yields positive upper density. This is not a bound on the fraction of negative tail signs or even the fraction of tail reversals: the tail may reverse frequently and still meet this signed covariance test. It requires only that its short-lag products do not correlate too strongly with the CENTERED finite primary-phase pair signs, with the known real weight. For instance conditional orthogonality to these seven centered observables would make D_N->0, without requiring the full complement to be approximable by any periodic product. Under zero upper original positive density the compensation statistic must have liminf at least 0.31266526; the identity w=-1 would give T=-L and demonstrates why mere finite-local contraction is not sufficient. This criterion does not presume such a compensation impossible.
+
+The exact arithmetic target is therefore one weighted signed covariance bound for the complete tail. Sections89–90 remove their stated sectors at o(N) incidence and 97.2 removes all omitted interacting orders<=260, so none of those sectors is the source of the unresolved generic parity. Neither private prime support nor CRT on a finite family proves the required decorrelation. No full CI, new global root-number evaluations, or independent review. H and the actual A8 inequality remain open.
