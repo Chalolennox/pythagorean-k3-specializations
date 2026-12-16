@@ -1,0 +1,67 @@
+# Common Selmer descent: uniform tame valuation reduction
+
+2026-12-16, PR93. Status: Proof given, AI-derived; human review pending. Named inputs: four_curve_common_kummer_descent.md (common class and odd-F local lines), common_selmer_coordinate_prime_exclusion.md (a-prime theorem), and common_selmer_3p_exact_intersection.md at head 0ce2d47c6f77535818a2d049835cb52c27fd6378 (3P class-group relation alternative and nine obstruction witnesses). Observed stdlib replay archived. This supplies an all-tame-prime local dimension/valuation theorem and an exact global dimension formula, not an infinite-family Selmer rank or root-number theorem. Main and PR83 unchanged.
+
+## 1. Local projection lemma
+
+Fix p>=5, an unramified cubic etale algebra of type (1,1,1) or (1,2), and d=dim E(Q_p)[2], respectively 2 or 1. The norm-square local space has dimension 2d, with an even-valuation subspace U of dimension d. The local Kummer image of any elliptic curve with this 2-torsion algebra has dimension d: multiplication by 2 is invertible on a sufficiently small formal subgroup, and the finite quotient gives the dimension equality.
+
+For good reduction the Kummer image is U (the standard unramified local condition; equivalently use distinct integral roots and the norm-square relation on x-root). For a ramified quadratic twist of good reduction its Kummer image projects isomorphically onto the norm-square valuation space: the rational 2-torsion generators have complementary-pair valuation vectors, which span that space.
+
+Now consider multiplicative reduction with one simple root s and a two-root nodal cluster of thickness k>=1, in an integral minimal model. The cluster roots are either rational or conjugate over an unramified quadratic extension. Translate the node to residue zero. The simple coordinate of every Kummer class has even valuation: at x near s this follows from the norm-square condition, elsewhere for integral x it is a unit, and nonintegral x has even valuation since the cubic is monic. The same holds for torsion-point classes by the root-difference/derivative formula. Hence the entire valuation image lies in one line: equal valuation parities on the two clustered factors when split, or a free parity on the quadratic factor. Call this the cluster line.
+
+When k is even, this valuation image is the cluster line for split multiplicative reduction and zero for nonsplit multiplicative reduction. Indeed for an x at distance j with 0<j<k from the cluster center, both cluster differences have valuation j, and their product has square normalized residue; the simple-root factor has the split-reduction character. Such x cannot give a point in the nonsplit case, whereas in the split case j=1 gives a point by Hensel (k>=2). For j>=k, the two cluster valuations are at least k and at least one is exactly k unless they both equal k; if rational roots one may be larger, but the norm condition forces its parity equal to k. For conjugate roots over an unramified quadratic extension rational x cannot distinguish them beyond thickness k. Thus no additional odd valuations occur in the nonsplit, even-k case. The torsion formulas give the same conclusion at the roots themselves.
+
+Suppose the other curve is good for even k and a ramified twist of good reduction for odd k, and that for odd k the two curves share a Kummer class c with nonzero projection onto the cluster line. Then the common local condition has the following dimension and valuation projection:
+* k odd: exactly <c>, dimension 1, valuation dimension 1 (injectivity for the ramified good twist).
+* k even and split node: U intersect the multiplicative image, dimension d-1, valuation dimension 0.
+* k even and nonsplit node: U, dimension d, valuation dimension 0.
+No assumption of full rational 2-torsion is used. In particular a split cubic at a ramified-good/multiplicative prime cannot contribute two independent common valuation directions.
+
+## 2. Apply the lemma to all coordinate and even-discriminant primes
+
+Use the same primitive u,v,a=v²-u²,b=u²+v²,F, curves E,K,M,L, m_i=9uv-3a theta_i/(2b), and c_i=m_j m_k as the previous notes. Work on either elliptic orbit branch, where v_p(b) is even for p>=5. Exclude singular or undefined parameter values. The supports u,v,a,b,F are pairwise coprime away from 2,3. The root correspondence satisfies L_i-L_j=(theta_i-theta_j)m_l for the remaining index l, and N(m)=-27uvF/b.
+
+(a) p|uv, k=v_p(uv): a,b,F units. The original cubic in theta is separable modulo p with a simple root reducing to zero and a pair of nonzero roots. The m at the zero root has valuation k, since the other two m are units and N(m) has valuation k. Thus the K cubic has a nodal pair at distance k, and simple-to-cluster distances are units. L differs by a unit twist and is multiplicative. M is good for even k and a ramified twist of good reduction for odd k since v_p(d_E)=k. The c coordinates have valuation parity zero at the simple root and k mod2 on the cluster factors, so for odd k c realizes the cluster line. The split-reduction character for L is (ab/p): +1 at p|u and (-1/p) at p|v. This follows from the K nodal character (-6/p) multiplied by the twist character (-6ab/p).
+
+(b) p|b, v_p(b)=2k: a,uv,F units. On writing theta=p^k z, the cubic reduces to z(z²+4a b0) with b0=b/p^(2k) a unit. Hence its local algebra is unramified of the stated type. The simple theta root has valuation 2k (from the unit derivative in the scaled polynomial and its constant term of valuation k), the other two k. Their m valuations are respectively 0,-k,-k, using the norm identity to obtain the first. Again the K cluster thickness is k, simple-to-cluster distances units, and L is multiplicative after removing the even twist valuation 2k. For M, roots are d_E theta/b with v_p(d_E)=-2k; all pairwise root distances have valuation -3k. Scale x by p^(2 ceil(3k/2)); distances become units for even k and all have valuation 1 for odd k. After removing one ramified twist in the latter case the roots have unit pairwise distances, giving good reduction. These statements can equivalently be made after a common rational translation of the roots. The c parity vector has zero simple coordinate and k mod2 on the cluster. The split character for L is (a b0/p)=(-2 beta/p), where beta is the rational squareclass of b, 1 or 2 on the two branches. Here p=1 mod4.
+
+(c) p|F with e=v_p(F)=2k>0: a,b,uv units. E has multiplicative reduction, simple root separated from the nodal pair of thickness k (discriminant valuation 2k). The pair splitting field is unramified or split because the pair discriminant has even valuation. The two cluster m values vanish modulo p; the remaining m is a unit by the simple/nodal root calculation of the companion note. Their product has valuation 2k and their difference valuation k, so each has valuation exactly k. Thus all K root distances have valuation k. L, whose twist is a unit, becomes good if k even and a ramified good twist if k odd after scaling x by p^(-2 floor(k/2)). M is multiplicative because its twist has even valuation. Again c realizes the cluster line when k odd. The split character of M is (-b*(F/p^e)/p), from the earlier normalized-unit tame formula. The roles of M and L in the lemma are exchanged here.
+
+For odd e=v_p(F), the ramified quadratic-factor algebra and common one-dimensional line <c> have already been established in the four-curve note. Its valuation dimension is one. For p|a, k=v_p(a), use the previous a-prime theorem: when k even the common image is unramified of dimension d; when k odd the common valuation dimension and common dimension are d except at p=7 mod12, where both are zero. All other p>=5 have good reduction on both curves, so the common condition is unramified.
+
+This classifies the dimension and valuation projection of the common local Kummer space at EVERY p>=5 on both branches, including arbitrary even discriminant depth, not just finitely many reductions. It does not give a full explicit basis for every unit subspace, or classify p=2,3. In particular the parity comparison of M,L can now use the resulting tame intersection defects d-dim(common), but this still is not an absolute root-number calculation.
+
+## 3. Exact global dimension formula
+
+Let A be an irreducible specialized cubic field, and V a finite-support F2-vector space of allowed prime-ideal valuation parities. Require each vector to satisfy the norm-parity equations (sum of residue degree times valuation at each rational prime is even). Let H(V) be the norm-square classes in A*/A*² with valuation vector in V. Let h=dim Cl(A)[2], j=rank(V -> Cl(A)/2Cl(A)), and rho=unit rank.
+
+Then
+    dim H(V) = dim V + rho + h - j.
+
+Indeed the valuation map lands precisely in ker(V -> Cl(A)/2Cl(A)). Necessity is principal-ideal parity. For sufficiency choose the fractional ideal I with the given parity vector and use its class being a square to find J with I J² principal; a generator has absolute rational norm a square by the norm-parity equations. Change its sign if necessary (degree odd) to make its norm a square in Q. The all-even valuation kernel before imposing the norm sign fits in the exact sequence of units modulo squares and Cl(A)[2]: send an element with principal ideal J² to [J]. Every 2-class occurs. Its norm absolute value is already a square; the sign condition removes exactly one dimension because N(-1)=-1. Hence that kernel has dimension rho+h. This strengthens the earlier upper-bound criterion to equality; it is valid for any linear allowed valuation space, not only the full S-supported one.
+
+For common descent take V to be the sum of the local valuation projections classified in section 2, using upper valuation spaces at 2,3 if desired. The common Selmer group lies in H(V). Independent obstructions on this smaller ambient space can prove minimal intersection. If the allowed valuation classes span Cl/2, the entire class-group term cancels. No general surjectivity, bounded class rank or independent-obstruction theorem along the orbit is inferred.
+
+## 4. Refine the concurrent 3P certificate to eight dimensions
+
+At current head 0ce2d47 the already committed common_selmer_3p_exact_intersection.md proves the minimal common intersection by a dimension-ten ambient bound and rank-nine obstruction witnesses, without deciding whether the class group has 2-torsion. Here apply the uniform local theorem to t=-40/9. The field polynomial is x³-1519x+29520, irreducible mod11, with maximal power order of discriminant -9509095364=4F, F=-307*7743563. The possible local valuation dimensions are
+
+    p       2  3  5  41  307  7743563   other
+    bound   1  2  1   1    1     1       0
+
+Indeed p=5 divides u to depth one, p=41 divides b to depth two, and both are split cubic algebras with cluster line realized by c. At 7 the a valuation is even, and at 31 the a-prime exclusion applies. The remaining two odd discriminant primes have the established common line. At 2,3 we merely use their norm-parity bounds. Thus dim V=7 (not the unrestricted S-supported dimension 9). The allowed parity vector assigning 1 at (3,alpha) and (3,alpha-1) still lies in V. By the prior relation certificate, if h=1 its image in Cl/2 is nonzero, and if h=0 there is nothing to detect. Therefore j=h in either case. Signature (1,1) gives rho=1. The exact formula gives dim H(V)=8.
+
+For each of the nine previous global witnesses N*eta, test the parity of its coordinate at the simple root alpha=0 mod5 and mod41. The two constraints, in the order of the previous witnesses, give combined binary masks
+    [0,0,2,0,1,0,0,1,2].
+Their rank is two. Products of witnesses with the following seven coefficient masks satisfy both constraints:
+    [1,2,8,32,64,144,260].
+Their obstruction masks (same linear quotient coding as before) are
+    [50331682,36218112,19563810,163840,53093642,22183976,7906408].
+They have rank seven. Thus within the smaller space H(V) the common condition has dimension <=8-7=1. The known nonzero c gives equality. This is a refinement/replay of the concurrent 3P certificate, not a claim that we discovered its original class-group relations or first proved the intersection. It shows explicitly how uniform local reduction removes both an ambient dimension and the need for a corresponding independent global witness at each of two coordinate primes.
+
+## 5. Verification and remaining problem
+
+Executed code/verify/pr93_tame_common_valuation.py: exact residue/valuation tests on 48 synthetic nodal models spanning both cluster splitting types, both split-reduction signs and thicknesses 1,2,3; exact 3P factor, maximality and residue checks; seven restricted witness combinations with rank seven using the archived nine obstruction masks. Raw output archived. The local theorem itself is proved in sections 1-2, not inferred from those finite checks. No independent global class-group or Selmer engine run, no full CI, human review pending.
+
+Next substantive problem: control the rank of the global obstruction map on H(V)/<c> and the undetected quotient Cl/2 divided by the allowed valuation span for infinitely many specializations. The new local classification makes V smaller but supplies no bound on either global defect. Two successful specializations do not prove that the common dimension remains one infinitely often, nor would that alone determine either individual absolute sign or solve Problem H.
