@@ -5563,3 +5563,157 @@ More generally for every Borel S the reverse triangle inequality gives
 Thus finding ANY positive spectral mass of the corrected reflected sequence outside Lambda, along any subsequence of integer prefixes with limiting autocorrelations, proves positive UPPER original root-number density (at least that mass divided by4). A nonzero continuous component, singular or absolutely continuous, is sufficient since Lambda is countable. A nonzero atom at any rational frequency other than 1/2 is sufficient because theta is irrational. A discrepancy from the explicitly known spectral mass at any set S is also sufficient. At frequency 1/2 the reference mass is (1-2gamma)^2, about0.716207 (approximate display), where gamma is section83's negative real-arc density. This generalizes the older single-frequency or periodic-approximation tests of section52 on a particular fixed progression to a full first-branch reflected autocorrelation measure; the input is a spectral POWER statement rather than a pointwise Fourier coefficient or an absolute sign distribution. A uniform positive lower bound on this mass along every subsequential limit would give positive LOWER density. It does not follow from finite-field clocks, private prime supports, the irrational real rotation, or the exact computation of theta.
 
 Under H^- (indeed under zero upper original positive density) every subsequential reflected measure is exactly the above pure point reference. There is no proven violation for the actual reflected sequence. This theorem supplies a precise arithmetic target; it does not assume or assert that its continuous spectrum is nonzero. No new global-root-number evaluation, no full CI, independent review pending.
+
+
+## 95. Finite Fourier certificates and short-window spectral filters for the corrected reflected signs
+
+Status: actual local Python Fraction/SymPy computation of the reference spectrum through |m|<=32 and exact reference block moments for lengths 2,4,8,16,32,64; rigorous finite-frequency and finite-lag sufficient tests. Archived nine-sign sample replayed, not a new absolute root-number computation. No arithmetic asymptotic bound on any reflected coefficient or block moment. Read sections52,74,75,83,93–94. Independent review pending. Main and PR83 unchanged.
+
+### 95.1 Certified arc endpoints and reference Fourier coefficients
+
+Use section94's normalization theta(O)=0, positive elliptic logarithm theta(P), and G_n=g(n theta). The negative real set of g, up to measure-zero endpoints, is the union of three disjoint intervals
+    [1/2-a,1/2+a], [b,c], [1-c,1-b].
+In z=1-t coordinates these are the section83 two negative intervals, the first joined at T. Let A(u)=int_0^u (v^4-2v²+2)^(-1/2)dv and B(u)=int_0^u (2v^4-2v²+1)^(-1/2)dv; I0=A(1)+B(1).
+Then a=A(sqrt(1-t_plus))/(2 I0), b=B(1/sqrt(1-t_minus))/(2 I0), c=B(1/sqrt(2))/(2 I0). The root isolations of section83 were rechecked by exact Sturm and endpoint sign tests. The real negative mass gamma=2(a+c-b). Use the section94 binomial expansion with K=40, now integrated on each partial interval, with uniform truncation error <=2^-40 and rational square-root enclosures of mesh 10^-14. Direct exact Fraction output (outward rounded intervals):
+    a in [0.03587063493298,0.03587063493362]
+    b in [0.20176336024287,0.20176336024333]
+    c in [0.20432012647449,0.20432012647489]
+    gamma in [0.07685480232828,0.07685480233128].
+By integrating the three negative intervals explicitly, g_hat(0)=1-2 gamma, and for nonzero integer m,
+    g_hat(m)=-2/(pi m)*[(-1)^m sin(2 pi m a)+sin(2 pi m c)-sin(2 pi m b)].
+These coefficients are real and even in m. The reference b_n=(-1)^n G_n has frequencies lambda_m=1/2+m theta mod1 with these coherent coefficients when theta(O)=0. The power weights are g_hat(m)^2. Use Machin's formula for pi with rational alternating arctan bounds, and rational sine Taylor remainders after reduction of the phase to [-pi,pi]. Actual cumulative power enclosures:
+    K    lower                         upper
+    0    0.7162074332404005            0.716207433250556
+    2    0.7889060788752589            0.7889060788919088
+    6    0.9059152321067586            0.905915232134959
+    8    0.935743017792308             0.9357430178246021
+    12   0.9524149289873844            0.952414929023665
+    16   0.9544466775165688            0.9544466775542767
+    32   0.9693574245780766            0.969357424622864.
+Decimal endpoints here are float displays of exact rational intervals; round outwards at fewer decimal places for inequalities. E.g. omitted power tau_6<0.094084768, tau_12<0.047585072, tau_32<0.030642576. This is the reference spectrum, not the actual reflected spectrum. A universal weaker bound also follows from six jumps of magnitude2, |g_hat(m)|<=6/(pi|m|), hence tau_K<=72/(pi² K) for K>=1.
+
+### 95.2 Coherent finite coefficients: rigorous control of the unknown omitted modes
+
+Write V_n=C_*(n)W(V_tn) and w_n=W(E_tn). Then V_n=-b_n w_n and |V_n-b_n|²=4*1_(w_n=+1). Fix any subsequence of prefix lengths along which d_N(w=+1) and all the finitely many desired coherent Fourier coefficients
+    a_m(N)=N^-1 sum_(n<=N) V_n exp(-2 pi i n lambda_m)
+converge, with limits d,a_m. Such a subsequence can always be extracted from any divergent prefix sequence by boundedness. Irrationality of theta gives asymptotic orthonormality of these exponentials by geometric sums. Bessel's inequality in the limiting Cesaro Hilbert space gives
+    sum_(|m|<=K)|a_m|²<=1,
+    d >= (1/4) sum_(|m|<=K)|a_m-g_hat(m)|².
+A second useful bound comes from projecting BOTH V and B onto the finite exponential span. With A_K=sum |a_m|² and tau_K=1-sum |g_hat(m)|², Cauchy-Schwarz on the orthogonal complements yields
+    | (1-2d) - Re sum_(|m|<=K) a_m conj(g_hat(m)) |
+       <= sqrt((1-A_K) tau_K).
+Thus d is enclosed within explicit error (1/2)sqrt((1-A_K)tau_K) of (1-Re sum a_m conj(g_hat(m)))/2. In particular one can certify a positive d by a finite-dimensional inequality, without deciding whether the residual spectrum is atomic or continuous. Coherent coefficients at specified frequencies are not automatically equal to square roots of spectral atoms; no such identification is needed. If a limit of even the central coefficient differs from g_hat(0)=0.84629039534... it excludes zero upper density. The stronger direct L1 inequality |a_m-g_hat(m)|<=2d holds for each individual coefficient because the pointwise difference is twice an indicator in absolute value. No arithmetic bound on these actual coefficients is proved. Finite field clocks can be masked by the unknown tail; the reference calculation does not establish the needed discrepancy.
+
+### 95.3 Finite-lag spectral filter, with exact reference values
+
+For any fixed integer L>=1 define
+    A_L(N)=N^-1 sum_(n<=N) |L^-1 sum_(j=0)^(L-1) (-1)^j V_(n+j)|².
+For a subsequential autocorrelation measure this is the integral of the nonnegative trigonometric polynomial |sum_(j<L) exp(2 pi i j (xi-1/2))/L|². The kernel is <=1, so this test needs at most L-1 fixed autocorrelation lags; no limit exchange or exact atom estimation is required. Let B_L denote the analogous limiting reference block moment. It exists by real equidistribution and equals
+    B_L=1/L+2/L² sum_(k=1)^(L-1) (L-k) rho_g(k),
+    rho_g(k)=1-4 gamma+4 mu(Aneg intersect (Aneg-k theta)).
+Here Aneg is the three-interval negative set in 95.1. The exact rational interval overlap computation below uses the midpoint endpoints, the section94 theta enclosure, and the following rigorous error bound: if E is the sum of the three endpoint interval widths, the symmetric-difference measure between the true negative set and the midpoint set is <=E. Changing a binary sign coding on measure E affects the autocorrelation by <=4E. Changing the rotation distance by delta affects the autocorrelation by <=12|delta| since the coding has six boundaries. Using the midpoint of theta's enclosure, a safe bound for each k is 4E+6k(theta_hi-theta_lo). Exact outputs (decimal displays):
+    L     B_L lower                B_L upper
+    2     0.8565174602638           0.8565174602698
+    4     0.7771058917009973        0.7771058917099973
+    8     0.7357303021445023        0.7357303021550023
+    16    0.7201001917068128        0.7201001917180628
+    32    0.7177636985565183        0.7177636985681434
+    64    0.7167574697221502        0.7167574697339627.
+These approximate B_L to <10^-8 safely. For each start, the two block averages x,y are real in [-1,1]; |x²-y²|<=2|x-y|<=4/L times the number of original-positive indices in the block. Summation and division by N give
+    |A_L(N)-B_L| <=4 d_N(w=+1)+o(1)
+for fixed L (boundary error O(L/N) and reference equidistribution error). Hence
+    upper dens(w=+1) >= (1/4) limsup_N |A_L(N)-B_L|.
+If limsup A_8<=0.70, for example, this yields even lower original positive density >0.00893. This is hypothetical, not a measured asymptotic bound. There is also a square-root bound from the triangle inequality and contraction of the block-average operator:
+    |sqrt(A_L(N))-sqrt(B_L)| <=2 sqrt(d_N(w=+1))+o(1).
+For any fixed L, a persistent discrepancy suffices, so it is unnecessary to prove the stronger nonzero continuous-spectrum assertion of section94. The block statistic is computed from the full corrected reflected signs; evaluating only truncated signs does not establish the asymptotic claim. For L=2 this statistic is exactly the adjacent corrected-reflected disagreement fraction; it is a short-gap alternative to the very large near-return shifts, with a larger threshold.
+
+### 95.4 Actual replay and finite sample
+
+Local environment has no Magma, Sage, PARI/gp or cypari2. No new full root-number engine or factorization run. Read the actual archived user Magma table of section74: V at n=1..9 is [1,1,-1,1,1,-1,1,1,1]; none of these indices is exceptional, so these are the corrected signs as well. Actual Python replay: central coherent parity coefficient on this nine-index sample = -1/9, original positive count 4/9; block averages using ONLY windows wholly inside this sample are 1/2 for L=2 (8 windows), 5/24 for L=4 (6 windows), and 0 for L=8 (2 windows). These are small, overlapping finite samples, NOT estimates with statistical confidence or evidence of an asymptotic discrepancy; in particular the 2 windows at L=8 give no density theorem. They check how to compute the statistic from genuine available signs. No claim that the prefix extends to an arbitrary large index.
+
+Executed reference replay (same code with printing compressed):
+~~~python
+from fractions import Fraction as F
+from math import comb,isqrt,factorial
+from functools import lru_cache
+import sympy as s
+K=40;err=F(1,2**K);S=10**14
+@lru_cache(None)
+def poly(a,b):
+    c=[F(0)]*(2*K+1)
+    for k in range(K+1):
+        for j in range(k+1):
+            c[k+j]+=F(comb(2*k,k)*comb(k,j),4**k*(2*k+2*j+1))*a**(k-j)*b**j
+    return c
+def integ(a,b,v):
+    q=F(0)
+    for c in reversed(poly(a,b)):q=q*v*v+c
+    return q*v
+def sqrt_bounds(x):
+    l=isqrt(x.numerator*S*S//x.denominator);return F(l,S),F(l+1,S)
+r2l,r2h=sqrt_bounds(F(2))
+def ib(a,b,l,h,root2=False):
+    ll=integ(a,b,l);hh=integ(a,b,h)+err
+    return (ll/r2h,hh/r2l) if root2 else (ll,hh)
+def div(a,b):return a[0]/b[1],a[1]/b[0]
+A=ib(F(1),F(-1,2),F(1),F(1),True);B=ib(F(2),F(-2),F(1),F(1))
+den=(2*(A[0]+B[0]),2*(A[1]+B[1]))
+t=s.symbols('t');P=s.Poly(-46647*t**8-11663*t**7+92304*t**6+11634*t**5+54*t**4+11640*t**3-92376*t*t-11665*t+46665,t)
+pl,ph=F(958646949744,10**12),F(958646949745,10**12)
+ml,mh=F(-1041932114578,10**12),F(-1041932114577,10**12)
+assert P.count_roots(-s.oo,s.oo)==2
+for l,h in [(pl,ph),(ml,mh)]:assert P.eval(l)*P.eval(h)<0
+al,ah=sqrt_bounds(1-ph)[0],sqrt_bounds(1-pl)[1]
+bl,bh=sqrt_bounds(1/(1-ml))[0],sqrt_bounds(1/(1-mh))[1]
+cl,ch=sqrt_bounds(F(1,2))
+def rnd(x):
+    l=x[0]*S;h=x[1]*S
+    return F(l.numerator//l.denominator,S),F(-(-h.numerator//h.denominator),S)
+a=rnd(div(ib(F(1),F(-1,2),al,ah,True),den))
+b=rnd(div(ib(F(2),F(-2),bl,bh),den))
+c=rnd(div(ib(F(2),F(-2),cl,ch),den))
+gamma=(2*(a[0]+c[0]-b[1]),2*(a[1]+c[1]-b[0]))
+def atan_iv(q):
+    l=sum(F((-1)**j,(2*j+1)*q**(2*j+1)) for j in range(32))
+    return l,l+F(1,65*q**65)
+u,v=atan_iv(5),atan_iv(239);pi=rnd((16*u[0]-4*v[1],16*u[1]-4*v[0]))
+def sin2(m,x):
+    z=(x[0]+x[1])*m/2; j=(z+F(1,2)).numerator//(z+F(1,2)).denominator
+    cand=[2*p*z for p in pi for z in [m*x[0]-j,m*x[1]-j]]
+    lo,hi=min(cand),max(cand);mid=(lo+hi)/2
+    assert abs(mid)<4
+    val=sum((-1)**j*mid**(2*j+1)/factorial(2*j+1) for j in range(24))
+    e=F(4**49,factorial(49))+(hi-lo)/2
+    return rnd((val-e,val+e))
+def sq(x):
+    l,h=x;return (0 if l<=0<=h else min(l*l,h*h),max(l*l,h*h))
+mass=sq((1-2*gamma[1],1-2*gamma[0]))
+for m in range(1,33):
+    aa,bb,cc=sin2(m,a),sin2(m,b),sin2(m,c)
+    if m%2:aa=(-aa[1],-aa[0])
+    x=(aa[0]+cc[0]-bb[1],aa[1]+cc[1]-bb[0])
+    vals=[-2*q/(p*m) for q in x for p in pi]
+    g=rnd((min(vals),max(vals)));sl,sh=sq(g)
+    mass=(mass[0]+2*sl,mass[1]+2*sh)
+    if m<=8 or m in [12,16,32]:print(m,*map(float,g),*map(float,mass))
+assert 0<mass[0]<=mass[1]<1
+mid=lambda z:sum(z)/2
+am,bm,cm=map(mid,[a,b,c])
+arcs=[(bm,cm),(F(1,2)-am,F(1,2)+am),(1-cm,1-bm)]
+tl=F(295679873525343671087845236259204206,10**36)
+th=F(295679873525343671087845236259204208,10**36)
+theta=(tl+th)/2
+E=sum(h-l for l,h in [a,b,c]);gam=2*(am+cm-bm)
+def corr(k):
+    z=k*theta;z-=z.numerator//z.denominator
+    ov=sum(max(F(0),min(y,v+z+j)-max(x,u+z+j))
+           for x,y in arcs for u,v in arcs for j in [-1,0,1])
+    val=1-4*gam+4*ov;er=4*E+6*k*(th-tl)
+    return val-er,val+er
+for L in [2,4,8,16,32,64]:
+    ll=hh=F(1,L)
+    for k in range(1,L):
+        l,h=corr(k);ll+=F(2*(L-k),L*L)*l;hh+=F(2*(L-k),L*L)*h
+    print(L,float(ll),float(hh))
+~~~
+The remaining challenge is an arithmetic theorem for at least one finite coherent coefficient or short-window full-reflected block moment, not another precision improvement in the reference spectrum. No full CI, no independent review, no H closure.
