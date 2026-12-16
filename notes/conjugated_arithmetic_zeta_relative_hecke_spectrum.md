@@ -2111,3 +2111,57 @@ for every n=1 mod M with t_n in I. There is exactly one positive sign in these t
 Both carry nontorsion sections generically. For k12 see section41. For k24, at t=0 the integral model y²=x³+4 d_24(0)^2 x and Q=(d_24(0)*576,d_24(0)^2) have exact nonintegral
     x(3Q)=5209214456392292737872146350080/425993875395986903041.
 Nagell-Lutz proves generic nontorsion, and Mazur's bounded torsion argument of section41 excludes only finitely many t. These rational additions and the new order computations were executed in Python; no independent root-number engine or full CI. The real elliptic orbit is equidistributed along n=1 mod M. Its positive-measure arc I has normalized Haar measure alpha_I>0. Thus the number of admissible indices through N is (alpha_I/M)N+o(N). Exactly one of the two modified signs is positive at each such index, giving that same asymptotic for positive member-index pairs there, after discarding finitely many torsion specializations. Nonconstant j ensures infinitely many isomorphism classes. At least one fixed k in {12,24} therefore has infinitely many positive signs (indeed positive upper density on the original indices); this does not identify which. Under the usual parity/finite-Sha qualification these give infinitely many rank>=2 curves entirely within the modified family. No use of squarefree tail, GRH, or full factorization of orbit values. If original signs are eventually -1 then C12 specifically has infinitely many positive signs; if eventually +1 then C24 does. No unconditional sign infinitude proved for a preassigned one of these two fixed choices. Main and PR83 unchanged.
+
+
+## 43. At most one exceptional fixed nodal-twist family; failure implies Problem H with positive lower density (16 December 2026)
+
+Status: uniform local sign formula, nontorsion section and at-most-one-exception theorem Proved; third explicit subfamily k=84 arithmetic certificate executed PASS. Individual identification of k=12 or24 remains Open. AI-derived, independent human review pending. Owner asks to identify which fixed subfamily has infinitely many positive signs. Read section42 and PR92 REAL_ALGEBRAIC_ROOT_NUMBER_RECURRENCE_BALANCE, BAD_FIBRE_SUPPORTED_ROOT_NUMBER_RIGIDITY, PRIME_CLOCK_BINARY_RETURN_RIGIDITY. Earlier real-coding notes do not exclude an eventual real sign representation on a fixed progression. The result here is a uniform infinite collection and a stronger alternative, not an inference of a fixed family's sign from finite orbit data.
+
+### 43.1 Uniform construction for every positive multiple of 12
+
+Let k be any fixed positive multiple of 12. Retain x_k=k²-6B/A, d_k=f_t(x_k), C_k(t)=E_-t^(-d_k). Exact symbolic resultant:
+    R_k=Res_t(D(t),k²(1-t²)-18t)=2916*(k^12+81*k^8-11664).
+It is nonzero (also follows from irreducibility of D and the degree-two second polynomial). Include in S_k every odd prime p>=5 dividing k R_k (k^4+64). This includes prime divisors of k itself, important for k other than 12 and24. Let
+    a_k=2 v_2(k)+5, b_k=2 v_3(k)+1,
+    M_k=lcm(2^a_k,3^b_k, {ord_p(P):p in S_k}).
+All these quantities are finite and effective, with no uniform bound on M_k claimed. On n=1 mod M_k, t_n=0 modulo all p in S_k, and t_n lies in 2^a_k Z_2 and 3^b_k Z_3 by the formal group proof in section41. At t=0, d_k(0)=k²(k^4+4). Its 2-adic valuation is 2v_2(k)+2 and its normalized unit is 1 mod8 because k divisible by4; at3 its valuation is 2v_3(k), normalized unit a square since k^4+4=1 mod3. The rational function d_k(t) is integral analytic at t=0 at both places, so the chosen precisions ensure d_k(t_n)/d_k(0) is a square there. At every multiplicative prime outside S_k, the square-unit nodal identity of section41 applies. At every odd hypotenuse prime outside S_k, v_p(d_k)=-v_p(u²+v²) is even since the original nP branch has square hypotenuse, and the conductor exponent is 0 or2. All other odd ramified primes are good for E_t and their contributions multiply to sign(d_k) by Hilbert reciprocity. Thus on each progression, away from the finite set of poles and zeros of d_k,
+    W(C_k(t_n)) = sign(d_k(t_n)) W(E_(t_n)).
+This is an exact generalization, no prime-tail assumption.
+
+### 43.2 A uniform nontorsion proof (no individual rational tripling calculation required)
+
+At t=0 the rational section (x_k,1) on d_k y²=f_t(x) corresponds on the integral short model y²=x³+4 d_0² x to Q=(d_0 k²,d_0²), d_0=k²(k^4+4). Its third division polynomial is
+    psi_3(Q)=d_0^4 H_k, H_k=3k^8+24k^4-16.
+For k a positive multiple of12, v_2(H_k)=4 and H_k/16>1 is odd; H_k is prime to3. Thus H_k has an odd prime divisor p>=5. No such p divides d_0: if p|k, H_k=-16 mod p; if p|k^4+4, H_k=-64 mod p. At this p the short model has good reduction, Q is finite and not 2-torsion (its y is a unit), and psi_3(Q)=0 mod p forces exact reduction order three. But psi_3(Q)!=0 over Q, so [3]Q is a nonzero rational point reducing to O, with nonintegral x-coordinate at p. Nagell-Lutz therefore proves Q nontorsion. This works for every k in the infinite collection. As in section41, the corresponding rational section is generically nontorsion, and only finitely many rational t specialize to torsion by Mazur's bound and the finiteness of the intersections of each nonzero multiple section with O. No uniform finite exceptional set over varying k needed.
+
+### 43.3 Pairwise incompatible real codings; at most one exceptional k
+
+For any two distinct positive multiples k<l of12, choose t near 0; both d_k and d_l are positive there by their explicit positive values at zero. On the negative real arc t<-1 put s=-t>1. The function B/A=2s/(s²-1) decreases continuously from infinity to zero. At its unique value (k²+l²)/12 we obtain
+    x_k=-(l²-k²)/2, x_l=(l²-k²)/2.
+The gap l²-k²>=432 implies |x_k|,|x_l|>=216; since |A|,|B|<=1, f_t(x_k)<0<f_t(x_l). Both strict inequalities persist on an open interval. Thus sign(d_k d_l) takes BOTH signs on positive-measure real arcs of J(R). On the common progression n=1 mod lcm(M_k,M_l), the sign formulas cancel W(E_t) and give exactly
+    W(C_k(t_n))*W(C_l(t_n))=sign(d_k(t_n)d_l(t_n)).
+The real orbit is equidistributed along this progression, so both values of this product occur with positive natural density relative to all positive integers.
+
+If C_k and C_l were each eventually constant (of either sign) on their respective full progressions, their product would be eventually constant on the common progression, contradiction. More strongly define exceptional k to mean that one of its two signs has zero upper natural density among all indices n<=N with n=1 mod M_k. This is equivalent to that sign occurring o(N) times; on the common progression the same o(N) bound holds. If two distinct k,l were exceptional, their two eventually predominant signs would force the product to equal a constant outside o(N) indices on the common progression. This contradicts the positive density of both product signs. Hence among ALL fixed positive multiples of12, at most ONE k lacks positive upper density for BOTH of its root-number signs on its own progression. In particular all but at most one have infinitely many signs of both kinds, and the same assertion holds if the full modified orbit rather than just its chosen progression is considered. A common progression for infinitely many k is NOT required, only the finite pairwise intersections. This improves the two-choice pigeonhole theorem of section42. It does not prove positive lower density for every nonexceptional k, or identify the possible single exception.
+
+### 43.4 Exception implies Problem H with positive lower density
+
+Suppose a fixed k is exceptional in the precise density sense of 43.3. Then on n=1 mod M_k there is a sign sigma in {+1,-1} such that
+    W(E_(t_n))=sigma*sign(d_k(t_n))
+outside o(N) exceptional indices n<=N. For a single k, d_k>0 on an open real arc near t=0 and d_k<0 on an open real arc sufficiently close to -1 from below (B/A tends to positive infinity). Each has strictly positive real Haar measure. Choose the arc J_sigma where sign(d_k)=sigma. Real equidistribution on the progression implies
+    liminf_(N->infty) N^(-1) #{n<=N: W(E_(t_n))=+1}
+        >= mu(J_sigma)/M_k >0.
+The same argument on the opposite arc gives positive lower density of negative original signs as well. In fact conditional on the exceptional hypothesis the real coding supplies bounded gaps in the eventually-constant case, by compactness/minimality of the real rotation; the o(N) version does not guarantee bounded gaps. Consequently the unconditional alternative is: either EVERY fixed k has both signs with positive upper density on its progression, or Problem H holds with positive lower density and all other k have both signs with positive upper density. If Problem H is false, then every fixed modified subfamily has positive natural density of positive signs on its progression, equal to the Haar measure of its negative-d_k locus divided by M_k; its negative signs likewise have positive density. This is because W(E_tn) is then eventually -1. No claim of a proof that either antecedent holds.
+
+For the original two choices this shows a stronger alternative than merely one of the pair: either BOTH k12 and k24 have positive-sign infinitude (indeed both signs have positive upper density), or failure of one such conclusion forces original positive-sign infinitude. It does not single out k12 or24 without further information on W(E_tn). If considering only the small shared real interval of section42, rather than the full progressions here, the at-most-one theorem still applies pairwise when both real product signs occur in that restricted region; no claim that this is so on the interval specifically chosen to make their signs opposite.
+
+### 43.5 Executed third-family certificate and scope
+
+To give a concrete third example choose k=84 (its resultant has manageable prime factors, unlike k=36 whose largest factor is much larger). Exact symbolic resultant and SymPy factorization:
+    R_84=359865040735316973333578688
+        =2^6*3^12*19*7433*128431*583333651;
+    84^4+64=2^6*5^2*29^2*37.
+Including primes dividing k gives S_84={5,7,19,29,37,7433,128431,583333651}. Actual exact reduction orders by BSGS and factor-stripping:
+    5:4; 7:6; 19:11; 29:12; 37:24;
+    7433:930; 128431:32282; 583333651:41668181.
+Primes checked by deterministic-range SymPy isprime, annihilation and all prime-factor-stripped nonannihilation checked. Thus M_84=15852329396121208320 and the common modulus with section42 is 37856660866970619850581721295738880. Exact modular Kummer-ladder test t_(1+M84)=0 at27 and every p in S84 PASS. Uniform resultant symbolic identity and numerical H_k factors for k=12,24,84 checked; H_k/16 respectively 80652671,20639619071,464767370508671, not claimed prime. Reproducible standalone script code/verify/pr93_uniform_nodal_twist.py commit 940f908a4545a3f956d0d0632cd73c325ed7fd17 reconstructs the executed checks and adds the symbolic remainder and factor assertions. No giant rational orbit coordinates or new full root-number evaluations. At least TWO of these THREE specified fixed families have both signs with positive upper density; in the infinite collection at most one exception exists. The identification of a preassigned k remains unresolved; no full CI or independent human review, no main or PR83 change.
