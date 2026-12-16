@@ -2750,3 +2750,135 @@ For finite prime products, decompose S=prod_(p=1 mod4,p|F) l_p, T=prod_(p=3 mod4
 ### 54.4 Scope and next target
 
 The two recurrences have identical discriminant geometry and recoverable oriented two-step arithmetic states. Their reflection product has a simpler sign formula with the same even-valuation support as the earlier corrections. This is not an independent second orbit of J(Q), not a field of unit-circle values under all four operations, and not a proof of sign infinitude. The outstanding common bit f S T is exactly the information not supplied by the reflection product. A further independent arithmetic identity or a signed tail/correlation bound is required to isolate it. Full CI and independent human review pending.
+
+
+## 55. Joint three-character dynamics: triangular prime clocks, independent eight-state certificate and finite-memory obstruction
+
+Status: exact local skew-product recurrence and triangular prime filtration Proved; exact four-prime independence and full eight-state distribution on section50's common progression Certified; nonperiodicity of every finite-prime truncation containing 83 Proved. Full untruncated correction recurrence on three signs alone, cancellation and tail transfer Open. AI-derived; independent review pending. Owner asks whether section54's two-step symmetric reconstruction induces a recurrence on the three characters of the even-valuation radical. Read sections25,32,46–47,53–54. Main and PR83 unchanged.
+
+### 55.1 The actual state and its local update
+
+Use G={+1,-1}^3 with componentwise multiplication. For a prime p>=5 let e=v_p(F_n), u=F_n/p^e. The local vector is 1_G if e=0 or e odd; at positive even e it is
+    L_p(n)=((-1/p),(3/p),-(2u/p)).
+Then the exact global correction vector of sections46 and54 is R_n=prod_p L_p(n), finite at every integer index. This is valid also at 23, although its lifting is ramified. No independence assumed.
+
+At a regular good prime p!=23, on an accessible simple-root residue h mod r_p, put n=h+r_p k. The formal-group isometry of section47 gives a unique lifted p-adic kappa with
+    e=1+v_p(k-kappa).
+The normalized unit's quadratic character is that of c (k-kappa)/p^v_p(k-kappa), with c a fixed nonzero residue on this disk. Indeed the analytic function D evaluated along the formal logarithm coordinate has linear coefficient of valuation1, and its remaining terms after subtraction at the root contribute zero modulo p after dividing by the first nonzero valuation. The primitive denominator's sixth power is a square unit. Hence the additive local state d=k-kappa updates by d->d+1 after r_p index steps. On the fixed progression n=1+M j, put L=r_p/gcd(M,r_p), h' a compatible residue of j mod L. If p does not divide M, the identical result holds with j=h'+L k and the corresponding shifted/scaled kappa, since M/gcd(M,r_p) is a p-adic unit. The full clock uses j mod L and its p-adic coordinate, advancing one per j-step; the d->d+1 update applies when returning to the same hit residue. At exceptional depth or ramified prime use the full p-adic evaluation, not the regular formula.
+
+The two-step trace reconstruction of section54 supplies the rational t state, so the combined system can be written as an exact group-valued skew product over all these clocks, with update R_(n+1)/R_n=prod_p L_p(n+1)L_p(n). This is a pointwise finite product, not a closed three-bit recurrence. Do not replace the infinite clock state by the three signs or a bounded list of leading digits.
+
+### 55.2 A triangular arithmetic filtration
+
+For every p>=5, the prime divisors of r_p are STRICTLY less than p. Proof: J has rational nonzero 2-torsion, so #J(F_p) is even. For p>=7, the Hasse bound gives #J(F_p)<=p+1+2 sqrt(p)<2p. If a prime ell>=p divides this even group order, then ell is odd and the order is >=2ell>=2p, impossible. For p=5 the group has order8 by direct enumeration. Since r_p divides the group order the assertion follows. Executed enumeration confirmed #J(F_p)=8,12,78,326,1232,2108 at p=5,7,83,307,1229,2089 respectively.
+
+In the profinite index space Zhat=prod_l Z_l, L_p depends only on the p-adic index coordinate and the residue modulo r_p. The latter depends solely on smaller-prime coordinates. This follows by splitting the cyclic local orbit into cosets modulo its reduction order and translating inside the formal group. Thus the prime clocks have a triangular filtration, not generic mutual independence. The same statement holds in j on n=1+M j, where r_p is replaced by L=r_p/gcd(M,r_p).
+
+At a regular p not dividing M, condition on ALL smaller-prime coordinates. Whether j is in a hit residue is then determined; write I_p=0 or1 for that indicator. The p-adic coordinate remains uniform and independent. The conditional law on a hit is
+    mass 1-1/(p+1) at 1_G,
+    mass 1/[2(p+1)] at (a_p,b_p,+1),
+    mass 1/[2(p+1)] at (a_p,b_p,-1),
+where a_p=(-1/p), b_p=(3/p); combine masses when states coincide. This follows from P(v_p(d) odd)=1/(p+1) and uniform nonzero first digits at each finite valuation. Off hits the state is 1_G. For a Fourier character chi_(a,b,c)(g)=g1^a g2^b g3^c, a,b,c in {0,1}, the exact conditional moment is
+    E[chi(L_p) | smaller prime coordinates]
+      = 1 - I_p/(p+1) * (1 - a_p^a b_p^b * 1_(c=0)).
+In particular all four characters with c=1 have identical one-prime conditional moments. This provides an ascending-prime conditional recursion for the finite-product expectation: multiply the preceding lower-prime product by this conditional moment inside its expectation. One cannot pull the hit indicator outside that expectation in general. For p|M the p-adic coset is restricted and this uniform formula need not apply. For exceptional depths the local measures must instead use section47 or actual lifting. The triangular law is exact for finite Haar models, and finite-local joint densities along integer indices follow from finite congruence approximation; no assertion of uniform integer transfer to the full prime product.
+
+### 55.3 Four independent actual clocks on the common progression
+
+Use M=13814060544=2^9*3^3*23^2*1889. Exact finite-field orbit walks and projective x-ladder modulo p^5 give the following table. Every listed p is prime, does not divide M, has s_p=1, and D and the ordinate are units in the relevant derivative tests (D' and y nonzero at the hit roots; good simple-root property away from 2,3,23). The table lists r_p, all hit residues of n, L, compatible hit residues of j, and (a_p,b_p):
+    83 39 [12,16,23,27] 13 [12] (-,+)
+    307 163 [3,23,37,53,110,126,140,160] 163 [7,12,13,71,79,137,138,143] (-,-)
+    1229 616 [137,287,329,479] 77 [12,20] (+,-)
+    2089 527 [150,248,279,377] 527 [213,317,326,430] (+,+)
+The L values 13,163,77,527 are pairwise coprime and none of the four p divides any of the L values. Thus the four sets of profinite prime coordinates needed for these clocks are pairwise disjoint. CRT yields mutual independence, not just heuristics. Every finite joint valuation/unit event has the corresponding natural density; the unbounded depths can be truncated at p^k with vanishing error.
+
+Their unconditional even-valuation probabilities eps=h/[L(p+1)] are respectively
+    1/1092, 2/12551, 1/47355, 2/550715.
+For the four-prime truncated product the exact distribution is convolution in G of
+    (1-eps) delta_(1,1,1) + eps/2 (delta_(a_p,b_p,1)+delta_(a_p,b_p,-1)).
+The executed rational convolution gives percentages (rounded for display):
+    +++ 99.8902136933
+    ++- 0.0001813833
+    +-+ 0.0010620158
+    +-- 0.0010620158
+    -++ 0.0457794509
+    -+- 0.0457794509
+    --+ 0.0079609950
+    --- 0.0079609950.
+Every probability is strictly positive by exact rational calculation. In particular these independent prime clocks already generate all three independent binary coordinates of G. No identity among the three signs follows universally from the local reflection/reconstruction laws; this does not rule out a relation induced by compensation in the full untruncated global product.
+
+Reproduction script below combines the actual executed finite-field walks, modular ladder and exact convolution (same checks, with extra asserts for good derivative and pairwise coprimality).
+~~~python
+from fractions import Fraction as F
+from math import gcd
+from itertools import combinations
+from sympy import isprime
+M=13814060544
+rows=[(83,39,[12,16,23,27],13,[12],-1,1),
+      (307,163,[3,23,37,53,110,126,140,160],163,[7,12,13,71,79,137,138,143],-1,-1),
+      (1229,616,[137,287,329,479],77,[12,20],1,-1),
+      (2089,527,[150,248,279,377],527,[213,317,326,430],1,1)]
+dist={(1,1,1):F(1)}
+for p,r,expected,L,js,a,b in rows:
+    assert isprime(p) and M%p
+    def add(A,B):
+        if A is None:return B
+        if B is None:return A
+        x,y=A; u,v=B
+        if x==u and (y+v)%p==0:return None
+        s=((v-y)*pow(u-x,-1,p) if x!=u else (3*x*x-4*x+2)*pow(2*y,-1,p))%p
+        X=(s*s+2-x-u)%p
+        return X,(s*(x-X)-y)%p
+    R=None; hits=[]
+    for n in range(1,r+1):
+        R=add(R,(1,1))
+        if R is None:break
+        t=(1-R[0])%p
+        if (t**6-30*t**4-24*t*t-1)%p==0:
+            assert R[1]%p and (6*t**5-120*t**3-48*t)%p
+            hits.append(n)
+    assert n==r and R is None and hits==expected
+    assert L==r//gcd(M,r)
+    assert [j for j in range(L) if (1+j*M)%r in hits]==js
+    assert a==(1 if p%4==1 else -1)
+    assert b==(1 if pow(3,(p-1)//2,p)==1 else -1)
+    mod=p**5
+    def dbl(v):
+        x,z=v
+        return (x*x-2*z*z)**2%mod,4*x*z*(x*x-2*x*z+2*z*z)%mod
+    def diff(v,w):
+        x,z=v; X,Z=w
+        return (x*X-2*z*Z)**2%mod,(x*Z-X*z)**2%mod
+    v,w=(1,1),(1,4)
+    for bit in bin(r)[3:]:
+        v,w=(dbl(v),diff(v,w)) if bit=='0' else (diff(v,w),dbl(w))
+    assert v[0]%p and v[1]%p**2==0 and v[1]%p**3
+    print(p,r,L,js,tuple(x%p**3 for x in v))
+    eps=F(len(js),L*(p+1))
+    local={}
+    for g,s in [((1,1,1),1-eps),((a,b,1),eps/2),((a,b,-1),eps/2)]:
+        local[g]=local.get(g,F(0))+s
+    new={}
+    for g,s in dist.items():
+        for h,t in local.items():
+            k=tuple(x*y for x,y in zip(g,h))
+            new[k]=new.get(k,F(0))+s*t
+    dist=new
+assert all(gcd(x[3],y[3])==1 for x,y in combinations(rows,2))
+assert all(y[3]%x[0] for x in rows for y in rows)
+assert sum(dist.values())==1 and len(dist)==8 and min(dist.values())>0
+for g in sorted(dist,reverse=True):print(g,float(dist[g])*100)
+~~~
+The ladder coordinates modulo p^3 actually obtained were (298396,282449), (21429943,17907310), (57701205,771835351), (6821399739,6428055633) in the row order above. This certifies v_p(x([r_p]P))=-2 and regular depth1.
+
+### 55.4 Why a finite three-bit recurrence cannot close even for finite-prime truncations
+
+The single clock 83 on the fixed progression has a hit residue j=12 mod13, and its first coordinate is -1 exactly when v83(k-kappa) is odd in j=12+13k. In arbitrarily deep congruence neighborhoods of kappa both parities occur on nonempty open p-adic subballs, hence infinitely many positive integer indices. It is not eventually periodic.
+
+In fact every finite-prime truncation containing 83 has non-eventually-periodic FIRST coordinate on this progression. Fix a proposed period d in j and consider a profinite index at the 83-root coordinate with j=12 mod13. Choose the other p-adic coordinates outside the finitely many zero/pole points of their respective local functions, subject to the hit congruence; this is possible since the remaining coordinates have nonatomic Haar measure and only finite congruence restrictions. All other finitely many local functions are continuous at the chosen point, including their reduction-order congruences (even if these involve powers of83). Intersect their constant neighborhoods with the fixed residue class mod d of the chosen point. Within this open congruence neighborhood vary only the 83-adic coordinate sufficiently deeply, making v83(k-kappa) respectively odd and even. The resulting two nonempty open sets have opposite first-coordinate signs and the same residue mod d; each contains arbitrarily large positive integer indices. This contradicts eventual periodicity. The proof uses continuity away from finitely many zeros/poles on each local orbit, also at exceptional finite primes.
+
+Any deterministic autonomous fixed-length recurrence on G alone would have finitely many possible history states and hence eventually periodic output. Such a recurrence is therefore impossible for the single clock or any finite truncation containing83. This is not a theorem that the full product is nonperiodic: omitted primes might compensate exactly, the obstruction is the same issue as section53. Nor does it exclude recurrences using n, the rational orbit coordinates, an unbounded state or the profinite state described above.
+
+### 55.5 Next target and scope
+
+The exact arithmetic system is triangular: a prime's local valuation/leading-unit response is driven by its own additive p-adic state and by the smaller-prime coordinates deciding accessibility. Four independent clocks already produce all eight states at positive densities. The remaining problem is to control how higher primes, whose hit residues may involve the lower-prime clocks, can compensate the lower-prime character changes. The conditional Fourier formula identifies that dependence explicitly. A marginal finite-prime distribution, or an independent four-clock calculation, does not establish the distribution of the full correction. The high-high integer tail and exceptional baseline transfer of section47 remain open; no new full root-number calculation, actual three-sign recurrence on a finite state, or Problem H proof. Full CI and independent review pending.
