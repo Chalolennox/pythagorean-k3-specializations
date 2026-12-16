@@ -2026,3 +2026,61 @@ This is stronger than even parity for the controlled rare product: every include
 ### 40.5 Precise remaining obstacle, and a conditional route to opposite-sign infinitude
 
 Let U(N) be the indices n<=N in the two residue classes and negative real arc having either some nontrivial C_p(n) (necessarily p>100000), or some R_p(n)=-1 with p>Y(N) AND r_p>T(N). If liminf #U(N)/N <0.02, the theorem gives infinitely many indices with e3(n)=0 mod2, and section39 yields infinitely many opposite-sign rank-bearing pairs. In particular this follows from the two sufficient estimates that the exceptional-baseline incidence is o(N) and the remaining rare-tail incidence is o(N). Conversely if full e3 is eventually odd on the specified arc/classes, these two omitted populations together must affect at least 2% of all indices asymptotically. This is a quantified obstruction, not a proof that either estimate holds. The height bound alone does not count square divisors at p>Y with r_p>T tightly enough; the presence of a p-adic lift of a hit does not control its smallest positive integer representative uniformly in p. No implication from profinite Haar convergence to the untruncated integer sequence. Neither GRH alone nor the finite exceptional scan supplies the missing bound. Even the desired opposite-sign-pair infinitude would still not identify which of the two rank-bearing families supplies infinitely many positive signs. No new full root-number evaluations, no H proof, no main or PR83 changes; full CI and independent review pending.
+
+
+## 41. Bypass of the square-divisor tail for a modified reflected rank-bearing pair (16 December 2026)
+
+Status: unconditional opposite-sign infinitude on an explicitly modified moving-twist family Proved, exact finite certificates PASS; original section39 twist's even-valuation tail and Problem H remain Open. AI-derived, independent human review pending. Owner requests the large-prime square-divisor tail. Read current section40 and PR92 TORUS_LIFTED_LATTICE_GCD_COLLISION_REPULSION, TORUS_REGULAR_SQUARE_DIVISOR_TAIL, TORUS_APPROXIMATION_LITERATURE_AND_HIGHER_RANK_TAIL, TORUS_PRIMARY_PHASE_AND_TARGET_RARE_TAIL. The previous lifted-lattice rigidity already prevents naive compression of a first-block witness when pr>n²+1, and the existing higher-rank and target-order sectors do not cover generic large primes. Instead of claiming an unproved bound, the new result changes the moving twist (explicitly), removing this tail from the enlarged pair theorem by using the simple root at the nodal fiber. This is NOT a proof of neutrality for the specific d=(1+t)/(1-t) of section39 and not an absolute sign theorem for the original family.
+
+### 41.1 Construct the nodal-square twist
+
+Use E_t:y²=f_t(x)=x³+4A x-8B, A=(1-t²)/(1+t²), B=2t/(1+t²). Put k=12, x_*(t)=k²-6B/A and d_*(t)=f_t(x_*(t)), away from poles and zeros. The curve E_t^{d_*} in convention d_* y²=f_t(x) has the explicit point (x_*,1). Its reflected version E_-t^{-d_*} has point (-x_*,1), since f_-t(-x)=-f_t(x), and is Q-isomorphic to E_t^{d_*} by x->-x. This is a different moving twist from section39, while retaining the exact circle reflection t->-t.
+
+At every p>=5 dividing primitive F, A,B are units and 4A³+27B²=0 mod p. The double root is alpha=3B/A, and f_t(x)=(x-alpha)²(x+2alpha) mod p. Thus
+    d_*=k²(k²-9B/A)² mod p.
+Unless the second factor vanishes, d_* is a square unit. Vanishing implies p divides Res_t(D(t),144(1-t²)-18t), which was computed exactly:
+    26100908829770688 = 2^6 * 3^12 * 767397887.
+As 12 is a unit at p>=5, the only new excluded prime for multiplicative reduction is 767397887. Once excluded, E and E^{d_*} are isomorphic locally at EVERY p|F, with no restriction on v_p(F). In particular all large-prime squareful contributions cancel exactly, instead of requiring a density estimate.
+
+### 41.2 All other local root factors and a fixed progression
+
+For n on the original branch, t=u/v primitive, 1+t² is a rational square, so c0=u²+v² is an integer square (v² times that square). Write a=v²-u²,b=2uv. At odd p|c0, a,b are units and b/a satisfies (b/a)²=-1 mod p. The x_* coordinate is integral at p, and
+    d_* = x_*³ + (4a k²-32b)/c0.
+The numerator of the second term is a unit unless p|k^4+64=20800=2^6*5²*13. Outside these exceptions v_p(d_*)=-v_p(c0) is even, so the quadratic twist is unramified. The conductor exponent at p|c0 for E is zero or two by canonical paper section3 (primitive hypotenuse differs from c0 by at most a power of 2). Unramified twists leave the root factor unchanged. This is why the existing square hypotenuse of our orbit, not merely the circle condition, is useful here.
+
+Let n=1 mod M, where
+    M=lcm(512,27,r_5,r_13,r_767397887).
+The exact order computation gives
+    r_5=4, r_13=8, r_767397887=47965488=2^4*3*23²*1889,
+    M=13814060544.
+The finite primes are certified prime by SymPy deterministic small-range isprime; BSGS annihilator stripped by its prime factors to obtain exact order. At those primes t_n=0 mod p, hence neither c0 nor F is divisible by them. At 2, [2]P=(1/4,-5/8) has formal parameter 2/5 of valuation one. The integral formal group multiplication-by-2 raises positive depth by at least one, so [512]P lies in formal depth >=9. P is a smooth integral point of the model over Z_2; translation by P on the smooth locus preserves reduction mod 2^9. Hence t_n=0 mod 512. At3 the formal depth of [3]P is one (x=49/9), hence [27]P has depth three, and t_n=0 mod27. These prove the congruences for every n in the progression, not just the first representative. The odd-prime congruences at 1+M were separately verified by the modular Kummer ladder.
+
+At t=0, d_*(0)=144*(144²+4)=2986560. Its valuations at 2 and3 are 6 and2 respectively, with normalized units 1 mod8 and1 mod3. The denominators 1+t² and 1-t² are units when t is close to zero at these primes; the rational function d_* is integral analytic there. Therefore d_*(t_n)-d_*(0) is divisible by 512 at 2 and27 at3, so d_*(t_n)/d_*(0) is a square at both places. The twist is locally trivial there.
+
+Every remaining odd prime with odd valuation of d_* is a prime of good reduction for E. Its twisted local factor is (-1/p), even if the valuation is negative (rescale by a local square). At good primes with unramified twist the factor is unchanged. At infinity both elliptic signs are -1. Hilbert reciprocity for (-1,d_*) with d_* square at 2,3 gives the full root-number quotient
+    W(E_t^{d_*})/W(E_t)=prod_(p>=5: v_p(d_*) odd)(-1/p)=sign(d_*).
+Equivalently use Jacobi(-1,|ab|) for d_*=a/b in lowest terms, removing the even valuations at2,3; this has the same sign. No factorization of F or d_* required, no independent-prime assumption, and all exceptional primes accounted for. Standard local quadratic-twist formulas are those used in section39. Thus
+    W(E_t) W(E_-t^{-d_*}) = sign(d_*(t))
+on the progression whenever the twist is defined.
+
+### 41.3 Infinite opposite-sign pairs on the negative real arc
+
+Take the interval -101/100<t<-1. Put s=-t. Then B/A=2s/(s²-1)>100, so x_*< -456. As |A|,|B|<=1, d_*=x_*³+4A x_*-8B <= x_*³+4|x_*|+8<0. The real group J(R) is connected and the point [M]P has infinite order; the progression n=1 mod M is dense in J(R), hence infinitely many distinct orbit parameters lie in this interval. At all those indices,
+    W(E_t) W(E_-t^{-d_*})=-1.
+Both families are rank-bearing outside a finite set. For E_t this is the canonical section. For E_t^{d_*}, specialize at t=0. The integral short model is y²=x³+4d_*(0)² x, with point (d_*(0)*144,d_*(0)²)=(430064640,8919540633600). Exact rational addition gives
+    x(3Q)=309875840031469839344640/6504853339434241,
+nonintegral. Nagell-Lutz excludes torsion, so the section is generically nontorsion. Mazur's finite list of possible rational torsion orders then implies only finitely many rational t with torsion specialization of this section: for each possible order m the multiple [m]Q is a nonzero rational section, meeting O only at finitely many points of the base. The reflected model has the same rank by the explicit isomorphism. The j-invariant of E_t is nonconstant, so these infinitely many distinct t also give infinitely many distinct j-values up to finite fibers.
+
+Consequently there are unconditionally infinitely many opposite-root-number pairs of rank-bearing curves in the enlarged union {E_t,E_-t^{-d_*}} on the indicated original orbit progression. At least one of these two families supplies infinitely many positive signs. The canonical 2-parity theorem yields rank>=2 or infinite Sha[2^infty] on those positive-sign members, and rank>=2 if the requisite Sha is finite. This does not select the original family and the modified twists are not claimed to belong to the original Pythagorean family.
+
+### 41.4 Executed certificates and scope
+
+Actual Python 3/SymPy script /tmp/nodal_twist.py executed twice; archived code/verify/pr93_nodal_square_twist.py (commit a7a8e93f344d0a5a85162916a1345e03b8b9ef7f). Exact output:
+    5 4 {2:2}
+    13 8 {2:3}
+    767397887 47965488 {2:4,3:1,23:2,1889:1}
+    M 13814060544
+    modular checks at odd primes PASS
+    exceptional resultants PASS 26100908829770688 20800
+    non-torsion by 3P PASS 309875840031469839344640/6504853339434241
+The 2-adic progression is proved by formal-group depth, not by the good-prime x-ladder at bad reduction. No full gigantic orbit coordinates or new complete factorizations were constructed. No independent Tate algorithm computation or full CI. The previous section40 squareful tail for the original moving twist remains unresolved; the new construction bypasses it only for an alternate rank-bearing reflected family. In particular it would be incorrect to infer e3(n) even infinitely often from this proof, or to assert that the old d and new d_* are equivalent squareclasses. Next question, if pursuing this route, is whether one can descend the modified positive-sign twist family to the original Pythagorean family or otherwise force positive sign at the original endpoint; no such descent shown. Main and PR83 untouched.
