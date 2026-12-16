@@ -4951,3 +4951,76 @@ For a nontrivial rational squareclass d and L=Q(sqrt(d)), E^(d)(Q) identifies wi
 A twist point (x,y) in d y²=f_t(x) maps to (x,sqrt(d)*y) in E(L), whose trace P+sigma(P) is O. Two independent twist points therefore supply no independent rational point by trace, even when E already has its rational section. On the negative arc the quadratic extension is imaginary and nontrivial. Under rank parity the positive twist sign, together with the nontorsion section, supplies rank>=2 on the twist, giving rank>=3 of E over this quadratic field; without rank parity, use the 2-primary Selmer-corank version and its usual Sha qualification. It does not imply rank>=2 over Q.
 
 For the two auxiliary parameter-base curves J,J' an isogeny of bases synchronizes the parameters; it is not an isogeny of the specialized fibres E_t and V_t, and the archived rank profile of section66 does not supply specialization rank transfer. The conductor obstruction rules out the straightforward route of mapping the positive negative-arc auxiliary fibres to any member of the original family by isogenies over Q, even allowing the destination parameter to vary arbitrarily. It does not exclude a more complicated correspondence producing rank jumps at other rational parameters, or an independent descent theorem relating the ranks. No such construction is established here. The original H remains open; the opposite-sign theorem proves an infinitude in the enlarged union, not necessarily in the original family. No full CI, independent review or new arithmetic simulation.
+
+
+## 86. Beyond isogenies: product-to-K3 Hodge obstruction and explicit ramified two-elliptic correspondence
+
+Status: unconditional obstruction to dominant single-valued rational maps from arbitrary finite products of elliptic curves to the original K3, and to any rational map into the orbit-lifted family from products of the negative-arc auxiliary fibres. Explicit genus-four common cover and Jacobian decomposition; actual rational seed and finite exact square-test replay PASS. No rank or sign transfer theorem from the ramified cover. Independent review pending. Consulted canonical paper (definition of H, geometric Picard rank16, constant-x covers), sections61–72,76,85. Main and PR83 unchanged. Strict Problem H is positive-root-number infinitude on nP, not just rank>=2 at arbitrary rational t; even an infinite rank>=2 result alone need not imply H because odd rank>=3 is possible.
+
+### 86.1 Hodge obstruction, including variable destination parameter
+
+Let S denote the original smooth projective elliptic K3 surface, with geometric Picard number16 as established in the canonical paper. Its rational transcendental Hodge structure T(S) has dimension22-16=6 and is simple. Indeed any nonzero proper sub-Hodge structure not containing H^(2,0) would be of type(1,1), hence algebraic by the Lefschetz (1,1) theorem, impossible in T(S). If it contains H^(2,0), take its polarizable Hodge orthogonal complement, which would likewise be algebraic, hence zero. This is the usual simplicity argument for the transcendental part of a projective K3.
+
+For a product A=E_1 x ... x E_r of any finite list of complex elliptic curves, Kunneth gives H²(A,Q) as the direct sum of H²(E_i,Q) of dimension1 and H¹(E_i,Q) tensor H¹(E_j,Q) of dimension4. No nonzero Hodge homomorphism from the simple dimension6 T(S) to any of these summands exists (nonzero would be injective). Thus Hom_Hdg(T(S),H²(A,Q))=0. This holds whether the curves are mutually isogenous or not. In the two copies of V_t case the simpler dimension argument uses b2(A)=6 and rho(A)>=3.
+
+If a dominant rational map A -> S existed, resolve its indeterminacy by smooth blowups of A in characteristic0. On H² these add only divisor classes of type(1,1), to which T(S) likewise has no nonzero Hodge map. The resulting morphism has nonzero pullback of the holomorphic two-form of S since it is dominant in characteristic0. This contradicts the preceding Hodge calculation. Therefore no such dominant rational map exists, even over C. This is for fixed source elliptic fibres, not for total spaces in which the input parameter itself moves, and does not rule out rational maps with curve image. An arbitrary multivalued algebraic correspondence can still be dominant in both directions; its induced H² trace from T(S) into H²(A) must vanish, but its individual branches need not be constant. Do not infer nonexistence of multivalued correspondences from vanishing of that cohomological map.
+
+For the standard rational-map rigidity input below see Milne, Abelian Varieties, rigidity theorem and extension of rational maps, also the HTML exposition https://alexjbest.github.io/buntes/sec-rational-maps-avs.html (search excerpt checked). The Hodge calculation above is independent of any Kummer classification theorem.
+
+### 86.2 Stronger constancy when the destination explicitly lifts to the original orbit base
+
+Let X be a smooth projective model of the original surface pulled back to J via t=1-z. Fix a source negative-arc specialization V on the certified progression of section85. Its conductor has a prime p>=7, p=3 mod4, of exponent2, whereas J has discriminant -256 and good reduction there. Thus Hom_Q(V,J)=0. By section85 Hom_Q(V,E_s)=0 for every smooth original rational parameter s. For any r>=1 a Q-rational map V^r -> X with image meeting the smooth elliptic-fibre locus gives a rational map V^r -> J by projection. A rational map between abelian varieties extends and is a homomorphism plus translation. Since Hom_Q(V^r,J)=0, its projection is constant at a rational point of J. The remaining rational map to the fixed smooth E_s is also constant by Hom_Q(V^r,E_s)=0. The argument includes products of several different negative-arc auxiliary fibres having the same conductor obstruction. It does not require a dominant map or preservation of source parameter. If a formula outputs only s in P1 and provides no rational lift to J, this second theorem does not automatically apply; the Hodge non-dominance result still applies to its map into S. Singular fibre images give no smooth rank-jump specialization.
+
+Thus a rational formula in arbitrarily many independent points on those fixed auxiliary fibres cannot nontrivially output a point together with its orbit lift. In particular no new rational Mordell-Weil directions are created in this way. A finite etale cover of an abelian product over C is, componentwise, another abelian variety isogenous to the product (after choosing an origin). Its rational Hodge H² is unchanged up to isomorphism, so the dominance obstruction survives such covers. A connected generically finite cover that evades this route by dominating S must not be etale after resolving the rational-map setup; no general obstruction to ramified covers asserted.
+
+### 86.3 An explicit ramified correspondence that DOES vary the lifted parameter
+
+Fix an actual t=t_n on the first branch for which f_t is irreducible (all but finitely many by section67), d=d_*(t) nonzero, and x_*=144-6B/A. Let z0=1-t, w0=y(nP), c=x_*-z0. Define the normalization of the fibre product
+    C_t: d u²=f_t(z+c),  w²=g(z)=z³-2z²+2z.
+There are rational morphisms
+    C_t -> V_t, (z,u,w) -> (z+c,u)
+    C_t -> J,   (z,u,w) -> (z,w).
+The curve has the explicit rational seed (z0,1,w0). The finite branch loci of the two cubic double covers are disjoint: f_t(z+c) is irreducible cubic, whereas g is a product of a rational linear and an irreducible quadratic. Both are squarefree and both branch at infinity. Their squareclasses are independent over Qbar(z), since each has private simple zeros. The connected biquadratic cover has exactly seven branch points on P1 (six finite and infinity), with inertia2 at each, including the shared infinity. Riemann-Hurwitz gives 2g(C_t)-2=4*(-2)+7*2=6, hence genus4.
+
+The third quadratic quotient is
+    H_t: d h²=f_t(z+c) g(z)
+with h=u w, smooth genus2 (squarefree degree6). Pullbacks from the three quotient curves identify their holomorphic one-form spaces with the three nontrivial character eigenspaces of the Klein-four action, of dimensions1,1,2. They span all four holomorphic differentials, so the induced homomorphism from the product of their Jacobians to Jac(C_t) is an isogeny over Q:
+    Jac(C_t) ~_Q V_t x J x Jac(H_t).
+Thus if V_t has rank>=2 the common cover has Jacobian rank>=3, not rank>=2 on an original fibre. Faltings gives only finitely many C_t(Q) for each fixed t, and the construction does not convert the MW rank of Jac(C_t) into infinitely many rational points of C_t.
+
+More generally replace z+c by a z+b with a!=0 rational. The same irreducibility/disjointness/genus argument holds. Given two rational auxiliary points with distinct x-coordinates x1,x2, and two chosen rational points of J with distinct coordinates z1,z2, take a=(x2-x1)/(z2-z1) and b=x1-a z1. Then both pairs lie on this ramified correspondence, so it really can match auxiliary points to different original orbit parameters. But the matching parameters were prescribed rather than generated by the extra rank. This transports the base coordinate only, not a rational point on E_(1-z). For example if one wants to use the transported auxiliary x as a coordinate on the original fibre, another square condition f_(1-z)(a z+b) in Q² must still be imposed; the two displayed equations do not imply it. Another possible output coordinate can be considered, but an explicit rational point independent of the known x=2 section must be certified separately. A freely varying affine correspondence is not itself a rank-transfer theorem.
+
+### 86.4 Executed exact checks
+
+Python Fraction arithmetic on J, with SymPy for the first polynomial check. At n=5, t=34440/34969, z0=529/34969, w0=1128863/6539203, x_*=-9164688336/36717361, c=-320499409905553/1283969396809. The computed d is negative. SymPy confirmed f_t(z+c) irreducible, gcd(f_t(z+c),g)=1, and the degree-six product squarefree. Substituting (z0,1,w0) verifies both equations exactly. This small example is NOT claimed to lie on the huge certified local-square progression of section85.
+
+Also executed the following square-test scan, using the default shift c anchored at the known section (not a freely chosen affine shift).
+~~~python
+from fractions import Fraction as F
+from math import isqrt
+P=(F(1),F(1))
+def add(A,B):
+    if A is None:return B
+    if B is None:return A
+    x,y=A;z,w=B
+    if x==z and y==-w:return None
+    l=(3*x*x-4*x+2)/(2*y) if A==B else (w-y)/(z-x)
+    X=l*l+2-x-z
+    return X,l*(x-X)-y
+def sq(q):
+    return q>=0 and isqrt(q.numerator)**2==q.numerator and isqrt(q.denominator)**2==q.denominator
+R=None;pts={}
+for n in range(1,26):
+    R=add(R,P);pts[n]=R
+for n in range(2,10):
+    z0,w0=pts[n];t=1-z0;A=(1-t*t)/(1+t*t);B=2*t/(1+t*t)
+    xs=144-6*B/A;d=xs**3+4*A*xs-8*B;c=xs-z0
+    hits=[]
+    for m,(z,w) in pts.items():
+        x=z+c;q=(x**3+4*A*x-8*B)/d
+        if sq(q):hits.append(m)
+    print(n,hits)
+~~~
+Output: 2 [2], 3 [3], 4 [4], 5 [5], 6 [6], 7 [7], 8 [8], 9 [9]. All 200 tests performed, only the eight diagonal seeds passed. This is a finite check, not evidence of an effective uniform bound on C_t(Q) or a theorem ruling out additional rational points.
+
+The concrete next route must use a ramified, genuinely arithmetic correspondence, potentially varying with input t or involving a higher-dimensional non-product source; the Hodge and rigidity results exclude the single-valued formula shortcut. Existence of the common genus-four cover and its rank decomposition do not settle the extra square condition or independence in an original fibre. Strict H additionally requires a sign conclusion (or, e.g., an even Selmer-corank certificate), not merely an unrestricted rank jump. No full CI, new Selmer calculation, or independent review.
