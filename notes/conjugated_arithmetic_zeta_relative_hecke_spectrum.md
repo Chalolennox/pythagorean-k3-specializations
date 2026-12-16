@@ -4707,3 +4707,80 @@ In addition, for every far prime p>Y, a nontrivial R_p factor is confined to at 
 Retain the section80 coprime high-high products M_n M_(n+L), additionally restricting to the pairs outside the incidence sets above. Still >>N/T such pairs. The actual tail equation Z_N(n)Z_N(n+L)=w lambda(M_n M_(n+L)) e holds with the same definitions and with the new exclusions on every factor of M. Alternatively one can omit the local factors in the eliminated sectors on the original pair set: the normalized correlation changes by at most twice the affected-pair fraction, which is o(1), since these are signs and the count is o(N/T). This is valid even under H^- and does not assume independent or random prime populations.
 
 The far support now has r and m constrained by either U<r<=N with m³>r(log log N)^3/log N, or r>N with m>N^(1/3) log log N. The regular even-valuation part also has m>N^(1/3) log log N. The generic region m comparable to r survives, as do possible exceptional baselines, the included rough-order multiplier I_N, and the unknown signed Liouville parity of the private product. In particular no bound away from -1 on the residual weighted correlation, nor a full bound on delta_N of section80, is obtained. This is an unconditional removal of two arithmetic sectors, not an asymptotic randomness theorem. Proof uses existing height/lifting inputs only; no new numerical experiments or independent review.
+
+
+## 82. Comparable-order far support: rectangular relation-lattice elimination at the sparse-pair scale
+
+Status: actual-integer elimination of a short-relation sector for ALL far support, including m=r and valuation-one primes, at o(N/T) scale. Also a directional improvement with bounded second coefficient. Exact finite-field orbit and shortest-vector checks at p=307 executed PASS. The generic balanced single-target lattice sector and the signed correlation remain open. Independent review pending. Consulted PR92 KUMMER_RELATION_LATTICE_BALANCE_2026-12-01.md, KUMMER_LATTICE_SHAPE_CONTROL_2026-12-01.md, TORUS_APPROXIMATION_LITERATURE_AND_HIGHER_RANK_TAIL_2026-12-07.md, TORUS_LIFTED_LATTICE_GCD_COLLISION_REPULSION_2026-12-07.md, TORUS_HIGHER_MULTIPLICITY_GAP_REPULSION_2026-12-07.md and sections77-81. The existing short-vector prime budget is an input, not a new claim of that budget. The new application is to the actual integer-index full-support incidence at the smaller reversal-pair scale, with anisotropic rectangles and no upper prime or order ceiling. Main and PR83 unchanged.
+
+### 82.1 The lattice does not become simple solely because m is small
+
+At a good discriminant hit h mod r=r_p, let A be the corresponding oriented algebraic target in its fixed point field and a degree-one place over p. Its reduction is [h]P. The ordinary relation lattice
+    Lambda(r,h)={(a,b) in Z²: a+b h=0 mod r}
+has index r, and target order m=r/gcd(r,h). It exists even when m=r. By the archived independence of P and A every nonzero vector defines a nontorsion point [a]P+[b]A, whose denominator ideal has logarithmic norm O(a²+b²+1) by canonical height. A prime supporting the relation must divide that ideal at the specified place. Consequently the total log p over prime-hit incidences admitting a relation with |a|<=X, 1<=|b|<=Z is
+    << (X+1) Z (X²+Z²+1)                                      (82.1)
+for X,Z>=1. This counts all target choices (finite), each with at most12 hit classes per prime, using a union bound over the integer vectors and target fields. A shortest vector may have b=0 only if its length is >=r; all thresholds used below are less than r in the applicable ranges. The symmetric length bound O(K^4) is the prior short-vector argument with X=Z=K; the rectangular form exploits a small second coefficient. No valuation depth, Frobenius equidistribution or primality assumption beyond good primes is used.
+
+### 82.2 Uniform removal of short-relation incidences
+
+Use T,L_T,Y,U of section77, and put H=(log log N)^3. For each far prime p>Y, r>U, define the shortest Euclidean lattice length ell(r,h). For U<r<=N, discard hits satisfying
+    ell(r,h)^4 <= r H/log N.
+Partition these r into dyadic bands R<=r<2R, clipping at U,N. All relation coefficients in the band are bounded by K=(2R H/log N)^(1/4) (round up for counting); (82.1) bounds the total log p by O(R H/log N). Because p>Y>N, the number of prime-hit incidences is O(R H/log² N). Each class hits at most N/r+1<=2N/r actual indices. Thus the affected indices per band are O(NH/log² N); summing O(log N) bands gives O(NH/log N).
+
+For r>N discard hits satisfying
+    ell(r,h)^4 <= NH.
+Apply the symmetric bound with K=(NH)^(1/4), over all these r at once, without a prime ceiling. Each residue class hits at most one index. The bound on affected indices is again O(NH/log N). The sum of the two bounds is o(N/T); removing the affected indices preserves >>N/T disjoint reversal pairs.
+
+Thus on retained pairs every far prime hit, independently of target order, obeys
+    ell(r,h) > (r H/log N)^(1/4) for U<r<=N;
+    ell(r,h) > (NH)^(1/4) for r>N.
+These are new necessary arithmetic restrictions on all factors of the private high-high products, even when m/r=1. They are not lower bounds of order sqrt(r), and do not remove generic balanced lattices. In particular the earlier empirical normalized-shape results cannot be used as a theorem about how much residual integer incidence is captured.
+
+### 82.3 Stronger directional exclusion for bounded coefficient of the target
+
+Fix a positive integer B independent of N. In (82.1) with Z=B the budget is O_B((X+1)^3). Repeat the dyadic calculation using
+    |a|³ <= r H/log N, 1<=|b|<=B, for U<r<=N;
+    |a|³ <= NH,        1<=|b|<=B, for r>N.
+The per-band count and the large-order count are exactly as in 82.2; again O_B(NH/log N) indices suffice to eliminate the entire sector. In particular on retained pairs no far prime can satisfy
+    |b n-k r| <= (r H/log N)^(1/3)  (U<r<=N)
+or
+    |b n-k r| <= (NH)^(1/3)        (r>N)
+for any integer k and any 1<=b<=B. This includes full-order targets near a bounded-denominator rational fraction of the reduction order. It excludes a thicker directional neighborhood than the isotropic fourth-root cutoff, while allowing r>N without an upper bound. B is fixed here; do not infer the same uniform bound for arbitrary growing B. More generally for rectangular cutoffs X,Z varying dyadically with r, the exact sufficient budget is sum_R (N/R+1)(X_R+1)Z_R(X_R²+Z_R²+1)/log N=o(N/T), together with the analogous no-period-weight budget for r>N. This can be used for nonconstant directional bounds with explicit uniform accounting.
+
+### 82.4 Actual finite arithmetic replay and scope
+
+Executed finite-field scan for p<6000 finding full-order targets with distinct relation shapes, followed by complete orbit walk and exhaustive shortest-vector enumeration at p=307. Here r=163 is prime and h=3,23,37,53 are the positive representatives up to sign. Output:
+    h    t    oriented (z,y)    shortest(a,b)    ell²    ell²/r
+    3    132  (176,285)         (-3,1)          10      0.0613496933
+    23   175  (133,17)          (2,7)           53      0.3251533742
+    37   268  (40,44)           (-7,9)          130     0.7975460123
+    53   39   (269,164)         (4,3)           25      0.1533742331
+All m=163. Enumeration minimized a²+b² over b=1,...,r and nearest centered a=-b h mod r, together with (r,0). This is exhaustive since (r,0) already gives a candidate of length r, and any |b|>r cannot improve it; reverse sign handles negative b. Executed code:
+~~~python
+from math import gcd
+p=307;P=(1,1)
+def add(A,B):
+    if A is None:return B
+    if B is None:return A
+    x,y=A;z,w=B
+    if x==z and (y+w)%p==0:return None
+    l=((3*x*x-4*x+2)*pow(2*y,-1,p) if x==z else (w-y)*pow(z-x,-1,p))%p
+    X=(l*l+2-x-z)%p;return X,(l*(x-X)-y)%p
+Q=P;r=1;hits=[]
+while Q is not None:
+    t=(1-Q[0])%p
+    if (t**6-30*t**4-24*t*t-1)%p==0:hits.append((r,t,Q))
+    Q=add(Q,P);r+=1
+assert r==163
+for h,t,A in hits:
+    if h>r//2:continue
+    assert gcd(h,r)==1
+    cand=[(r*r,r,0)]
+    for b in range(1,r+1):
+        a=(-b*h+r//2)%r-r//2
+        cand.append((a*a+b*b,a,b))
+    s,a,b=min(cand)
+    assert (a+b*h)%r==0
+    print(h,t,A,a,b,s,s/r)
+~~~
+These examples illustrate that full order does not imply one lattice shape; they are not statistical evidence about the moving far cutoffs. After all the removals from sections79-82, there are still >>N/T hybrid reversal pairs and the exact tail correlation equation holds on them. The remaining Liouville parity is not constrained merely by the absence of these short relations. Neither a correlation lower bound >-1, nor a bound eliminating the comparable-order balanced lattice population, has been proved. No full CI or independent review.
