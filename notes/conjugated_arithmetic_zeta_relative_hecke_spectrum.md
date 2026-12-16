@@ -3557,3 +3557,35 @@ for p in [19,29] do
 end for;
 ~~~
 No new Magma execution, no direction1 zero certificate yet. User computation remains the source of the new rank-zero output. No H conclusion and no assertion that absence of rank gain implies absence of new specialization rank jumps or useful sign constraints.
+
+
+## 64. Cassels–Tate implementation blocker at 19 and screened continuation
+
+Status: user-reported actual Magma V2.30-1 run reached 2-coverings but internal Hilbert symbol type error aborted pairing. No pairing value obtained; no change to the mathematical ranks from section63. New positive-sign prime selection verified with Python/SymPy. Independent review pending. Main and PR83 unchanged.
+
+User output p=19: Selmer order4 (4.200s); three nontrivial coverings (0.640s). CasselsTatePairing(C,D) -> cassels_tate_pairing_FldFunRat -> HilbertSymbol -> HilbertSymbolInternal. In /opt/magma/current/package/Algebra/AlgQuat/hilbert.m line64, at pi=t+10:
+    s:= v ge 0 select s/pi^v else s*pi^-v;
+    Runtime error: Bad argument types
+    Argument types given: FldFunRatUElt[FldFin], RngUPolElt[FldFin]
+Magma V2.30-1 wall34.8s CPU34.09s memory32.09MB seed1780685475. This is an implementation/coercion failure, not proof of a zero Cassels–Tate pairing or of positive rank. For an editable local installation a plausible package repair is to coerce pi into Parent(s) before taking powers; untested, not presented as a verified fix, and hosted calculator users generally cannot edit the package. Report traceback to Magma maintainers. The documented AnalyticRank(E) is an unconditional finite-function-field rank upper bound but requires potentially expensive L-function computation; do not claim it has been computed.
+
+Actually executed independent SymPy screen of all positive-sign primes 7<=p<250. Form the primitive squarefree parts over Q of a4,a6,Delta,a,D and a*b*F*D of direction1; require full degree and derivative gcd0 after reduction mod p; also require Legendre(6,p)=1. Passing primes:
+    19 29 43 47 53 67 97 101 139 149 163 167 173 191 193 197 211 239 241
+Previously tested 19,29,53,97,101 have Selmer dimension2. New candidates 43,47,67,139,149,163,167,173,191,193,197,211,239,241. The full good-reduction criterion and minimality check follow section63; full-degree discriminant support and coefficient radical screen retained. Recommend bounded initial scan 43,47,67,139,149,163,167,173, stopping only at a genuine trivial 2-Selmer group. These finite-field Selmer computations use the same successful routine as prior user runs, avoiding the failing HilbertSymbol path. If no zero found, remaining options include a corrected local pairing implementation or AnalyticRank at19. A further positive-sign finite-field reduction with Selmer dimension2 is not a new characteristic-zero lower bound. No Magma rerun by agent.
+
+Executed replay (Python3/SymPy):
+~~~python
+import sympy as s
+t=s.symbols('t'); a=1-t*t; b=1+t*t; N=144*a-12*t
+F=s.Poly((b*N**3+4*a**3*N-16*t*a**3)/64,t)
+D=t**6-30*t**4-24*t*t-1
+h=F.as_expr()*(1+t)
+polys=[4*a*b*h*h,-16*t*b*b*h**3,4096*b**3*D*h**6,a,D,a*b*F.as_expr()*D]
+rads=[s.Poly(x,t).sqf_part().clear_denoms()[1].primitive()[1] for x in polys]
+for p in s.primerange(7,250):
+    if s.legendre_symbol(6,p)!=1:continue
+    if all((v:=s.Poly(u,t,modulus=p)).degree()==u.degree()
+           and s.gcd(v,v.diff()).degree()==0 for u in rads):
+        print(p,end=' ')
+~~~
+Documentation consulted: https://docs.magma-maths.org/ArithmeticGeometry/EllipticCurvesOverFunctionFields/Lfunction.html and https://docs.magma-maths.org/MagmaLanguage/StatementsAndExpressions/error-handling.html . No full CI or new rank certificate.
