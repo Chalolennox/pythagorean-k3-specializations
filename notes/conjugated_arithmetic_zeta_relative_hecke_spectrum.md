@@ -2425,3 +2425,63 @@ The first arc, near t=1, dominates because t is ramified at the real 2-torsion p
 If C_k has only finitely many positive signs on n=1 mod M_k (or zero relative upper density there), then outside o(N) indices on this progression W(E_tn)=-G_k(t_n). Hence the original positive signs have relative natural density exactly gamma_k, strictly between0 and1/k. Define
     delta_k=liminf_(N->infty) #{n<=N:n=1 mod M_k,W(E_tn)=+1}/#{n<=N:n=1 mod M_k}.
 For an exceptional eventually-negative C_k, necessarily delta_k=gamma_k<1/k. Therefore any proved uniform bound delta_k>=delta>0 across all positive multiples of12 restricts these possible exceptional finite parameters to k<1/delta, a finite subset of 12Z_{>0}. In particular delta>=1/12 would exclude all such exceptional finite k. If treating eventual positivity as exceptional too, the analogous necessary condition is the relative density of original negative signs equals gamma_k, and a uniform two-sign lower bound would exclude both types. A lower bound only for the original unrestricted orbit does not imply the required progression-uniform estimate. The M_k vary without a known uniform bound, and the order of the limits N->infty for fixed k and k->infty matters. No finite candidate cutoff unconditional beyond cardinality at most one; no assertion that positive density on a single progression for k12 transfers to the others. Infinity is now a genuine member of the exclusion theorem but its independent sign infinitude is precisely the original open problem. Zero retains the distinct local obstruction of section48. No full CI, independent review or new full root-number computation.
+
+
+## 50. A fixed-progression projective deformation through k=12 and infinity
+
+Status: exact common-modulus local sign formula, uniform rank-bearing sections, nested negative arcs, projective boundary and conditional finite-cutoff criterion Proved. Exact symbolic and rational checks executed PASS. New modified family, not a uniform-modulus assertion for the old constant-k family. Absolute original sign infinitude and identification of a possible exception Open. AI-derived; independent review pending. Owner continues the projective-boundary investigation. Read sections41,43,49 and the PR92 real coding/bad-fibre-supported rigidity notes. Main and PR83 unchanged.
+
+### 50.1 Keep the bad-fibre values fixed while deforming the real geometry
+
+Set x_*=144-6B/A, H=t(1+t²)D(t), and for every integer m>=0 put
+    X_m=x_*+m² H²,
+    e_m=f_t(X_m),   f_t(X)=X³+4AX-8B,
+    V_m=E_t^(e_m).
+These are distinct candidates for a new nodal-square deformation, not the old constant-k choices except at m=0, where V_0=C_12. The rational point (X_m,1) on e_m y²=f_t(x) provides a section. At t=0 all X_m=144 and e_m=2986560, so every section specializes to the same certified nontorsion point of section41. Thus for each fixed finite m the section is generically nontorsion, and all but finitely many rational t have a nontorsion specialized point by the same Mazur argument. No uniform bound on the torsion exceptions is needed. Nonconstant j is inherited from E_t.
+
+Homogenize with [U:V] the degree-six expression
+    ebar=(x_* V²+U² H²)^3+4A V^4(x_* V²+U² H²)-8B V^6.
+At [1:0] this equals H^6, a nonzero rational-function square, hence the generic projective boundary V_infty=E_t. At t=0 the displayed homogeneous coefficient vanishes at infinity; the boundary family is understood after taking its generic squareclass (untwisting H^6), not an assertion of smoothness of the unmodified two-parameter model at that base point. The other endpoint [0:1] is C12, not the discriminant-absorbing zero twist.
+
+### 50.2 Same progression for all integer m
+
+Use EXACTLY the fixed modulus M=13814060544 of section41, with n=1 mod M. Then t=0 mod 512 at2, mod27 at3, and mod p for p in {5,13,767397887}, which are the finite exceptional primes for the seed k12. On this progression those odd primes do not divide the primitive discriminant sextic F or the hypotenuse c0. For all integer m:
+* At any p>=5 dividing F, t is integral, D(t)=0 mod p and 1-t² is a unit. Thus X_m=x_* mod p, e_m=e_0 mod p, and the seed nodal-square-unit formula applies with precisely the same finite exception set. No new resultant depending on m.
+* At any odd p|c0, t is integral, 1+t²=0 mod p and 1-t² is a unit. Thus X_m=x_* mod p. The numerator of (4(1-t²)X_m-16t)/(1+t²) is unchanged mod p and is a unit by the seed condition excluding 5,13. The cubic X_m³ is integral. Hence v_p(e_m)=-v_p(c0) is even since the original branch has square hypotenuse; the original local conductor exponent 0 or2 makes the unramified twist sign unchanged.
+* At 2,3 on the prescribed progression the functions x_*, H, A,B are integral, and H is divisible by t. The difference e_m-e_0=m² H² (X_m²+X_m x_*+x_*²+4A) is divisible by t². In particular e_m is congruent to the seed's value at t=0 to the same required 2^9 and 3^3 precision, so it is locally square at2 and3 for every integer m.
+* At other p>=5 the original curve has good reduction. Odd v_p(e_m) gives the local twist sign (-1/p), even valuation leaves the sign unchanged. This includes primes at which t or X_m has a pole (local squareclasses are used). Hilbert reciprocity with the two local square conditions gives the exact real sign ratio.
+
+Consequently for every finite m>=0, outside the finitely many zeros/poles relevant to that parameter,
+    W(V_m(t_n))=G_m(t_n) W(E_tn),  G_m=sign(e_m),   n=1 mod M.
+For infinity use G_infty=+1. The same proof even allows m in Z[1/5], since 5 is excluded from F and c0 throughout the progression and E has good reduction there; use integer m for the finite-cutoff discussion. This is a new fixed-progression path in the parameter space. It is not a claim of one common M for every constant k in section43, nor a proof about C0 from section45.
+
+### 50.3 Strictly nested real codings and the rate of convergence
+
+Write z=1-t, b=B/A=1/z-1/(2-z), and I as in section49. For all real t<1 in the domain, e_m<0 implies X_m<3 by the elementary bound f_t(X)>0 for X>=3. Since X_m>=x_*, necessarily b>(144-3)/6. As in section49 this restricts z to
+    0<z<6/141  or  2<z<2+6/138.
+Thus 19/20<|t|<21/20 on the negative locus (and on the whole region x_*<3). On this region D<0, with |H| bounded below by
+    (19/20)(1+(19/20)^2)(1+24(19/20)^2+30(19/20)^4-(21/20)^6)
+      =42340663884461/512000000000 > 80.
+Also 4A³+27B²=-4D/(1+t²)^3>0 there, so f_t has exactly one real root and its sign increases across that root. Outside the region x_*<3 every e_m>0. Since X_m increases with m and H!=0 in the negative region, the negative sets A_m={e_m<0} are nested. Strictness in positive Haar measure for any l>m: on 0<t<1, e_m is positive near t=0, tends to minus infinity as t->1^- (for fixed m), and at a boundary zero in this interval H!=0 and f_t strictly increasing in X since A>0. Thus e_l>0 at that zero and on a nearby open arc where e_m<0. Near t=0 both are positive. Each finite m has both signs on real open arcs, A_infty is empty.
+
+Let gamma_m=mu_real(A_m). On A_m one has X_m>=144+6400m²-6b, so
+    A_m subset {b>(144+6400m²-3)/6}.
+The section49 upper bound applies to this threshold set for all real k>=12 (the derivation did not require integer k). Therefore
+    0<gamma_m<1/sqrt(144+6400m²).
+In particular gamma_0<1/12 and gamma_m<1/(80m) for m>=1. The strict nesting gives gamma_0>gamma_1>...->0. More precisely H(1)=-108, H(-1)=108; the two localized intervals have negative-set boundaries squeezed by b=(144+m²H² +/-3)/6, and |H|=108+O(z) or 108+O(z-2) on them. Since their lengths are O(m^-2), these give endpoint displacements 6/(108²m²)+O(m^-4). Integrating the section49 real measure yields
+    gamma_m=(sqrt(12)/(108m)+3/(108²m²)+O(m^-3))/I.
+The first arc near t=1 gives the leading term. The old constant-k negative arcs do not have this new common arithmetic progression; no identification between the two deformations is implied.
+
+Exact symbolic/rational checks executed in Python 3/SymPy:
+    H lower bound: 42340663884461/512000000000 82.69660914933789
+    M divisibilities PASS
+    deformation, discriminant, common seed, projective leading coefficient PASS
+Assertions used Fraction for the lower bound and the inclusions 6/141<1/20,6/138<1/20; integer divisibility by 512,27,47965488; SymPy exact cancellation of (e_m-e_0)/(m²H²)-(X_m²+X_m x_*+x_*²+4A), and 4A³+27B²+4D/(1+t²)^3; H(1)=-108,H(-1)=108; e_m(0)=2986560. The local arithmetic/order and nontorsion certificates at the seed are inherited from section41, not newly recomputed or a new full root-number engine check.
+
+### 50.4 Boundary criterion using only ONE original sign density
+
+Measure densities relative to n=1 mod M. Write w(n)=W(E_tn). The relative Hamming density between V_m and V_l for l>m is exactly gamma_m-gamma_l, since their pair product is G_m G_l and their negative sets are nested. In particular their distance to V_infty is gamma_m. Thus the boundary is approached in the density (Besicovitch) metric on a single common progression, with explicit O(1/m) error. All pairs including infinity have both product signs with positive relative natural density, so at most one member of {0,1,2,...,infty} in this NEW m parametrization can lack positive upper density for one of its signs.
+
+If a finite V_m has only finitely many positive signs (or zero upper relative density), then w=-G_m outside a density-zero set on the SAME fixed progression; hence original positive signs have relative natural density exactly gamma_m. If infinity is exceptional on the positive side, original positive relative density is zero. Thus if original positive density on this progression fails to exist, or exists and does not belong to the discrete set {0,gamma_0,gamma_1,...}, no member is exceptional on the positive side. A positive lower relative density delta for w gives a finite explicit candidate set from gamma_m<1/sqrt(144+6400m²): a finite exceptional m must satisfy 144+6400m²<delta^-2. An analogous condition for the negative side follows from w=G_m. For example delta>=1/80 eliminates every m>=1, leaving at most the seed; delta>=1/12 eliminates every finite m. These are conditional bounds, not claimed values of the original density.
+
+This removes the former need for uniform density estimates across different M_k by explicitly changing the deformation, while keeping both endpoints C12 and the original E. It cannot retroactively solve the old constant-k cutoff, nor identify whether the original E has positive-sign infinitude on even this fixed progression. If the original positive relative upper density is zero, every finite V_m has both signs with positive relative natural densities gamma_m and 1-gamma_m. If it is positive, all sufficiently large m have positive upper relative density by the Hamming distance bound. No quantitative positive lower bound for the original signs is supplied. No proof of Problem H, full CI or independent human review.
