@@ -5290,3 +5290,53 @@ affect O(N/J_N) indices: for each m use the fixed-target height budget O(m²/log
 For a bounded nonzero target coefficient b the rectangle budget O_B((X+1)^3) gives identical conclusions with |a|³ in place of ell_p^4. These are genuine stronger thresholds than sections81–82 on the now fixed-positive-density pair population. For regular far primes, first-extra-lift square-divisor events (and all rare negative events under the archived local law) with m_p³<=N log N/J_N likewise affect O(N/J_N) indices because p*r_p>N gives at most one actual index per first-lift class; use the same target-order height bound. These uses of p>Y apply to all ordinary hit support in the stated order/relation sectors, and to rare/regular square hits in the stated valuation sector; no exceptional baseline square-divisor bound inferred. All discards remove o(N) disjoint pairs, preserving the exact 89.2 density and 89.3 sufficient tail test. The included-smooth signs may remain unknown absolutely but are frozen pairwise.
 
 The generic residual private support, especially Q-interacting or rough-order primes with m comparable to r and balanced relation lattice, remains. There is no new bound on e_N and no proof of actual positive joint-positive density or Problem H. Main and PR83 unchanged. Independent review pending.
+
+
+## 90. All-prime summable ordinary-support exclusions, sparse target orders, and moving-gap private support
+
+Status: unconditional all-prime ordinary-support incidence estimates in specified small-target and short-relation sectors at the positive-density matching scale of section89. Extends the previously archived exceptional-baseline Haar estimate to full ordinary hit support and actual integer indices with r<=N, and joins it to separate r>N bounds. No new finite-field computation, no full tail agreement bound, no Problem H proof. Independent review pending. Read sections59,79,81,82,89, PR92 TORUS_PRIMARY_AWARE_TARGET_ORDER_TAIL_2026-12-07, TORUS_LIFTED_LATTICE_GCD_COLLISION_REPULSION_2026-12-07 and TORUS_HIGHER_MULTIPLICITY_GAP_REPULSION_2026-12-07. The former already proves near-cubic Haar summability for a restricted exceptional-baseline population; do not claim the underlying fixed-target height budget or that Haar argument as new. Main and PR83 unchanged.
+
+### 90.1 No prime cutoff in the small-target ordinary sector
+
+Let p be a good prime of the auxiliary curve outside the fixed simple-target exceptions, r=ord(P mod p), h a discriminant-hit residue and m=r/gcd(r,h) the target order. Hasse and the rational 2-torsion (with small primes treated separately) give r<2p. As in sections59/81, for ALL ordinary hit incidences of a fixed m, sum log p << m^2, since the target is one of twelve fixed nontorsion algebraic points A and [m]A reduces to O. This holds at depth one and hence also for all negative multiplicative signs. No eligibility condition is needed. Let
+    L(x)=(1+log log(3x))^(1+eta), eta>0 fixed.
+For the incidence sector r>=m^3 L(m), m>=2, one has
+    sum_(p,h in sector, target order m) 1/r
+      << m^2/(m^3 L(m) log(2m))
+      = O(1/(m log(2m) L(m))).
+Indeed 1/(r log p) is bounded by the reciprocal of the lower r threshold times O(1/log(2m)). The right side sums over all m. For each fixed m only finitely many primes/hits occur, by the fixed nonzero denominator-ideal norms. Hence by dominated convergence, the sum of 1/r in this sector restricted to r>R tends to zero as R->infty, with no prime ceiling.
+
+For actual indices n<=N, if r<=N a hit class occurs at most N/r+1<=2N/r times. For ANY R(N)->infty, the number of indices hit by an incidence in the sector with R(N)<r<=N is therefore o(N). In particular one can use the growing smooth-order scale T_* of section89 as R(N), without any assumption p>Y or r>U. This does not assert uniform tail removal for r>N by Haar summability: the +1 in the residue count cannot then be discarded.
+
+For r>N use a separate argument. Now p>N/2 and each class has at most one occurrence. For J_N=log log N, the total number of affected indices in
+    r>N, m^3<=N log N/J_N
+is << (1/log N) sum_(m<=(N log N/J_N)^(1/3)) m^2
+    << N/J_N=o(N).
+This is the large-order conclusion of section89 with no large-prime cutoff, since Hasse supplies the needed log p. In particular all these two sectors of ordinary support can be deleted from the section89 pair endpoint population at o(N) cost, regardless of whether their local factors are already frozen, Q-interacting, or rough-order. Fixed small exceptions can be left in the finite product. Neither sector controls generic m comparable to r. The near-cubic bound for r<=N is not uniformly stronger than section89 on all far primes; it supplies a different, all-prime domain and smaller log-log multiplier for sufficiently slowly growing m, with both exclusions usable together.
+
+### 90.2 Sparse target orders enlarge the exponent window
+
+If target orders are restricted to a set M with sum_(m in M) 1/(m log(2m)) finite, the proof for r<=N works with L=1. Examples are prime powers (including primes, using the standard Chebyshev bound pi(X)<<X/log X and partial summation for primes; powers of exponent>=2 give an absolutely convergent sum), and integers supported on any fixed finite set S of primes (sum_(m S-smooth) 1/m is a finite Euler product). Therefore all ordinary hits of those target orders in the sector
+    R(N)<r<=N, r>=m^3
+affect o(N) actual indices, regardless of p.
+
+For r>N the fixed-target height proof gives, for any restricted set M and cutoff X,
+    # affected indices << (1/log N) sum_(m<=X, m in M) m^2.
+For prime-power target orders the sum is O(X^3/log(2X)): the prime contribution uses Chebyshev and the higher powers count O(sqrt(X) log X). Thus X=(N (log N)^2/J_N)^(1/3) yields O(N/J_N) incidence (log X comparable to log N). For fixed S with k>=1 prime coordinates, the number of S-smooth m in any dyadic interval [X,2X] is O_S((1+log X)^(k-1)): fix the exponents of k-1 primes, each O(log X), and the exponent of the last prime lies in an interval of bounded length. Summing the dyadic bands with weights m^2 gives sum_(m<=X,S-smooth) m^2 <<_S X^2(1+log X)^(k-1). Consequently the choice
+    X_S=(N (log N)^(2-k)/J_N)^(1/2)
+removes all such target-order hits with r>N and m<=X_S at O_S(N/J_N) cost. For one fixed primary prime q this becomes m<=sqrt(N log N/J_N) for target orders that are pure powers of q. This enlarges the exponent in the restricted primary-smooth sector from 1/3 to 1/2 (up to logs), but target orders generally need not be smooth even if r shares a selected clock prime. No claim about their proportion.
+
+### 90.3 All-prime ordinary short-relation exclusion
+
+Let ell be the shortest length in Lambda(r,h)={(a,b):a+bh=0 mod r}. Use the archived section82 budget: for all prime-hit incidences admitting a relation with |a|<=X, 1<=|b|<=Z, sum log p << (X+1) Z (X^2+Z^2+1). This follows from the independence of P and every fixed algebraic target A and the height of [a]P+[b]A. For dyadic r in [R,2R), require ell^4 <= r/L(r). Such a shortest vector cannot have b=0 for sufficiently large r, since that would require |a|>=r. Taking X=Z=O((R/L(R))^(1/4)) in the budget gives total log p O(R/L(R)); Hasse gives log p >> log R. Thus
+    sum_(hits with R<=r<2R, ell^4<=r/L(r)) 1/r
+        << 1/(log R L(R)).
+With R=2^k, summation over k converges because L(2^k) is comparable to (log(2k))^(1+eta). The tail beyond R0 is O_eta((log log R0)^(-eta)) for large R0 by the integral test. Counting actual indices with r<=N by 2N/r proves that the sector
+    R(N)<r<=N, ell^4<=r/L(r)
+affects O_eta(N/(log log R(N))^eta)=o(N) for every growing order cutoff R(N) (clip at N if necessary). For a fixed bound 1<=|b|<=B use the budget O_B((X+1)^3) instead, to obtain the same conclusion for |a|^3<=r/L(r). These are all-prime bounds for ordinary valuation-one as well as higher-valuation contributions. For r>N and ell^4<=N log N/J_N, Hasse again supplies log p >> log N, so the unweighted short-relation budget gives O(N/J_N) actual indices, without p>Y. The analogous directional estimate holds for |a|^3<=N log N/J_N with B fixed. These proofs make no balanced-lattice saving.
+
+### 90.4 All-prime common-support separation and implications
+
+The matched shifts of section89 are positive and at most L_max(N)=N^o(1) in the original index, with a fixed finite number of types. Set R_c(N)=(1+L_max(N)^2) J_N. The section79 resultant envelope gives, for each shift L, common-support starts with r_p>R_c at most
+    O((1+L^2)/log(2R_c) * (N/R_c+1))=o(N).
+Here no p>Y is necessary (again r<2p). Thus after removing o(N) matched pairs, all shared discriminant primes have order at most R_c=N^o(1). This strengthens the high-order shared-support separation of section89 (which used both the far-prime and high-order conditions). Apply the removals in 90.1--90.3 simultaneously, e.g. taking R(N)=T_*(N), and also the existing far-sector deletions from section89. The limiting matched-pair density remains (1-gamma)(2D1+D3)/6. The omitted ordinary signs now have no contributions in the removed sectors; large-order support is private to the endpoints. The unresolved tail still contains fixed/intermediate Q-dependent factors not included in the finite clock product, and generic large target orders and balanced lattices. In particular disjointness of primes is not independence of their signs. No lower bound on agreeing tail fraction (or upper bound on e_N) is obtained. These are analytic consequences of the prior certified height and resultant inputs; no numerical tests newly executed. No full CI or independent human review.
