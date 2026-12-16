@@ -1337,3 +1337,65 @@ For any FIXED finite collection of distinct affine forms and branches, the union
 ### 25.4 Concrete direction beyond the fixed-curve/affine-block class
 
 The two obstructions are complementary: an ordinary fixed algebraic companion can give infinite intersection by isogeny but not a full-support current-radical witness from fixed rational functions; fixed affine collections cannot eliminate their private primes by triad transport alone. To pursue the owner's weaker objective, allow genuinely arithmetic witnesses in the varying finite rings Z/C_nZ (not rational functions on a fixed algebraic curve), or blocks with moving index relations. The uniform collision bound supplies a test for the latter: the log mass of shared support of a finite block is bounded by the sum of its pairwise coefficient bounds. For an ordinary block of r distinct indices of span L, that sum is O(r^2(1+L^2)); this controls shared valuations, not the parity of the remaining radical. There is no claimed uniform lower bound for the radical's size at growing L. A sign-only certificate need not cover the entire support by explicit roots, and could instead use independent global parity information. The desired infinitely many positive global certificates remain Open. No numerical experiment in this section: both deductions are exact, using earlier certified results; no independent human review or full CI. No main or PR83 modification.
+
+
+## 26. Weaker objective: independently certified simplification, then variation (16 December 2026)
+
+Status: exact combined-defect identities and balanced control-label criterion Proved; finite archive replay PASS. Infinitely many independently certified neutral defects Open. Derived with ChatGPT; independent human review pending. Owner explicitly weakens objective: first obtain an infinite intersection on which the full root number is easily determined, with no prescribed sign; then prove variation. Distinguish infinitely many occurrences of a guessed equality from independently certifiable membership in its solution set. No claim that the new sign label already equals W on an infinite certifiable suborbit.
+
+### 26.1 A single combined defect, allowing all valuations and arbitrary prime counts
+
+Original branch n>=2, F_n the signed primitive sextic, C_n=|F_n| prime to 6 by F.20. Include 23 using the actual root-number character (it is ineligible here). Set e_p=v_p(C_n), psi_p=(gamma(t_n)/p). For a fixed nonzero integer d coprime to C_n let chi_d(p)=(d/p). Define
+    D_d(n) = sum_(p|C_n, e_p odd) 1[chi_d(p)*psi_p=+1]
+           + sum_(p|C_n, e_p even) 1[psi_p=+1]   mod 2.
+Then the exact root-number identity is
+    W_n = Jacobi(d,C_n) * (-1)^D_d(n).
+Proof: compare at each distinct prime the factor -psi_p with chi_d(p)^e_p. For odd e_p their ratio is -chi_d(p)*psi_p; for even e_p the ratio is -psi_p. Multiply. This unifies the twisted-support parity and the even-valuation correction (section 8 of elliptic_circle_zeta_transform.md) into ONE bit. It does not require C_n squarefree, separate neutrality of the two summands, absence of eligible primes, an explicit modular root, or bounded omega(C_n). The identity itself is unconditional; neutral-defect certification is not. A useful companion state is now ANY independently computable predicate/certificate T(n) which implies D_d(n)=0, with infinitely many n satisfying T. This weaker goal has not been proved. In particular defining T by W_n=Jacobi(d,C_n) is tautological and not a computational simplification.
+
+For d=-1,-3,3 the labels are especially simple. Write the signed half-height coordinate A_n/B_n. The previously proved v2(B_n)=v2(n) and A_n odd imply F_n=+1 mod4 for even n, -1 mod4 for odd n. Indeed if B is even then u=B²-A² is odd and v=B² divisible by 4; if B is odd then u divisible by 8 and v odd. The corresponding congruences mod8 are also +1,-1, so Jacobi(2,C_n)=1. The order-three reduction at 3 gives F_n=+1 mod3 for 3|n, -1 otherwise (section 8). Hence
+    J_(-1)(n)=sgn(F_n)*(-1)^n,
+    J_(-3)(n)=sgn(F_n)*(+1 if 3|n else -1),
+    J_3(n)=(-1)^n*(+1 if 3|n else -1).
+The last is the already known period-six epsilon_n, not a new reciprocity result. Their product is 1. The defects satisfy D_d + D_e = the bit of J_(de), since the full root number cancels; this supplies an exact relation but does not determine either defect.
+
+### 26.2 Balanced known labels make the variation step precise
+
+The real elliptic group J(R) is connected; P has infinite order, so nP along every fixed nonzero-step progression is equidistributed for Haar measure. The boundary D(t)=0 is finite on J(R), hence sign(F_n)=sign(D(t_n)) has the same limiting distribution on even and odd indices. The label J_(-1) therefore has EXACT natural densities 1/2 for each sign over the full original orbit, regardless of the real-arc proportions. J_3 has the same balanced densities directly from the period-six formula. No random-prime assumption is needed.
+
+Consequently if an independently certifiable T implying D_(-1)=0 (or D_3=0) has lower natural density delta>1/2, then
+    liminf # {n<=N:T(n), W_n=+1}/N >= delta-1/2,
+and the same bound holds for W_n=-1. This is only a sufficient criterion. Much weaker is to show infinitely many T-indices in each of the two known label classes; even infinitely many in the positive label class alone would prove H. The step-one objective merely requires T infinite, not positive density or either sign specifically. Infinitude alone does not imply variation: T may be contained in one label class. Even a single instance of each sign is insufficient to prove infinitely many of both.
+
+For a paired-reversal alternative use any fixed even step L with L=2 or 4 mod6: the periodic label J_3(n) reverses on two thirds of the residue classes modulo6. This follows by directly comparing (+,+,-,-,-,+) with its 2- or 4-shift (four out of six). If there are infinitely many disjoint such reversal pairs n,n+L with D_3=0 certified at BOTH endpoints, they give H. This is a criterion for certificates, not an assertion that they propagate. For J_(-1), choose an odd step whose real translation is sufficiently close to identity, available by density of odd multiples of P. Outside arbitrarily small neighborhoods of the finite sign boundaries the real signs agree and the parity factor reverses. This gives a label reversal on an arbitrarily large fraction of indices for a suitable FIXED odd step; no assertion of defect persistence.
+
+There is an instructive logical trap: whenever two labels are opposite, exactly one of their neutral-defect identities holds. Thus by pigeonhole it is easy to prove that some simple equality with W holds infinitely often. This gives no independent way of recognizing those indices and is not the owner's computational objective. Require an arithmetic condition not defined by W itself.
+
+### 26.3 Exact finite replay
+
+Reconstructed the integer recurrence and signed sextic through 12, then independently divided out archived prime lists for the nine complete nP rows of main:data/factorizations.json. Verified products, Euler character evaluations, all three label identities and exact defect formula for d=-1,2,-2,3,-3,6,-6. Used archived factors, no new factorization or primality proof. For the two balanced labels:
+    n  W  J_(-1) D_(-1)  J_3 D_3
+    2  -     -     0      -   0
+    3  -     +     1      -   0
+    4  -     -     0      -   0
+    5  -     +     1      +   1
+    6  +     -     1      +   0
+    7  +     -     1      +   0
+    8  -     -     0      -   0
+    9  +     +     0      -   1
+    12 -     -     0      +   1
+D_3 neutral in 6 of 9, D_(-1) neutral in 5 of 9. Both signs occur among neutral examples. The count uses selected complete rows and supplies no density evidence or independent test for new unknown rows. In particular D_3=0 is another form of the original Liouville/even-valuation defect, not a solution.
+
+### 26.4 A short cofactor certificate, secondary to the infinite-intersection goal
+
+An alternative to the exhaustive cube-root sieve of section 20 is a uniform modular order certificate. If q is a proven prime, z^q=1 mod C and gcd(z-1,C)=1, then for EVERY p|C the image of z has exact order q, hence p=1 mod q and p>=q+1. If C<(q+1)^3, then Omega(C)<=2. If in addition compositeness is certified and C is nonsquare, C is a squarefree semiprime, so the earlier Jacobi sign-only certificate applies. Verification needs only primality of q, modular powers, gcd and integer comparisons, not factoring C. More generally a certified point of prime order q on an elliptic curve with good reduction at every p|C, nonidentity at every reduction, gives p>=(sqrt(q)-1)^2 by Hasse and the analogous lower-bound certificate. The conditions must be verified uniformly (e.g. appropriate projective coordinates and denominators); the torus case above is directly executable. No cheap construction of such a large order witness for arbitrary C is asserted.
+
+Executed synthetic test (known factors used only to construct the input):
+    q=100811, C=121955099141, z=64,
+    z^q mod C=1, gcd(z-1,C)=1,
+    q^3=1024527849711731>C,
+    2^(C-1) mod C=80058041365 !=1, C nonsquare.
+The exact lower-bound certificate succeeds. It is not an orbit result. For archived 4P and 4P+T semiprimes, the maximum gcd of p±1 and r±1 over the four choices is respectively 6 and 12, much smaller than the required cube-root bound, so a large common-order certificate in a split or nonsplit quadratic torus cannot work for those full cofactors. No useful such witness found for the unresolved 10P,11P,12P+T. This is a computational shortcut, not a plausible fixed almost-prime infinitude route by itself. Standard random-integer heuristics for fixed Omega on values of log height ~n² predict summable probabilities (for fixed k, about (log n)^(k-1)/n²), but are not a theorem for this orbit. Thus do NOT restrict the main goal to fixed prime counts or rare semiprimes.
+
+### 26.5 Next target
+
+Find a genuine independently verifiable identity implying neutrality of the SINGLE combined defect on infinitely many original indices, preferably without restricting the number of residual primes. Either balanced label then supplies a concrete second-stage variation problem. The prior companion-curve obstructions rule out some fixed modular-root formulae, not these general parity-only identities. Neither infinitude of certified simplification nor variation of its certified values has been established here. No new complete orbit sign, full CI or independent human review. No main or PR83 modification.
