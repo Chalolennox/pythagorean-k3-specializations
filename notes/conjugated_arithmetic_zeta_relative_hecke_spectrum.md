@@ -2485,3 +2485,73 @@ Measure densities relative to n=1 mod M. Write w(n)=W(E_tn). The relative Hammin
 If a finite V_m has only finitely many positive signs (or zero upper relative density), then w=-G_m outside a density-zero set on the SAME fixed progression; hence original positive signs have relative natural density exactly gamma_m. If infinity is exceptional on the positive side, original positive relative density is zero. Thus if original positive density on this progression fails to exist, or exists and does not belong to the discrete set {0,gamma_0,gamma_1,...}, no member is exceptional on the positive side. A positive lower relative density delta for w gives a finite explicit candidate set from gamma_m<1/sqrt(144+6400m²): a finite exceptional m must satisfy 144+6400m²<delta^-2. An analogous condition for the negative side follows from w=G_m. For example delta>=1/80 eliminates every m>=1, leaving at most the seed; delta>=1/12 eliminates every finite m. These are conditional bounds, not claimed values of the original density.
 
 This removes the former need for uniform density estimates across different M_k by explicitly changing the deformation, while keeping both endpoints C12 and the original E. It cannot retroactively solve the old constant-k cutoff, nor identify whether the original E has positive-sign infinitude on even this fixed progression. If the original positive relative upper density is zero, every finite V_m has both signs with positive relative natural densities gamma_m and 1-gamma_m. If it is positive, all sufficiently large m have positive upper relative density by the Hamming distance bound. No quantitative positive lower bound for the original signs is supplied. No proof of Problem H, full CI or independent human review.
+
+
+## 51. Arithmetic of the discrete density spectrum: Galois trace and elliptic transcendence
+
+Status: rational-or-transcendental dichotomy for every gamma_m; transcendence certified for m=0,1,2,3; transcendence for all integer parameters outside a thin set via Hilbert irreducibility; pairwise irrational (indeed transcendental) ratios in this certified population. Original arithmetic density existence/value Open. Derived with ChatGPT; independent review pending. Continues section50 on request to investigate arithmetic restrictions on the discrete spectrum. Main and PR83 untouched.
+
+### 51.1 Algebraic point underlying each density
+
+Use z=1-t, T=(0,0), Q_2=(2,2)=-P+T on J, and the invariant differential dz/(2y). The real period Omega is I of section49. On the upper real branch y>0, the normalized mass of the two corresponding arcs (upper and lower) over any z interval (a,b) is 2(u(Q_b)-u(Q_a))/Omega, choosing the continuous increasing real elliptic logarithm u along the upper branch. By section50 the negative locus is confined to short intervals just to the right of z=0 and z=2. For each finite m it contains an interval immediately to the right of each of these two endpoints, since x_* tends to negative infinity there and the deformation is bounded for fixed m. Outside this locus the sign is positive. Any additional negative intervals have only algebraic zero endpoints. Let S_m be the sum in J of upper-branch points at right endpoints minus those at left endpoints, counting all intervals of negative sign. Then R_m=[2]S_m is algebraic, and gamma_m Omega is an elliptic logarithm of R_m (modulo the period). The only endpoints not zeros of e_m are T and Q_2, both left endpoints, with contribution -T-Q_2=P. Thus S_m=P+sum of signed algebraic zero-endpoint points. No assumption of exactly two intervals needed for this identity.
+
+Schneider's theorem on elliptic logarithms (Waldschmidt, AWS Lecture 3, Theorem 3.16.2 and discussion, https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/AWSLecture3.pdf) implies a real quotient of an elliptic logarithm of an algebraic point by a nonzero real period is rational or transcendental (the real part of the endomorphism field is Q even in the CM case). In particular gamma_m is rational iff R_m is torsion, otherwise transcendental. More generally a real algebraic ratio of two nonzero elliptic logarithms of algebraic points must be rational, by applying the same theorem to the original Weierstrass function and its algebraically rescaled version; algebraic dependence forces commensurable period lattices, and real scalars in the endomorphism field are rational.
+
+### 51.2 Trace obstruction and exact finite certificates
+
+Let
+    N_m(t)=(144+m² H(t)²)(1-t²)-12t,
+    F_m(t)=(1+t²)N_m³+4(1-t²)³ N_m-16t(1-t²)³,
+so e_m=F_m/((1+t²)(1-t²)³). Put g(t)=(1-t)(1+t²).
+If F_m is irreducible over Q and g(t) is nonsquare in Q[t]/(F_m), then for every zero-endpoint point Q=(1-t,sqrt(g(t))) the nontrivial automorphism over Q(t) sends Q to -Q. Consequently the group trace of Q over Q in a finite common normal extension L/Q is O (pair the automorphisms); the rational points have trace [L:Q] times themselves. From 51.1,
+    Tr_(L/Q) R_m=[2[L:Q]]P != torsion.
+Since a group trace of a torsion point is torsion, R_m is nontorsion. Hence gamma_m is transcendental.
+
+Executed exact SymPy arithmetic: for m=0,1,2,3, F_m is irreducible over Q, with respective degrees 8,62,62,62. Sturm root counts in (-21/20,-1) and (19/20,1) are each one for all four. The following unramified finite-field factors certify nonsquareness of g in the number field: the reductions of F_m have full degree and are squarefree at the respective primes; in each factor field g^((p^d-1)/2)=-1.
+    m=0, p=7, d=4: t^4+2t^3-3t²+t+2
+    m=1, p=7, d=3: t³+3t+2
+    m=2, p=7, d=9: t^9-3t^8+2t^7-t^5+t³-3t²+t-2
+    m=3, p=11,d=12: t^12+5t^11-2t^10+2t^9+4t^8+5t^7-4t^6-5t^5-3t^4-3t³-4t²-1.
+Full-degree squarefree reduction ensures a corresponding unramified place with that residue field (equivalently use the p-integral monic rescaling of F_m); g is a unit there and cannot be a square. The following reproduces the executed certificates (same polynomial and factor/exponent checks; exact root counts and irreducibility were executed separately in the turn):
+
+~~~python
+import sympy as s
+from sympy import Poly
+t=s.symbols('t')
+D=t**6-30*t**4-24*t*t-1
+H=t*(1+t*t)*D
+g=(1-t)*(1+t*t)
+def powmod(a,n,b):
+    r=Poly(1,t,modulus=b.get_modulus())
+    while n:
+        if n&1: r=r*a%b
+        a=a*a%b
+        n//=2
+    return r
+for m,p,d in [(0,7,4),(1,7,3),(2,7,9),(3,11,12)]:
+    N=(144+m*m*H**2)*(1-t*t)-12*t
+    F=Poly((1+t*t)*N**3+4*(1-t*t)**3*N-16*t*(1-t*t)**3,t)
+    assert F.is_irreducible
+    assert F.count_roots(-s.Rational(21,20),-1)==1
+    assert F.count_roots(s.Rational(19,20),1)==1
+    ff=Poly(F,t,modulus=p)
+    assert ff.degree()==F.degree() and s.gcd(ff,ff.diff()).degree()==0
+    hits=[a for a,e in s.factor_list(ff)[1] if a.degree()==d
+          and powmod(Poly(g,t,modulus=p)%a,(p**d-1)//2,a).as_expr()==-1]
+    assert hits
+    print(m,p,d,hits[0].as_expr())
+~~~
+
+### 51.3 Generic irreducibility and Hilbert transfer
+
+Treat m as indeterminate. Over Q(t), the monic cubic f_t(x)=x³+4Ax-8B is irreducible: its specialization at t=1/2 is proportional to 5x³+12x-32, which has no root mod11 (executed exact residue check). A monic factorization over Q(t) would specialize there because the coefficients are integral in the local ring at t=1/2. Let K=Q(t,r) for a root r of the cubic. At t=+1 and -1 the specialized cubics x³-8 and x³+8 are separable; every place of K over either simple base place is unramified, with r integral. The element a=r-x_* has valuation -1 at each such place, because x_*=144-12t/(1-t²) has a simple pole. Thus a is nonsquare in K. Adjoining m with m²=a/H² gives a quadratic extension of K. As r=x_*+m²H² is in Q(t,m), this shows the degree-six polynomial in m is irreducible over Q(t). Clearing denominators gives F_m(t) with no nonconstant content in Q[t] (exact SymPy gcd of its coefficients as polynomial in m returned 1; equivalently check t=0,+/-1,+/-i and the roots of D, the only possible common roots of the leading coefficient). Hence F is irreducible in Q[m,t] and over Q(m) as a degree-62 polynomial in t.
+
+Moreover g=(1-t)(1+t²) has odd valuation at the places over t=1, so is nonsquare in K. At places over t=-1 it is a unit, whereas a has valuation -1, so ag is nonsquare too. Therefore g remains nonsquare in K(sqrt(a))=Q(t,m) on this irreducible curve: a squareclass from K can become square in K(sqrt(a)) only if it is 1 or [a]. The full algebraic endpoint cover obtained by adjoining y=sqrt(g) is thus irreducible and degree 124 over Q(m).
+
+Apply Hilbert irreducibility to a primitive element of this degree-124 function-field extension, excluding the finitely many poles/branch values and denominators of the primitive-element coordinate formulas. Outside a thin set of rational m, the specialized fiber is a degree-124 field. Its t coordinate has degree 62 and adjoining y doubles that degree (since those degrees can only be <=62 and <=2 respectively and t,y generate the fiber). Thus the trace argument applies to every such integer m. The integer intersection of a thin subset of A1(Q) has natural density zero (the standard quantitative Hilbert irreducibility theorem / large sieve form; see Serre, Lectures on the Mordell-Weil Theorem, chapter 3). In particular gamma_m is transcendental for a density-one set of nonnegative integers m. This is not a proof that all m have the irreducibility or nonsquare property; the exceptional thin set is not effectively enumerated here.
+
+### 51.4 Further arithmetic restrictions and limitations
+
+For any finite set of trace-certified parameters choose one common normal extension L. A rational linear combination sum a_m gamma_m in Q, after clearing denominators, gives a torsion combination of R_m. Its group trace implies sum a_m=0, since every Tr R_m=2[L:Q] P. In particular if gamma_m/gamma_l is rational, the two coefficients in this relation must be opposite and equal in magnitude, so gamma_m=gamma_l, contradicting strict nesting for distinct m,l. Schneider's quotient theorem strengthens this to transcendence of the ratio. No claim of algebraic independence of the densities.
+
+If the original positive root-number density delta on the section50 fixed progression exists and is a positive algebraic number, infinity cannot be exceptional on the positive side, and none of the trace-certified finite parameters can have zero positive upper density: an exceptional finite member forces delta=gamma_m. The finitely many candidates kinematically allowed by 144+6400m²<delta^-2 can be tested via the algebraic trace certificate. If delta=0, infinity remains exceptional on the density criterion; the existing theorem then guarantees both signs for every finite member. If delta is transcendental, it may still equal one of the spectrum values. No reason is known that the actual root-number density exists or is algebraic. Thus this is a substantive arithmetic restriction on the possible values but not an unconditional exclusion of the finite exceptional parameter, nor a proof of Problem H. Full CI and independent human review pending.
