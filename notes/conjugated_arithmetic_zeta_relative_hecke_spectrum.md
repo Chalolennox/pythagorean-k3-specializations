@@ -2705,3 +2705,48 @@ For the direct Abel route there is a separate standard shift inequality. If A(r)
     limsup_(r->1) |(1-exp(2 pi i q omega)) A(r)|
       <= 2 limsup_(L->infty) L^-1 #{j<L:w_(j+q)!=w_j}.
 This follows by shifting the Abel sum (the finite initial terms and r^q factors disappear) and the Cesaro-upper-bound-to-Abel-upper-bound inequality for bounded nonnegative sequences. Consequently a sequence of q with ||q omega-1/2||->0 and upper-density shift discrepancy tending to0 proves the desired residue vanishing. Such q can be taken multiples of any prescribed finite congruence modulus, so every finite set of prime clocks with exact periodic sign factors can be fixed. The missing assertion is that the full product has small discrepancy along some such sequence. This is weaker than approximating w itself by periodic sequences, but is not inferred from finite clock control. No numerical full-root-number evaluation, full CI or independent human review.
+
+
+## 54. Coupled original/reflected circle recurrences: norm group, two-step reconstruction and parity channels
+
+Status: exact algebraic identities and two-step reconstruction Proved; independent SymPy and Fraction checks PASS. No new full root-number factorization or arithmetic correlation bound. AI-derived; independent review pending. Owner asks what addition, subtraction, multiplication, division of the coupled recurrences do and whether their domain is a field, ring or group. Read sections16,23,28,36,38,39,53. Main and PR83 unchanged.
+
+### 54.1 Domains and the four operations
+
+Put Z=(1+it)/(1-it)=A+iB, Z*=conjugate(Z)=Z(-t), with A=(1-t²)/(1+t²), B=2t/(1+t²). For rational t these values are in Q(i), and the rational circle is the norm-one group U={Z in Q(i)^*:Z conjugate(Z)=1}. It is an abelian multiplicative group, not a subfield or subring under ordinary operations. Cayley coordinates turn multiplication into t op s=(t+s)/(1-ts), with identity t=0 and inverse -t, interpreted projectively at poles. This operation is NOT the elliptic addition on J; t(nP) is not a homomorphism from Z to U.
+
+Pointwise Z+Z*=2A, Z-Z*=2iB, ZZ*=1, Z/Z*=Z². In t-coordinates t+(-t)=0, t-(-t)=2t, t(-t)=-t², t/(-t)=-1 when defined. Formally the involution t->-t on Q(t) has fixed field Q(t²); the invariant polynomial ring is Q[t²]. This formal involution differs from complex conjugation on Q(i), which fixes rational t. It also does not lift to an automorphism of the original rational elliptic base sending t to -t (section28). The pair of dynamical invariant curves can be viewed as a disjoint union with product of their function fields, a ring with zero divisors, not a single field; reflection exchanges its two components. The natural two-step state on either invariant curve is genus one, and time evolution is conjugate to elliptic translation. Norm-one circle multiplication is a separate group law.
+
+### 54.2 Two-step symmetric reconstruction
+
+Original sequence satisfies t_next+t_prev=(2t-4)/t² on its nonsingular affine domain and its invariant
+    t²u²-2tu+4(t+u)=3,  u=t_prev.
+The reflected sequence s=-t satisfies s_next+s_prev=(2s+4)/s², with invariant s²v²-2sv-4(s+v)=3. Both are exactly conjugate by (t,u)->(-t,-u). The invariant is preserved by the original update (symbolically verified), with value3 at (0,3/4); at t=0 use elliptic coordinates to resolve the recurrence.
+
+Unlike a single square t², two consecutive squares retain the orientation within the ORIGINAL invariant curve. Set x=t², y=u², p=tu and S=t+u. Then p²=xy and 4S=3+2p-p². Squaring the latter and using S²=x+y+2p gives the linear equation in p after reducing p²=xy:
+    4(xy+5)p=(3-xy)²+4xy-16(x+y).
+Thus
+    p=((3-xy)²+4xy-16(x+y))/(4(xy+5)),
+    S=(3+2p-xy)/4,
+    t=(x+p)/S, u=(y+p)/S.
+For real rational orbit pairs xy+5>0. If S=0, the invariant forces p=3 or -1; as p=-t²<=0 this requires t=+/-1, not on the original orbit. Thus the formula applies to every finite consecutive pair on nP, even one coordinate zero. On the reflected invariant curve the reconstruction has the same p and the opposite S, hence gives (-t,-u). In function field language Q(t,u)=Q(t²,u²) on the original invariant curve: the two-step squared-coordinate map is birational onto its image, not a loss of half the information within a chosen invariant component. The reflected component gives the alternative oriented lift. In particular two consecutive symmetric circle traces A(t),A(u), which rationally determine x,y via x=(1-A)/(1+A), reconstruct the oriented original state. This is a purely algebraic memory effect of the recurrence, not a recovery of global root numbers without factoring.
+
+Independent executed Python 3 Fraction orbit addition for n=1..12: first t values 0,3/4,-40/9,-561/400,34440/34969; all eleven consecutive pairs satisfied the invariant and reconstructed p,S,t,u exactly. SymPy verified preservation of the invariant under the update and expanded the squared equation to p^4-4p^3-2p²-20p-16x-16y+9. No new enormous-index arithmetic.
+
+### 54.3 Shared invariant of the discriminant and opposite local characters
+
+Write gamma=2t(1-t²). Exact identities (SymPy verified):
+    4A³+27B²=4A³-27A²+27=-4D(t)/(1+t²)^3,
+    gamma=A B (1+t²)^2.
+Thus the bad discriminant locus is reflection invariant and depends only on A, whereas the eligibility character at p>=5 dividing the primitive sextic F depends on the antisymmetric B, through (gamma/p)=(AB/p). These statements use p-adic units of the denominators at discriminant primes. The discriminant itself is the same for E_t and E_-t, and E_-t=E_t^(-1). At each such prime put a_p=(-1/p), l_p=- (gamma/p). The local pair is (l_p,a_p l_p). If a_p=+1, addition of the pair is 2l_p and subtraction zero; if a_p=-1, addition zero and subtraction 2l_p. Multiplication (equivalently division) is a_p and cancels the eligibility character exactly, including p=83. This projects onto the two mod4 prime populations but is not a multiplicative factorization of a global SUM of signs.
+
+On the common progression n=1 mod M of section50, the small-place factors for E_t and E_-t coincide (section39 and canonical paper), and F is prime to6 with F=-1 mod4, as u divisible by8 and v odd. At hypotenuse primes local factors coincide, so the exact full pair product is
+    W(E_t) W(E_-t)=prod_(p>=5,p|F)(-1/p)
+                   =-sign(D(t)) prod_(p>=5:0<v_p(F) even)(-1/p).
+Indeed the parity-weighted product is Jacobi(-1,|F|)=-sign(F) on this progression; to recover the distinct-prime product multiply by the even-positive-valuation factors. This is the untwisted reflection analogue of section39's (3/p) moving-twist correction. It is derived from the archived local formula rather than independently evaluated by a root-number engine. The remaining correction is supported on exactly the shared even-valuation radical from section46, with character -1 rather than 3 or 2S. In particular the product cancels the original eligibility sign at every discriminant prime; it does NOT determine either individual global sign. The reflected E_-t need not carry the rational nontorsion section of E_t; do not conflate it with the rank-bearing reflected moving twists.
+
+For finite prime products, decompose S=prod_(p=1 mod4,p|F) l_p, T=prod_(p=3 mod4,p|F) l_p, C=(-1)^#{p=3 mod4,p|F}. Including the common small/other-place factor f, the global signs are (f S T, f S T C). Their sum and difference are f S T(1+C) and f S T(1-C), respectively; their product is C. Hence reflection supplies the parity of the number of inert Gaussian primes in the discriminant radical, but leaves one common sign bit. The period13 clock at83 lies in that inert population; its local product is -1 at a hit and +1 otherwise. The full shared radical does not yet determine whether the other primes compensate for this clock in the original root-number sequence.
+
+### 54.4 Scope and next target
+
+The two recurrences have identical discriminant geometry and recoverable oriented two-step arithmetic states. Their reflection product has a simpler sign formula with the same even-valuation support as the earlier corrections. This is not an independent second orbit of J(Q), not a field of unit-circle values under all four operations, and not a proof of sign infinitude. The outstanding common bit f S T is exactly the information not supplied by the reflection product. A further independent arithmetic identity or a signed tail/correlation bound is required to isolate it. Full CI and independent human review pending.
