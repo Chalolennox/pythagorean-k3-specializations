@@ -2387,3 +2387,41 @@ The obstruction generalizes to any accessible regular split-multiplicative node 
 ### 48.4 Remaining target
 
 To extend uniqueness across k0, need independent proof of infinitely many negative global signs of the auxiliary quadratic base-change object, or a nonlocal global identity involving an auxiliary curve and a controlled compensation. The obstruction at83 identifies the sign mismatch specifically at odd discriminant valuation; one cannot remove it by choosing a different rational twist of a potentially multiplicative auxiliary family while retaining both normalized-unit signs at even valuation. No proof of such compensation or global variation obtained. Section47's >38.6% margin remains available for absolute k0 signs. No proof of Problem H, full CI or independent human review.
+
+
+## 49. Projective boundary at k=infinity, extended exclusion and a conditional finite parameter cutoff
+
+Status: projective infinity is the original E; at-most-one theorem extended to include infinity; explicit real negative-arc bound <1/k and asymptotic Proved. Conditional finite candidate cutoff requires a uniform relative positive-sign density on the k-dependent progressions; such a bound is Open. AI-derived, independent review pending. Owner suggests studying infinity instead of the degeneracy at zero and asks for a finite candidate set using multiples of12. Read sections43,45,48. Main and PR83 untouched.
+
+### 49.1 The regular boundary
+
+Put b=B/A, and homogenize the degree-six twist polynomial in k using projective coordinates [K:L]:
+    dbar(K,L;t)=(K²-6b L²)^3+4A L^4(K²-6b L²)-8B L^6.
+This has degree6 in K,L; changing the representative multiplies it by a sixth power, hence leaves its rational squareclass unchanged. On L!=0 it equals L^6 d_(K/L). At [1:0] it equals1, and at [0:1] it equals d0. Use the equivalent twist C_k=E_t^(d_k), rather than its reflected presentation. Thus C_infty=E_t exactly (the section in the finite twist chart need not have a finite affine specialization at infinity). This is an exact projective specialization, not continuity of the global root number as k tends to infinity.
+
+Define G_k=sign(d_k), G_infty=1, M_infty=1. On n=1 mod M_k, section43 gives W(C_k)=G_k W(C_infty), so W(C_k)W(C_infty)=G_k. Each G_k has both signs on open real arcs: near t=0 it is positive, near t=-1 from below x_k tends to minus infinity and d_k is negative. Real equidistribution on the fixed progression gives positive densities of both pair signs. All pairs of finite positive multiples of12 were already handled in section43. Hence at most one member of {12,24,36,...,infty} lacks positive upper density of both signs on its own specified progression. If the original curve has only finitely many positive signs (or zero upper density of them), every fixed positive multiple of12 has both signs with positive relative natural density on its progression; the positive density is exactly mu_real(G_k=-1). Conversely, an exceptional finite k forces both original signs to have positive lower density, by section43.4. For any finite collection of m positive multiples of12, at least m of the m+1 members obtained by adjoining infinity have both signs with positive upper density. Already {12,infty} gives at least one; {12,24,infty} gives at least two. No identification of which member is exceptional, or proof of existence of an exception. Zero still excluded from this theorem.
+
+### 49.2 Real negative arc collapses at infinity
+
+Write z=1-t, with z>0 on the real base, and
+    I=integral_0^infty dz/sqrt(z((z-1)^2+1)).
+Then b=1/z-1/(2-z). For z in (0,1) it is positive and strictly decreasing; for 1<=z<2 it is nonpositive; for z>2 it is 1/z+1/(z-2), strictly decreasing from infinity to0. Since |A|,|B|<=1, the cubic f_t(X) is strictly positive for X>=3 and strictly negative for X<=-3 (3^3-4*3-8=7). Thus {b>(k²+3)/6} is contained in {d_k<0}, which is contained in {b>(k²-3)/6}. For k>=12 the latter is contained in the two intervals
+    0<z<a=6/(k²-3),     2<z<2+c, c=6/(k²-6).
+Indeed b<1/z on the first arc and b<=1/2+1/(z-2) on the second. The negative locus mass gamma_k obeys
+    I gamma_k <= 2 sqrt(a)/sqrt(2-2a)+c/2,
+using z((z-1)^2+1)>=z(2-2a) on the first arc and >=4 on the second. Multiplying by k, the first term is at most 8/sqrt(5), the second at most 6/23. Their sum is <4 (e.g. 8/sqrt(5)<18/5 and 6/23<2/5). Also I>4: after the substitutions of section47.2, I=2 times the sum of the integrals of g1^(-1/2),g2^(-1/2) on [0,1]. Jensen on each of four equal subintervals bounds each integral below by the quarter-weighted inverse square roots of the polynomial averages. Exact Python Fraction/isqrt arithmetic on these averages was executed:
+    g1 averages [7523/3840,6653/3840,5273/3840,4103/3840]
+    floor(10000/sqrt(avg)) [7144,7597,8533,9674], sum32948
+    g2 averages [1843/1920,1453/1920,1033/1920,1303/1920]
+    floor(10000/sqrt(avg)) [10206,11495,13633,12138], sum47472.
+Thus I>=2*(32948+47472)/40000=4.021>4. Consequently the unconditional real estimate is
+    0<gamma_k<1/k  (k>=12).
+More precisely the two threshold sets b>(k² +/-3)/6 have endpoints z=6/k²+O(k^-4) near0 and z=2+6/k²+O(k^-4) near2, by the displayed rational formula for b. Squeezing the negative locus between them, the real density at z=0 is (2z)^(-1/2)(1+O(z)) and at z=2 is 1/2+O(z-2). Integration gives
+    gamma_k=(sqrt(12)/k+3/k²+O(k^-3))/I.
+The first arc, near t=1, dominates because t is ramified at the real 2-torsion point; the second is near t=-1 from below. This quantitative geometric degeneration does not prove any convergence uniform in n of the arithmetic root numbers.
+
+### 49.3 Conditional finite candidate set
+
+If C_k has only finitely many positive signs on n=1 mod M_k (or zero relative upper density there), then outside o(N) indices on this progression W(E_tn)=-G_k(t_n). Hence the original positive signs have relative natural density exactly gamma_k, strictly between0 and1/k. Define
+    delta_k=liminf_(N->infty) #{n<=N:n=1 mod M_k,W(E_tn)=+1}/#{n<=N:n=1 mod M_k}.
+For an exceptional eventually-negative C_k, necessarily delta_k=gamma_k<1/k. Therefore any proved uniform bound delta_k>=delta>0 across all positive multiples of12 restricts these possible exceptional finite parameters to k<1/delta, a finite subset of 12Z_{>0}. In particular delta>=1/12 would exclude all such exceptional finite k. If treating eventual positivity as exceptional too, the analogous necessary condition is the relative density of original negative signs equals gamma_k, and a uniform two-sign lower bound would exclude both types. A lower bound only for the original unrestricted orbit does not imply the required progression-uniform estimate. The M_k vary without a known uniform bound, and the order of the limits N->infty for fixed k and k->infty matters. No finite candidate cutoff unconditional beyond cardinality at most one; no assertion that positive density on a single progression for k12 transfers to the others. Infinity is now a genuine member of the exclusion theorem but its independent sign infinitude is precisely the original open problem. Zero retains the distinct local obstruction of section48. No full CI, independent review or new full root-number computation.
