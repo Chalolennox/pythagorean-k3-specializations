@@ -2336,3 +2336,54 @@ not just a lower bound on neutral indices. Each sign has limiting density >0.386
 Let O'_N comprise n<=N with at least one negative omitted factor: A_p(n)=-1 for exceptional p>B0, or H_p(n)=-1 for p!=23 satisfying BOTH p>Y(N) and r_p>T(N). Then actual W(C0) equals the hybrid sign except possibly on O'_N (finitely many undefined parameters excluded). If liminf #O'_N/N <0.386, both actual signs have positive upper density; if limsup <0.386, both have positive lower density. Conversely if either sign is finite (or has zero upper density), liminf #O'_N/N >=min(alpha,1-alpha)>0.386. One can replace O'_N by the set where the product of omitted factors is negative, which is smaller, since even cancellation is harmless. The threshold improves the earlier 13% support-neutral margin for absolute signs to >38.6%; no conclusion of absolute R_zero neutrality on >38.6% is implied. The only exceptional terms still omitted are the specified baselines, not their rare fluctuations at controlled primes. The old all-even-valuation support estimate remains useful for simultaneous neutrality of the reflection correction on its prescribed arc.
 
 No unconditional bound below 0.386 for O'_N obtained. Summability of the rare Haar measures alone cannot bound the omitted integer events with p>Y and r_p>T, nor the nonsummable/unknown exceptional baseline masses. The arithmetic difficulty is now the incidence (or parity) of the negative omitted factors, not the finite-prime union-bound cost. No claim of Problem H, full squarefreeness, or independent root-number engine verification. Full CI not run.
+
+
+## 48. Auxiliary object across k=0: quadratic base change and a dimension-one local obstruction at 83
+
+Status: exact auxiliary quadratic-base-change / abelian-surface identity Proved; no-go theorem for a single elliptic curve reproducing the local pair factors at p=83 on the k=12 and k=24 progressions Proved, with exact arithmetic certificate executed. Independent variation of the auxiliary global sign Open. AI-derived, independent human review pending. Owner requests an auxiliary curve extending the at-most-one-exception theorem across k=0. Read sections 43,45,47. No main or PR83 change.
+
+### 48.1 Positive construction and its limitation
+
+For k,l>0 multiples of12 on their common progression, the section43 pair sign G_k G_l equals the root number of the fixed conductor27 curve y²=x³-432 twisted by d_k d_l, since both d factors are locally square at3 and the standard coprime quadratic-twist formula gives the real sign. At k=0 this simple isotrivial construction no longer works by the same argument: the pair includes the original W(E_t) and the even-valuation correction of section45.
+
+There is an exact auxiliary object for every k, however. Put q_k=d_0 d_k (nonzero rational specialization) and L_k=Q(sqrt(q_k)); if q_k is square use the split quadratic etale algebra. Since C_k^(q_k) is Q-isomorphic to C_0, Artin formalism gives
+    W(C_k/L_k)=W(C_k/Q) W(C_0/Q)
+where for split algebra the left side is the product over its two factors. Equivalently the abelian surface Res_{L_k/Q}(C_k over L_k) is Q-isogenous to C_k x C_0 and has their product root number, both globally and locally as an abelian variety over Q. The local root over L_k itself is not necessarily the product of the two Q_p root numbers without the induction epsilon factor. See Kellock–Dokchitser, Root numbers and parity phenomena, Lemma 2.10 and Theorem 2.3, https://doi.org/10.1112/blms.12931 (HTML checked). This object has the exact product sign but its global variation is not established merely by induction. If both C0 and Ck are eventually negative, its global sign is eventually +1. Negative-sign infinitude for it would rule out simultaneous exception.
+
+### 48.2 Accessible split node at p=83
+
+Use J:y²=x³-2x²+2x, P=(1,1), t=1-x. Exact affine orbit mod83 gives order39 and discriminant hits:
+    n mod39    (x,y)     t    gamma=2t(1-t²) mod83
+    12         (51,48)   33   70
+    16         (33,25)   51   68
+    23         (33,58)   51   68
+    27         (51,35)   33   70
+Both 68 and70 are nonzero squares mod83. For the n=16 disk D'(51)=28 mod83, y=25 is nonzero, and exact rational addition gives v83(x(39P))=-2, v83(y(39P))=-3, hence v83(-x/y)=1. This is a regular accessible simple-root disk with split multiplicative E (F.28). Also (-1/83)=-1.
+
+Take M=13814060544 for k12 (section41), or M=165064220767785646080 for the joint k12,k24 progression (section42). Exact checks gcd(M,39)=3 and M mod83 respectively32,53. Thus n=1 mod M intersects n=16 mod39, and the step on this intersection is lcm(M,39), a multiple of39 with quotient prime to83. The p-adic formal logarithm identifies the closure on this progression with the full 83-adic hit disk, since [39]P has depth1 and the step quotient is a unit. As y and D' are units, t is a local coordinate and D(t) is an isometry to 83 Z_83. In particular every valuation e>=1 and every normalized nonzero D-unit modulo83 occurs infinitely often among positive indices on this progression, by congruence density; there is a unique lifted root theta in the t disk. The primitive denominator is a unit and its sixth power is a square, so D and F normalized-unit quadratic characters agree.
+
+At this node k12 and k24 have square-unit d_k: k²(1-t²)-18t equals8 or47 mod83 respectively; k and denominator are units. Thus w83(C_k)=-1, and by section45's local formula w83(C0)=(-1/83)=-1 for odd e, and -(2(F/83^e)/83) for positive even e. Hence the required local pair sign is
+    w83(C_k)w83(C0) = +1                         (odd e)
+                     (2(F/83^e)/83)             (even e).
+At each even e the pair sign takes both values as the normalized unit varies. At each odd e it is identically +1.
+
+Executed independent exact Python Fraction orbit walk and modular arithmetic:
+    v83 x(39P),y(39P),formal -2 -3 1
+    Dprime 28 gamma 68 legendre 1
+    12 gcd M,39 3 Mmod83 32 nodal unit 8 res mod83 46 k^4+64 mod83 50
+    24 gcd M,39 3 Mmod83 53 nodal unit 47 res mod83 24 k^4+64 mod83 6
+The mod83 orbit hits and order were independently enumerated in the same turn. No full root-number engine used.
+
+### 48.3 Local no-go theorem for a single auxiliary elliptic curve
+
+Suppose an elliptic curve A over Q(J) (in particular over Q(t)) has w83(A(nP))=w83(C0(t_n))w83(Ck(t_n)) for all sufficiently large indices on the k12 or joint k12,k24 progression above. We prove a contradiction; it suffices to work in the lifted root disk of 48.2. On the chosen ordinate branch y is analytic in t near theta since y is a unit. Any nonzero rational function on J admits a Laurent expansion in u=t-theta with nonzero leading coefficient in Q_83; for all sufficiently large e=v83(u), its valuation is a+me and normalized unit modulo83 is a fixed unit times (u/83^e)^m. Since D'(theta) is a unit, the target at even e varies with this unit, while the target at odd e is +1.
+
+For a short Weierstrass model of A, its invariants c4,c6,Delta,j satisfy these expansions (identically zero invariants handled by omission, and j=0 is potentially good). For sufficiently large e the sign of v83(j) relative to zero is fixed by its affine-linear valuation. If potentially good, the local root number at residue characteristic>=5 depends only on the minimal discriminant valuation (Theorem2.3(vii), with good reduction sign+1). This valuation depends only on e: the short-model minimal scaling at p>=5 is determined by the valuations of its two coefficients. Hence the root number cannot vary with the unit at fixed even e, contradiction.
+
+If potentially multiplicative, the splitting character is the squareclass of -c6. At all sufficiently large even e the local sign must vary with the normalized unit. It follows that v83(-c6) is even there (otherwise additive potentially multiplicative sign is the constant (-1/83)=-1), and that the Laurent exponent m of -c6 is odd (otherwise its unit quadratic character is independent of the normalized u-unit). Writing v83(-c6)=a+me, the even-e condition forces a even. For every sufficiently large odd e the valuation is therefore odd: A has additive potentially multiplicative reduction and w83(A)=-1, whereas the desired pair factor is +1. Contradiction. Both choices of unit and arbitrarily large e are actually realized infinitely often by orbit indices on the specified progression, so finite excluded specializations cannot repair this.
+
+The obstruction generalizes to any accessible regular split-multiplicative node at odd p>=5 on a progression permitting all sufficiently deep unit lifts: the target pair at odd e is -(-1/p), but the forced additive potentially multiplicative auxiliary sign is (-1/p). At even e the target is a nontrivial quadratic character of the normalized discriminant unit. No genus-one family over Q(J) can reproduce these local factors at such a prime. This is a local exact-match theorem, NOT a no-go theorem for equality of global root numbers: a compensating local discrepancy at other primes, or a finite-local correction factor, has not been excluded. In particular it does not rule out an auxiliary curve with global equality obtained via reciprocity rather than termwise matching. It does rule out the naive single-elliptic-curve local absorption strategy even for the first two positive k. Dimension two is sufficient and dimension one impossible for exact termwise reproduction on these progressions (the abelian surface above supplies dimension two).
+
+### 48.4 Remaining target
+
+To extend uniqueness across k0, need independent proof of infinitely many negative global signs of the auxiliary quadratic base-change object, or a nonlocal global identity involving an auxiliary curve and a controlled compensation. The obstruction at83 identifies the sign mismatch specifically at odd discriminant valuation; one cannot remove it by choosing a different rational twist of a potentially multiplicative auxiliary family while retaining both normalized-unit signs at even valuation. No proof of such compensation or global variation obtained. Section47's >38.6% margin remains available for absolute k0 signs. No proof of Problem H, full CI or independent human review.
