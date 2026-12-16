@@ -3927,3 +3927,64 @@ In addition to this replay, modular enumeration gave exact order52 with proper d
 ### 69.5 Next target and limitation
 
 Every class in Sel2(E_t), not just beta, can supply a similar reciprocity row; use the local pairing on L_V modulo L_E intersect L_V. It is legitimate to test all such rows, but their independence requires proof (generic rank1 gives only the known beta, not an unbounded supply). The global row derived here shows nonlocal coupling and produces a concrete forced companion-prime law. It does not establish that only eta survives: increasing moving support may leave a large hyperplane, and the cubic class-group and remaining local conditions are still essential. For H one would need rank control of the full reciprocity/localization system or another mechanism proving Sel2(V)=<eta> infinitely often. Avoid claiming that the single nonzero row eliminates the second Selmer class.
+
+
+## 70. Arbitrary-coordinate reciprocity detectors, the new-prime compensation obstruction, and exact two-Selmer comparison
+
+Status: local detection theorem and new-prime compensation theorem proved, with actual finite-field exhaustive checks through31 and the accessible109 certificate checked. Exact local comparison defect and Poitou–Tate reduction of the remaining rank problem derived. No new specialized Selmer group or class-group calculation; no uniform control of new-prime contributions or infinitude result. H remains open. Independent review pending. Main and PR83 unchanged.
+
+### 70.1 Arbitrary-coordinate detectors
+
+Fix a smooth rational specialization on the progression and negative arc of sections68–69, outside the finite exceptions, and use K=Q(theta), f=f_t, d=d_*, V:d y²=f(x), eta=d(xs-theta). For any rational X with f(X)!=0, beta_X=f(X)(X-theta) lies in the common norm-square kernel, because its norm is f(X)^4. It is the Kummer class of (X,1) on the twist f(X)y²=f(x), NOT generally a class in Sel2(E_t) or Sel2(V). For X=xs it is eta; for X=2 it equals beta of section69 because f(2) is square. For every alpha in Sel2(V), Hilbert reciprocity gives product_q (alpha,beta_X)_q=1.
+
+Let p>=5 be a ramified-good place of V (with respect to the common good integral cubic after any necessary coordinate scaling). Work in those good-model coordinates; the class beta_X is invariant under rational rescaling x'=c*x, f'=c³*f, since f'(X')(X'-theta')=c^4*f(X)(X-theta). At an odd p with f(X) a unit, beta_X is unramified and pairing with the local V class depends only on its valuation vector e. For splitting type(1,2), write f(x)=(x-r)g(x) mod p with g irreducible quadratic. The unique nonzero valuation vector (0,1) has pairing coefficient chi_p(g(X)) for X!=r mod p, by norm-square and the simple-root coordinate. A monic nondegenerate quadratic has character sum -1, so for irreducible g the positive and negative counts on F_p are (p-1)/2 and (p+1)/2; both remain positive after excluding r for p>=5. For splitting type(1,1,1) and nonzero vector e with two ones at roots r_i,r_j, the coefficient is chi_p((X-r_i)(X-r_j)) when X avoids all three roots. This split quadratic has (p-1)/2 negative values before exclusion of the third root, so at least (p-3)/2 remain. Thus for each nonzero local valuation vector there is a test X with f(X) a unit and nontrivial pairing. Equivalently the F2-linear span of these test functionals is the full dual of the local valuation space (annihilator zero). This assertion is about span, not that one single coordinate X realizes every functional. An inert prime has zero valuation space.
+
+For p109 of section69 (f=x³+54x-45, r=87, g=x²-22x-7 mod109), actual exhaustive evaluation of f(X)(X-r) gave 55 negative and53 positive values among108 admissible residues; X=2 negative, X=0 positive. Also tested all triples of distinct roots and all three nonzero vectors at every prime 5<=p<=31, with no failures. Actual Python:
+~~~python
+import sympy as s
+from itertools import combinations
+p=109;r=87
+f=lambda x:(x**3+54*x-45)%p
+xs=[x for x in range(p) if f(x)]
+neg=[x for x in xs if s.legendre_symbol(f(x)*(x-r)%p,p)==-1]
+pos=[x for x in xs if s.legendre_symbol(f(x)*(x-r)%p,p)==1]
+assert len(neg)==55 and len(pos)==53 and 2 in neg and 0 in pos
+for p in list(s.primerange(5,32)):
+    chi=[int(s.legendre_symbol(i,p)) for i in range(p)]
+    for roots in combinations(range(p),3):
+        for i,j in combinations(roots,2):
+            assert any(chi[((x-i)*(x-j))%p]==-1 for x in range(p) if x not in roots)
+print('PASS')
+~~~
+The character sum proof, not the finite enumeration, supplies the all-p theorem.
+
+### 70.2 Local row independence does NOT give global homogeneous row independence
+
+By weak approximation on Q we can choose a rational X with the selected residue at any target p, and sufficiently close to xs at all other primes in a prescribed finite set S, including 2,3, the bad primes of the original E and V, all poles of xs, and any additional primes to exclude. At primes where X is close to xs, beta_X=eta in the local squareclass algebra (nonzero entries of eta and local squareclasses are open). At target p we may use the good-coordinate scaling as above. We may take X in Z[S^-1], using denominator supported on S and CRT for numerators; choose denominators to meet the local approximations, and avoid the finitely many roots f(X)=0. Thus on the finite old support these test functionals, in span, independently detect each moving valuation direction, with pairing zero at all other prescribed places. At a complex cubic real place the norm-square kernel is trivial locally.
+
+However beta_X need not be unramified outside S. At any q outside S, both E,V have good reduction, alpha has even valuations, X is integral, and f is integral separable mod q. If v_q(f(X)) even, beta_X has all even valuations by separability and the norm-square relation, and the pairing is trivial. If v_q(f(X)) odd, f has a distinguished simple residue root X, beta_X is the torsion Kummer class at this root for the odd ramified twist, by section68; its valuation vector is the complement of the distinguished root. The local pairing is then the quadratic character of the normalized unit of alpha at the matched degree-one prime of K. This proves the exact compensation statement: for any alpha in Sel2(V) having a nonzero valuation vector at a ramified-good p, choose X as above detecting it and matching eta at S minus p. There MUST be some q outside S where v_q(f(X)) is odd and alpha is nonsquare at the distinguished residue root X. Indeed the finite old product is -1 and Hilbert reciprocity forces the outside product to be -1. Enlarge S by all previously found q and repeat. Therefore for this fixed specialization and fixed alpha there are infinitely many distinct possible companion primes, realized through varying coordinates X. This does not say that a fixed X has infinitely many prime factors, nor force an infinite family of original n. No independence or prime-value conjecture is needed for this necessity statement.
+
+In particular an arbitrary-coordinate test introduces additional unknown evaluations of alpha at new primes. Treating the local detector rows as homogeneous equations in the old valuation variables would incorrectly force eta itself to vanish (eta has the nonzero109 vector on the progression of section69). The new-prime terms are essential. This identifies a concrete obstruction to the proposed independent-row method, not a proof that all reciprocity methods are impossible.
+
+### 70.3 Exact local comparison defect for the ORIGINAL and modified families
+
+Let A_p and B_p be the local Kummer subspaces for E_t and V in the common H^1(Q_p,E[2]); write C_p=A_p intersect B_p. Set delta_p=dim(A_p/C_p)=dim(B_p/C_p), equal because both are self-dual under the local Tate pairing. At all places with identical conditions delta_p=0. Use section68 and the common good model at b:
+* At p>=5 with v_p(F) odd or v_p(a) odd, the original has good reduction and V an odd ramified twist. A_p is the unramified norm-square space, and B_p projects isomorphically to the valuation space. They are transverse, so delta_p=1 for type(1,2),2 for type(1,1,1). Here there is always a simple linear residue root. For even valuations the local spaces coincide.
+* At p>=5 with v_p(b)=2k, k even, both have good reduction after square scaling, so delta_p=0. For k odd, both are ramified twists of the same good integral model with twist ratio d a base-field unit squareclass. If d is locally square they coincide. Otherwise, compare their torsion Kummer generators as in section68: the difference on the factors complementary to the chosen root is the nonsquare base unit, and it is zero on the chosen factor. For type(1,2) that unit is square in the quadratic residue field, so the two lines coincide, delta_p=0. For type(1,1,1) the difference on any common valuation vector e is the nonsquare-unit vector with coordinates e; it is nonzero for every e!=0. Since both local spaces project isomorphically to the valuation space, their intersection is zero, delta_p=2. By section69 the character of the unit ratio is ((9a-uv)/p). Thus delta_p=2 precisely in the completely split, nonsquare-ratio case with k odd.
+* At p|D, and at2,3 the twist is locally square on our fixed progression; delta_p=0. At the real place on the negative arc the common cohomology space is trivial, so delta_infty=0. All other odd places are unramified twists of good reduction and delta_p=0.
+
+Hence delta=sum_p delta_p is an exact computable sum, using only the indicated prime populations; the even-D population does not enter the comparison defect, though it still matters for the common Selmer condition.
+
+### 70.4 Global duality reduces the rank-one target to a precise projection deficiency
+
+Define S_- and S_+ to be the Selmer structures given by C_p and A_p+B_p respectively, at all places. Write S_E=Sel2(E), S_V=Sel2(V), c=dim S_-, and delta as above. Then S_-=S_E intersect S_V. Local Tate duality gives C_p^perp=A_p+B_p. The quotient W=direct sum_p (A_p+B_p)/C_p is nondegenerate of dimension2delta, decomposed into the two complementary isotropic spaces A=direct sum A_p/C_p, B=direct sum B_p/C_p. Global duality (Poitou–Tate / Greenberg–Wiles dimension formula for dual Selmer structures) gives dim S_+-dim S_-=delta, and global reciprocity makes the localization image G of S_+/S_- isotropic, hence self-annihilating of dimension delta in W. This also follows directly from the usual self-duality of the image in the restricted local cohomology quotient. References consulted in web search: Mazur–Rubin, Ranks of twists of elliptic curves and Hilbert's tenth problem, Invent Math181 (2010), 541–575, https://link.springer.com/article/10.1007/s00222-010-0252-0 ; On 2-Selmer groups of twists after quadratic extension, https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/jlms.12533 (Greenberg–Wiles duality). No PDF analysis.
+
+In this notation
+    dim S_E = c+dim(G intersect A),
+    dim S_V = c+dim(G intersect B)
+            = c+delta-rank(pr_A|G),
+where pr_A is projection parallel to B. Consequently
+    dim S_E+dim S_V <= 2c+delta.
+These are exact for each specialization. On the infinite subprogression of section69 the known beta and eta have nonzero localization in A and B respectively at109 (the negative pairing proves this); hence G intersects each of A,B nontrivially. In particular dim(G intersect B)>=1 and rank(pr_A|G)<=delta-1. The target dim S_V=1 on this subprogression is now EXACTLY
+    c=0 AND rank(pr_A|G)=delta-1.
+If H^- holds then on the negative arc dim S_V>=2 by section67, so necessarily c>=1 or rank(pr_A|G)<=delta-2. This is an explicit alternative: a common Selmer class, or an extra projection deficiency. Neither is excluded by the generic rank-one certificates. Note c is NOT just the everywhere-even-valuation kernel of section68, since common conditions at b and D may allow some odd valuations. Nor can the relaxed global G be replaced by the full local direct sum W. The duality formula supplies its dimension but not its position. A useful concrete next step is to control S_- and the projection rank, e.g. by solving the specialized cubic-field localization system of section68 with the additional common local restrictions. No specialized Magma calculation or theorem forcing these conditions infinitely often; no full CI or independent review. H remains open.
