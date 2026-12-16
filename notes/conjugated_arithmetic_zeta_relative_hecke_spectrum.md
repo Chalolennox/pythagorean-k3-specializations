@@ -6017,3 +6017,188 @@ Actual exact Fraction computation of the sufficient threshold gives
 Thus limsup D_N<0.31266526 suffices for the full strict eight-block inequality and positive lower original density. A liminf version yields positive upper density. This is not a bound on the fraction of negative tail signs or even the fraction of tail reversals: the tail may reverse frequently and still meet this signed covariance test. It requires only that its short-lag products do not correlate too strongly with the CENTERED finite primary-phase pair signs, with the known real weight. For instance conditional orthogonality to these seven centered observables would make D_N->0, without requiring the full complement to be approximable by any periodic product. Under zero upper original positive density the compensation statistic must have liminf at least 0.31266526; the identity w=-1 would give T=-L and demonstrates why mere finite-local contraction is not sufficient. This criterion does not presume such a compensation impossible.
 
 The exact arithmetic target is therefore one weighted signed covariance bound for the complete tail. Sections89–90 remove their stated sectors at o(N) incidence and 97.2 removes all omitted interacting orders<=260, so none of those sectors is the source of the unresolved generic parity. Neither private prime support nor CRT on a finite family proves the required decorrelation. No full CI, new global root-number evaluations, or independent review. H and the actual A8 inequality remain open.
+
+
+## 98. Orthogonal interaction decomposition and a single-primary centered-covariance criterion
+
+Status: exact new ANOVA/CRT calculations actually executed in local Python, including all interaction degrees and the single-coordinate q=13 conditional first and second moments. New C++/GMP exact gcd certificate for ALL forty reduction orders divisible by13 up to520, 5320 gcds, all1. No upper bound on the actual infinite-tail conditional phase response proved; actual A8 contraction and H remain open. Read sections55,59,88–90,95–97. Main and PR83 unchanged. Independent review pending.
+
+### 98.1 Decompose the centered pair sign by its primary-coordinate interaction degree
+
+Use the nineteen rows and ten primary coordinates Q of sections96–97, with local factors partitioned by their unique Q-primary coordinate. For lag k, put a_q=L_q(n)L_q(n+k) and c_q=E(a_q | h), where h is the Q-free cofactor residue of section97. Over the primary phases conditional on h, these a_q are independent binary functions (finite CRT, not an assertion about the actual full tail). Write b_q=a_q-c_q, a=prod a_q, c=prod c_q. For S subset Q define
+    f_S = prod_(q in S) b_q * prod_(q outside S) c_q.
+Then a=sum_S f_S, f_empty=c. The f_S are pairwise orthogonal within each conditional phase fibre, since if S!=S' there is a centered factor appearing exactly once in the product and its conditional mean vanishes. Their squared norms are
+    E(f_S² | h)=prod_(q in S)(1-c_q²) prod_(q outside S)c_q².
+Thus the conditional squared-norm generating polynomial by interaction degree is prod_q(c_q²+(1-c_q²)X). This is an orthogonal decomposition of the known finite sign observable, not of the unknown tail.
+
+Define the weighted mean inner product over indices and lags with weights w_k=(8-k)/28. Actual exact rational arithmetic, integrating the private 43 and47 cofactor coordinates by the sparse mask distribution of section97 and enumerating the other 124320 cofactor residues, gave the following weighted energies (decimal displays):
+ degree 0 0.15515355517909793
+ degree 1 0.4449706677963493
+ degree 2 0.29957911642124185
+ degree 3 0.08635705528794002
+ degree 4 0.012788023431668552
+ degree 5 0.001092131309579251
+ degree 6 0.00005749808791302408
+ degree 7 0.000001912768326251569
+ degree 8 0.000000039263028252858885
+ degree 9 0.00000000045262526029525865
+ degree10 0.0000000000022302936728343744.
+Their exact rational sum is1. Degree>=3 energy is exactly
+    5029675963395761493978242073010078340531760450940408 /
+    50147990303375330166258008597281073860472615416601895
+    =0.1002966606033109... .
+The degree1+2 energy is about88.13% of the nonconstant energy. A naive Cauchy bound on the degree>=3 contribution is sqrt(0.10029666...) about0.3167, JUST above the section97 covariance threshold. However condition first on the common cofactor residue modulo124320, then apply Cauchy in the remaining phases and average. Integer-isqrt upper bounds with scale10^10 on each conditional square root give the rigorous weighted bound 0.30742832745472876...<0.307429. This is a bound on the absolute signed contribution from degree>=3 against ANY bounded tail pair observable (including the known real weight). Thus those degrees alone cannot reach the required 0.31266526. The constant component plus all degree>=3 terms can be bounded jointly by the same conditional square-root method; exact output 178079732826731/355200000000000<0.501350600. If D12 is the weighted signed correlation of the actual real-weighted tail pair with the sum of degree1 and2 terms, then
+    A8 <= 1/8+(7/8)(0.501350600+D12)+o(1).
+So limsup D12<0.19662688 (a safe downward threshold) suffices. In particular the higher-degree contribution has been bounded without assuming a tail distribution.
+
+For a more focused variant, exact subset energies show the four terms S={13},{13,17},{17},{13,163} have respective weighted squared norms 0.2954428333623021, 0.11887464337063625, 0.0770757242293078, 0.06620504188163233. Total energy >0.5575982428. Orthogonality and Cauchy bound the untested complement (including degree0) by sqrt(1-0.5575982428). Hence a weighted signed correlation with the sum of just these FOUR known terms <0.03284460 is sufficient. This is a low-complexity alternative, not an actual estimate of that correlation.
+
+### 98.2 The single q=13 criterion, allowing every other coordinate to be arbitrary
+
+There is an even simpler independent test, using only SIX of the nineteen factors. Let L13 be the product of local signs at p=83,631,1187,2549,5639,7867. These are ALL negative-hit factors with 13 dividing their period among p<10000. Their (period, negative residues) are the section96 rows. Let T13=w/L13 be the ENTIRE complementary actual product, including all remaining primes. Set a13(n,k)=L13(n)L13(n+k), c13(h,k)=its conditional average on the 169 primary phases given n=h mod K13, where K13=50250144 is the lcm of the Q-free (here 13-free) parts of these six periods. This cofactor is prime to13. The modulus of a13 is A13 K13 with A13=169. Let Y(n,k)=G_n G_(n+k) T13(n)T13(n+k), a binary observable with no independence or periodicity assumption. Then
+    u_n u_(n+k)=c13(n,k) Y(n,k)+(a13(n,k)-c13(n,k))Y(n,k).
+For the first term, regardless of Y, its upper mean is <=E|c13|. Actual exact conditional bitmask calculation returned for k=1,...,7:
+    E|c13|= 198355225/353844764, 15910127/28690116,
+      593311447/1061534292, 56747849/75823878,
+      198342423/353844764, 146270482/265383573, 4669018/7172529.
+All conditional c13 are nonnegative (actual smallest numerator9 out of169 across the seven lags). Weighted mean
+    C13=5829401675/9907653392=0.5883735981021488...
+and weighted centered squared norm
+    V13=E(1-c13²)=1596799099615/2511590134872=0.6357721657862694... .
+Define D13(N)=sum_k w_k mean_(n<=N)((a13-c13)Y). The exact eight-block inequality is
+    A8(N) <= 7244780731/11323032448 + (7/8) D13(N)+o(1)
+          =0.6398268983393802...+(7/8) D13(N)+o(1).
+The sufficient signed covariance threshold using B8_lower=0.73573030214 is exactly 424186466057837437/3870177106250000000=0.10960389005785114... . Thus limsup D13<0.10960389 suffices for the strict A8 contraction and positive LOWER original density. No control of the other nine primary coordinates is required; they are part of arbitrary T13. This directly sharpens the qualitative target to one chosen primary coordinate, though the numerical covariance tolerance differs from the ten-coordinate threshold. It is NOT a proof of that upper bound.
+
+For any subsequential limit of the empirical conditional means of Y(n,k), write m_k(h,x) for the mean on n=h mod K13 and n=x mod169 (CRT cells, all have fixed positive density), and mbar_k(h)=average_x m_k(h,x). Finite diagonal extraction suffices. The centered observable a13-c13 is orthogonal to functions of h, so the limiting D13 pairs only with m_k(h,x)-mbar_k(h). With
+    R13=sum_k w_k E_(h,x)|m_k(h,x)-mbar_k(h)|²
+one gets by exact Cauchy
+    |D13|<=sqrt(V13 R13).
+Actual computation gives threshold²/V13=0.01889515358219062... . Therefore an upper bound R13<0.01889515 along all subsequential conditional-mean limits suffices. A single subsequence with strict bound gives a positive upper original density. This is a condition on CONDITIONAL SHORT-LAG MEANS, not on frequency of individual tail flips. For any finite 13-free periodic complement, including arbitrary dependence on all other primary coordinates, CRT and real equidistribution give R13=0. This is not established for the actual pointwise finite but globally unbounded prime product. The key remaining task is ruling out its required phase sensitivity, including possible leakage from 13-free periods because the finite-to-infinite integer-density passage is not uniform.
+
+### 98.3 Exact all-prime 13-interacting order certificate through520
+
+To make an actual arithmetic exclusion for this reduced target, independently executed the section97.2 denominator stripping and sextic gcd method using C++ GMP rational/integer arithmetic, for EVERY r divisible by13 in 13<=r<=520. The exact method strips all prime supports from denominators of x((r/l)P), l prime dividing r, and all primes below10000, then checks gcd with F_h for h=1,...,floor(r/2). Actual results: forty orders, 5320 gcds, all1. (The twenty r<=260 had 1360 checks, so the twenty new orders contribute3960 checks.) Largest stripped denominator had143351 bits at r=481; r=520 had120714 bits. This proves there is NO p>10000 of exact reduction order divisible by13 and <=520 which divides ANY primitive orbit discriminant F_n. The C++ code was compiled with g++ -O2 -lgmpxx -lgmp and actually run. No factorization of the large numbers or prime-size cutoff above10000. This extends the all-prime exclusion on the one necessary primary coordinate to double the preceding order limit. The arbitrary high-order portion remains open.
+
+Replay of exact C++ computation:
+~~~cpp
+#include <gmpxx.h>
+#include <iostream>
+#include <map>
+#include <vector>
+#include <cstdlib>
+using namespace std;
+struct Pt {mpq_class x,y;};map<int,Pt> pts{{1,{1,1}}};
+Pt add(const Pt &a,const Pt &b){
+    mpq_class l;
+    if(a.x==b.x&&a.y==b.y)l=(3*a.x*a.x-4*a.x+2)/(2*a.y);
+    else l=(b.y-a.y)/(b.x-a.x);
+    mpq_class x=l*l+2-a.x-b.x,y=l*(a.x-x)-a.y;return {x,y};
+}
+const Pt& point(int n){
+    auto it=pts.find(n);if(it!=pts.end())return it->second;
+    return pts.emplace(n,add(point(n/2),point(n-n/2))).first->second;
+}
+mpz_class strip(mpz_class B,const mpz_class &D){
+    mpz_class g;while(true){
+        mpz_gcd(g.get_mpz_t(),B.get_mpz_t(),D.get_mpz_t());if(g==1)break;
+        mpz_divexact(B.get_mpz_t(),B.get_mpz_t(),g.get_mpz_t());
+    }return B;
+}
+int main(){
+    int R=520;vector<bool> is(10000,true);mpz_class small=1;
+    for(int p=2;p<10000;p++)if(is[p]){
+        small*=p;for(int j=2*p;j<10000;j+=p)is[j]=false;
+    }
+    vector<mpz_class> Ds(R/2+1);
+    for(int n=1;n<=R/2;n++){
+        mpq_class t=1-point(n).x;
+        mpz_class u=t.get_num(),v=t.get_den(),U=u*u,V=v*v;
+        Ds[n]=abs(U*U*U-30*U*U*V-24*U*V*V-V*V*V);
+    }
+    int count=0,non=0;
+    for(int r=13;r<=R;r+=13){
+        mpz_class B=point(r).x.get_den();
+        for(int ell=2,m=r;ell<=m;ell++)if(m%ell==0){
+            B=strip(B,point(r/ell).x.get_den());while(m%ell==0)m/=ell;
+        }
+        B=strip(B,small);mpz_class g;
+        for(int h=1;h<=r/2;h++){
+            mpz_gcd(g.get_mpz_t(),B.get_mpz_t(),Ds[h].get_mpz_t());
+            count++;if(g!=1){cout<<"HIT "<<r<<" "<<h<<" "<<g<<endl;non++;}
+        }
+        cout<<r<<" bits "<<mpz_sizeinbase(B.get_mpz_t(),2)<<endl;
+    }
+    cout<<"TOTAL "<<count<<" "<<non<<endl;
+}
+~~~
+
+### 98.4 Replay of exact interaction calculations
+
+Use rows,Q,groups,K,S and masks from section97.1, with S=124320. The following is the executed arithmetic core (printing abbreviated). It derives the joint squared-energy polynomial and individual subset energies by averaging independent private 43/47 coordinates exactly, then counting common-cofactor table states. The q13 histogram also gives C13 and V13. Integer square roots use a strict upper endpoint; no floating-point square-root bounds used in inequalities.
+~~~python
+from fractions import Fraction as F
+from math import gcd,lcm,prod,isqrt
+from collections import Counter
+from itertools import product,combinations
+W=[F(8-k,28) for k in range(1,8)]
+mean=[F(0)]*11;scale=10**10;high=F(0);rest=F(0)
+subsets=[(i,) for i in range(10)]+list(combinations(range(10),2))
+ener={t:F(0) for t in subsets}
+C13=V13=F(0)
+for k in range(1,8):
+    group_tables=[];denoms=[]
+    for q,g in groups.items():
+        A=lcm(*(a for a,b,hs in g))
+        B=lcm(*(b for a,b,hs in g));Sg=gcd(B,S);priv=B//Sg
+        tables=[]
+        for a,b,hs in g:
+            m=masks(a,b,hs,A,k);s=gcd(b,S);p=b//s
+            assert gcd(s,p)==1
+            dist=[Counter(m[j] for j in range(h,b,s)) for h in range(s)]
+            tables.append((s,p,dist))
+        assert prod(p for s,p,d in tables)==priv
+        vals=[];hist=Counter()
+        for h in range(Sg):
+            fixed=0;ds=[]
+            for s,p,d in tables:
+                ct=d[h%s]
+                if p==1:fixed^=next(iter(ct))
+                else:ds.append(ct.items())
+            v=0
+            for states in product(*ds):
+                m=fixed;wt=1
+                for x,c in states:m^=x;wt*=c
+                z=A-2*m.bit_count();v+=wt*z*z;hist[z]+=wt
+            vals.append(v)
+        if q==13:
+            assert sum(hist.values())==B
+            C13+=W[k-1]*F(sum(abs(z)*v for z,v in hist.items()),A*B)
+            V13+=W[k-1]*(1-F(sum(z*z*v for z,v in hist.items()),A*A*B))
+        group_tables.append((Sg,vals));denoms.append(A*A*priv)
+    den=prod(denoms)
+    hist=Counter(tuple(v[h%s] for s,v in group_tables) for h in range(S))
+    totals=[0]*11;hu=ru=0;subnums={t:0 for t in subsets}
+    for vals,wt in hist.items():
+        p=[1]
+        for v,d in zip(vals,denoms):
+            z=[0]*(len(p)+1)
+            for j,x in enumerate(p):
+                z[j]+=x*v;z[j+1]+=x*(d-v)
+            p=z
+        for j,x in enumerate(p):totals[j]+=wt*x
+        for t in subsets:
+            subnums[t]+=wt*prod((d-v if i in t else v)
+                                  for i,(d,v) in enumerate(zip(denoms,vals)))
+        hu+=wt*(isqrt(sum(p[3:])*scale*scale//den)+1)
+        ru+=wt*(isqrt((p[0]+sum(p[3:]))*scale*scale//den)+1)
+    assert sum(totals)==S*den
+    for j,x in enumerate(totals):mean[j]+=W[k-1]*F(x,S*den)
+    for t,v in subnums.items():ener[t]+=W[k-1]*F(v,S*den)
+    high+=W[k-1]*F(hu,S*scale);rest+=W[k-1]*F(ru,S*scale)
+assert sum(mean)==1
+assert high<F('0.307429') and rest<F('0.501350600')
+assert C13==F(5829401675,9907653392)
+assert V13==F(1596799099615,2511590134872)
+~~~
+The exact covariance bound for the actual signs is still open. We have controlled higher-order interactions, found a single-primary sufficient condition and excluded all small 13-interacting omitted orders through520. These results do not justify claiming the tail has no phase sensitivity: the countermodel w=-1, T13=-L13 has the compensating dependence, and the arithmetic task is to show that actual remaining primes cannot collectively do so. No new absolute root-number computations, no full CI or independent review.
