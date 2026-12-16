@@ -1489,3 +1489,53 @@ Reproduction algorithm: for each prime use affine chord/tangent addition mod p w
 Exact full-sign transport condition: if the selected set is the ENTIRE distinct good support of F_n and the floor preserves all those hits, let k count reflected primes, and let E be the product of local root factors at additional primes of F_m. Original f_n=f_m=1, so W_n W_m=(-1)^k E. An odd k and independently certified E=1 would give opposite FULL signs. For a truncated selection there are also unselected factors at both endpoints. The calculation does not determine E, even if m is the least admissible index. An infinite collection of such full certificates, with both indices escaping to infinity, would suffice for H.
 
 Height barrier for full-power floor: let t_n=u/v and t_m=u'/v' primitive, H_n=max(|u|,v), H_m similarly. If a modulus C divides u'v+uv' and t_m != -t_n, then C<=2H_n H_m. If C divides (u'v)^2-(uv')^2 and t_m²!=t_n² then C<=2H_n² H_m² (even the constant 1 suffices for a difference of nonnegative squares). Thus for a mixed floor preserving all prime powers of |F_n|, H_m >= sqrt(|F_n|/2)/H_n. For a pure reflection on C, H_m>=C/(2H_n). On a fixed compact real t-interval avoiding real sextic zeros, |F_n| is comparable to H_n^6; since log H_n=2 n² hat h(P)+O(1), a distinct mixed full-power floor must have m²>=2n²-O(1), and pure reflection on full |F_n| would require m²>=5n²-O(1) if it existed (inert obstruction may prevent it). These are lower bounds, not constructions; they do not apply to radical-only floors without control of the radical size. They explain why a small step or rounding to the nearest index cannot in general retain the full discriminant congruence information. No squarefree or height lower bound for radical assumed. Next task: optimize a partial reflection floor for neutral residual sign E rather than exact real distance; no proof E=1 infinitely often. No main or PR83 change.
+
+
+## 30. Full-source reflection floor, x-only composite verifier, and neutral-old-support progressions (16 December 2026)
+
+Status: exact modular ladder and finite full-source certificates Proved/Certified; all checks below executed in Python/SymPy. Infinite progressions with neutral known support and no additional primes up to a fixed cutoff Proved; residual global parity Open. Derived with ChatGPT, independent human review pending. Continues sections 28–29 in response to the owner's suggestion of rational rounding of a quadratically conjugated reflection. Consulted PR92 LOCAL_REFLECTION_BALANCE, PROBLEM_H_FIXED_DEPTH_DYADIC_AUXILIARY_SIEVE, PROBLEM_H_ONE_ROUGH_BASE_PARITY_CRT_EXTENSION and ROOT_PARITY_ORBIT_CONDITIONAL_CRT_SIEVE; the new computation is an actual complete-source floor, not a new hybrid sign density theorem.
+
+### 30.1 Factorization-free verifier for a proposed floor
+
+For modulus C prime to 6 use projective x-coordinates (X:Z). Doubling and differential addition for J with x(P)=1 give
+    dbl(X,Z)=((X²-2Z²)²,4XZ(X²-2XZ+2Z²)),
+    adddiff((X,Z),(Y,W))=((XY-2ZW)²,(XW-YZ)²).
+The second formula represents x(U+V) when U-V=+/-P, by the usual identity x(U+V)x(U-V)=(x(U)x(V)-2)²/(x(U)-x(V))²; includes the projective exceptional values by extension. Start A=(1,0), B=(1,1), and for each binary digit of m, form S=adddiff(A,B), then set (A,B)=(dbl(A),S) for digit 0 or (S,dbl(B)) for digit 1. Inductively A,B are x(kP),x((k+1)P) and the difference remains P. The homogeneous pairs never simultaneously vanish modulo p>=5: doubling is the degree-four morphism on the Kummer line of good reduction; in adddiff simultaneous zero requires equal finite x with x²=2, hence the two points are opposite with double T, contradicting difference P (which is not T). Equal points would have zero difference; both at O impossible. This also proves primitive coordinates modulo arbitrary prime powers and their product, without needing a scalar modular inverse until the final t is needed.
+
+Compute U=Z-X and homogeneous F(U,Z) modulo C. A gcd with C detects all chosen divisor support, even if the target index is enormous. For a given source t_n=u/v primitive with v unit mod C=|F_n|, check
+    G_same=gcd(C,vU-uZ), G_opp=gcd(C,vU+uZ).
+If G_same*G_opp=C, all source prime powers are preserved with equal/opposite coordinates (blocks coprime because source t and denominators are units at good hits). For squarefree source C, the exact product of local root factors from all shared primes at the two endpoints is Jacobi(-1,G_opp). Same holds if every exponent in C is odd; otherwise the radical symbol or correction is needed. This verifier requires no factoring of C, provided the stated squarefree/odd-exponent certificate is independently available. It is O(log m) modular ladder steps, not a general method of finding the destination m. In particular one can also sieve ANY proposed destination for new primes by computing gcd(F(U,Z), product of primes <=B outside the known set), using a separate ladder modulo that product. No enormous rational orbit coordinates are constructed.
+
+### 30.2 Full source 3P and exact arithmetic progressions
+
+Source t_3=-40/9, F_3=-2377273841=-307*7743563. Both primes verified by SymPy isprime (small deterministic range); archived W_3=-1. Compute exact point orders using BSGS to find an annihilating multiple in Hasse interval, then strip prime factors of that multiple. Orders:
+    p=307 r=163; p=7743563 r=3872025=3²*5²*17209.
+Original reductions (x,y)=(176,285),(3441589,286788). At 307 reflected t=175 attained at residues 23,140 mod163, with points (133,17),(133,290). At 7743563 retain residues +/-3 mod3872025. Exact CRT classes modulo L=631140075:
+    286529853,313634028,317506047,344610222.
+The least positive is 286529853. At every such index both original primes are ineligible, as the 307 eligibility flips and the other remains nonsplit. The original source has t<-1, so this example is arithmetic-only, not a real approximation of the reflected parameter outside J(R)'s range.
+
+For all four representatives the composite-ladder value t_m mod C is 321788058, compared with t_3 mod C=1320707685. G_same=7743563, G_opp=307. Thus the full-source reflection is checked directly modulo the composite. The residues D(t_m) mod p² (in order 307,7743563) are respectively
+    (42980,39259260412086)
+    (2149,16557193483844)
+    (31314,56922784485303)
+    (13815,19662083478576).
+Nonzero multiples of p certify both source prime valuations exactly one at these destinations. At the source the corresponding residues are (69382,22269248217920). By the formal kernel exponent p modulo p², replacing m by m+k*L*C preserves all these certificates, L*C=1500392790304278075. Each such progression contains infinitely many distinct rational orbit parameters.
+
+The floor can also be optimized for eligibility rather than literal reflection. Exact modular factorization of D and BSGS at the same two primes give the complete accessible t classes:
+    p307: t268 eligible at +/-37, t175 ineligible at +/-23, t132 eligible at +/-3, t39 ineligible at +/-53 (all mod163);
+    p7743563: t4301975 ineligible at +/-3 only (mod3872025).
+Thus allow the second nonsplit root t39 at307, reducing the least positive destination to 131648853. The eight classes modulo L are 131648853,162625047,286529853,313634028,317506047,344610222,468515028,499491222. Both smallest new representatives have valuations exactly one at both old primes, verified mod p². This is a genuine extra degree of freedom for parity-only rounding.
+
+### 30.3 New-support screen without constructing destination sextic
+
+Executed binary ladder modulo the product of ALL primes 5<=p<=10000 except 307, then a gcd with the evaluated homogeneous F. Tested candidates m=m0+kL for 0<=k<30 for each listed m0, requiring both old prime valuations exactly one. First passing examples with no additional prime <=10000:
+    m0=131648853, k=8, m=5180769453;
+    m0=286529853, k=2, m=1548810003;
+    m0=313634028, k=1, m=944774103.
+All have m=3 mod6. These are new full-source certificates with a finite new-support screen, not complete root numbers. For even m on the literal-reflection progressions, the retained residue +/-3 mod3872025 forces m=2 or8 mod10, so 23 occurs, but is ineligible on the original orbit. Include it as a third known neutral prime. Screening with the prime product also excluding 23 shows m=313634028 itself (m=0 mod6) has no other prime <=10000, and D(t_m) mod529=253 certifies v23(F_m)=1 (t_m=18 mod23). Thus both period-six control labels can be realized on infinite arithmetic progressions while the old support is neutral and the new support below 10000 is absent or known neutral: simply refine the step by the lcm of the finite reduction orders in the screen, and by the old-prime-square periods and 6. This proof of infinite progressions is only for FIXED cutoff, no assertion for all cutoffs simultaneously.
+
+For the odd representative 1548810003, let R_m=|F_m|/(307*7743563) on the valuation-one progression. Then R_m is coprime to the removed source, has no prime <=10000, and W_m=(-1)^number of eligible primes in R_m. More explicitly Jacobi(2uv(v²-u²),R_m)=J_3(m) since both removed eligibility symbols are -1 and their product +1. Hence W_m=J_3(m)*(-1)^(Omega(R_m)+even-valuation-eligible-count(R_m)). For the even representative 313634028 remove 23 as well, changing this Jacobi factor to -J_3(m) because the three removed primes are ineligible and have valuation one. Thus the two simple control labels must be distinguished from the residual labels after removing known primes. The unknown cofactor can be enormous and no claim is made that its parity is now easy. The correct residual neutral condition is simply that the number of eligible primes outside the known neutral support is even. No independent certificate of that condition for any of these new destinations was obtained.
+
+Replay details: /tmp/floor_full.py, Python 3 standard arithmetic with SymPy factorint for the small annihilating multiples, factor_list of D over the two prime fields and sqrt_mod; x-only ladder checked against affine scalar multiplication at indices 1..299 at both primes, including O. All assertions passed. This section records the actual algorithm and outputs; no standalone script committed, no full CI or human review. No main or PR83 change.
+
+Next target: exploit the much cheaper composite-modulus verifier to choose moving destinations based on independent residual parity certificates rather than real distance, and prove infinitely many such certificates. The current construction gives infinitely many exact old-support-neutral destinations but does NOT establish the sign of any one full new specialization. The earlier global tail obstacle remains.
