@@ -5340,3 +5340,62 @@ affects O_eta(N/(log log R(N))^eta)=o(N) for every growing order cutoff R(N) (cl
 The matched shifts of section89 are positive and at most L_max(N)=N^o(1) in the original index, with a fixed finite number of types. Set R_c(N)=(1+L_max(N)^2) J_N. The section79 resultant envelope gives, for each shift L, common-support starts with r_p>R_c at most
     O((1+L^2)/log(2R_c) * (N/R_c+1))=o(N).
 Here no p>Y is necessary (again r<2p). Thus after removing o(N) matched pairs, all shared discriminant primes have order at most R_c=N^o(1). This strengthens the high-order shared-support separation of section89 (which used both the far-prime and high-order conditions). Apply the removals in 90.1--90.3 simultaneously, e.g. taking R(N)=T_*(N), and also the existing far-sector deletions from section89. The limiting matched-pair density remains (1-gamma)(2D1+D3)/6. The omitted ordinary signs now have no contributions in the removed sectors; large-order support is private to the endpoints. The unresolved tail still contains fixed/intermediate Q-dependent factors not included in the finite clock product, and generic large target orders and balanced lattices. In particular disjointness of primes is not independence of their signs. No lower bound on agreeing tail fraction (or upper bound on e_N) is obtained. These are analytic consequences of the prior certified height and resultant inputs; no numerical tests newly executed. No full CI or independent human review.
+
+
+## 91. Unconditional simultaneous-positive lower density on the full rational unit circle
+
+Status: proved for height-ordered unrestricted rational t, not for the nP orbit or intermediate square-hypotenuse conic. Extends section27's original reflection-pair density to simultaneous positive signs of the specific section41 nodal-square modified family and the original family. Exact symbolic checks executed. Independent review pending. Read canonical paper, sections27–28,37,41,75,87–90. Main and PR83 unchanged.
+
+### 91.1 Full-circle transfer on a fixed rational congruence cylinder
+
+Use the same f_t, A,B,x_*=144-6B/A, d_*=f_t(x_*), V_t=E_t^(d_*), and D=t^6-30t^4-24t^2-1. Fix the integer
+    M=512*27*767397887=10608508389888.
+Consider primitive pairs u,v, v>0, u=0 mod M, v=1 mod M, with t=u/v. The congruence applies to both t and -t. The nodal twist is defined away from t=+/-1 and its zeros; our sector below avoids them. At 2 and3 the local-square seed d_*(0)=2986560, v2=6, d_*(0)/64=46665=1 mod8, v3=2, d_*(0)/9=331840=1 mod3, and integrality of the rational function near zero give local square d_*(t), as in section41. No assumption that 1+t^2 is a rational square.
+
+At an odd p>=5 dividing the primitive sextic F(u,v), all of A,B,1+t^2,1-t^2 are p-units, and the original has multiplicative reduction. The exact nodal identity is d_*=144(144-9B/A)^2 mod p. The possible common zero occurs only at p*=767397887, from the exact resultant
+    Res_t(D,8t^2+t-8)=767397887.
+That prime does not divide F on the cylinder. Hence at all multiplicative primes the twist is locally trivial. At p>=5 not dividing F or u^2+v^2 the original has good reduction (including primes dividing v, by using 1/t). Local twist ratio is 1 for even valuation and (-1/p) for odd valuation of d_*. This includes primes dividing 1-t^2 if d_* has a pole.
+
+Crucial extension beyond the square-hypotenuse orbit: at an odd p|u^2+v^2, primitivity implies p=1 mod4 and both u,v are units. Set k=v_p(1+t^2)>0. A,B have valuation -k and the original short model discriminant has valuation -3k since D=-8 mod p at t^2=-1. Scale x,y by p^(2j),p^(3j), respectively, where j=ceil(k/4), obtaining coefficient valuations 4j-k,6j-k and discriminant valuation 12j-3k in {0,3,6,9}. The model is minimal because the discriminant valuation is <12. The tame Kodaira types are respectively I0,III,I0*,III*. An unramified quadratic twist preserves the local root number (conductor exponent even); a ramified twist interchanges discriminant valuations 0 and6, or3 and9 modulo12, preserving the local signs because (-1/p)=+1 and III and III* both have sign (-2/p). See Dokchitser, Root numbers and parity phenomena, Bull. Lond. Math. Soc., Theorem 2.3, https://doi.org/10.1112/blms.12931 (HTML formula verified). Thus for EVERY quadratic twist at those hypotenuse primes the ratio is +1, equal to (-1,d_*)_p. This argument does not require k even or a particular valuation of d_*, so no separate exclusion of 5,13 is necessary. The archimedean ratio is +1. Hilbert reciprocity, using d_* local square at2,3, proves
+    W(V_t)=sign(d_*(t)) W(E_t)
+on the cylinder for all defined smooth specializations. The same formula holds for -t. This is a full rational-circle congruence-certificate, not a claim of the all-index section75 formula for arbitrary rational t.
+
+### 91.2 Match two ORIGINAL fibres without losing the modified transfer
+
+Choose the positive-area sector 6<t<7. Then D(t)>0: t^4(t^2-30)>6*6^4 and 24t^2+1<24*49+1, so the difference is positive. Also both x_*(t),x_*(-t)>141 since |12t/(1-t^2)|<3. Since |A|,|B|<=1, both d_*(t),d_*(-t)>0. Therefore on the entire chosen sector/cylinder the 91.1 identity gives W(V_t)=W(E_t), W(V_-t)=W(E_-t).
+
+The ordinary reflection E_-t=E_t^(-1) has local root ratio (-1/p) at every p>=5 dividing F and +1 elsewhere at odd primes (at hypotenuse primes -1 is square). At2 the two normalized models near t=0 have the same local sign by the canonical table (A,B)=(1,0) mod16; at3 both have good reduction. The archimedean signs agree. Thus if F(u,v) is squarefree,
+    W(E_t) W(E_-t) = Jacobi(-1,F(u,v)) = -1,
+since F>0, F= -1 mod4, and F prime to6 on the cylinder. This is a different real sector and congruence from section27 (where F<0 and u odd, v divisible by4). The crucial combination is now
+    W(E_t)=W(V_t)=-W(E_-t)=-W(V_-t).
+Exactly one of t,-t has BOTH original and modified signs positive, and the other has BOTH signs negative. This is an unconditional absolute joint-sign counting certificate, not an estimate of an unknown tail or a claim of pointwise identification of which member is positive.
+
+### 91.3 Positive lower density by height
+
+F is a separable integral binary sextic, and F(0,1)=-1 proves that the specified congruence class has no fixed square divisor. The fixed-congruence positive-area form of Greaves's squarefree theorem, as stated in Lemma 6.2 of Rank Growth of Elliptic Curves in Non-Abelian Extensions, https://academic.oup.com/imrn/article/2021/24/18411/5673238 (actual HTML lemma and proof checked), supplies asymptotic c_F vol(Omega) H^2 + O(H^2/(log H)^(1/3)) with c_F>0 for squarefree pairs in H*Omega. Take a fixed smooth positive-area domain Omega inside 0<v<u<1, 6v<u<7v. Squarefree F implies gcd(u,v)=1 since any common prime contributes a sixth power. Hence distinct pairs are distinct positive rational parameters of height <=H. Each reflected pair contributes exactly one joint-positive parameter of the same height and one joint-negative parameter. Since the total count of rationals of height <=H is O(H^2), both joint signs have positive lower height density on the full rational unit circle. No Chowla hypothesis, no degree-eight squarefree sieve for the twist numerator, and no rank/order lattice cutoff are required. The positive lower bound may be tiny because the chosen modulus is large; no numerical density constant evaluated. The usual rank-parity qualification on the rank-bearing V family gives infinitely many rank>=2 modified fibres (or infinite 2-primary Sha). Unlike on J, E_t itself has no guaranteed non-torsion section at unrestricted t. In particular an original positive root number may have rank zero. The full-circle sign theorem is not a rank>=2 theorem for the original family.
+
+### 91.4 Executed verification and exact boundary of application
+
+Actual Python/SymPy check (initial execution had a syntax error in an extraneous test line; corrected and rerun PASS):
+~~~python
+import sympy as s
+t=s.symbols('t');a=1-t*t;b=1+t*t;A=a/b;B=2*t/b
+x=144-6*B/A;d=x**3+4*A*x-8*B
+D=t**6-30*t**4-24*t*t-1
+assert s.resultant(D,8*t*t+t-8,t)==767397887
+assert s.cancel(d-(x**3+(4*a*144-32*2*t)/b))==0
+assert s.cancel(4*A**3+27*B**2+4*D/b**3)==0
+assert s.cancel(-16*(4*(4*A)**3+27*(-8*B)**2)-4096*D/b**3)==0
+assert s.rem(s.together(d-144*(144-9*B/A)**2).as_numer_denom()[0],D,t)==0
+assert d.subs(t,0)==2986560
+assert int(d.subs(t,0)/64)%8==1 and int(d.subs(t,0)/9)%3==1
+u,v=s.symbols('u v');F=u**6-30*u**4*v*v-24*u*u*v**4-v**6
+assert F.subs({u:0,v:1})==-1
+for k in range(1,9):
+    j=(k+3)//4; val=12*j-3*k
+    assert 0<=val<12
+    print(k,4*j-k,6*j-k,val,(val+6)%12)
+~~~
+The actual resultant is exactly the exceptional prime, D(6)=6911, the eight local valuation rows repeat mod4, and all assertions passed. These checks are symbolic and congruence checks, not direct global root-number computations or an executed squarefree sieve through large H.
+
+Restriction to original orbit remains a separate obstruction. The height of t_n grows exponentially in n^2, hence only O(sqrt(log H)) indices have rational height <=H, versus order H^2 rational points on the full circle. Moreover section28's Fermat argument excludes reflection of any nonzero first-branch point back to J(Q). The positive-t sector (6,7) used here itself lies outside the real range t_n<1; its negative reflection need not have a rational lift. The intermediate conic 1+t^2 square is reflection invariant but thin and pulls the degree-six discriminant back to degree12, outside the direct Greaves theorem used above. Accordingly no inference to H, no claim of a positive density on the conic, and no assertion that an arbitrary positive-density circle population intersects the orbit infinitely. No full CI or independent review.
