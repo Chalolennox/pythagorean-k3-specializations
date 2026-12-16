@@ -4222,3 +4222,95 @@ Actual independent Python Fraction replay in this turn checked square/twice-squa
     1 12 + (6,7)   (3,1)
     2 12 + (-12,5) (-3,2)
 All three odd exceptional corrections are neutral by section73.1 for these six as well. First-branch (A,B) mod16 at10,11,12 are (15,8),(1,0),(15,0), and B divisible by3 in each. Thus first-branch C2*C3=-1,+1,-1 respectively by the proved tables, with sign(d)=+. In particular the already archived W(E_(t12))=-1 in F.38 gives the additional modified sign W(V_(t12))=+1 without another Magma call or factorization. For branch2 at10,11,12 the remaining local evaluation, where original signs are known, can use the same script; no sign assigned here without it. Do not infer unknown original signs at10P,11P or12P+T from these corrections. No new original factor data queried in this turn. The pole is not counted, and no claim that the finite positive proportions hold asymptotically. Main and PR83 untouched.
+
+
+## 75. Universal first-branch parity transfer with exactly one exceptional prime
+
+Status: all-index 2-adic correction proved, all odd primes except one removed, exact accessible exceptional classes and depth-two counterexample to the uncorrected universal formula certified. Executed SymPy and modular affine/Jacobian arithmetic PASS. The corrected transfer formula holds for every positive nP index; the simpler formula holds on all odd indices and outside two even residue classes. No new absolute root-number computation or H conclusion. Independent review pending.
+
+### 75.1 All-index local parity law
+
+Use t=t_n, A=(1-t²)/(1+t²), B=2t/(1+t²), xs=144-6B/A, d=xs³+4Axs-8B. The original branch has no t=+/-1 (z=0 or2 gives T or +/- (P+T), incompatible with a positive multiple of nontorsion P); the irreducibility of F gives d!=0. Use the proved canonical paper period-six theorem Lemmas A,B,D: odd n has t in8 Z2 (including t=0); even n has s=1/t in4 Z2, v2(s)=2v2(n). In both cases xs is divisible by16 in Z2, by direct substitution of t or s in xs. The exact identity
+    d/64 = xs³/64 + 9A - B/2
+gives v2(d)=6 for every n and
+    d/64 mod8 = 1 for odd n;
+                3 for n=2 mod4;
+                7 for n=0 mod4.
+For odd n, A=1 mod8 and B/2=t/(1+t²)=0 mod8. For even n, A=(s²-1)/(s²+1)=-1 mod8 and B/2=s/(1+s²)=s mod8, where s=4 mod8 for n=2 mod4 and s=0 mod8 for n=0 mod4. This is an exact proof, not extrapolation of the user Magma table.
+
+For odd n, d is locally square at2. For even n, d has squareclass -5 or -1; twisting by -1 is ordinary reflection of E_t, which leaves w2 unchanged since (A,B) mod16 is (15,8) or (15,0) and the canonical w2 table is unchanged under B->-B at those pairs. The additional unramified twist by5 leaves w2 unchanged since the original (and its reflection) has conductor exponent6 at2. Hence C2=w2(V)w2(E)(-1,d)_2=(-1)^(n+1) for every n. At3 the original always has good reduction on nP, so C3=1 by the good-reduction quadratic twist formula, regardless of d.
+
+At any odd hypotenuse prime, b=U²+V² is a square and the common good model after local coordinate scaling exists as in section68.3. Both E and V are twists of good reduction, and p=1 mod4, so their local signs and (-1,d)_p are all +1 even when d has odd valuation. In particular 5 and13 are no longer exceptions. At any other odd good place the corrected factor is +1. At multiplicative primes p>=5 dividing D the nodal-square formula d=144(144-9B/A)² modp shows d is a square unit unless p=p*=767397887 and t is a common root of D(t) and 8t²+t-8. Thus the full formula of section73 reduces to
+    W(V_tn)=(-1)^(n+1) sign(d_n) C_*(n) W(E_tn),
+where C_*=1 except at the exceptional common root.
+
+### 75.2 Exact exceptional accessibility and a counterexample
+
+Executed SymPy gcd over F_p*:
+    gcd(D(t),8t²+t-8)=t+47990124.
+Unique parameter t0=719407763; z0=47990125, ordinate squares=342540701, with roots +/-225811493. Executed modular group addition, exact order check [r]P=O and [r/q]P!=O for every prime q|r, r=47965488. BSGS found
+    [12930364]P=(47990125,225811493) modp*;
+    [35035124]P=negative of that point modp*.
+These are exactly the two index classes modulo r, both even. At the exceptional parameter A=-1728, B=-27648 modp*, and the split multiplicative character (-c6/p*)=(-6912 B/p*)=+1; w_p*(E)=-1. p*=3 mod4. If e=v_p*(d)>0 and u=d/p*^e, then at these two classes
+    C_*(n)=-1 if e odd;
+           (u/p*) if e even.
+Indeed an odd ramified twist of multiplicative reduction has local sign (-1/p*)=-1 and the Hilbert factor is also -1, while an even valuation is an unramified unit twist of multiplicative reduction. All other indices have C_*=1. This gives an exact corrected all-index formula, requiring only local arithmetic at a single explicit prime, never any factorization.
+
+At n=12930364 executed two independent mod p*² computations (Jacobian short-Weierstrass and affine binary multiplication with all denominators invertible for this index):
+    t modp*² = 529169109296010628;
+    D(t)/p* modp* = 744655571;
+    d(t)/p* modp* = 352088650.
+Both valuations are exactly1. Thus C_*=-1, a rigorous counterexample to the uncorrected identity at this index, independent of the unknown absolute original root number. No full enormous rational orbit term constructed. Further executed Jacobian computations:
+    n          t modp*²             D/p* modp*   d/p* modp*
+    35035124   559679698953698015    525680132     603535077
+    60895852   498658519638323241    196233123     100642223
+    83000612   1290771639320633      306704693      87583617
+All valuations exactly1. Exact derivatives at t0: D'=621985921, F'=451848170, d'=17266164 modulo p* (nonzero). In particular the nonzero change of d/p* between first and third rows proves formal depth of [r]P is exactly1: depth>=2 would leave t and d unchanged modulo p*². The local t-coordinate is etale at the exceptional points since their ordinates are units. Formal logarithm at the odd good prime, followed by the local analytic t and d functions with unit derivative, shows d(t_(h+rk))/p* is an isometry of Z_p* onto Z_p* for each h in the two classes (linear coefficient unit modulo p*, higher coefficients divisible by p*). Thus there is a unique kappa in Z_p* with e=1+v_p*(k-kappa), with uniform first nonzero unit digits for Haar-distributed k. In each exceptional class the natural density of C_*=-1 is p*/(p*+1)+1/(2(p*+1))=1-1/(2(p*+1)), by counting cylinders and bounding the remaining deepest cylinder, and the complementary density is 1/(2(p*+1)). Consequently the exact global natural density of failure of the simpler transfer formula is
+    (2/r)*(1-1/(2(p*+1))),
+less than 2/r=4.16966465555401e-8. No assumption on original root-number distribution enters this computation.
+
+### 75.3 Reproducible arithmetic
+
+Actual independent Python affine check, using the original integral model:
+~~~python
+import sympy as s
+p=767397887;r=47965488;h=12930364
+t=s.symbols('t')
+D=t**6-30*t**4-24*t*t-1
+assert s.gcd(s.Poly(D,t,modulus=p),s.Poly(8*t*t+t-8,t,modulus=p)).monic()==s.Poly(t+47990124,t,modulus=p)
+def add(U,V,m):
+    if U is None:return V
+    if V is None:return U
+    x,y=U;z,w=V
+    if x==z:
+        if (y+w)%m==0:return None
+        l=(3*x*x-4*x+2)*pow(2*y,-1,m)%m
+    else:l=(w-y)*pow(z-x,-1,m)%m
+    a=(l*l+2-x-z)%m
+    return a,(l*(x-a)-y)%m
+def mul(n,Q,m):
+    U=None
+    for bit in bin(n)[2:]:
+        U=add(U,U,m)
+        if bit=='1':U=add(U,Q,m)
+    return U
+P=(1,1)
+assert mul(r,P,p) is None and all(mul(r//q,P,p) is not None for q in s.factorint(r))
+assert mul(h,P,p)==(47990125,225811493)
+assert mul(r-h,P,p)==(47990125,541586394)
+m=p*p
+Q=mul(h,P,m);tt=(1-Q[0])%m
+A=(1-tt*tt)*pow(1+tt*tt,-1,m)%m
+B=2*tt*pow(1+tt*tt,-1,m)%m
+xs=(144-6*B*pow(A,-1,m))%m
+d=(xs**3+4*A*xs-8*B)%m
+DD=int(D.subs(t,tt))%m
+assert (tt,DD,d)==(529169109296010628,744655571*p,352088650*p)
+assert s.legendre_symbol(-6912*B,p)==1
+print('PASS')
+~~~
+The displayed replay combines actual separately executed gcd, order, BSGS and affine tests. The extra three modp² rows were executed with standard Jacobian doubling/addition on short model X=z-2/3, a4=2/3, a6=20/27. No global factorization, no Magma rerun. The direct order and point checks suffice to reproduce the discrete-log certificate without BSGS search.
+
+### 75.4 Consequence and scope
+
+The original conjectured simpler identity is proved on every odd n and every even n outside the two exceptional residue classes, so the earlier huge modulus M is unnecessary for those relative signs. In particular on all odd n with d<0, and on all nonexceptional even n with d>0, the pair has opposite signs; these are positive-density sectors by real elliptic equidistribution along fixed progressions. This strengthens the relative-sign theorem, but does not select which member has positive root number. The even-index positive arc is much larger than the earlier negative arc; still no absolute sign distribution or H proof. No all-index formula for the T branch claimed here. Independent review pending; main and PR83 untouched.
