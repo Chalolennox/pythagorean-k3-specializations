@@ -4184,3 +4184,41 @@ for n in range(1,10):
     zz=m*m+2-z-P[0];S=(zz,m*(z-zz)-y)
 ~~~
 The local squareclasses and prime support checks were actually executed; this replay combines the two executed runs. The remaining local roots can be obtained by RootNumber(E,p) on E and the twist by the small local squareclass representative at p=2,3, using Magma V2.30-1 documented syntax https://docs.magma-maths.org/ArithmeticGeometry/EllipticCurvesOverQAndNumberFields/intro-2.html . No call to global RootNumber(E), Conductor(E), or Factorization of any new value is needed. Script supplied to owner, not executed by agent. No density or H conclusion from this finite table.
+
+
+## 74. Completed early modified-reflection sign table: user Magma local certificate
+
+Status: user Magma V2.30-1 local-root-number results complete section73. Agent independently replayed rational arithmetic, odd-exception tests and sign multiplication in Python, extending the arithmetic checks through n=12. No new global root-number engine or full factorization, and no asymptotic sign claim. Independent review pending.
+
+Actual user output (wall59.5s CPU58.779s memory32.09MB seed2497566505):
+    branch n  W(E) sign(d) C2 C3 W(V)
+    1      1   1     1      1  1  1
+    1      2  -1     1     -1  1  1
+    1      3  -1     1      1  1 -1
+    1      4  -1     1     -1  1  1
+    1      5  -1    -1      1  1  1
+    1      6   1     1     -1  1 -1
+    1      7   1     1      1  1  1
+    1      8  -1     1     -1  1  1
+    1      9   1     1      1  1  1
+    2      1   POLE (no elliptic specialization assigned)
+    2      2   1     1      1  1  1
+    2      3  -1     1      1 -1  1
+    2      4  -1     1      1  1 -1
+    2      5  -1     1     -1  1  1
+    2      6  -1     1      1 -1  1
+    2      7   1     1      1  1  1
+    2      8  -1     1      1 -1  1
+    2      9   1     1      1 -1 -1
+FINAL ROOT NUMBERS branch1 [1,1,-1,1,1,-1,1,1,1]; branch2 [0,1,1,-1,1,1,1,1,-1], where 0 is the script's pole sentinel, NOT a root number.
+
+All nine first-branch predictions and all previously evaluated partial corrections agree. The 17 comparable original signs have 7 positives; the modified signs have 13 (7/9 and 6/8 by branch). These are finite sample proportions, not density estimates. The original signs are inherited from the archived original computation with its certification status. No new full factorization of the degree-eight numerator.
+
+Actual independent Python Fraction replay in this turn checked square/twice-square hypotenuse and absence of exceptional odd discriminant primes 5,13,767397887 and absence of 767397887 in the hypotenuse for every defined specialization through12, using the code in section73.2 extended to range(1,13). All pass. Multiplying the user-supplied C2,C3 by the known original signs and exact rational sign(d) reproduces both arrays and the count13. New outputs for n=10..12 (branch,n,sign(d),v2+unit mod8,v3+unit mod3):
+    1 10 + (6,3)   (2,2)
+    2 10 + (-6,1)  (-3,1)
+    1 11 + (6,1)   (1,2)
+    2 11 + (-9,1)  (0,1)
+    1 12 + (6,7)   (3,1)
+    2 12 + (-12,5) (-3,2)
+All three odd exceptional corrections are neutral by section73.1 for these six as well. First-branch (A,B) mod16 at10,11,12 are (15,8),(1,0),(15,0), and B divisible by3 in each. Thus first-branch C2*C3=-1,+1,-1 respectively by the proved tables, with sign(d)=+. In particular the already archived W(E_(t12))=-1 in F.38 gives the additional modified sign W(V_(t12))=+1 without another Magma call or factorization. For branch2 at10,11,12 the remaining local evaluation, where original signs are known, can use the same script; no sign assigned here without it. Do not infer unknown original signs at10P,11P or12P+T from these corrections. No new original factor data queried in this turn. The pole is not counted, and no claim that the finite positive proportions hold asymptotically. Main and PR83 untouched.
