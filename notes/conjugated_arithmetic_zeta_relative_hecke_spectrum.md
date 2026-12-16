@@ -3107,3 +3107,110 @@ assert sum(sorted([h for l,h in intervals],reverse=True)[:2])<F(614,1000)
 print('CERT PASS')
 ~~~
 Actual output of the seven rational lower bounds converted to float: 001 .3864442509701881; 010 .4084987879648773; 011 .3873322091717057; 100 .20380541488167986; 101 .18263883608850823; 110 .20469337308319746; 111 .408621641183537. The displayed rounded-down thresholds in 57.3 follow from these rational sums (can be asserted directly without floats). Full CI and independent review not run. No new factorization or root-number engine evaluation. Next substantive target is a projected tail bound for one character, preferably 010 where normalized-unit data cancels, or a structural subgroup restriction on the omitted factors. No claim of actual sign variation from the group algebra alone.
+
+
+## 58. The projected 010 character on the entire orbit, including a growing exceptional baseline sector
+
+Status: all-index exact reflected pair identity, unconditional growing periodic-baseline equidistribution lemma, and >40.86% lower density for each sign of the enlarged hybrid Proved using the earlier local root formula, scalar lifting decomposition and rank-two accessibility bound. Executed new rational quadrature, polynomial and orbit Jacobi checks PASS. Full projected tail and Problem H remain Open. AI-derived; independent review pending. Owner selects chi_010 from section57 and requests continuation. Read sections28,38–40,45–47,57 and PR92 TORUS_WEIGHTED_NEUTRALITY_EVEN_POWER_ESCAPE, TORUS_PRIMARY_AWARE_TARGET_ORDER_TAIL, TORUS_HYBRID_DIRECT_PROBLEM_H_BRIDGE, JOINT_BRIDGE_CUBIC_NORM. No change to main or PR83.
+
+### 58.1 Remove the n=1 mod6 / common progression restriction
+
+Use all positive indices n on the nP branch. As before t=1-x(nP), d=(1+t)/(1-t), E_ref=E_-t^(d), which is rationally isomorphic to E_t^(-d). Write F=v^6 D(u/v) for primitive t=u/v, U the radical of good primes of positive even valuation, epsilon_n=(3/|F|) the established period-six sequence. The same nontorsion-section argument of section39.2 applies without restricting n. The endpoints t=+/-1 do not occur (T is torsion, and 1+t² is a rational square on the orbit); t=0 causes no problem for this moving twist (d=1).
+
+At every p>=5 dividing F all of t,1-t,1+t,1+t² are units. By section28.3 the identity
+    [t(t^4-29t²-26)/3]^2+3(1-t^4)=D(t)(t^4-28t²-27)/9
+gives (d/p)=(-3/p) because 1+t² is a square unit and d=(1-t²)/(1-t)^2. This works even at 23. Since E_t has multiplicative reduction at these primes and -d is a unit, the pair of local signs multiplies to (-d/p)=(3/p), independently of the original eligibility character. At odd hypotenuse primes d is a unit, and the conductor exponent of E_t is even (canonical local formula), so its local root number is unchanged by the unramified twist -d; pair product +1. At all remaining p>=5 E_t has good reduction and the pair product is (-1/p) if v_p(d) odd, +1 otherwise. This includes primes at which t has a pole, by the good integral model there. Odd valuations of d cannot occur at p|F or p|c. Hilbert reciprocity yields
+    product_(p>=5:v_p(d) odd) (-1/p)=sign(d)*(-1,d)_2*(-1,d)_3.
+The product at infinity is +1. Define the finite-local sign
+    K_23(n)=w2(E_t) w2(E_t^(-d)) w3(E_t) w3(E_t^(-d))
+            *(-1,d)_2*(-1,d)_3.
+Here subscript 23 means places TWO AND THREE, not prime twenty-three. The exact identity on ALL n is
+    V2(n)=W(E_t) W(E_-t^(d))
+         =K_23(n) epsilon_n sign(d) (3/U).
+Indeed product_(p|F)(3/p)=(3/|F|)*(3/U). There are no p=2,3 in F by the archived primitive congruences; p=23 contributes identically +1 to this projected correction since (3/23)=+1. On n=1,5 mod6, K_23 epsilon=+1 by section39. No new value of K_23 asserted elsewhere; it is a finite-local Riemann-integrable function of profinite n by continuity of local root numbers and Hilbert symbols off the finitely many zeros/poles/singular fibers on each local elliptic orbit closure. Each local marginal is nonatomic, by nontorsion of P. Thus it admits finite congruence approximation with arbitrarily small limiting error. The original untwisted reflected family is not substituted for this rank-bearing moving twist.
+
+New exact Python checks actually executed: symbolic expansion of the polynomial identity above; rational chord/tangent generation n=1..24, primitive F prime to6 and Jacobi(3,abs(F))=+1 iff n=0,1,5 mod6. These are checks of algebra and the weighted law, not independently computed local Tate-algorithm signs.
+
+### 58.2 Real geometric margin on the whole orbit
+
+The real sign G=sign(d) is negative iff x(nP)>2. Its Haar mass alpha is I^-1 times integral from2 to infinity dz/sqrt(z((z-1)^2+1)), with I the full integral. The exact integral certificate below was newly executed in the container. It gives
+    .4086138847996502 < alpha < .40872719345262354
+when rounded for display (use the rational bounds for assertions; safe decimal endpoints .4086138847 and .4087271935). In particular min(alpha,1-alpha)>.4086. This is now a margin relative to ALL positive integer indices, not relative to a fixed thin progression. For any fixed finite-local correction, including K_23 epsilon, real equidistribution on fixed congruence classes gives both hybrid signs limiting density at least alpha. No claim the omitted full correction is small.
+
+### 58.3 Include a growing, not merely fixed, family of exceptional deterministic baselines
+
+Use the SCALAR projected lifting decomposition of section40.1 for p=5,7 mod12 (other primes give trivial factor). Write B_p=(3/p) at positive even v_p(F), +1 otherwise, B_p=C_p R_p, where C_p is periodic of period r_p and R_p requires the first extra p-lift in a hit residue. This is the scalar decomposition; at exceptional even s_p it need not coincide term by term with the projection of the three-vector decomposition of section56. Both are valid exact factorizations. At all regular primes C_p=1. Let
+    T0(N)=max(1,floor(log log N/16)),
+    L_N=lcm(1,...,T0(N)),
+    D_N(n)=product_(p: r_p<=T0(N)) C_p(n).
+The product is finite: every p with fixed reduction order r divides the x-denominator of [r]P, a nonzero integer. D_N is periodic with period dividing L_N. In particular this includes ALL exceptional baseline factors with r_p<=T0(N), however their signs are distributed, not just a fixed finite collection. Any additional fixed finite baseline factors may be included as well without changing the proof.
+
+Here is an unconditional uniform real equidistribution argument for these growing periods. Write theta(P) for the irrational normalized real elliptic logarithm and ||.|| for distance modulo1. Canonical height comparison (or the explicit section40.2 bound log H_m<=m² log8) and the local real parameter at O give
+    ||m theta(P)|| >= c exp(-C m²), m>=1
+for some fixed positive c,C. To justify this, near O the elliptic logarithm has absolute normalized value comparable to 1/sqrt(x), while rational x([m]P) has height at most exp(O(m²)); away from O the circle distance has a fixed positive lower bound. No transcendence estimate for theta is assumed.
+
+For integer T>=1, log lcm(1,...,T)=psi(T)<=4(log2)T. Indeed for m integer every prime power in (m,2m] contributes one factor of its prime to binomial(2m,m), so psi(2m)-psi(m)<=2m log2; summing dyadic intervals and bounding T by the next power of2 proves the assertion. Thus L_N <= (log N)^(1/4) for large N. For every fixed positive integer L0 (an auxiliary congruence modulus), take period L=L0 L_N. Each residue class modulo L has N/L+O(1) integer indices. For every fixed nonzero integer Fourier mode k the absolute mean of exp(2 pi i k n theta(P)) on any such class is bounded, uniformly in the class, by
+    O( (L/N) / ||k L theta(P)|| )
+      <= O( (L/N) exp(C k² L²) ) = o(1),
+because L=O((log N)^(1/4)). This follows from the geometric progression formula, with constants allowed to depend on fixed L0,k. Approximation by trigonometric polynomials then proves equidistribution uniformly in the residue class for any fixed real Haar-Riemann-integrable function, particularly the two arcs of G. It follows that for EVERY binary periodic multiplier Z_N of period dividing L0 L_N, the sign G(nP) Z_N(n) has each sign's relative frequency at least alpha-o(1) among n<=N. The multiplier may be chosen differently for each N and need not have a limiting law. This is the new baseline absorption lemma. The logarithmic-logarithmic cutoff is intentionally conservative; no stronger elliptic-logarithm bound used.
+
+### 58.4 Enlarged hybrid and remaining projected tail
+
+Set Y=N sqrt(log N), T=sqrt(N)(log N)^(1/4), and H_N=product R_p over p<=Y OR r_p<=T as in section40.4. Work on the whole interval [1,N], not conditioning on any progression. Define
+    V2_hyb,N(n)=G(nP) K_23(n) epsilon_n D_N(n) H_N(n).
+For fixed B, the rare product through p<=B differs from H_N on at most
+    12 N sum_(p>B) 1/(p r_p)+o(N)
+indices, using the first-lift count and archived rank-two accessibility bound of section40.4. The sum tends to zero as B grows. For this fixed B, approximate the finite-local factor K_23 epsilon prod_(p<=B) R_p by a fixed-period binary sequence with arbitrarily small density error, via its profinite Riemann integrability. Multiplying by D_N does not change the discrepancy. Apply the uniform real equidistribution lemma of 58.3 to the resulting periodic multiplier of G. Let N tend to infinity first, then the finite-local approximation error tend to zero and B tend to infinity. This proves
+    liminf_(N->infty) N^-1 #{n<=N: V2_hyb,N(n)=sigma} >= alpha > .4086
+for BOTH sigma=+1 and -1. The hybrid need not have a limiting density, because D_N need not converge in mean. The conclusion is a lower-density statement sufficient for the sign comparison. It includes all low-order exceptional baselines without a summability hypothesis on their product.
+
+The actual pair satisfies exactly V2(n)=V2_hyb,N(n) T_N(n), with
+    T_N(n) = product_(p:r_p>T0(N)) C_p(n)
+             *product_(p>Y AND r_p>T) R_p(n).
+In both products only p=5,7 mod12 are relevant. No nontrivial C_p exists below100000 by the earlier finite scan (exceptional primes there have no hits); every other C_p is associated with exceptional formal depth. The first omitted product therefore only contains exceptional baselines with growing reduction order. The second is the projected high-high rare tail. The cutoff T0 grows very slowly, but removes the need to bound any fixed exceptional baseline population in advance.
+
+If liminf_N N^-1 #{n<=N:T_N(n)=-1}<.4086, there are infinitely many opposite-sign pairs of the two rank-bearing families (indeed positive upper density of each pair sign). If the limsup is <.4086, both pair signs have positive lower density. Conversely eventual V2=+1 (or zero upper density of negative signs) forces the omitted projected product to be negative on at least alpha of all indices in relative lower limit. The same bound holds for eventual V2=-1 by interchanging the two hybrid signs. This improves the scope of the section57 threshold from one fixed congruence class to the full orbit, and absorbs a growing exceptional baseline sector. No bound below that threshold for the actual omitted product is established. Opposite-sign-pair infinitude would imply at least one of the two rank-bearing families has infinitely many positive signs, but still would not identify the original E_t family. Standard parity/finite-Sha qualification for rank>=2 remains.
+
+### 58.5 Reproducible arithmetic certificate and scope
+
+Actually executed in the container:
+~~~python
+from fractions import Fraction as F
+from math import isqrt
+import sympy as s
+M=10000; Q=10**8; den=M**4
+def g1(i): return i**4-2*i*i*M*M+2*den
+def g2(i): return 2*i**4-2*i*i*M*M+den
+def bounds(g,a,b):
+    lo=hi=0
+    for i in range(a,b):
+        x,y=g(i),g(i+1); mn,mx=min(x,y),max(x,y)
+        if g==g2 and 2*i*i<=M*M<=2*(i+1)**2: mn=den//2
+        lo+=isqrt(Q*Q*den//mx); hi+=isqrt(Q*Q*den//mn)+1
+    return lo,hi
+l1,h1=bounds(g1,0,M); l2,h2=bounds(g2,0,M)
+l,h=bounds(g2,0,7071)[0],bounds(g2,0,7072)[1]
+lo,hi=F(l,h1+h2),F(h,l1+l2)
+print('negative d arc mass',float(lo),float(hi))
+assert lo>F(4084,10000) and hi<F(1,2)
+t=s.symbols('t'); D=t**6-30*t**4-24*t*t-1
+L=t*(t**4-29*t*t-26)/3
+assert s.expand(9*(L**2+3*(1-t**4))-D*(t**4-28*t*t-27))==0
+print('polynomial identity PASS')
+P=(F(1),F(1)); R=None
+def add(A,B):
+    if A is None:return B
+    if B is None:return A
+    x,y=A;u,v=B
+    if x==u and y==-v:return None
+    m=(v-y)/(u-x) if x!=u else (3*x*x-4*x+2)/(2*y)
+    z=m*m+2-x-u
+    return z,m*(x-z)-y
+for n in range(1,25):
+    R=add(R,P); x,y=R; t=1-x; u,v=t.numerator,t.denominator
+    Fn=u**6-30*u**4*v*v-24*u*u*v**4-v**6
+    assert Fn%2 and Fn%3
+    assert s.jacobi_symbol(3,abs(Fn))==(1 if n%6 in (0,1,5) else -1)
+print('weighted Jacobi law n=1..24 PASS')
+~~~
+The alpha lower bound .4086 follows directly from the computed rational lower endpoint (the executed assertion used the weaker .4084). No new factorization, full root-number engine computation, full CI or independent review. The new proof does not assert that the large-prime tail is o(N) or that the original H is solved.
