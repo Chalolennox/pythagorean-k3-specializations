@@ -3852,3 +3852,78 @@ for u,v,p in [(0,1,17),(3,4,19),(3,4,1259),(3,4,3511),(-40,9,5),(-561,400,4073)]
     print(u,v,p,r,sorted(q.degree() for q,e in s.factor_list(g)[1]))
 ~~~
 Literature context (web search abstracts/snippets, no full PDF analysis): Schaefer, How to do a p-descent on an elliptic curve, https://eref.uni-bayreuth.de/id/eprint/6228/; Klagsbrun-Mazur-Rubin, Disparity in Selmer ranks of quadratic twists of elliptic curves, https://annals.math.princeton.edu/2013/178-1/p05. Fixed-curve twist distribution results do not give a rank-one Selmer density on our thin varying-cubic-field orbit. Next target is the rank of the finite valuation/unit localization system, especially whether the shared F-prime class eta is the only globally compatible nonzero valuation vector on infinitely many negative-arc indices. No Magma specialized descent or class group run, full CI, or independent review. H remains open.
+
+
+## 69. Cross-family Hilbert reciprocity: explicit global valuation row and an infinite partially split prime certificate
+
+Status: necessary global compatibility equation on the ramified valuation image of section68, and a nonzero-row certificate on an explicit infinite original subprogression. Exact modular orbit and polynomial arithmetic actually executed. The equation is independent of the choice of everywhere-even-valuation lift; it does not prove that the surviving valuation image has dimension one or that the even-valuation kernel vanishes. H remains open. Independent review pending. Main and PR83 unchanged.
+
+### 69.1 Use the original section as a second global test class
+
+Retain notation of section68: a=v²-u², b=v²+u² (square on nP), N=144a-12uv, F=(bN³+4a³N-16uv a³)/64, D=u⁶-30u⁴v²-24u²v⁴-v⁶, d=64F/(ba³), xs=N/a. V:d y²=f_t(x). Work on the fixed n=1 mod M progression (M=13814060544), away from the finite exceptional specializations of section67, and within the negative arc -101/100<t<-1 so K=Q(theta) is a complex cubic. The original section x=2 has Kummer squareclass beta=2-theta, norm f_t(2)=16(1-t)/(1+t²) a rational square. It belongs to Sel2(E_t) under the common 2-torsion identification. The known V class is eta=d(xs-theta).
+
+For any alpha in Sel2(V), Hilbert reciprocity in K gives product over all places q of K of (alpha,beta)_q=1. On the norm-square kernel of the cubic algebra the product of Hilbert symbols over q|p is the local Tate pairing (identify E[2] with kernel of product on the three copies of mu2; the Weil pairing is the restriction of the coordinatewise dot product in additive F2 notation). Each local Kummer image is isotropic for this pairing. Thus any p at which the two local Kummer images coincide contributes 1. In particular this includes 2,3 and p|D, where d is locally square, and ordinary odd good places with an unramified twist (both Kummer images are the unramified subgroup). At the real place both norm-square restrictions are trivial because K has signature (1,1). Standard local Tate isotropy reference: Hasse principle for Kummer varieties in the case of generic 2-torsion, https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/plms.70066 (web search excerpt verified, not a full article reading).
+
+### 69.2 Explicit coefficient at each type of moving prime
+
+For each finite prime q of K set e_q=v_q(alpha) mod2. Write chi_q(c) for the quadratic character of a residue unit. At p>=5 dividing F to odd order, E has good reduction, so beta has even valuations. Let b_q be the quadratic character of its unit part (remove an even uniformizer power before reducing; independent of uniformizer). Then the local product is
+    H_p(alpha,beta)=product_(q|p) b_q^(e_q).
+This follows from the odd-residue-characteristic Hilbert symbol formula. For a local vector given by the torsion class at a rational root r, its complement vector has H_p=b_qr by the norm-square condition on beta. In particular at a partially split F-prime, the unique nonzero vector e=(0,1) has H_p=b_qr, r=xs mod p. When 2-r is nonzero modulo p, b_qr=( (2-r)/p ). If 2-r=0 one must use the normalized unit character, not a zero Legendre symbol; possible at denominator primes (e.g. p71) so do not omit this qualification. At completely split primes all three coefficients b_q are given by the same normalized rule. A nontrivial character vector gives one nonzero linear functional on the two-dimensional local valuation space.
+
+At p>=5 dividing a to odd order, only t=-1 side is possible on nP (1-t and v squares). The original curve has good reduction and residue cubic x³+8. If p=2 mod3 the roots form type(1,2), beta is locally square: at the simple root -2 beta=4, and at the quadratic pair its residue norm is4. Thus H_p=1. If p=1 mod3, the three roots are -2,-2zeta,-2zeta². The characters of 2-r are 1,(-2/p),(-2/p) since zeta is a cube root of unity and a square. Norm-compatible valuations have even total parity. Therefore H_p=(-2/p)^(e_{-2}). The known eta has zero local Kummer class at these a-primes by section68.
+
+At p>=5 with v_p(b)=2k and k odd, let c=sqrt(b) in Z and take the common good model by scaling roots theta'=c theta. Its polynomial is x³+4a x-16uv c. The original E and V are both ramified twists of that good model, with twist ratio d of even valuation. Their distinguished original and modified sections have good-model x-coordinates 2c and c xs, reducing to the simple root0. Thus beta is the torsion Kummer class associated to root0 for the original ramified twist, by section68. The analogous V local torsion class has the same valuation vector (complement of 0), and differs from beta by the squareclass of d on the other factors, and no change at the 0 factor (torsion Kummer formula). Since V local Kummer classes are isotropic, the desired pairing is with that difference. The norm-square valuation relation gives the exact expression
+    H_p=( (9a-uv)/p )^(e_0).
+Indeed b*d mod p =4a xs-16uv=64(9a-uv), b is a rational square, and the displayed residue is a unit on the fixed progression by the disjointness checks of section68. The quadratic character of a base-field unit in a residue extension of degree f is its base-field character to the power f. Therefore sum of f_i e_i over the complement of 0 equals e_0 mod2. At a partially split b-prime e_0=0, so H_p=1 automatically. If k even both twists have good reduction and no contribution. The known eta also has e_0=0.
+
+Assemble all contributions:
+    product_(p>=5, v_p(F) odd) product_(q|p) b_q^(e_q)
+    * product_(p>=5, v_p(a) odd, p=1 mod3) (-2/p)^(e_{-2})
+    * product_(p>=5, v_p(b)=2 mod4) ( (9a-uv)/p )^(e_0)
+    = 1.
+Only positive valuations of the indicated integers are included. This is a linear equation over F2 on the allowed valuation space, independent of the even-valuation lift chosen. At p|D the pairing is trivial even when the local valuation image is nonzero. All local differences have been accounted for under the fixed progression conditions. No claim that this single equation suffices for global Selmer membership.
+
+### 69.3 Specialization to eta: exact product law at odd F-primes
+
+For alpha=eta, the a-prime contribution is trivial, the b-prime contribution is trivial, and the F-prime valuation vector is the complement of the matched root xs. Therefore the preceding row gives
+    product_(p>=5, v_p(F) odd) b_(q_xs) = 1.
+When 2-xs is a unit use b_(q_xs)=( (2-xs)/p ); otherwise use its normalized unit character as in 69.2. In particular the number of negative matched-root characters at the odd F-valuation primes is even. This is a derived reciprocity law, not an independence assumption. It also shows why this row cannot eliminate the known section. It does not assert that other vectors in its kernel are valid Selmer classes.
+
+### 69.4 Nonzero-row certificate on an infinite subprogression
+
+Actually executed exact rational addition on J and modular point enumeration gave:
+    p=109, ord_p(P)=52,
+    [5]P=(88,72) mod109,
+    [13]P=(26,97) mod109, [26]P=(34,0) mod109, [52]P=O.
+The exact rational fifth parameter is t5=34440/34969. For this parameter F mod109²=6431=59*109, so v_109(F)=1. Mod109 t=22, xs=87, and the reduced original cubic is
+    x³+54x-45=(x+22)(x²-22x-7) mod109,
+with irreducible quadratic. The character ( (2-87)/109 )=-1. In good reduction, [109*52]P is in formal depth at least2, so t_n congruent t5 mod109² for all n=5 mod5668, with denominators units. Thus v_109(F)=1, splitting type(1,2), and the negative coefficient persist on that residue class. Chinese remaindering with n=1 mod M gives
+    n=12184001399809 mod19574523790848.
+The class is nonempty, and real elliptic equidistribution on it gives infinitely many indices on the specified negative arc. On every such index the 109-coordinate has coefficient 1 in the F2 reciprocity row. Hence the ambient local valuation space of section68 has a proper hyperplane containing the global image. In particular the vector supported ONLY at109 with its unique nonzero partially split coordinate is impossible, even allowing arbitrary everywhere-even-valuation lifts. The known eta has e_109=1, so its other moving F-prime contributions must compensate it. It follows that at least one OTHER odd F-prime with negative matched-root character exists at every such index. This is a forced simultaneous prime-support statement without factoring these enormous orbit terms, not a bound on the total support or a second independent class. It does not show that the corresponding single-prime vector satisfies the ideal-class condition before reciprocity; the proper hyperplane is a restriction of the ambient space, not a certified rank drop after all other global conditions.
+
+Executed scan of p<2500 located the candidate109 and exact replay verified all the preceding certificate data. Minimal reproducible check:
+~~~python
+import sympy as s
+from fractions import Fraction as Q
+from sympy.ntheory.modular import solve_congruence
+P=(Q(1),Q(1)); S=P
+for n in range(2,6):
+    x,y=S;X,Y=P
+    m=(3*x*x-4*x+2)/(2*y) if x==X else (Y-y)/(X-x)
+    z=m*m+2-x-X; S=(z,m*(x-z)-y)
+t=1-S[0];u,v=t.numerator,t.denominator
+a=v*v-u*u;b=v*v+u*u;N=144*a-12*u*v
+F=(b*N**3+4*a**3*N-16*u*v*a**3)//64
+p=109;x=s.symbols('x')
+assert t==Q(34440,34969) and F%(p*p)==6431
+assert N*pow(a,-1,p)%p==87
+g=s.Poly(x**3+4*a*pow(b,-1,p)*x-16*u*v*pow(b,-1,p),x,modulus=p)
+assert sorted(q.degree() for q,e in s.factor_list(g)[1])==[1,2]
+assert s.legendre_symbol(2-87,p)==-1
+assert solve_congruence((1,13814060544),(5,52*109))==(12184001399809,19574523790848)
+~~~
+In addition to this replay, modular enumeration gave exact order52 with proper divisor checks as above. No specialized number-field Selmer/class group computations, no full CI or independent review.
+
+### 69.5 Next target and limitation
+
+Every class in Sel2(E_t), not just beta, can supply a similar reciprocity row; use the local pairing on L_V modulo L_E intersect L_V. It is legitimate to test all such rows, but their independence requires proof (generic rank1 gives only the known beta, not an unbounded supply). The global row derived here shows nonlocal coupling and produces a concrete forced companion-prime law. It does not establish that only eta survives: increasing moving support may leave a large hyperplane, and the cubic class-group and remaining local conditions are still essential. For H one would need rank control of the full reciprocity/localization system or another mechanism proving Sel2(V)=<eta> infinitely often. Avoid claiming that the single nonzero row eliminates the second Selmer class.
