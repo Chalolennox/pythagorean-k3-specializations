@@ -1,0 +1,18 @@
+PASS p prime
+factorization of r: {2: 4, 3: 1, 23: 2, 1889: 1}
+PASS r = product of factorization
+PASS D(t0) = 0 mod p
+PASS 8t0^2+t0-8 = 0 mod p
+PASS P on curve y^2=x^3-2x^2+2x
+PASS r*P = O mod p
+PASS (r/q)*P != O for all prime q|r
+PASS h*P mod p
+PASS (r-h)*P mod p
+tt, D(tt), d = 529169109296010628 571447111728178477 270192086046682550
+PASS tt = 529169109296010628
+PASS D(tt) = 744655571*p mod p^2
+PASS d = 352088650*p mod p^2
+PASS v_p(D(tt)) = 1
+PASS v_p(d) = 1
+PASS Legendre(-6912*B, p) = +1
+ALL PASS
