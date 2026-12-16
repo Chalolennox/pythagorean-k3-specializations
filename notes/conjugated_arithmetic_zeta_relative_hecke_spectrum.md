@@ -1428,3 +1428,43 @@ Finite check: exact Python/SymPy evaluation of F, factorization and isprime for 
 No new orbit factorization.
 
 Restriction to original orbit: Greaves counts unrestricted two-dimensional primitive integer pairs, not the thin orbit t_n. Furthermore the reflection partner cannot generally be taken as a second original orbit index. For both t and -t to lie on J's rational parameter set would require the fiber product of y²=(1-t)(1+t²) and z²=(1+t)(1+t²), with geometric branch union {1,-1,i,-i,infty}; the independent quadratic covers have connected normalization of genus 5-3=2, so only finitely many common rational t by Faltings. The reflection pair argument therefore cannot be transferred unchanged to nP. In particular it does not prove H or even infinitely many independently recognizable neutral single indices there. The intermediate Pythagorean conic 1+t²=h² contains the original orbit and is reflection-invariant, but its rational parametrization pulls F back to an irreducible degree-12 binary form as documented in PR92 ROOT_PARITY_RATIONAL_CONIC_COMPATIBLE_NORM_LAW; Greaves's degree-six theorem does not directly apply there. Next target: an asymmetric, single-member certificate compatible with the elliptic condition, or an independent arithmetic argument transferring neutral-defect occurrences to the thin orbit. No main or PR83 changes.
+
+
+## 28. Moving reflection translation and its constant quadratic-algebra realization (16 December 2026)
+
+Status: exact rational nonintersection and modular translation identities Proved; finite exact replay PASS. No infinitude of neutral defects on the original orbit or new full sign. Derived with ChatGPT; independent human review pending. Owner asks whether reflection on the rational circle can be expressed as a more complicated translation compatible with the elliptic recurrence. Consulted canonical paper F.2, F.28, F.50, reflection-pair paragraph, PR92 LOCAL_REFLECTION_BALANCE_2026-12-05 and ROOT_PARITY_FULL_CIRCLE_INTERSECTION_CLASSIFICATION_2026-12-08. The known modular split-prime reflection criterion is not new; the stronger global exclusion and explicit moving translation on the entire composite discriminant algebra are the deductions here.
+
+### 28.1 No nontrivial rational reflection partner on J for the original branch
+
+Let Q=nP, t=1-x(Q), x=r² with r rational nonzero, y²=(1-t)(1+t²). Then h²=1+t² with h=y/r rational. Suppose a rational point Q* on J has parameter -t. Its ordinate satisfies y*²=(1+t)h², hence 1+t is a rational square, regardless of the branch of Q*. Also 1-t=r². Thus k²=1-t² for a rational k. For t nonzero, take nonnegative h,k. The rational right triangle with legs h+k,h-k and hypotenuse 2 has area (h²-k²)/2=t², a nonzero rational square. This contradicts Fermat's square-area right-triangle theorem (equivalently 1 is not a congruent number). The endpoint t=-1 would require 1+t²=2 square and does not occur on the original branch; t=1 does not occur. Therefore no nonzero parameter on nP has its exact negative on J(Q), including the translated branch. The point t=0 is the trivial exception. This strengthens the previous genus-two finiteness argument for the original branch specifically. It rules out any rational moving translation, not only a fixed step, if the destination must have exactly the reflected parameter.
+
+### 28.2 Exact moving translation over a quadratic field
+
+For t !=0,±1, define y*²=(1+t)(1+t²) and Q*=(1+t,y*). Its field of definition over the rational original point is Q(sqrt(1-t²)), since y*=y sqrt(1-t²)/(1-t). Set R=Q*-Q. The chord slope from -Q to Q* is lambda=(y+y*)/(2t). Since the x-coordinates of -Q and Q* sum to 2, the group law on J gives
+    x(R)=lambda²,
+    y(R)=y+lambda(1-t-lambda²).
+The two choices of reflected ordinate give R_+,R_-. They satisfy
+    R_++R_-=-2Q, R_+-R_-=2Q*,
+    x(R_+)+x(R_-)=(1+t²)/t²,
+    x(R_+)x(R_-)=(1+t²)²/(4t²).
+Here the sign of Q* is chosen for R_+. The coordinate identities follow by expanding the two squares; they also hold when reducing modulo a good discriminant divisor. The trace translation by R_++R_- sends Q to -Q and preserves t rather than reflecting it. Thus merely taking the rational trace cannot produce a rational reflection.
+
+### 28.3 Constant algebra realizes the reflection at ALL good discriminant prime powers
+
+Let C be any divisor of the prime-to-6 part of the original homogeneous sextic. Work in the finite algebra A_C=(Z/CZ)[w]/(w²+3). No factorization or choice of a scalar root of -3 is needed. All of t,1-t,1+t,1+t²,r and the rational evaluation denominators are units modulo C, by evaluation of D at 0,±1,±i and at infinity. Use the archived polynomial
+    L(t)=t(t^4-29t²-26)/3.
+An exact division independently checked here gives
+    L(t)²+3(1-t^4)=D(t)(t^4-28t²-27)/9.
+Since x=r²=1-t, define
+    Z=-L(t)/(3r), y*=w Z.
+Then
+    -3 Z²=(1+t)(1+t²) mod C.
+Hence Q*=(1+t,w Z) is a point on J(A_C), and equivalently (1+t,Z) is a point of the fixed quadratic twist in the convention -3 Z²=x(x²-2x+2) over Z/CZ. Inserting this Q* into the explicit slope formulas of 28.2 gives the moving shift R in J(A_C), with Q+R=Q* exactly. All formulas use only the current orbit coordinates, fixed quadratic-algebra operations, and inverses of known units; no unknown radical or discrete logarithm is required. One may verify the addition by the line through -Q,Q*,-R, whose slope denominator 2t is a unit. No assumption of squarefree C or simple D roots is needed; even p=23 can be retained, since p>=5 and the relevant denominator values are units. The construction is modular, NOT a rational point on the constant twist over Q at the original t: the displayed polynomial error off the discriminant does not vanish.
+
+For every p|C, A_C modulo p splits as F_p x F_p iff (-3/p)=+1; otherwise it is F_(p²). In the split case both shifts and the reflected Q* are rational modulo p, with x(R) a square if nonzero (if zero the shift is T, which cannot occur here: x(Q+T)=2/(1-t) equals 1+t only if t²=-1, excluded at good hits). Thus R and Q* lie in the squareclass kernel of J(F_p). If <P> equals this kernel (index 2), R=[k_p]P for some moving local step and Q* is accessible; this recovers the prior local reflection theorem and supplies explicit coordinates without finding k_p. At inert primes the conjugation sends Q* to -Q* and exchanges R_+,R_-, so the reflection lives only over F_(p²), not on the rational reduction of J. No global common index k is asserted. At split primes with larger index, accessibility is still a separate condition. The equality of the two original local factors' product to (-1/p) is valid irrespective of this accessibility, as in the earlier reflection-pair formula.
+
+Consequently the modular reflection step itself has a uniform fixed-degree state, using exactly the same constant quadratic algebra as the earlier controls, even across genuinely new prime support. This differs from the missing eligibility square-root state: it does not generate a root of gamma or certify its parity. Taking its norm/trace loses the reflection; using the other component in the inert case is not an original rational-orbit index. To transfer a sign certificate still requires a new relation between the reflected companion's global sign and the original sign, or an arithmetic parity-only replacement for reflection. No such relation is established here.
+
+### 28.4 Exact replay
+
+Python Fraction and standard integer arithmetic: generate A_n,B_n through 41 by section 22; reconstruct x and ordinate via section 21; for each n=2..40 form the full prime-to-6 discriminant modulus C, implement A_C by ordered pairs (a,b) representing a+bw, multiplication (ac-3bd,ad+bc) mod C; verify -3Z²=(1+t)(1+t²), both point equations, x(R)=lambda², line relation y(R)+y*=-lambda(x(R)-(1+t)), and both sum/product identities for conjugate x(R). All 39 moduli PASS. No factorization used. SymPy exact polynomial division gives quotient (t^4-28t²-27)/9 and remainder zero. No new root numbers, no full CI or human review, no main or PR83 change.
