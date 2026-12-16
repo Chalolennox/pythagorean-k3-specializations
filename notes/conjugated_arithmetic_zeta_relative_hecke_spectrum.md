@@ -2555,3 +2555,66 @@ Apply Hilbert irreducibility to a primitive element of this degree-124 function-
 For any finite set of trace-certified parameters choose one common normal extension L. A rational linear combination sum a_m gamma_m in Q, after clearing denominators, gives a torsion combination of R_m. Its group trace implies sum a_m=0, since every Tr R_m=2[L:Q] P. In particular if gamma_m/gamma_l is rational, the two coefficients in this relation must be opposite and equal in magnitude, so gamma_m=gamma_l, contradicting strict nesting for distinct m,l. Schneider's quotient theorem strengthens this to transcendence of the ratio. No claim of algebraic independence of the densities.
 
 If the original positive root-number density delta on the section50 fixed progression exists and is a positive algebraic number, infinity cannot be exceptional on the positive side, and none of the trace-certified finite parameters can have zero positive upper density: an exceptional finite member forces delta=gamma_m. The finitely many candidates kinematically allowed by 144+6400m²<delta^-2 can be tested via the algebraic trace certificate. If delta=0, infinity remains exceptional on the density criterion; the existing theorem then guarantees both signs for every finite member. If delta is transcendental, it may still equal one of the spectrum values. No reason is known that the actual root-number density exists or is algebraic. Thus this is a substantive arithmetic restriction on the possible values but not an unconditional exclusion of the finite exceptional parameter, nor a proof of Problem H. Full CI and independent human review pending.
+
+
+## 52. Prime-side density rationality is not automatic; a single elliptic Fourier mode excludes every finite exception
+
+Status: unconditional uniform geometric Fourier inequality and necessary spectral signature of all finite exceptions Proved; conditional one-frequency exclusion criterion Proved. The actual arithmetic cancellation, density algebraicity, and Problem H remain Open. AI-derived; independent review pending. Continues section51, owner requests investigating whether prime-side arithmetic forces rational/algebraic density. Read sections16–19,49–51 and elliptic_circle_zeta_transform sections2–5. No main or PR83 changes.
+
+### 52.1 Why finite arithmetic rationality does not pass to the limit
+
+For a periodic sign model its natural density is rational. Even a binary sequence approximated in upper-density discrepancy by periodic models with exponentially small errors can have ANY real density delta in [0,1]. Indeed for n>=0 reverse its binary digits into the fractional binary expansion x_n=sum_(j>=0) b_j(n) 2^(-j-1). The first k reversed digits run through every k-bit word on each period 2^k. The indicator x_n<delta differs from the indicator that the first k digits form a number less than floor(2^k delta)/2^k only on one possible residue class modulo 2^k. The periodic approximant has rational density floor(2^k delta)/2^k and the discrepancy is <=2^-k. Consequently the limiting density exists and equals delta, including any prescribed transcendental delta. Rational finite-local congruence densities and quantitative approximation alone cannot establish algebraicity. A genuine arithmetic theorem beyond this is needed.
+
+The standard root-number average literature (Helfgott, arXiv:math/0408141, arXiv:math/0305435) concerns integer/rational parameter sampling and appropriate parity/squarefree hypotheses, not this prescribed elliptic orbit in index order. The section16–19 finite-mask Chebotarev cancellation estimates are prime-side first moments and do not give orbit-index means of products of signs. No inference from the prime Dirichlet residue to rationality of the actual index density is available.
+
+### 52.2 One fixed irrational frequency suffices for all finite m
+
+Use the section50 common progression n=1 mod M (M=13814060544), w_n=W(E_tn), theta(n) the real elliptic logarithm modulo the real period, normalized to R/Z with theta(O)=0. Let A_m={e_m<0} with normalized Haar mass gamma_m>0. Write a_m for its mass near z=0 and b_m for its mass near z=2. By section50, with z=1-t, f_J(z)=z((z-1)^2+1), and I=integral dz/sqrt(f_J(z))>4, the negative set lies in 0<z<6/141 or 2<z<2+6/138, and |H|>80 there. Its part near z=2 is more tightly contained in
+    2<z<2+6/(138+6400m²),
+because X_m<3 implies B/A>(141+6400m²)/6, and B/A=1/z+1/(z-2)<=1/2+1/(z-2). Thus
+    I b_m <= 3/(138+6400m²)
+using f_J(z)>=4 for z>=2.
+
+For the first part, throughout 0<z<6/153 we have 19/20<t<1 and |H|<150; indeed on 19/20<|t|<21/20 the upper bound
+    (21/20)(1+(21/20)^2)(1+24(21/20)^2+30(21/20)^4)
+    =18063723783/128000000 <150
+follows from D<0 in that region. Also B/A=1/z-1/(2-z)>1/z-1 for z<1. Hence
+    0<z<6/(153+22500m²) implies X_m<-3,
+so the entire interval belongs to A_m, using f_t(X)<0 for X<=-3. Since f_J(z)<=2z for z<1,
+    I a_m >= sqrt(12/(153+22500m²)).
+It follows that b_m<a_m/10 for all real m>=0: after squaring, the required inequality is
+    12(138+6400u)^2-900(153+22500u)
+       =491520000u²+946800u+90828>0,   u=m².
+Exact Fraction/SymPy checks of these constants and polynomial were executed in the container.
+
+The two ordinate branches give the same real cosine and the normalized z-density dz/(I sqrt(f_J(z))). Near the rational point T=(0,0), theta(T)=1/2, the distance on either branch from theta(T) is at most
+    (1/(2I)) integral_0^(6/141) dz/sqrt(f_J(z))
+    <= sqrt(a/(2-2a))/I < 1/6,   a=6/141,
+using I>4 and a/(2-2a)<4/9 (exact rational check executed). Consequently cos(2 pi theta)<-1/2 throughout the first negative region. On the second use the trivial upper bound 1. We obtain
+    2 Re integral_(A_m) exp(-2 pi i theta) dmu
+       <= -a_m+2 b_m < -(8/11)(a_m+b_m)
+       = -(8/11) gamma_m.                                      (52.1)
+The strict inequality uses b_m<a_m/10. This is uniform for all nonnegative finite m; no irreducibility, transcendence or numerical elliptic-logarithm approximation required.
+
+Suppose V_m has only finitely many positive signs on the common progression, or zero relative upper positive density. Section50 then implies w_n=2*1_(A_m)(nP)-1 outside a relative density-zero set. By real equidistribution the first frequency coefficient
+    C_1=lim_(L->infty) (1/L) sum_(j=0)^(L-1) w_(1+jM) exp(-2 pi i theta(1+jM))
+exists and equals twice the Fourier integral of A_m, hence Re C_1<-(8/11) gamma_m<0. The mean term -1 has zero coefficient at that frequency. If V_m instead has zero upper negative density, the coding is negated and Re C_1>(8/11) gamma_m. Thus every finite two-sided exception forces a definite nonzero first harmonic. The same one frequency works for the entire countable family (even all admissible nonnegative rational m in the fixed-progression variant). The amplitude lower bound tends to zero at infinity, consistent with the original curve's possible constant sign.
+
+### 52.3 Consequences and the exact analytic target
+
+The sufficient arithmetic statement is
+    lim_(L->infty) (1/L) sum_(j<L) w_(1+jM) exp(-2 pi i theta(1+jM)) = 0.   (52.2)
+This excludes every finite exceptional V_m for either sign, including the k=12 seed. It does not exclude infinity: an eventually constant original w also satisfies (52.2).
+
+A stronger sufficient condition is rationally almost periodic (RAP) approximation in the Besicovitch upper mean of |w-v| on this progression by periodic sequences v in j. See Bergelson, Kułaga-Przymus, Lemańczyk and Richter, Rationally almost periodic sequences, https://people.math.osu.edu/bergelson.1/BK-PLR_APS_Symb.pdf. Indeed theta(1+jM)=theta(P)+j M theta(P), with irrational M theta(P), so every periodic approximant has zero coefficient at this irrational frequency by geometric sums on residue classes. The error in the coefficient is at most the upper mean of |w-v|. The same deduction holds for limits of bounded finite-local functions approximated in this metric by finite congruences. No RAP property of the actual root sequence, nor convergence of the natural truncated-prime product in that metric, is proved here. Random-like sequences can also satisfy (52.2) without being RAP. If a binary periodic approximation has upper-density discrepancy eps, a positive-side exceptional m would require eps>(4/11)gamma_m (absolute coefficient bound <=2 eps and (52.1)); this is a quantitative obstruction for small finite m but not a uniform positive tolerance for all m.
+
+Equivalently define the ordinary progression root-sign transform
+    Z_M(q)=sum_(j>=0) w_(1+jM) q^j, |q|<1,
+    xi=exp(-2 pi i M theta(P)).
+If a finite member is exceptional then Cesaro-to-Abel summation implies the radial Abel residue
+    lim_(r->1^-) (1-r) exp(-2 pi i theta(P)) Z_M(r xi)
+exists with real part of strict sign and magnitude >8 gamma_m/11. Therefore proving this radial quantity tends to zero, or even has a subsequence tending to zero, excludes every finite exception. It is not necessary to prove analytic continuation through xi or to control the full boundary. The earlier geometric zeta natural-boundary theorem does not imply this cancellation for the arithmetic root-sign transform. Nor does the prime-side relative Hecke quotient have an established identity with this progression transform. Those are distinct series; an arithmetic transfer is still needed. The new reduction replaces the demand for algebraicity of an unknown average by one specifically located twisted mean.
+
+A further elementary diagnostic: every finite exceptional coding has the same mean on EVERY fixed subprogression of j, by irrational equidistribution; infinity with zero upper density of one sign likewise does. Thus any proven nonzero nonconstant rational-frequency coefficient of w (or different limiting means on two index residue classes) excludes all exceptions, including infinity. It also directly proves original sign variation. Existing local prime masks by themselves do not establish such a coefficient because the omitted signs may cancel it. No original root-number density or full prime-tail estimate is claimed.
+
+Scope: exact constants checked via Fraction and SymPy, no new complete factorization or independent root-number evaluation. Full CI and independent human review pending.
