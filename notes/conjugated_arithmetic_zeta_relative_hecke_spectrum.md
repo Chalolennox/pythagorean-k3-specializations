@@ -5480,3 +5480,86 @@ Consequently ||301 theta|| <= max(|301 theta_lo-89|,|301 theta_hi-89|) < 0.00037
     upper dens {n:v_n=v_(n+301)} > 0.002264 implies positive upper original density (H);
     upper dens {n:v_n=v_(n+301)=+1} > 0.002264 implies positive upper joint-positive density.
 The analogous lower-density assertions follow as well. Equivalently a lower/upper Cesaro reflected sign correlation exceeding -0.995472 suffices for the respective original lower/upper positive density. No full global root-number computation or shifted reflected correlation bound was made in this turn. This targets a very weak non-antiperiodicity property of the reflected family directly; the arithmetic difficulty remains proving it, and the near-return calculation alone does not close it. No full CI or independent review.
+
+
+## 94. Certified high-precision odd near-returns and a reflected power-spectrum exclusion criterion
+
+Status: exact rational integration and continued-fraction computation actually executed in the local container; improved deterministic comparison without exceptional-prime floor; new subsequential spectral-mass criterion for the full corrected reflected signs. No bound on the actual reflected agreement frequencies or spectral mass proved. Read sections52–53,75,83,87,93 and checked prior spectral terminology in this note. Main and PR83 unchanged. Independent review pending.
+
+### 94.1 Exact logarithm enclosure without fine-mesh quadrature
+
+Let A=int_0^1 (u^4-2u²+2)^(-1/2)du and B=int_0^1 (2u^4-2u²+1)^(-1/2)du, as in section93. Put x1=u²-u^4/2 and x2=2u²-2u^4. Both lie in [0,1/2] for u in [0,1]. The binomial expansion of (1-x)^(-1/2) has coefficients c_k=binom(2k,k)/4^k in (0,1]. Truncating after k=K makes the omitted positive tail at most sum_(k>K) 2^-k=2^-K uniformly. Integrate the finite polynomials exactly:
+    S(a,b)=sum_(k=0)^K c_k sum_(j=0)^k binom(k,j) a^(k-j)b^j/(2k+2j+1).
+Then sqrt(2) A is between S(1,-1/2) and S(1,-1/2)+2^-K, while B is between S(2,-2) and S(2,-2)+2^-K. Bound sqrt(2) by consecutive rational numbers of denominator 10^50 using integer isqrt. By monotonicity of B/(2(A+B)) in A and B, this gives certified rational lower and upper bounds on the positive choice of theta(P). With K=120 actual exact Python Fraction arithmetic gave raw enclosure width 1.541e-37 (rounded for display), and the following outward-rounded enclosure:
+    295679873525343671087845236259204206 / 10^36
+       <= theta <=
+    295679873525343671087845236259204208 / 10^36.
+No floating-point quadrature error assumption.
+
+Executed replay:
+~~~python
+from fractions import Fraction as F
+from math import comb,isqrt
+K=120
+def S(a,b):
+    return sum(F(comb(2*k,k),4**k)*sum(
+        F(comb(k,j),2*k+2*j+1)*a**(k-j)*b**j
+        for j in range(k+1)) for k in range(K+1))
+L=10**50;q=isqrt(2*L*L)
+A0=S(F(1),F(-1,2));B0=S(F(2),F(-2));err=F(1,2**K)
+Al,Ah=A0/F(q+1,L),(A0+err)/F(q,L)
+Bl,Bh=B0,B0+err
+lo=Bl/(2*(Ah+Bl));hi=Bh/(2*(Al+Bh))
+scale=10**36;l=lo*scale;u=hi*scale
+l=l.numerator//l.denominator;u=-(-u.numerator//u.denominator)
+print(l,u)
+lo,hi=F(l,scale),F(u,scale)
+x=(lo+hi)/2;p0,p1,q0,q1=0,1,1,0
+for i in range(60):
+    a=x.numerator//x.denominator;p=a*p1+p0;q=a*q1+q0
+    if q>10**15:break
+    if q%2:
+        d=max(abs(q*lo-p),abs(q*hi-p))
+        print(q,p,float(d),float(6*d))
+    p0,p1,q0,q1=p1,p,q1,q
+    if x==a:break
+    x=1/(x-a)
+~~~
+Odd convergent candidates of the midpoint, independently certified by their displayed integer numerator p and the exact theta interval (it is not necessary to certify that these are actual continued fraction convergents):
+    k         p          upper bound for 6||k theta|| (rounded UP)
+    301       89         0.002148414
+    2523      746        0.001925427
+    25115     7426       0.000141535
+    27939     8261       0.000081453
+    80993     23948      0.000021372
+    296033    87531      0.000004032
+    4493549   1328652    0.000000393
+    14879819  4399663    0.000000034432
+    3833692647 1133545757 0.000000000015248
+These are rigorous upper bounds from 6 max(|k lo-p|,|k hi-p|). No root numbers at these large indices computed; very large shifts are asymptotic criteria, not efficient direct factorization experiments.
+
+### 94.2 Remove the exceptional correction before comparison
+
+Set vtilde_n=C_*(n) v_n. By section75 this is computable given v_n with only the single exceptional local calculation, without discriminant factorization for the correction. The exact identity becomes
+    vtilde_n=(-1)^(n+1) G_n w_n.
+For odd fixed k the corrected relative signs are equal exactly when G_n != G_(n+k), which has natural density at most 6||k theta|| by section93. At each corrected reflected agreement with opposite corrected relative signs, one original endpoint has w=+1. As in section93 at most two pairs count any endpoint, and O(k/N) boundary loss is harmless. Thus for upper or lower densities with the same choice on each side,
+    dens(w=+1) >= (dens(vtilde_n=vtilde_(n+k))-6||k theta||)/2.
+There is no exceptional floor. For k=80993 a corrected agreement density >0.00002138 suffices; at k=3833692647 the sufficient threshold is <1.525e-11. These tests concern vtilde, not the uncorrected v, and prove H if the additional agreement lower bound is shown. For joint-positive signs of actual E,V, use pairs where both corrected vtilde signs are positive AND C_*(n)=C_*(n+k)=1, so they are actual positive reflected signs. The same counting inequality holds with this restricted pair density in place of general agreement. One must not identify a corrected positive sign at an exceptional index with an actual positive sign. Alternatively, on the explicit set where both indices avoid the two exceptional congruence classes, compare the original uncorrected v directly. The threshold for the joint-positive pair test on this restricted event is still the geometric bound, not 2 epsilon larger. Irrational rotation gives arbitrarily small odd near-returns; the numerical search illustrates this but cannot alone prove ANY agreement lower bound. The exact countermodel w_n=-1, vtilde_n=(-1)^n G_n obeys every relative formula and every possible near-return anti-correlation restriction.
+
+### 94.3 Reflected power spectrum: any mass outside a prescribed countable frequency set suffices
+
+This is a subsequential autocorrelation/spectral criterion, not a claim that autocorrelations exist without subsequences. Let b_n=(-1)^n G_n, so vtilde_n=-b_n w_n and |vtilde_n-b_n|²=4 1_(w_n=+1). For any diverging integer prefix lengths choose a further subsequence N_j along which original positive frequencies have a limit d and all pairwise inner products of integer translates of vtilde and b have limits (boundedness and countable diagonal extraction; arbitrary values at nonpositive indices affect no limit). On their linear span define the positive semidefinite inner product by these limiting Cesaro averages, quotient out null vectors, and complete. The shift U is unitary because shifting a bounded sequence changes the finite averages by O(1/N_j) for fixed shifts. Denote the unit vectors represented by vtilde,b as V,B. Then
+    ||V-B||²=4d.
+Use the spectral theorem for a unitary operator, with spectral projections E_U(S) for Borel subsets S of R/Z. Write sigma_v(S)=||E_U(S)V||² and sigma_b(S)=||E_U(S)B||². The autocorrelations along N_j are their Fourier coefficients (with conjugation convention consistently chosen; the set of frequencies below is symmetric under negation).
+
+B is pure point with spectral measure
+    sigma_b=sum_(m in Z)|g_hat(m)|² delta_(1/2+m theta mod 1),
+where g is the real binary coding G on J(R) in normalized coordinate, and g_hat its usual circle Fourier coefficients. To justify this within the constructed Hilbert space, for each fixed shift k, Weyl equidistribution and piecewise continuity give
+    <U^k B,B>=(-1)^k int_0^1 g(x+k theta)g(x)dx.
+L² Fourier expansion of g gives the displayed discrete measure, whose Fourier coefficients uniquely determine it. In particular this formula holds for EVERY subsequence. The total mass is1 by Parseval. The initial elliptic phase has no effect on the spectral weights. For Lambda={1/2+m theta mod1:m in Z}, we have E_U(Lambda^c)B=0. Orthogonal projection contraction therefore proves the exact inequality
+    sigma_v(Lambda^c) <= 4d.
+More generally for every Borel S the reverse triangle inequality gives
+    |sqrt(sigma_v(S))-sqrt(sigma_b(S))| <= 2 sqrt(d).
+Thus finding ANY positive spectral mass of the corrected reflected sequence outside Lambda, along any subsequence of integer prefixes with limiting autocorrelations, proves positive UPPER original root-number density (at least that mass divided by4). A nonzero continuous component, singular or absolutely continuous, is sufficient since Lambda is countable. A nonzero atom at any rational frequency other than 1/2 is sufficient because theta is irrational. A discrepancy from the explicitly known spectral mass at any set S is also sufficient. At frequency 1/2 the reference mass is (1-2gamma)^2, about0.716207 (approximate display), where gamma is section83's negative real-arc density. This generalizes the older single-frequency or periodic-approximation tests of section52 on a particular fixed progression to a full first-branch reflected autocorrelation measure; the input is a spectral POWER statement rather than a pointwise Fourier coefficient or an absolute sign distribution. A uniform positive lower bound on this mass along every subsequential limit would give positive LOWER density. It does not follow from finite-field clocks, private prime supports, the irrational real rotation, or the exact computation of theta.
+
+Under H^- (indeed under zero upper original positive density) every subsequential reflected measure is exactly the above pure point reference. There is no proven violation for the actual reflected sequence. This theorem supplies a precise arithmetic target; it does not assume or assert that its continuous spectrum is nonzero. No new global-root-number evaluation, no full CI, independent review pending.
