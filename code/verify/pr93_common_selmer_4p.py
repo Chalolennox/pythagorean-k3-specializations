@@ -156,3 +156,24 @@ assert all(loc[p][3]=={0} for p in P if p not in S)
 print('full S valuation dimension 11; restricted dimension 9; obstruction rank 10')
 print('reduced common dimension <= 1 + dim Cl(O_{A,S})[2]')
 print('PASS')
+
+print('forbidden valuation tests at 2 and 17')
+T=[]
+for A,B,N,r,z in ws:
+ q=0
+ for i,p in enumerate([2,17]):
+  J,R,w,vs=loc[p];q|=(lv(A,B,0,N,p,R,w)&1)<<i
+ T.append(q)
+print(T)
+Vbasis={}
+for q in T:insert(Vbasis,q)
+assert len(Vbasis)==2
+Cbas={};Rbas={}
+for i,(q,(_,_,_,_,z)) in enumerate(zip(T,ws)):
+ while q:
+  k=q.bit_length()-1
+  if k in Cbas:q^=Cbas[k][0];z^=Cbas[k][1]
+  else:Cbas[k]=(q,z);break
+ if not q:assert insert(Rbas,z)
+assert len(Rbas)==8
+print('restriction rank 2; restricted obstruction rank 8; valuation image in Cl/2 unchanged')
