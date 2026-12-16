@@ -4851,3 +4851,74 @@ Let l=w_83(E_t) from section53. On this fixed progression l=-1 exactly for j=12 
     gamma*(12/13)+(1-gamma)/13
       =1/13+(11/13)*gamma,
 which by the exact enclosure above is between 0.1419532 and 0.1419549. The density gap from gamma is (1-2gamma)/13, about 0.0651. The predictor with opposite orientation has the complementary density, even larger. Therefore a sufficient independent approximation estimate is limsup d_N(v != vhat)<(1-2gamma)/13. Under H^- (eventual w=-1), the discrepancy is exactly the prime-83 hit class up to finitely many exceptions, hence tends to 1/13, too large. No bound on the actual discrepancy of this predictor has been proved. In particular a local density 1/13>gamma cannot be substituted for a density of full v=+1: other local signs may reverse it. The >38.6% bound of section47 concerns the hybrid of the different k=0 discriminant-absorbing twist, not this seed's absolute root numbers. The investigation sharpens the sufficient threshold and makes an explicit one-clock comparison but does not close the full arithmetic gap. No full CI or independent review.
+
+
+## 84. Eight independent local root-number clocks and uniform coprime-period predictor margin
+
+Status: exact finite-field scan and CRT certificate for eight independent actual local multiplicative signs, uniform finite/growing coprime-period predictor bound and quantitative sufficient discrepancy criterion. No bound on actual omitted arithmetic factors or proof of H. Independent review pending. Read sections53,55,59,75,83. These clocks are local root numbers, not the rare even-valuation vector of section55. Main and PR83 unchanged.
+
+### 84.1 Executed finite-field scan
+
+Fix M=13814060544, n=1+Mj, and G=sign(d_*). For p=3 mod4, p>=5, p!=23, the canonical original local formula on nP is l_p=-1 exactly at D(t)=0 with gamma(t)=2t(1-t²) a nonzero square mod p, and +1 otherwise. The hypotenuse cannot vanish at such p, and the t pole has good reduction. The local multiplicative sign is independent of the positive valuation at a D-hit. On the progression l_p has period dividing d_p=r_p/gcd(M,r_p). A scan below6000 for nonconstant local signs, sorted by negative density and then greedily choosing pairwise coprime periods, supplied the following eight (restricting the selected list to p=3 mod4):
+    p     r_p   d_p  negative j residues
+    83     39    13   12
+    547    51    17   5
+    307   163   163   13,71,79,137
+    823   426    71   68
+    1319  654   109   39
+    4639  566   283   59,173
+    4463  547   547   33,172
+    1483  761   761   440,577
+The periods are pairwise coprime (indeed prime). Their product Q=32841511989291317. The actual Python scan enumerated finite-field orbits with exact affine addition, computed every negative residue, and used gcd to select independent periods. Replaying the selected rows:
+~~~python
+from sympy import primerange
+from math import gcd,prod
+from fractions import Fraction as F
+M=13814060544
+rows=[]
+for p in primerange(5,6000):
+    if p==23:continue
+    x=y=1; hits=[];r=1
+    while True:
+        t=(1-x)%p
+        if (t**6-30*t**4-24*t*t-1)%p==0 and pow(2*t*(1-t*t)%p,(p-1)//2,p)==1:
+            hits.append(r)
+        if x==1:
+            if (y+1)%p==0:break
+            l=(3*x*x-4*x+2)*pow(2*y,-1,p)%p
+        else:l=(y-1)*pow(x-1,-1,p)%p
+        z=(l*l+1-x)%p;y=(l*(x-z)-y)%p;x=z;r+=1
+    r+=1
+    d=r//gcd(M,r)
+    js=[j for j in range(d) if (1+M*j)%r in hits]
+    if 0<len(js)<d:rows.append((F(len(js),d),p,r,d,js))
+rows.sort(reverse=True)
+sel=[];mod=1
+for a in rows:
+    if gcd(mod,a[3])==1:
+        sel.append(a);mod*=a[3]
+    if len(sel)==12:break
+sel=[a for a in sel if a[1]%4==3]
+Q=prod(a[3] for a in sel)
+delta=(1-prod(1-2*a[0] for a in sel))/2
+assert Q==32841511989291317
+assert delta==F(5593499442892396,32841511989291317)
+print(sel,Q,delta,float(delta))
+~~~
+The executed scan used float for sorting (no near ties in the selected rows); the exact Fraction arithmetic above reproduces its selected density calculation. The combined local sign L=product l_p has exact relative negative density delta=0.170317963579639, by CRT on the eight periods. This computation involves no orbit discriminant factorization. This is not a claim that L is independent of the full complementary product.
+
+### 84.2 Uniform lower bound for ANY coprime-period multiplier
+
+Write actual w=W(E_t)=L B, where B is the full complementary local product. For an arbitrary binary periodic multiplier B_0(j) of period K with gcd(K,Q)=1, put what=L B_0 and vhat=G L B_0. By CRT, L and B_0 have independent natural densities, and real equidistribution on each fixed congruence class gives independence of G from the pair. Hence if b is the density of B_0=+1,
+    dens(what=+1)=delta+(1-2delta)b >=delta,
+    dens(vhat=+1)=gamma+(1-2gamma)(delta+(1-2delta)b)
+                >=gamma+(1-2gamma)delta.
+The analogous inequalities hold for the negative signs of what and vhat. For vhat use gamma in the exact section83 enclosure: the lower bound is >0.22099 (about22.0993%), and its excess above gamma is about14.4139 percentage points. This holds for any finite product of local factors with periods coprime to Q and any constant multiplier. It also holds asymptotically for a changing periodic B_(0,N) with gcd(K_N,Q)=1 and log(3 K_N)(log log(10 K_N))^3=o(log N): uniform residue count and the real discrepancy estimate from section59 on modulus M Q K_N prove the same inequalities with o(1), regardless of the choice of signs on the K_N residues. For instance K_N can be the prime-to-Q part of lcm(1,...,floor(log N/(log log N)^4)). This absorbs arbitrary coprime-period local masks whose j periods divide that modulus, without having to know their individual sign densities. No independence of moving actual integer tail from the CRT state follows.
+
+### 84.3 Exact sufficient discrepancy bound and remaining interacting sector
+
+Let e_N be the relative fraction of j<N with B(j)!=B_(0,N)(j). The transfer identity gives equal discrepancy fractions for w versus what and v versus vhat. In particular
+    lower positive frequency of w >= delta-e_N-o(1)
+pointwise in N in the asymptotic inequality sense. Thus the sufficient condition liminf e_N<delta=0.1703179635... proves positive upper density of original positive signs. If limsup e_N<delta, it gives positive lower density. This improves on using the unconditioned reflected density gap alone, which requires e_N below (1-2gamma)delta=0.144138...; directly comparing the original predictor is stronger. One can also restrict the discrepancy to predictor-positive cells; a smaller error there than their known mass suffices, with no restriction elsewhere.
+
+An eligible periodic B_0 may contain arbitrary coprime-period factors, not merely the constant -1 used in section83. However actual B also contains primes with reduction periods sharing a divisor of Q, and primes of large periods not captured by the chosen approximation. The former can potentially reproduce the L clock; the latter cannot be dismissed by CRT alone. Under H^- B=-L eventually, and every independent coprime-period predictor necessarily disagrees with B on at least delta-o(1) of all indices. This precisely identifies what a successful approximation estimate must beat. Finite-clock independence is not independence from the complement; the choice of eight primes does not prove an estimate on e_N. No actual full reflected density >gamma, absolute root-number evaluation, full CI or independent review.
