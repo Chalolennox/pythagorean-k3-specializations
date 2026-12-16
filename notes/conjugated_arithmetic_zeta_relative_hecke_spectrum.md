@@ -1887,3 +1887,53 @@ Both elliptic ordinate identities checked exactly for every row. The deformation
 Using original ordinate -287/27 and a compatible choice of reflected ordinate, the computed rotation z residues for p=307 at k=1,2,3,4 are 75,78360,5450553,743124821 modulo 307^k, respectively. Exact substitution into the lambda formula gives lambda=1 mod 307^k in each case; ordinates at k=1 are 285,17. This independently confirms the local deformation chart connects to the earlier reflected discs. No calculation of the giant residual envelope or its bucket parity in this turn.
 
 Next target: use the extra moving ordinate/translation parameter to seek a parity-only transport law as lambda specializes to 1, or a family of rational projections that replaces the independent reflected section with an original-orbit point. Neither the infinite squarefree pairs on varying fibers nor real/local approximation implies infinitely many W=J_3 on the fixed original orbit. In particular the rank-two auxiliary base surface is not a rank-two theorem for E_t. No main or PR83 modifications; full CI and human review pending.
+
+
+## 38. Reversible cyclic deformation via the dual isogeny and the moving twist resolution (16 December 2026)
+
+Status: explicit rational maps, involutions, height comparison, and local specialization obstruction Proved; exact seven-row replay and polynomial checks PASS. Full parity transfer Open. Derived with ChatGPT; independent review pending. Owner suggests reverse continuous deformation and a change of resolution from orbit to circle. Consulted section37, PR92 conic and full-circle notes, canonical paper's square-x/dual-isogeny proof. The dual isogeny and Pythagorean conic are established prior work. New is their identification with the second cyclic multiple on the moving J_lambda, the reciprocal reflection on the deformation coordinate, and its exact reversible rational lift on a moving twist surface.
+
+### 38.1 Every original parameter is a cyclic point of a moving elliptic curve
+
+For lambda!=0, retain J_lambda and P_lambda of section37. Doubling gives
+    2P_lambda=(lambda²/4, -lambda/2-lambda³/8).
+Consequently the normalized projection of 2P_lambda is
+    t(lambda)=1/lambda-lambda/4,
+    h(lambda)=1/lambda+lambda/4, h²-t²=1.
+The rational inverse on the conic is lambda=2(h-t), since (h-t)(h+t)=1. For positive real lambda, lambda=2 exp(r) gives t=-sinh(r),h=cosh(r); lambda->4/lambda is exactly r->-r and t->-t, with h unchanged. The positive parameter line gives all real t; rational lambda gives precisely the rational Pythagorean conic parameters. The second-multiple formula thus parametrizes this entire intermediate conic by cyclic points of the moving J_lambda, not by independent sections on a single curve. Reflection sends the point 2P_lambda to the point 2P_(4/lambda) on another moving fiber. It is an exact involution, including rational points, not an assertion of a group homomorphism between these two fibers.
+
+The familiar dual isogeny from J': Y²=G(L)=L³+4L²-4L to J is
+    x=(L+4-4/L)/4, y=Y(1+4/L²)/8.
+It sends R=(2,4) to P=(1,1), so at (L_n,Y_n)=nR,
+    t_n=1-x(nP)=1/L_n-L_n/4=t(L_n).
+All L_n are positive: nR lies on the real identity component (R has positive x), whose finite coordinates satisfy L>=-2+2sqrt(2). Hence EVERY original nP parameter is exactly the projected parameter of 2P_(L_n), while -t_n is that of 2P_(4/L_n). No extra generator is needed on those moving fibers. This is an index compression, not a height compression: h(t_n)=2h(L_n)+O(1), by the degree-two morphism on P1, and h(4/L_n)=h(L_n)+O(1). The arithmetic complexity of n is carried by L_n. The torsion translation on J' has L->-4/L, which preserves t and negates h, whereas the reflection L->4/L preserves h and negates t. The two operations must not be confused.
+
+One can connect nP on J_1 to either orientation of 2P_(L_n) on J_(L_n), keeping t=t_n exactly, through the rational conic in the moving ordinates: y²=(1-lambda*t)(1+t²). For t!=0 solve lambda=(1-y²/(1+t²))/t. Linearly interpolate y between the normalized ordinates at the endpoints, choosing equal signs (replace the second multiple by its negative if necessary). On the real interval lambda stays positive between the endpoints and every rational interpolation parameter gives a rational point. This is a real continuous rationally parametrized path; its interior points need not be cyclic multiples of P_lambda. The endpoints have the required cyclic property. t=0 is trivial. Thus the reverse operation and the reflection are exact at the intermediate resolution without implying that cyclic membership is continuous.
+
+### 38.2 Reversible lift to a moving twist resolution
+
+Consider the surface with coordinates (L,Y,delta), delta Y²=G(L), restricting to L,delta,Y nonzero and t!=+/-1. Define
+    L'=4/L,
+    Y'=4Y/L²,
+    delta'=delta*(1+t(L))/(1-t(L)).
+Using G(L)=4L²(1-t(L)), one obtains delta' Y'²=G(L'). The transformation is rational and its square is exactly the identity, since t(L')=-t(L) and the factors for Y and delta are reciprocal. It preserves the reduced square-root coordinate Y/(2L); the condition in this resolution is delta*(Y/(2L))²=1-t. Thus on this surface reflection merely changes the twist, with all coordinates recoverable. This is an exact rational lift, not a limiting approximation. It starts at delta=1 on the original isogenous curve and ends at delta'=(1+t_n)/(1-t_n). The squareclass of this delta' is precisely the arithmetic obstruction to returning the reflected point to the original delta=1 curve. At t_n!=0 it is nonsquare: a square would give 1+t_n and 1-t_n both squares on h²=1+t_n², contradicting the square-area right-triangle argument of section28. No choice of rescaling the reflected ordinate can eliminate this twist rationally. At good discriminant primes, delta' has character (-3/p) by section28 (1-t_n square and 1+t_n² square). Therefore the resolution can be returned locally to delta=1 at split primes, but not at inert hits. This is the exact previously observed local obstruction expressed as a moving twist involution. Real reversibility in the auxiliary family is not rational reversibility in the fixed untwisted orbit.
+
+### 38.3 Discriminant transport is exact in the reciprocal deformation
+
+For primitive lambda=a/b, b>0, t=(4b²-a²)/(4ab). The common divisor of this numerator and denominator is a power of 2, since an odd prime dividing a or b cannot divide the other or the numerator. The homogeneous degree-twelve form H(a,b)=F(4b²-a²,4ab) has the explicit polynomial at b=1
+    H(L,1)=L^12-504 L^10+1776 L^8-2304 L^6+28416 L^4-129024 L²+4096.
+The identity H(4b,a)=4^6 H(a,b) follows directly from the reflection t->-t (the numerator changes by -4 and denominator by +4). Therefore after primitive normalization no odd prime factors or valuations are introduced by reciprocal deformation. This is true even for squareful discriminants. The original root-number pair law from F.28 applies unchanged to t(L),t(4/L); the even-valuation correction is still necessary. The irreducible degree-twelve form is the old conic pullback in a rescaled parameter; Greaves degree-six squarefree theorem is not directly applicable. Do NOT infer squarefree infinitude or neutral residual parity on the conic from reciprocal symmetry. Reversibility here preserves the whole sextic discriminant; it does not alter the arithmetic parity state, and it transports to a different twist rather than solving the original orbit problem.
+
+### 38.4 Exact verification and next target
+
+Executed Python Fraction affine additions on J' and J for n=1..7, checking the signed dual isogeny, both second-multiple parameters, the twist surface equation, and exact inverse reflection. All assertions PASS. First six rows (n,t,L,4/L,delta'):
+    1,0,2,2,1
+    2,3/4,1,4,7
+    3,-40/9,18,2/9,-31/49
+    4,-561/400,25/4,16/25,-161/961
+    5,34440/34969,242/289,578/121,69409/529
+    6,-2047837/2965284,1681/441,1764/1681,917447/5013121
+At the two source primes for n=3, exact modular reduction of L=18, L'=2/9 and G(L'):
+    p307: L'=239, Legendre G(L')=+1
+    p7743563: L'=1720792, Legendre G(L')=-1.
+SymPy expanded H and verified L^12 H(4/L,1)=4^6 H(L,1) and the dual isogeny ordinate identity. No new factorization, root number, or full CI. Next target: understand whether the varying twist delta' can be removed at the level of residual parity rather than rational coordinates. This exact twist resolution identifies where the original reflection obstruction resides; it does not prove a parity descent from moving twists to the fixed original cyclic orbit. Main and PR83 unchanged.
