@@ -2084,3 +2084,30 @@ Actual Python 3/SymPy script /tmp/nodal_twist.py executed twice; archived code/v
     exceptional resultants PASS 26100908829770688 20800
     non-torsion by 3P PASS 309875840031469839344640/6504853339434241
 The 2-adic progression is proved by formal-group depth, not by the good-prime x-ladder at bad reduction. No full gigantic orbit coordinates or new complete factorizations were constructed. No independent Tate algorithm computation or full CI. The previous section40 squareful tail for the original moving twist remains unresolved; the new construction bypasses it only for an alternate rank-bearing reflected family. In particular it would be incorrect to infer e3(n) even infinitely often from this proof, or to assert that the old d and new d_* are equivalent squareclasses. Next question, if pursuing this route, is whether one can descend the modified positive-sign twist family to the original Pythagorean family or otherwise force positive sign at the original endpoint; no such descent shown. Main and PR83 untouched.
+
+
+## 42. Positive-sign infinitude entirely within the modified reflection construction (16 December 2026)
+
+Status: Proved for the union of two explicit fixed moving-twist subfamilies, with a positive lower density of positive members in this two-member-per-index family. Which fixed subfamily has infinitely many positive signs is Open; the original untwisted orbit remains Open. Derived with ChatGPT, independent human review pending. Owner asks whether positive-sign infinitude can be proved in the modified version. Read current section41. This extension does not assume a positive sign occurs on the original family and does not claim the specific k=12 subfamily alone has infinitely many.
+
+For k in {12,24}, define x_k=k²-6B/A, d_k=f_t(x_k), C_k(t)=E_-t^(-d_k), as in section41. At any multiplicative prime outside 2,3 and the prime divisors of Res(D,k²(1-t²)-18t), d_k is a square unit by the nodal factorization. At odd hypotenuse primes outside the divisors of k^4+64, its valuation is even on the original orbit, as in section41. The additional local ramification is thus at good primes and yields the global sign ratio sign(d_k), provided d_k is locally square at 2,3.
+
+New exact SymPy resultant, integer factorization, and rational group calculations:
+    k=24: Res=106519332472414077888=2^6*3^12*7*5867*76256923;
+    k^4+64=2^6*5*17*61.
+Union of all exceptional primes >=5 for k12 and k24: 5,7,13,17,61,5867,76256923,767397887. Computed all exact reduction orders by BSGS then prime-factor stripping, checking annihilation and nonannihilation after removing each distinct prime factor. All listed primes verified by SymPy deterministic isprime (within 64-bit range). Respective orders:
+    5:4; 7:6; 13:8; 17:5; 61:32; 5867:423; 76256923:38135109; 767397887:47965488.
+The prime-to-2 part of the exceptional set is finite; for all n=1 mod M with
+    M=lcm(2048,27,4,6,8,5,32,423,38135109,47965488)
+     =165064220767785646080,
+the t parameter is zero modulo all these primes. At 2 and3 it lies in 2048 Z_2 and 27 Z_3 by the formal group argument of section41. Increased 2-adic precision from 512 to 2048 deliberately: d_24(0)=191105280 has v2=8, v3=2, normalized units 1 mod8 and 1 mod3. d_12(0) has v2=6 and v3=2 as before. Both d_k(t) are integral analytic at t=0 over these two local fields. The congruences ensure each d_k(t_n) is locally square at both 2 and3. Thus by the same complete local analysis as section41,
+    W(C_k(t_n))=sign(d_k(t_n))*W(E_t_n)
+for BOTH k on this common progression, irrespective of all sextic valuations.
+
+Choose the open interval I=(-51/50,-203/200), i.e. -1.02<t<-1.015. For s=-t, B/A=2s/(s²-1) is decreasing in s>1; the rational endpoint values imply 50<B/A<68. Therefore x_12< -156 and x_24>168. Since |A|,|B|<=1, the cubic is negative at x_12 and positive at x_24, so d_12<0<d_24 throughout I. This interval differs from the earlier section41 chosen arc, but is contained in t<-1; the earlier local theorem holds on it. Hence
+    W(C_12(t_n))*W(C_24(t_n))=-1
+for every n=1 mod M with t_n in I. There is exactly one positive sign in these two MODIFIED specializations at each admissible index. Neither member is required to be the original curve.
+
+Both carry nontorsion sections generically. For k12 see section41. For k24, at t=0 the integral model y²=x³+4 d_24(0)^2 x and Q=(d_24(0)*576,d_24(0)^2) have exact nonintegral
+    x(3Q)=5209214456392292737872146350080/425993875395986903041.
+Nagell-Lutz proves generic nontorsion, and Mazur's bounded torsion argument of section41 excludes only finitely many t. These rational additions and the new order computations were executed in Python; no independent root-number engine or full CI. The real elliptic orbit is equidistributed along n=1 mod M. Its positive-measure arc I has normalized Haar measure alpha_I>0. Thus the number of admissible indices through N is (alpha_I/M)N+o(N). Exactly one of the two modified signs is positive at each such index, giving that same asymptotic for positive member-index pairs there, after discarding finitely many torsion specializations. Nonconstant j ensures infinitely many isomorphism classes. At least one fixed k in {12,24} therefore has infinitely many positive signs (indeed positive upper density on the original indices); this does not identify which. Under the usual parity/finite-Sha qualification these give infinitely many rank>=2 curves entirely within the modified family. No use of squarefree tail, GRH, or full factorization of orbit values. If original signs are eventually -1 then C12 specifically has infinitely many positive signs; if eventually +1 then C24 does. No unconditional sign infinitude proved for a preassigned one of these two fixed choices. Main and PR83 unchanged.
