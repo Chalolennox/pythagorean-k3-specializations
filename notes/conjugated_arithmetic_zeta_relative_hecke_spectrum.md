@@ -3313,3 +3313,83 @@ There is also a fixed-constant-x finiteness result for original-orbit specializa
 The natural way around the obstruction while preserving the original t_n and the favorable x=2 construction is the already-established moving twist d=(1+t)/(1-t). In the model d y²=f_-t(x), the point (2,4v/(1+t²)) on C2 is rational, since f_-t(2)=d f_t(2). This gives the rank-bearing reflected companion of section39 and its exact projected pair formula of section58. Since E_-t^d is genuinely twisted, positive signs there do not prove H for E_t. An independent untwisted cover C_c^ref with c different from 2 may generate its own rank-bearing specializations (equivalent to C_c under parameter negation), but the fixed-c finiteness theorem precludes infinitely many common original parameters. A meaningful different route would require a nonconstant point construction on an additional genus-one cover dominating C2 (whose rank must be checked anew), or an independently useful arithmetic relation connecting differing parameters. No such new cover is asserted.
 
 Executed SymPy checks: expansion and factorization of N(1), discriminant, resultant, and c=0,±2 cases; exhaustive mod16 evaluation for primitive parity pairs excluded the class 2 descent above. Class -2 follows by swapping. No full CI, independent review or new rank engine computation. Main and PR83 unchanged.
+
+
+## 61. Auxiliary covers for the EXACT opposite-sign modified reflection: degree-five obstruction and a minimal isogeny search space
+
+Status: exact degree obstruction and genus bound Proved, new SymPy irreducibility and finite-field nonsquare certificate actually executed PASS. Natural biquadratic genus-one cover identified using the archived dual isogeny. No second independent section found, no full rank computation for the new twists, no Problem H proof. Independent review pending. Owner clarifies that the auxiliary curve must be adapted to the section41 modified reflected family, rather than the untwisted reflection of section60 or the different section39 moving twist. Main and PR83 unchanged.
+
+### 61.1 Fix the correct family and objective
+
+Let f_t(x)=x^3+4Ax-8B, x_*=144-6B/A, d_*=f_t(x_*). Work with V: d_* y^2=f_t(x), Q_*=(x_*,1), Q-isomorphic to E_-t^(-d_*) via negating x. Section41 proves the root product sign(d_*) on n=1 mod M and hence -1 on the negative-d_* arcs, with nontorsion sections on both sides except finitely many specializations. Do not replace this d_* by (1+t)/(1-t). V already has generic rank >=1 over Q(t). A new auxiliary construction must do more than produce this first section. Even a second independent section on V would not by itself contradict the forced positive root signs under H^-, because even rank >=2 is compatible with positive root number. The actual sign objective for H is infinitely many negative V signs on the negative-d_* arcs (or positive V signs on the positive-d_* arcs) of the fixed original progression, or another independent relation giving such a conclusion. No implication from generic rank alone to specialization root number.
+
+### 61.2 Eight forced branch points and a residue-field uniqueness certificate
+
+Put N=144(1-t^2)-12t, x_*=N/(1-t^2),
+    F_*=(1+t^2)N^3+4(1-t^2)^3 N-16t(1-t^2)^3.
+Then d_*=F_*/[(1+t^2)(1-t^2)^3]. The primitive polynomial F_*/64 is
+    -46647t^8-11663t^7+92304t^6+11634t^5+54t^4+11640t^3-92376t^2-11665t+46665.
+Exact SymPy factorization gives irreducibility over Q and squarefreeness, with gcd(F_*,(1-t^2)(1+t^2))=1. In K_*=Q[t]/(F_*) (using its primitive part), the cubic splits as
+    f_t(X)=(X-x_*)(X^2+x_*X+x_*^2+4A).
+The discriminant of the second factor is Delta_q=-3x_*^2-16A. Its squareclass is that of the polynomial
+    G=(1+t^2)*[-3N^2(1+t^2)-16(1-t^2)^3].
+At p=7, the primitive F_* has full degree and squarefree reduction. The irreducible degree-four factor w=t^4+2t^3-3t^2+t+2 gives a residue field of cardinality 2401. In this field G^1200=-1 (actually computed by polynomial modular exponentiation). Thus Delta_q is a nonsquare unit at a place of K_* above 7, hence nonsquare in K_*. Consequently x_* is the UNIQUE root of f_t in K_* at a zero of d_*; the three geometric roots are distinct (the quadratic discriminant is nonzero and f_t is separable there, e.g. gcd with the irreducible sextic D follows by degrees).
+
+### 61.3 A sharp low-degree exclusion for the direct C2-style ansatz
+
+Take any rational function c=P_c/Q_c in Q(t), reduced numerator and denominator, deg(c)=max(deg P_c,deg Q_c)<=5, c!=x_*. The proposed auxiliary cover is v^2=f_t(c)/d_*. Neither Q_c nor the numerator P_c(1-t^2)-N Q_c, of degree <=7, can be divisible by the degree-eight irreducible polynomial F_*. Hence at a root of F_*, c is finite and differs from x_* in K_*. By 61.2, f_t(c) is nonzero there. It follows that f_t(c)/d_* has a simple pole at EACH of the eight geometric zeros of F_*. Thus its quadratic cover of P1 has genus at least 3. It is not a second rational section.
+
+More strongly pull this cover back to the original C2, whose four branch points over P1 are 1,+i,-i,infty. The eight zeros of F_* are disjoint from those branch points. Above each there are two geometric points of C2 at which f_t(c)/d_* has odd valuation. The pulled-back double cover is geometrically connected (odd valuations exist), ramified at >=16 points. Riemann-Hurwitz over the genus-one base gives genus >=9. By Faltings it has finitely many rational points. Therefore no distinct rational c(t) of degree <=5 yields even infinitely many common original orbit parameters admitting its point, regardless of real arc or arithmetic progression. This includes every constant c and includes low-degree changes of x_*. Reflecting x negates c, without changing the bound. This is stronger than failure to find a second generic section in a finite search. It is not a uniform finiteness theorem across all c, nor an exclusion of functions on higher isogeny covers which do not descend to Q(t).
+
+For deg(c)=6 or7 a necessary condition for an infinite original intersection is
+    P_c(1-t^2)-N Q_c=F_* S
+with deg S<=deg(c)-6 (using the unnormalized F_*). Indeed denominators still have degree <8; failure to vanish at the degree-eight prime forces all eight branch points as before. At degree6, after common rescaling of P_c,Q_c, the nonzero S can be taken equal to 1. Then P_c=(N Q_c+F_*)/(1-t^2) and Q_c(1)=Q_c(-1)=-288, since F_*(+/-1)=2 N(+/-1)^3 and N(+/-1)=minus/plus 12. This parametrizes a necessary cancellation ansatz; it does NOT ensure that the remaining squareclass equals 1 or h=(1-t)(1+t^2). Other branches and rank independence must still be checked. No such search claimed completed.
+
+### 61.4 A concrete favorable genus-one base already synchronized with the original orbit
+
+Use the dual-isogenous curve of section38,
+    J':Y^2=L^3+4L^2-4L, R=(2,4), phi(R)=P,
+    t=1/L-L/4.
+The new base simultaneously makes both factors a=1-t and b=1+t^2 squares:
+    a=(Y/(2L))^2,
+    b=(1/L+L/4)^2.
+Conversely L=2(sqrt(b)-t) for the indicated choices of square roots, and Y=2L sqrt(a). Hence Q(J')=Q(t,sqrt(a),sqrt(b)), a degree-four biquadratic extension of Q(t), with intermediate Q(C2)=Q(t,sqrt(ab)). The map J'->C2 is the fixed degree-two isogeny (coordinates z=(L+4-4/L)/4, v=Y(1+4/L^2)/8). It sends every nR to nP and preserves EXACTLY the same t_n. In particular we need not search for an infinite intersection of independent rational orbits. J' has positive rank because its image P has infinite order; indeed isogenous curves have equal rational rank. This cover is favorable in the same precise sense as C2 for synchronization, not because any new rank direction on V has been found.
+
+Let r(d)=rank E_t^(d)(Q(t)) for nonzero rational function squareclasses. By quadratic-character decomposition of Mordell-Weil vector spaces for the biquadratic extension (using that finite torsion does not change rank),
+    rank V(Q(C2))=r(d_*)+r(d_*ab),
+    rank V(Q(J'))=r(d_*)+r(d_*a)+r(d_*b)+r(d_*ab).
+Thus the rank gain from this minimal isogeny cover is exactly r(d_*a)+r(d_*b). A nonzero one yields a new independent section over J' relative to the entire Mordell-Weil space over C2, not just relative to Q_*. The two explicit twists to investigate are d_*(1-t) and d_*(1+t^2). They are NOT the original h twist or the untwisted reflection's rank-zero result. Their generic ranks are not determined here. Even if a rank gain is proved, a further root-number argument is necessary for H. The degree-five obstruction in 61.3 also applies to low-degree rational X(t) attempts on these twists, since a,b are units at F_*; it does not exclude larger functions or X in Q(J').
+
+### 61.5 Reproducibility
+
+Actually executed Python/SymPy checks in this turn (shortened equivalent script):
+~~~python
+import sympy as s
+from sympy import Poly
+t,L=s.symbols('t L')
+b=1+t*t; A=(1-t*t)/b
+N=144*(1-t*t)-12*t; xs=N/(1-t*t)
+F=b*N**3+4*(1-t*t)**3*N-16*t*(1-t*t)**3
+fp=Poly(F,t).primitive()[1]
+assert fp.degree()==8 and fp.is_irreducible
+assert s.gcd(fp,fp.diff()).degree()==0
+assert s.gcd(fp,Poly((1-t*t)*b,t)).degree()==0
+G=Poly(b*(-3*N**2*b-16*(1-t*t)**3),t)
+assert s.cancel(G.as_expr()/((1-t*t)**2*b*b)-(-3*xs**2-16*A))==0
+p=7; f=Poly(fp,t,modulus=p)
+w=Poly(t**4+2*t**3-3*t*t+t+2,t,modulus=p)
+assert f.degree()==8 and s.gcd(f,f.diff()).degree()==0
+assert (f%w).is_zero and w.is_irreducible
+n=(p**4-1)//2; r=Poly(1,t,modulus=p); z=Poly(G,t,modulus=p)%w
+while n:
+    if n&1:r=r*z%w
+    z=z*z%w;n//=2
+assert r.as_expr()==-1
+T=1/L-L/4; hh=1/L+L/4; GG=L**3+4*L**2-4*L
+assert s.cancel(hh**2-(1+T*T))==0
+assert s.cancel(GG/(4*L**2)-(1-T))==0
+assert s.cancel((L+4-4/L)/4-(1-T))==0
+assert F.subs(t,1)==-3456 and F.subs(t,-1)==3456
+print('PASS')
+~~~
+All assertions passed in container. No new full root-number evaluations, full rank computations, independent review or CI. Next investigate the two explicit rank-gain twists (or a direct arithmetic sign relation); do not mistake a larger genus cover or mere existence of Q_* for an advance on H.
