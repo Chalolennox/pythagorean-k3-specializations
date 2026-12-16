@@ -3393,3 +3393,82 @@ assert F.subs(t,1)==-3456 and F.subs(t,-1)==3456
 print('PASS')
 ~~~
 All assertions passed in container. No new full root-number evaluations, full rank computations, independent review or CI. Next investigate the two explicit rank-gain twists (or a direct arithmetic sign relation); do not mistake a larger genus cover or mere existence of Q_* for an advance on H.
+
+
+## 62. User Magma Selmer certificates for both rank-gain twists; finite-field sign-guided prime selection
+
+Status: user-supplied actual Magma V2.30-1 computations archived; polynomial model, good-fibre configuration screen and finite-function-field root-number identities independently checked by symbolic arithmetic. Both rational generic rank targets have upper bound 1 by good elliptic-surface specialization; explicit simultaneous resolution for these higher Euler-number models not separately replayed here. Neither positive generic rank nor rank zero certified yet. Independent review pending. Main and PR83 unchanged.
+
+### 62.1 Models and user output
+
+Write a=1-t², b=1+t², N=144a-12t, F=(bN³+4a³N-16ta³)/64, D=t⁶-30t⁴-24t²-1. Thus d_*=64F/(ba³). The polynomial model E_t^b is y²=x³+4abx-16tb². The target squareclasses relative to this model are h1=F(1+t) and h2=Fab: indeed (d_*(1-t))/b and d_* have these squareclasses respectively. In each direction use
+    E_i: y²=x³+4ab h_i² x-16t b² h_i³.
+User ran TwoSelmerGroup over F_p(t) with the degree18 squarefree screen a*b*F*D. All results below are user-reported actual computations, not a second local Magma run:
+    p      dim Sel2 E1   dim Sel2 E2   E1 seconds   E2 seconds
+    7          3            3            2.200       2.260
+    11         1            3            1.760       1.810
+    17         1            2            3.280       3.150
+    19         2            1            3.980       4.670
+    31         1            3            6.950       7.390
+Groups elementary abelian of the indicated dimension. Magma V2.30-1, wall 38.9s, CPU 37.56s, memory64.12MB, seed1780685592. FullRankBounds=false in the supplied script; these are Selmer dimensions, not computed exact ranks. The standard Selmer inequality rank<=dim Sel2 applies regardless of whether 2-torsion is present. The best finite-characteristic upper bound for each direction is1.
+
+### 62.2 Independent algebraic screen and fibre configurations
+
+Executed Python/SymPy: F exactly as in section61. H=abFD has degree18 and its reduction is squarefree of degree18 at p=7,11,17,19,29,31,37,41,43,47,53,59,61,67,79,83,89,97,101. At 5,13,23 the gcd with derivative has degree2,1,2 respectively; 71,73 have degree drop to17. Discriminants of both models verified identically:
+    Delta_i=4096 b³ D h_i^6.
+At a screened p>=5 all supports remain disjoint and simple. E1 has eight I0* fibres over F, one I0* at -1, one I0* at infinity (a4 degree22 and a6 degree32, chi=6), two III over b and six I1 over D. E2 has ten I0* over F and a, two III* over b and six I1 over D, infinity good (degrees28,41, chi=7). These Kodaira types follow from the local valuations in residue characteristic >=5, and are the same in characteristic zero. Tame simultaneous local resolution of these constant configurations gives the standard smooth elliptic-surface reduction after extension of the DVR, so specialization of the Neron-Severi lattice modulo the preserved trivial lattice gives rational rank upper bounds (Galois equivariant, use the F_p(t) rational subspace). Explicit resolution charts not separately replayed; distinguish this from checking a polynomial screen alone in a generic model. In particular the two rank targets r1,r2 are each in {0,1} using that specialization input. No lower bound >0.
+
+### 62.3 Exact function-field signs and the new scan
+
+For screened odd p, all I0* local factors are (-1/q) over their residue fields F_q. Their total degree is10 in both directions, so total product+1. At the two conjugate/geometric b roots type III or III* gives (-2/q), with total degree2, product+1. At D the I1 split criterion is (-c6/q)=(-6t h_i/q) because -c6=-13824t b²h_i³ and 13824=6*48². If D factors into k irreducible polynomials mod p, the product of I1 signs is (-1)^k times (Res(D,-6t h_i)/p) by the norm of the quadratic character. D has square nonzero discriminant (canonical paper), so k is even by Frobenius permutation sign for its six roots. Thus W over the finite function field equals the resultant character alone. Exact integer resultants independently computed in container:
+    Res(D,-6t h1)=2^15 * 3^51 * 767397887²,
+    Res(D,-6t h2)=-2^22 * 3^54 * 767397887².
+Therefore
+    W(E1/F_p(t))=(6/p), W(E2/F_p(t))=(-1/p)
+at screened primes. These are function-field L-function signs, NOT the rational specialized root numbers on the original orbit. Executed finite-field factorization and resultant check:
+    p       W1 W2
+    7       -  -
+    11      -  -
+    17      -  +
+    19      +  -
+    29      +  +
+    31      -  -
+    37      -  +
+    41      -  +
+    43      +  -
+    47      +  -
+    53      +  +
+    59      -  -
+    61      -  +
+    67      +  -
+    79      -  -
+    83      -  -
+    89      -  +
+    97      +  +
+    101     +  +
+No deduction of exact algebraic rank from functional-equation sign on these higher Euler-number surfaces. Positive-sign primes are good candidates to obtain Selmer dimension0 (not guaranteed). First run p=29,53; if necessary 97,101. Use a zero Selmer group to avoid expensive LFunction or RankBounds; finite-field analytic rank0 would also be an unconditional upper bound. Magma handbook (consulted): https://docs.magma-maths.org/ArithmeticGeometry/EllipticCurvesOverFunctionFields/mordell-weil-group.html and https://docs.magma-maths.org/ArithmeticGeometry/EllipticCurvesOverFunctionFields/Lfunction.html . RankBounds may invoke costly L-function computations. No further Magma run here.
+
+Reproducibility of new independent symbolic computation (executed):
+~~~python
+import sympy as s
+t=s.symbols('t');a=1-t*t;b=1+t*t;N=144*a-12*t
+F=s.expand((b*N**3+4*a**3*N-16*t*a**3)/64)
+D=t**6-30*t**4-24*t*t-1
+for h in [F*(1+t),F*a*b]:
+    A=4*a*b*h*h;B=-16*t*b*b*h**3
+    assert s.expand(-16*(4*A**3+27*B**2)-4096*b**3*D*h**6)==0
+    print('degrees',s.degree(A,t),s.degree(B,t),s.degree(h,t))
+    print('resultant factors',s.factorint(s.resultant(D,-6*t*h,t)))
+for p in s.primerange(5,102):
+    H=s.Poly(a*b*F*D,t,modulus=p)
+    if H.degree()!=18 or s.gcd(H,H.diff()).degree():continue
+    k=len(s.factor_list(s.Poly(D,t,modulus=p))[1])
+    assert k%2==0
+    vals=[]
+    for h in [F*(1+t),F*a*b]:
+        R=s.resultant(s.Poly(D,t,modulus=p),s.Poly(-6*t*h,t,modulus=p))
+        vals.append((-1)**k*int(s.legendre_symbol(int(R),p)))
+    assert vals==[int(s.legendre_symbol(6,p)),int(s.legendre_symbol(-1,p))]
+    print(p,k,vals)
+~~~
+The executed runs computed and printed k even in every row and the displayed resultant signs; the assertions combine these outputs into a standalone replay. No claim of resolving H even if both rank directions vanish, since other isogeny covers or arithmetic sign relations remain possible.
