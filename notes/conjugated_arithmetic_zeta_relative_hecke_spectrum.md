@@ -3769,3 +3769,86 @@ for p in [3,5,7]:
 assert not ells
 ~~~
 Executed outputs F,D degrees 8,6 and disjointness PASS; psi3 factorization irreducible with no root mod5; the Frobenius outputs exactly as in 67.3. The displayed replay combines the separate executed checks. No numerical specialization Selmer computations, no full CI or independent human review. The target remains infinitely many negative signs of V on the negative-d_* arc, or the equivalent sufficient Selmer-dimension-one certificate there; arithmetic control of the new specialized classes is still required.
+
+
+## 68. Specialized cubic-field descent: exact ramified valuation images and the unit/class-group kernel
+
+Status: local valuation-image theorem for odd ramified twists of good reduction, specialization-specific separation of F, a, b and D populations, exact global valuation/class-group sequence and sufficient rank-one Selmer criterion derived. Symbolic identities, resultants and six local factorization examples actually executed PASS in container. No specialized class-group or full Selmer calculation, no infinitude assertion. Independent review pending. Main and PR83 unchanged.
+
+### 68.1 Notation and disjoint moving supports
+
+For a finite original parameter t=u/v in lowest terms, v>0, use a=v²-u², b=v²+u², N=144a-12uv,
+    F=(bN³+4a³N-16uv a³)/64,
+    D=u⁶-30u⁴v²-24u²v⁴-v⁶.
+These are the homogeneous versions of section61 (F integral); distinguish this F of degree8 from the degree6 discriminant numerator denoted F in early sections. Then d_*=64F/(b a³), x_*=N/a. On the nP branch b is a square. The polynomial f_t(x) has discriminant 256 D/b³. The homogeneous a,b,D supports are disjoint at p>=5 (primitivity and evaluation at t=+/-1,+/-i); executed exact resultants of the univariate primitive degree8 F with D and a*b give
+    Res(F,D)=2^8 3^42 767397887²,
+    Res(F,a*b)=-2^8 3^6 5² 13.
+No common root at infinity as a,b,D have leading coefficients units. On the section41 progression n=1 mod M, t=0 mod5,13,767397887; a,b,D are units at these primes (F can still be divisible by5, e.g. t=0). Thus all four populations a,b,D,F are pairwise disjoint at p>=5 on this progression. The twist d_* is locally square at 2 and3 by section41; E_t has good reduction at3. At p>=5 dividing D, d_* is a square unit by the nodal identity in section41. No full factorization assumption is used in these structural statements.
+
+By section67, outside finitely many n, K=Q(theta) with f_t(theta)=0 is cubic and eta=d_*(x_*-theta) is a nonzero Selmer class. Write H=ker(N:K*/K*²->Q*/Q*²), and v(alpha)=(v_q(alpha) mod2)_q over all finite primes q of K (finite support). Norm square imposes sum_(q|p) f(q/p) v_q(alpha)=0 mod2 at every rational p. These valuations are intrinsic to K, independent of model scaling by a square in the Kummer map.
+
+### 68.2 Exact local theorem: odd ramified twist of good reduction
+
+Let p be odd, f a monic integral cubic separable modulo p, E:y²=f(x), V its twist by d with odd valuation. Choose representative d'=p times a unit in its squareclass. Let K_p=Q_p[x]/f, unramified etale cubic algebra, with residue degrees f_i, and let L_p be the image of the local 2-Kummer map for V inside the norm-square kernel. Then the valuation map
+    L_p -> { (e_i) in F2^s : sum f_i e_i=0 }
+is an isomorphism. In particular L_p intersects the all-even-valuation subspace trivially, not just in a subspace of small dimension. Proof: V has I0*; the group of local points reducing to the identity component is uniquely 2-divisible (formal group and additive residue group). The rational 2-torsion injects into the component group. The dimension of V(Q_p)/2 is dim V(Q_p)[2], since the quotient by the open 2-divisible subgroup is finite. For each rational root r_i of f, the associated 2-torsion point has Kummer coordinates d'(r_i-r_j) for j!=i, with the exceptional i-coordinate f'(r_i) up to square (standard torsion Kummer formula; d'^2 is a square). The former have odd valuation at all other factors and the latter even. For splitting type (3), there is no rational 2-torsion and L_p=0; for (1,2) the vector (0,1) spans the valuation kernel; for (1,1,1) the three complementary pairs span its two-dimensional kernel. Thus the torsion images supply the full valuation kernel and prove injectivity by dimension. They also specify the unit residues of each local class uniquely: use products of the displayed torsion Kummer classes. This proof is elementary and consistent with the known transversality of ramified-twist and good-reduction local Kummer images (Mazur-Rubin literature). For unramified twist of good reduction at odd p, all Kummer valuations are even, by good-reduction Kummer condition or integral separable cubic.
+
+### 68.3 Apply at the moving supports
+
+At p>=5 dividing F to odd order, a,b,D are units and f_t is integral separable, with the known simple rational residue root x_* mod p. Thus its splitting type is (1,2) or (1,1,1), determined by the sign of (D/p) because disc(f)=256D/b³ and b is a square. The dimensions of the valuation images are respectively1,2. The known eta has valuation vector the complement of its matched root x_*: d odd gives odd valuations at the other factors, and norm-square forces even valuation at the matched linear factor. By 68.2 eta equals the corresponding local torsion Kummer class. At a (1,2) prime this is the unique nonzero allowed local class. A new global class can still choose different subsets of such primes; this is NOT a global exclusion.
+
+At p>=5 dividing a, write k=v_p(a). Then x_* has valuation -k and d has valuation -3k. If k is odd, use the ramified-twist model with d' of valuation1; the section has X=d' x_* of valuation1-k, which is zero or negative and hence reduces to the identity component of the additive fibre. Its local Kummer class is zero. The valuation image for all points is nevertheless dimension1 or2, by 68.2, since f_t mod p is x³-8B with B=+/-1 and splits according to (-3/p). These are moving directions which are absent in the known eta. On the nP branch 1-t=z is a square (the rational 2-isogeny descent, or the explicit J' projection); the denominator v is a square because z has square denominator. Thus v-u is square. For odd p, odd valuations of a can only arise from v+u (the t=-1 side). If k is even the twist is unramified and all local Kummer valuations even.
+
+At p>=5 dividing b, write v_p(b)=2k. Here a,F are units and d has even valuation -2k. Substitute theta'=p^k theta, giving a good integral cubic with coefficient of x a unit and constant term of valuation k. V is locally a twist of this good model by d/p^k, of parity k. When k is even all Kummer valuations are even. When k is odd 68.2 applies, with residue cubic x(x²+c) for a nonzero c. The known point has good-model pre-twist x-coordinate p^k x_* reducing to the simple root 0 (x_* integral); its valuation vector is the complement of that root. The Kummer coordinate is unchanged modulo squares under this scaling: d'(p^k x_*-p^k theta) differs from eta by a square. Local image dimension is1 or2 according to splitting of x²+c. This population must be retained even though b itself is square.
+
+At p>=5 dividing D, d is a square unit, and E_t has multiplicative reduction. The local cubic has a simple linear root and a quadratic double-root cluster. For an integral X, away from the cluster both its valuations are zero, except that approaching the simple root can give only an even valuation by the norm-square equation; approaching the cluster gives a unit at the simple factor. If X has negative valuation all the resulting squareclass valuations are even (v_p(X) even by the cubic equation). If v_p(D) is odd the quadratic cluster is a ramified quadratic field, residue degree1, so the norm condition forces its valuation parity to vanish. If v_p(D) is even the cluster is split or unramified quadratic; the valuation image has dimension at most1 (both split coordinates must have the same parity, or the unramified quadratic coordinate can be odd). No claim this upper bound is attained in every case. Thus odd discriminant valuations are removed from the moving valuation space; even ones remain, exactly the type of residual support encountered in the root-number work. At3 good reduction gives no odd valuation. At2, t in 512 Z2, the cubic after x=2r is r³+Ar-B. Its even Hensel root r0 satisfies v2(r0)=v2(B)>=10 (t=0 gives r0=0); the quadratic factor has discriminant -3r0²-4A, with /4 congruent -1 mod8. Hence local algebra Q2 x Q2(i) and the norm parity kernel has dimension1. Only a valuation upper bound at2, not a complete dyadic Kummer calculation.
+
+These results give an explicitly bounded finite valuation image I=v(Sel2 V): it lies in the direct sum of the above norm-compatible spaces at odd F valuations, odd a valuations, b valuations congruent2 mod4, positive even D valuations, and the at-most-one-dimensional dyadic space. All other valuations vanish. In particular this decomposition does NOT say the valuation image is the entire direct sum. The local unit conditions and global reciprocity are essential.
+
+### 68.4 Exact global valuation kernel and a test to remove it
+
+Restrict to the negative real interval -101/100<t<-1 on the fixed progression. D<0 there, so K has signature (1,1). Define U=ker(v:H->direct sum F2). Every element of U has a principal fractional ideal equal to an ideal square. There is an exact sequence
+    0 -> O_K^{*,N=1}/(O_K^{*,N=1})² -> U -> Cl(K)[2] -> 0.
+Here the units have norm +1; they give a dimension-one vector space by Dirichlet, since the cubic has exactly one real place, torsion +/-1 and norm(-1)=-1. The map sends alpha with (alpha)=c² to [c]. Surjectivity follows by choosing a generator of an ideal square and changing its sign to positive norm if necessary (odd cubic degree). Thus dim U=1+r2 Cl(K). This is an everywhere-even-valuation squareclass group, not necessarily the group of everywhere-unramified quadratic extensions (dyadic condition can differ).
+
+Let R be the odd ramified-good places identified in 68.3 (odd F, odd a and b valuation2 mod4). For a Selmer class with all valuations even, the local restriction at each p in R is ZERO by 68.2. Set Lambda:U -> direct sum_(p in R) K_p*/K_p*² to be the localization map. Then
+    ker(v|Sel2 V) is contained in ker Lambda,
+    dim ker(v|Sel2 V)<=1+r2 Cl(K)-rank Lambda.
+In particular, if Cl(K) has odd order then U is generated by the norm-one fundamental unit class; one nonsquare localization of this class at any p in R eliminates the entire even-valuation Selmer kernel. This is a concrete certificate to test on a specialized field, not a claim it occurs infinitely often.
+
+For any finite proposed valuation vector e=(e_q), let a(e)=product q^(e_q). The vector admits a global norm-square lift if and only if its norm parities hold and
+    [a(e)]=0 in Cl(K)/2 Cl(K).
+Necessity follows from (alpha)=a(e)c²; sufficiency follows by choosing c to make this ideal principal and changing sign of a generator to make its norm positive. Every lift differs from a chosen lift by U. Thus one can form an exact finite linear system: first impose the above class-group relations; then impose at p in R equality of the localized lift to the unique torsion product from 68.2 with vector e_p, and impose the remaining local Kummer conditions (including 2 and D-even). At good primes outside the support even valuations already suffice. The real norm-one condition on this complex cubic is automatic locally. This is more precise than an S-unit count. No such system has been solved on an infinite original subsequence.
+
+Let I=v(Sel2 V) and U_S=Sel2 V intersect U. Exactly dim Sel2 V=dim I+dim U_S. If eta has nonzero valuation vector and one can show I=span(v(eta)) and Lambda injective (or simply U_S=0), then Sel2 V=span(eta) and W(V)=-1 by 2-parity with the known nontorsion section. By section41 this gives W(E_t)=+1 on the chosen negative arc. If eta instead lies in U, the sufficient conditions become I=0 and U_S=span(eta). Neither global image control nor uniform class-group control has been proved. The task under H^- is now exactly that at least one extra independent ramified vector or one extra even-valuation class must survive this system for every sufficiently large index on the negative arc. A generic function-field rank or a local dimension count does not exclude this.
+
+### 68.5 Executed checks and scope
+
+Python/SymPy actual calculations: symbolic disc(f)=256 D/b³ and d=64F/(ba³); integer resultant factorizations in 68.1; exact early nP parameters t=0,3/4,-40/9,-561/400; selected odd F-prime factorizations of the reduced f_t:
+    t          p       x_* mod p     factor degrees
+    0          17          8             1,1,1
+    3/4        19          4             1,2
+    3/4        1259        663           1,1,1
+    3/4        3511        625           1,1,1
+    -40/9      5           4             1,1,1
+    -561/400   4073        1845          1,2
+These are sanity examples, NOT samples of the prescribed progression (except n=1), and do not establish specialized Selmer ranks. For each, F had valuation1, the known residue root was verified and the reduced cubic was squarefree. Reproducible exact check:
+~~~python
+import sympy as s
+x,t=s.symbols('x t');a=1-t*t;b=1+t*t;N=144*a-12*t
+F=s.Poly((b*N**3+4*a**3*N-16*t*a**3)/64,t)
+D=t**6-30*t**4-24*t*t-1
+f=x**3+4*a/b*x-16*t/b
+assert s.cancel(s.discriminant(f,x)-256*D/b**3)==0
+assert s.cancel(f.subs(x,N/a)-64*F.as_expr()/(b*a**3))==0
+print(s.factorint(s.resultant(F,D,t)),s.factorint(s.resultant(F,a*b,t)))
+for u,v,p in [(0,1,17),(3,4,19),(3,4,1259),(3,4,3511),(-40,9,5),(-561,400,4073)]:
+    aa=v*v-u*u;bb=v*v+u*u;nn=144*aa-12*u*v
+    ff=(bb*nn**3+4*aa**3*nn-16*u*v*aa**3)//64
+    assert ff%p==0 and (ff//p)%p!=0
+    g=s.Poly(x**3+4*aa*pow(bb,-1,p)*x-16*u*v*pow(bb,-1,p),x,modulus=p)
+    r=nn*pow(aa,-1,p)%p
+    assert g.eval(r)%p==0 and s.gcd(g,g.diff()).degree()==0
+    print(u,v,p,r,sorted(q.degree() for q,e in s.factor_list(g)[1]))
+~~~
+Literature context (web search abstracts/snippets, no full PDF analysis): Schaefer, How to do a p-descent on an elliptic curve, https://eref.uni-bayreuth.de/id/eprint/6228/; Klagsbrun-Mazur-Rubin, Disparity in Selmer ranks of quadratic twists of elliptic curves, https://annals.math.princeton.edu/2013/178-1/p05. Fixed-curve twist distribution results do not give a rank-one Selmer density on our thin varying-cubic-field orbit. Next target is the rank of the finite valuation/unit localization system, especially whether the shared F-prime class eta is the only globally compatible nonzero valuation vector on infinitely many negative-arc indices. No Magma specialized descent or class group run, full CI, or independent review. H remains open.
