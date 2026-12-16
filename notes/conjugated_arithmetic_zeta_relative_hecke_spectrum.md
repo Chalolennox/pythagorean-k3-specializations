@@ -3637,3 +3637,69 @@ This leaves only r0=r(d_*)>=1 (explicit Q_*) and r3=r(d_*(1-t)(1+t²))>=0 in the
     i=0: -2^16 * 3^54 * 767397887²
     i=3: 2^21 * 3^51 * 767397887².
 The coefficient radicals and full support screen pass for these models at p=7,11,19,29,31,43,47,53,67,97,101,139,149. Suggest Selmer upper bound1 for direction0 at p=7,11,19,31; seek upper bound0 for direction3 at p=19,29,43,47,53,67,97,101,139,149. If found, this would prove rank V(Q(C2))=rank V(Q(J'))=1. This is only a proposed additional rank-profile test; not a new rank certificate or a proof of H. Full rank profile alone cannot contradict forced positive specialized signs under H^- (specializations can jump). The main sign target remains to force infinitely many negative signs of V on the negative d_* arc, or positive signs on the positive d_* arc. No full CI or independent review.
+
+
+## 66. Complete rational rank profile and full Mordell-Weil rigidity of synchronized degree-two auxiliary covers
+
+Status: actual user Magma certificates complete all four rational generic rank directions of sections61–65. New polynomial verification executed PASS at19 and29; full group equality (including absence of hidden division points), and exclusion of any synchronized degree-two genus-one cover of C2, deduced below. No assertion on individual specialization ranks, higher-degree isogenies or H. Independent review pending. Main and PR83 unchanged.
+
+### 66.1 Final user-supplied Magma output
+
+Models as section65.3, with h0=F a and h3=F b(1+t) relative to E_t^b. The user's actual computation was:
+    prime   direction  #Sel2    dimension   seconds
+      7         0         8          3        2.220
+      7         3         2          1        2.540
+     11         0         8          3        1.730
+     11         3         2          1        2.110
+     19         0         2          1        4.580
+     19         3         4          2        4.140
+     29         3         1          0        3.690
+"COMPLETE RANK PROFILE CERTIFICATE", "FINAL BOUNDS: [ 1, 0 ]". Magma V2.30-1, wall21.8s, CPU21.119s, memory64.12MB, seed2497569578. No agent Magma execution. Rank <= dim Sel2 at both finite function fields. The known explicit nontorsion Q_* of section41 supplies the lower bound1 in direction0 over Q(t); direction3 has lower bound0.
+
+### 66.2 Good-reduction certificate for the final two primes
+
+Actually executed Python3/SymPy in this turn:
+~~~python
+import sympy as s
+t=s.symbols('t'); a=1-t*t; b=1+t*t; N=144*a-12*t
+F=s.Poly((b*N**3+4*a**3*N-16*t*a**3)/64,t).as_expr()
+D=t**6-30*t**4-24*t*t-1
+for i,h,p in [(0,F*a,19),(3,F*b*(1+t),29)]:
+    A=s.Poly(4*a*b*h*h,t); B=s.Poly(-16*t*b*b*h**3,t)
+    disc=s.Poly(4096*b**3*D*h**6,t)
+    assert s.Poly(-16*(4*A.as_expr()**3+27*B.as_expr()**2),t)==disc
+    print(i,p,'degrees',[v.degree() for v in [A,B,disc]])
+    for name,v in [('a4',A),('a6',B),('Delta',disc),
+                   ('jnum',s.Poly(a,t)),('jden',s.Poly(D,t)),
+                   ('support',s.Poly(a*b*F*D,t))]:
+        rad=v.sqf_part().clear_denoms()[1].primitive()[1]
+        mod=s.Poly(rad,t,modulus=p)
+        print(name,rad.degree(),mod.degree(),s.gcd(mod,mod.diff()).degree())
+        assert mod.degree()==rad.degree() and s.gcd(mod,mod.diff()).degree()==0
+    assert all(s.Poly(v,t,modulus=p).degree()==v.degree() for v in [A,B,disc])
+assert s.Poly(F,t).is_irreducible
+assert s.gcd(s.Poly(F,t),s.Poly(a*b*D,t)).degree()==0
+assert all((5*x**3+12*x-32)%11 for x in range(11))
+print('F irreducible and coprime to a*b*D; cubic at t=1/2 irreducible mod 11: PASS')
+~~~
+Output: direction0 p19 coefficient/discriminant degrees [24,35,72], radicals [12,13,18,2,6,18]; direction3 p29 degrees [26,38,78], radicals [12,12,17,2,6,18]. All degrees preserved, all derivative gcd degrees0. At finite bad places the simple supports are disjoint and a4 has valuation at most3 except at I1 where it is a unit; at infinity the a4 valuations after the minimal scaling s^(4chi) are 0 and2 respectively, with chi6 and7. Thus the reduced equations are globally minimal. The published criterion of Kazalicki–Naskrecki Lemma3.11 used in section63 gives good elliptic-surface reduction; rational NS specialization and the unchanged trivial lattice give the rank inequalities over Q(t) as in that section. Explicit resolution charts not rerun. In conjunction with sections63 and65:
+    (r0,r1,r2,r3)=(1,0,0,0).
+Hence rank V(K)=rank V(K(sqrt(ab)))=rank V(K(sqrt(a0),sqrt(b)))=1, where K=Q(t), a0=1-t (not the polynomial a=1-t² used for model coefficients), b=1+t², and ab in the intermediate squareclass here means a0*b. Equivalently all ranks over Q(t), Q(C2), Q(J') are1. This is rational rank, not a geometric rank upper bound.
+
+### 66.3 Strengthen to equality of the full rational Mordell-Weil groups
+
+Use L=Q(J')=K(sqrt(a0),sqrt(b)), biquadratic over K. The x-coordinate polynomial for rational 2-torsion on any of the twists is f_t(X) in the original twist convention. It is an irreducible cubic over K: specialization at t=1/2 gives (5X³+12X-32)/5, whose numerator has no root mod11 (all eleven residues checked above). Since f_t is monic integral at t=1/2, a nontrivial factorization over K would specialize to one of the same degrees. A root cannot enter a degree-four extension, so V(L)[2]=0.
+
+At every geometric zero of F, the original E_t has good reduction, by the executed gcd certificate, whereas d_* has valuation1. Thus V has type I0* at those places, which are unramified under L/K since a0 and b are units there. Over an algebraic closure of the residue field, in characteristic zero, torsion injects into the component group at an additive fibre: the formal kernel is torsion-free and the connected smooth special-fibre group is additive and torsion-free. For I0* the geometric component group has order4 and exponent2. Hence all torsion of V(L) would be 2-torsion, already excluded by the cubic. V(L) is torsion-free. This argument does not assume that Q_* is primitive.
+
+The equality of rational ranks implies that V(K) tensor Q equals V(L) tensor Q. Gal(L/K) acts trivially on this space. For any S in V(L), sigma(S)-S is therefore torsion for all sigma, so it is zero by the preceding paragraph. Hence S is K-rational. This proves the exact group equality
+    V(Q(t)) = V(Q(C2)) = V(Q(J')) isomorphic to Z.
+Finite generation follows from Lang–Neron (nonisotrivial j, hence zero constant trace). There is not even a finite-index enlargement via division of an existing rational section. The index of Q_* in this infinite cyclic group is not computed; no claim that Q_* generates the group.
+
+### 66.4 Exclude ALL degree-two genus-one covers of C2 that lift an original orbit point
+
+Let C be any smooth projective genus-one curve over Q with a degree-two morphism psi:C->J (J=C2 with its fixed group law). Suppose some rational point c0 maps to [n0]P. Choose c0 as origin. Then psi-[n0]P is a degree-two isogeny over Q. Its dual has kernel a rational subgroup of J[2] of order2. Since J:y²=z(z²-2z+2) has exactly one nonzero rational 2-torsion point T, this kernel must be <T>. By uniqueness of the quotient isogeny and duality, the source is Q-isomorphic to J' and the isogeny identifies with the archived phi:J'->J (up to that source isomorphism). The translation by [n0]P lifts to translation by [n0]R on J' because phi(R)=P. Thus psi, as a covering of the fixed J, is isomorphic over Q to phi. This includes n0=0 and negative indices. The same applies if only an original t-coordinate lifts, since the points above that finite t on J are +/-[n0]P. Consequently no such degree-two genus-one cover containing even one lifted original orbit point can add ANY rational section of V beyond V(Q(t)). A degree-two cover of J without rational points cannot supply original rational lifts. This does not classify degree>2 covers, or covers not dominating J, or rational points in special fibres.
+
+### 66.5 Meaning for H
+
+The modified reflected family has exactly one rational generic MW direction on the original and minimal synchronized auxiliary bases, just as the original family on C2. The already-certified opposite-sign identity on the negative-d_* arc still holds. Rank one over function fields does not force odd rank, or negative root number, at rational specializations. In particular H^- would force positive signs on that arc and parity-predicted rank jumps there, not a contradiction to the generic rank theorem. No additional generic-section searches on degree-two covers of the original base are justified as a way to gain rank. A meaningful arithmetic next test is to examine the forced rank-jump/sign population under H^- or find a further root-number relation; a higher-degree isogeny would need its own new certificate and still would not by itself force the sign. No full CI, human review, or new rational specialized rank computation.
