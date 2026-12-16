@@ -4114,3 +4114,73 @@ For c=1 this is 7/16, leaving a forbidden fraction9/16. For c=2 it is13/64, and 
 ### 72.4 Precise remaining obstacle
 
 This proves genuine field independence between nearby specializations, and shows that the extra odd F-support primes must avoid explicit Frobenius classes for any surviving common Selmer space. But none of this proves that a private odd F_i prime falls in a forbidden Frobenius class for a candidate common Selmer element. In fact for an existing common Selmer element every such prime necessarily satisfies the allowable condition. To eliminate S_- infinitely often we need a theorem about the prime divisors of these moving degree-eight values relative to the specialized cubic/S4 fields, or an independent uniform common-Selmer bound. Chebotarev for fixed fields cannot be substituted for this moving-field prime-divisor assertion. Likewise Faltings gives one private odd prime per fixed field, not a supply of primes with prescribed Frobenius. No new specialized Magma calculations, full CI or independent review. Problem H and the additional projection deficiency of section70 remain open even if the common space is eliminated.
+
+
+## 73. Transfer of archived early root numbers to the modified reflection: exact local corrections and partial table
+
+Status: actual Python Fraction computations of local squareclasses and exceptional prime tests for n=1..9 on both branches, using original signs in canonical F.31 and the endpoint t=0. Complete first-branch transfer and two second-branch values proved relative to archived original signs and local tables. Six second-branch values await Magma local-root-number evaluation. No new factorization, no new global root-number engine run. The second-branch n=1 modified model is undefined (pole), not assigned a sign. Independent review pending. Main and PR83 unchanged.
+
+### 73.1 Exact correction formula on both branches
+
+For any rational t with d_*=f_t(144-6B/A) nonzero and finite, write E=E_t, V=E_t^(d_*) isomorphic to the modified reflection E_-t^(-d_*). Let S={2,3,5,13,767397887}. For both original branches, the primitive hypotenuse has even valuation at every odd prime (the homogeneous c0 is a square on nP and twice a square on nP+T). The nodal-square identity and exceptional resultant of section41 therefore give
+    W(V)=W(E) sign(d_*) product_(p in S) C_p,
+    C_p = w_p(V)/w_p(E) * (-1,d_*)_p.
+Proof: outside S, if p divides D the twist is square; if p divides c0, its valuation is even and conductor exponent is even; otherwise E has good reduction and its twist factor equals (-1,d_*)_p. At infinity both elliptic signs are -1 and Hilbert reciprocity gives sign(d_*). This generalization is valid for both branches; it does not assert C_p=1 on all indices.
+
+Actual computations at all 17 defined early specializations found no p in {5,13,767397887} dividing D, and p=767397887 never divides c0. At p=5,13, any hypotenuse prime has even c0 valuation. By the local scaling in section68, the original and twist are good or ramified twists of good reduction, so at these p=1 mod4 both root numbers are +1 and the Hilbert symbol is +1. At the large exceptional prime E is good and the Hilbert correction cancels automatically. Hence ALL three odd exceptional corrections are +1 in these samples, including n=4 on nP and n=6 on nP+T where d_* has odd valuation at hypotenuse primes. No need to factor any new numerator.
+
+At p=3 on nP, E has good reduction by canonical table, so C_3=1 for every n. At p=2, nP with odd n in this range has d_* square; even n has normalized unit 3 or7 and even valuation. These are respectively the squareclasses -5 and -1 over Q2. Unramified twisting by 5 multiplies the local root number by (-1)^f2=+1 since f2=6 on the even nP branch (canonical section3). Twisting by -1 is the ordinary reflection, whose local w2 is unchanged for (A,B) mod16=(15,8) or (15,0), by the canonical w2 table. The Hilbert symbol (-1,d_*)_2=-1 for unit3 or7. Thus C2=-1 at all four even nP indices; C2=+1 at odd nP indices. The only negative d_* among the 17 defined early parameters is n=5 on nP.
+
+On nP+T, the canonical f2 is6. If the local squareclass d_* is 1 or5, the ratio of local root numbers at2 is +1 by the unramified twist formula and the Hilbert symbol is +1. At n=9 the d_* class is3=-5, and the local w2 of the ordinary reflection has opposite sign; the additional unramified twist is neutral since f2=6, and the Hilbert symbol is -1, giving C2=+1. Only n=3,5 on this branch have odd v2(d_*), and require new local w2. C3=1 at n=2,7 since d_* locally square. Other six branch indices need their local C3. No local calculation at the pole n=1 on nP+T.
+
+### 73.2 Actual arithmetic output and transferred table
+
+Here (e,u)_2 gives valuation and normalized unit mod8; (e,u)_3 gives valuation and normalized unit mod3. Original signs from F.31 (n>=2), t=0 endpoint W=+1 (E0 is 2-isogenous to y²=x³-x of rank0 and known root number+1); t'=-1 pole excluded from modified model. The archival original factor data are used with their original primality certification status, not a new factorization or new proof of those original signs.
+    n    branch    (e,u)_2    (e,u)_3   sign d   C2 C3    W(E)  W(V)
+    1    P          (6,1)       (2,1)      +      +  +      +     +
+    2    P          (6,3)       (1,2)      +      -  +      -     +
+    3    P          (6,1)       (3,2)      +      +  +      -     -
+    4    P          (6,7)       (1,1)      +      -  +      -     +
+    5    P          (6,1)       (1,1)      -      +  +      -     +
+    6    P          (6,3)       (5,2)      +      -  +      +     -
+    7    P          (6,1)       (1,2)      +      +  +      +     +
+    8    P          (6,7)       (3,2)      +      -  +      -     +
+    9    P          (6,1)       (2,2)      +      +  +      +     +
+    1    P+T        pole
+    2    P+T       (-6,1)       (0,1)      +      +  +      +     +
+    3    P+T       (-9,7)      (-3,2)      +      ?  ?      -     ?
+    4    P+T      (-12,5)       (1,2)      +      +  ?      -     ?
+    5    P+T       (-9,5)       (1,2)      +      ?  ?      -     ?
+    6    P+T       (-6,1)      (-3,2)      +      +  ?      -     ?
+    7    P+T      (-12,5)       (0,1)      +      +  +      +     +
+    8    P+T      (-18,5)      (-3,2)      +      +  ?      -     ?
+    9    P+T      (-12,3)      (-9,2)      +      +  ?      +     ?
+First branch signs +,+,-,+,+,-,+,+,+. These are derived from previously computed original W, not new independent global root-number calculations.
+
+Executed exact replay core (Python Fraction):
+~~~python
+from fractions import Fraction as Q
+from math import isqrt
+P=(Q(1),Q(1)); S=P
+def loc(x,p):
+    a,b=x.numerator,x.denominator; e=0
+    while a%p==0: a//=p;e+=1
+    while b%p==0: b//=p;e-=1
+    m=8 if p==2 else p
+    return e,a*pow(b,-1,m)%m
+for n in range(1,10):
+    z,y=S
+    for j,t in enumerate([1-z,1-2/z]):
+        U,V=t.numerator,t.denominator; c=U*U+V*V
+        assert c%(1+j)==0 and isqrt(c//(1+j))**2==c//(1+j)
+        if t in (1,-1): continue
+        A=(1-t*t)/(1+t*t);B=2*t/(1+t*t)
+        x=144-6*B/A;d=x**3+4*A*x-8*B
+        DD=U**6-30*U**4*V**2-24*U**2*V**4-V**6
+        assert all(DD%p for p in (5,13,767397887))
+        assert c%767397887
+        print(n,j,loc(d,2),loc(d,3),1 if d>0 else -1)
+    m=(3*z*z-4*z+2)/(2*y) if S==P else (P[1]-y)/(P[0]-z)
+    zz=m*m+2-z-P[0];S=(zz,m*(z-zz)-y)
+~~~
+The local squareclasses and prime support checks were actually executed; this replay combines the two executed runs. The remaining local roots can be obtained by RootNumber(E,p) on E and the twist by the small local squareclass representative at p=2,3, using Magma V2.30-1 documented syntax https://docs.magma-maths.org/ArithmeticGeometry/EllipticCurvesOverQAndNumberFields/intro-2.html . No call to global RootNumber(E), Conductor(E), or Factorization of any new value is needed. Script supplied to owner, not executed by agent. No density or H conclusion from this finite table.
