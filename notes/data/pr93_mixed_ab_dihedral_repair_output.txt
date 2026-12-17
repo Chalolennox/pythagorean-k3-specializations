@@ -1,0 +1,9 @@
+Norm identity and local Hilbert-symbol inputs PASS
+pair 69 1269680 coefficient checks 998 PASS
+pair 69 7 coefficient checks 1092 PASS
+pair 1269680 7 coefficient checks 855 PASS
+Separate BigInt replay of canonical complete odd factorizations (n,a_total,b_total,M_ab,ell2):
+3 0 1 0 1
+5 0 1 1 0
+7 1 1 1 0
+9 1 1 0 1
