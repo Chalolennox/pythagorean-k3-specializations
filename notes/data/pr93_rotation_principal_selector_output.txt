@@ -1,0 +1,6 @@
+D(1-X^2) irreducible; abs(discriminant) = 2^25*3^39*23^4
+{"n":3,"m":"229","N_equal":"307","M":0}
+{"n":5,"m":"23990660890545124823808650","N_equal":"33089201864186791647764731","M":1}
+{"n":7,"m":"448068885766723646629426828","N_equal":"859055914481869894693848911","M":1}
+{"n":9,"m":"397791405491083469","N_equal":"505725298418800171","M":0}
+Archived complete factorizations, reflected character equivalence and CRT/gcd checks PASS. The root construction uses the archived factors; not a factorization-free evaluation of the selector.
