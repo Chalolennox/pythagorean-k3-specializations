@@ -26,3 +26,6 @@ New exact all-prime order certificate. Compile code/verify/pr93_fine169_all_prim
 845,425013,422,0
 1014,425014,507,0.
 Total1773 exact gcds, all1. No factorization of denominators or F values. This excludes ALL discriminant hits at primes >10000 with 169|r<=1014, not just eligible ones, beyond earlier 13-primary cert through520. Together with the fixed-cutoff table, the only eligible fine clock in this order range is631. Nothing inferred for r>1014. The earlier scripts and new checks were executed locally; no full CI or independent review.
+
+
+Review follow-up 2026-12-17: the archived `pr93_fine169_all_prime_order.cpp` (Git blob d68287af84ffe843e8a43fbc8588fcfd2c51900c) was recompiled using g++ -O3 and GMP and executed through1014. All 1773 gcds equal1, runtime 19.77 s. See `notes/data/pr93_review_followup_order_circle_output.txt` for raw output and build command. This is a reproducible exact finite-order certificate; no estimate of orders above1014 or independent human review.
