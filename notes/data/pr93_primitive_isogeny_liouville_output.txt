@@ -1,0 +1,9 @@
+odd signed congruence and 3-depth: 50 indices PASS
+primitive extraction, residue restrictions and odd core congruence: orders <=14 PASS
+odd order 1 primitive hypotenuse 1 gamma(2r) 0 primitive T 1 beta(2r) 0 T bit 0
+odd order 3 primitive hypotenuse 41 gamma(2r) 1 primitive T 7 beta(2r) 1 T bit 0
+odd order 5 primitive hypotenuse 49081 gamma(2r) 1 primitive T 23 beta(2r) 1 T bit 0
+odd order 7 primitive hypotenuse 1476087601 gamma(2r) 1 primitive T 39889 beta(2r) 1 T bit 0
+odd order 9 primitive hypotenuse 28585854142441 gamma(2r) 0 primitive T 3923833 beta(2r) 0 T bit 0
+odd order 11 primitive hypotenuse 32383819387240952672281 gamma(2r) 0 primitive T 204734091383 beta(2r) 1 T bit 1
+isogeny primitive decomposition and quartic coordinate parity PASS
