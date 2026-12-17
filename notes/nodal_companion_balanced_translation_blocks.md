@@ -1,6 +1,6 @@
 # Balanced sixteen-destination translation blocks: exact residual imbalance criterion and limitation of support-only arguments
 
-2026-12-16. Continues cce3b25, 8de66d4, 9f96ab8. Actual local replay at the unchanged prime cutoff 999983. New balanced multi-translation criterion requiring neither pairwise tail agreement nor an independent-prime model. Also strengthen the earlier sparse-clock counterexample by imposing the same quadratic fixed-gap support envelope. No unconditional full-tail estimate or joint positivity theorem; no main or PR83 modification.
+2026-12-16. Continues cce3b25, 8de66d4, 9f96ab8. Observed finite-model replay at unchanged prime cutoff 999983; input data are regenerable with code/verify/pr93_rebuild_cutoff_inputs.py. Four of nine archived complete factorizations have a full original sign different from the cutoff sign (n=4,6,8,12), so none of the replay rates is a full-parity estimate. New balanced multi-translation criterion requiring neither pairwise tail agreement nor an independent-prime model. Also strengthen the earlier sparse-clock counterexample by imposing the same quadratic fixed-gap support envelope. No unconditional full-tail estimate or joint positivity theorem; no main or PR83 modification.
 
 ## 1. Balanced injective translation blocks
 
@@ -21,7 +21,7 @@ Under eventual absence of joint positivity at least 8B_N-O(1) residual negative 
 
 For an injective inclusion respecting the source's positive family, choose a positive target among the eight a_j if the source original is positive, or among the eight b_j if the source companion is positive. This works whenever the selected group contains a positive target. The imbalance bound itself guarantees only some jointly positive destination, which is sufficient for joint positivity regardless of which group contains it. In the frozen finite model the assigned group is entirely positive if the residual equals the source residual at its vertices; no such assertion for full signs.
 
-## 2. Actual replay
+## 2. Observed finite-cutoff replay (not a full-sign calculation)
 
 Ran /mnt/data/sign_inclusion/multi/replay.py on the existing cutoff999983 dataset, rebuilding every original sign from11894 prime-clock rows and checking equality. Initial implementation had a Python integer/numpy overflow in the exact circle comparison, fixed by conversion to Python int; fixed-center search was too narrow, replaced by adaptive disjoint-arc packing. The successful replay chooses gaps <=500000 by scanning multiples of K in increasing order, with exact integer theta enclosure comparisons. It tests T=4,6,8; for T=8 the search found only two same-phase gaps and eight other-phase gaps, no completed block diagnostic claimed. No primes beyond the existing cutoff are examined. All 17 vertices per source (source plus sixteen targets) are verified disjoint across blocks within each experiment; signs G and included fine interference verified at every vertex. No included active reduction order <=6, so frozen product is +1 for these practical experiments (the asymptotic theorem freezes growing orders). These are two separate experiments, not 437 distinct sources across them.
 
