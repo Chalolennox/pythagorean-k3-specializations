@@ -1,6 +1,6 @@
 # Actual very-high-order cofactor audit and valuation-sensitive low-order height budget
 
-2026-12-16. Continues da3e172. Owner requests actual elliptic arithmetic of the large-order primes rather than further translations. New exact all-prime finite-prefix audit and a valuation-sensitive aggregate bound for low-order discriminant mass after deleting exceptional maximal hits. No full parity bound; no Problem H closure. Main and PR83 unchanged.
+2026-12-16. Continues da3e172. Owner requests actual elliptic arithmetic of the large-order primes rather than further translations. Observed finite-prefix audit (now independently replayed by Claude in review 7789642521) and proof given for a valuation-sensitive aggregate bound for low-order discriminant mass after deleting exceptional maximal hits. No full parity bound; no Problem H closure. Main and PR83 unchanged.
 
 ## 1. Exact finite-prefix audit
 
@@ -18,7 +18,7 @@ Replayed all nine complete nP factorizations in canonical data/factorizations.js
 
 ## 2. Valuation-sensitive low-order budget
 
-Exclude fixed bad primes 2,3,23. At all other good primes the sextic D has simple roots and the x-coordinate is etale at each target (the ordinate is nonzero, since D is coprime to (1-t)(1+t²)). Let r=r_p and e_r=v_p(b_r)/2 >=1. In any one hit residue h mod r, choose a maximal valuation hit m<=N if nonempty. For any other hit n in that class,
+Exclude fixed bad primes 2,3,23. At all other good primes the sextic D has simple roots and the x-coordinate is etale at each target. Explicitly Disc(D)=2^6*3^18*23^2, D(1)=-54, and D modulo (1+t²)=-8; these identities were independently recomputed by exact polynomial arithmetic on 2026-12-17. Hence away from 2,3,23 each root is simple and y²=(1-t)(1+t²) is a unit. Translation identifies a neighborhood of mP with the formal neighborhood of O; dx=2y*omega for the invariant differential omega=dx/(2y), and translation preserves omega. Thus in the formal parameter w at O the expansion of x(mP+Q)-x(mP) has integral coefficients and unit linear coefficient (2y(mP), up to a unit change of formal coordinate). For Q reducing to O, its valuation equals v_p(w(Q)), as needed below. Let r=r_p and e_r=v_p(b_r)/2 >=1. In any one hit residue h mod r, choose a maximal valuation hit m<=N if nonempty. For any other hit n in that class,
  v_p(F_n) <= e_r + v_p((n-m)/r).
 Proof: v_p(F_i)=v_p(t_i-alpha) for the unique simple Hensel root alpha in that reduction class, since the denominator is a unit. Thus min(v_p(F_n),v_p(F_m))<=v_p(t_n-t_m), with min equal to v_p(F_n) by maximality. The x-coordinate difference has the same valuation as the formal parameter of (n-m)P, by translating the smooth point mP and the unit derivative of x. The formal logarithm at good odd p gives v_p(w([k][r]P))=e_r+v_p(k). This is valid for every nonzero integer k, including negative k. The selected maximum itself is not bounded by this argument.
 
