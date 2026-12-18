@@ -55,7 +55,7 @@ At p0=767397887, the order of P is r and the exceptional z-residue occurs only a
 
 ## 4. Explicit real cylinder giving three agreements
 
-The real negative-d regions from the prior exact Sturm certificate are, in z-coordinate, (0,1-beta) and (2,1-alpha), where 0.958<beta<0.960 and -1.043<alpha<-1.041; the sharper certified alpha bound -1.042<alpha<-1.041 follows from the displayed value in nodal_companion_fourth_norm_gaussian_split.md or an exact sign check on N at -1.042 and -1.041 (there are only two real roots). Use 2.043 as an upper limit if using only the coarser original certificate; the following inequalities are stronger than either choice.
+The real negative-d regions from the prior exact Sturm certificate are, in z-coordinate, (0,1-beta) and (2,1-alpha), where 0.958<beta<0.960 and -1.043<alpha<-1.041; in particular 1-alpha<2.043 and 1-beta>0.040. The coarser, established rational Sturm bounds suffice; no narrower numerical root enclosure is needed.
 
 Require the middle point Q_(n+1) to have 1/1000<z<1/25. It is in the first negative-d interval. On either sheet 0.043<|y|<0.283 follows by rational bounds on z(z²-2z+2). For its two neighbors Q_(n+1)+/-P:
 
