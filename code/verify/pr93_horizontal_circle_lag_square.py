@@ -3,8 +3,10 @@
 
 Reuses the finite BSGS scan and modular depth checker from
 pr93_horizontal_square_lift_tail.py. The explicit lag is for p<=1000
-only; the general finite-cutoff existence and moving-lag theorem are
-proved in notes/horizontal_circle_lag_square_tail.md.
+only; the general finite-cutoff existence and moving-lag arguments are
+in notes/horizontal_circle_lag_square_tail.md. Requires g++ (C++17) and
+normal sibling-script import; stdlib Python only. Measured 8.8 s wall
+clock while the full square-lift scan was running concurrently.
 Run: python code/verify/pr93_horizontal_circle_lag_square.py
 """
 from fractions import Fraction as Q
