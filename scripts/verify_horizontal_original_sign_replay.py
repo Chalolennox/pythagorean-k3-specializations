@@ -3,16 +3,27 @@
 
 Uses the archived complete factorizations (not the zero-twist root signs).
 Local formula: paper/paper.md, F.28 and Appendix B; compare
-code/root_number_formula.py. SymPy isprime is a probable-prime test for
-large integers, not an independent proof of every archived primality.
-No growing-sextic refactorization. Run from any directory:
-    python scripts/verify_horizontal_original_sign_replay.py
+code/root_number_formula.py. Standard-library Jacobi and Euler checks;
+if SymPy is available, also cross-check Jacobi values and use isprime
+(a probable-prime test for large integers, not a primality certificate).
+With --stdlib-only, archived primalities are premises, not new checks.
+No growing-sextic refactorization. Measured stdlib runtime under 1 s.
+Run from repository root:
+    python scripts/verify_horizontal_original_sign_replay.py --stdlib-only
 """
 from fractions import Fraction as Q
 from math import gcd, prod
 from pathlib import Path
 import json
-from sympy import isprime, jacobi_symbol
+import sys
+
+if '--stdlib-only' not in sys.argv:
+    try:
+        from sympy import isprime, jacobi_symbol
+    except ImportError:
+        isprime = jacobi_symbol = None
+else:
+    isprime = jacobi_symbol = None
 
 S2 = {(0,1),(1,0),(4,9),(8,1),(9,4),(12,9),(15,0),(15,8)}
 P = (Q(1), Q(1))
@@ -33,7 +44,29 @@ def F(t):
     return u**6-30*u**4*v**2-24*u**2*v**4-v**6
 
 def jac(a, n):
-    return int(jacobi_symbol(a, n))
+    """Exact binary Jacobi symbol, including composite odd n."""
+    assert n > 0 and n % 2 == 1
+    original_a, original_n = a, n
+    a %= n
+    s = 1
+    while a:
+        while a % 2 == 0:
+            a //= 2
+            if n % 8 in (3, 5):
+                s = -s
+        a, n = n, a
+        if a % 4 == n % 4 == 3:
+            s = -s
+        a %= n
+    ans = s if n == 1 else 0
+    if jacobi_symbol is not None:
+        assert ans == int(jacobi_symbol(original_a, original_n))
+    return ans
+
+def primality_scope():
+    return ('SymPy isprime screening and Jacobi cross-check (not a new primality certificate)'
+            if isprime is not None else
+            'Archived primalities assumed; exact factor products and Jacobi/Euler replay')
 
 def signs(t, row):
     u, v = t.numerator, t.denominator
@@ -46,12 +79,18 @@ def signs(t, row):
     assert row['status'] == 'complete'
     ps = list(map(int,row['primes']))
     assert N == int(row['N']) == prod(ps)
-    assert len(ps) == len(set(ps)) and all(p >= 5 and isprime(p) for p in ps)
+    assert len(ps) == len(set(ps)) and all(p >= 5 and p % 2 for p in ps)
+    if isprime is not None:
+        assert all(isprime(p) for p in ps)
     a9,b9 = a*pow(c,-1,9)%9, b*pow(c,-1,9)%9
     a16,b16 = a*pow(c,-1,16)%16, b*pow(c,-1,16)%16
     w2 = -1 if (a16,b16) in S2 else 1
     w3 = -1 if (a9,b9) == (3,8) else 1
     local = [-jac(a*b,p) for p in ps]
+    # Euler criterion, independent of the binary reciprocity implementation.
+    # Valid as a prime-character check under the archived primality premises.
+    for p, s in zip(ps, local):
+        assert pow(a*b % p, (p-1)//2, p) == (-s) % p
     two_c = jac(2,c)
     assert all(s in (-1,1) for s in local) and two_c in (-1,1)
     W = -w2*w3*two_c*prod(local)
@@ -73,6 +112,7 @@ def main():
     t = {}
     W = {}
     Wt = {}
+    print(primality_scope())
     print('n branch w2 w3 (2/c) local_p original_W')
     for n in range(1,13):
         R = add(R,P)
