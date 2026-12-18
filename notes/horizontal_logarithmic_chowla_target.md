@@ -132,3 +132,13 @@ The rational baseline inequalities above were evaluated directly
 from the exact rational constants previously certified. The argument
 is analytic partial summation and an elementary weighted incidence
 inequality. Independent review pending; no new prime factorization.
+
+## 4. Subsequent exact simplification
+
+The corrected original-root sample and the canonical period-six identity
+permit the character to be removed on selected 23-free progressions:
+see horizontal_split_cubic_unweighted_progressions.md. In particular
+on m=5 mod10 the adjacent original transition is precisely
+-Z_m Z_(m+1), with an actual finite sign-flipping witness at m=5.
+The remaining unweighted two-point target is recurrence of
+Z_m Z_(m+1)=+1 on that progression, not a proved recurrence.
