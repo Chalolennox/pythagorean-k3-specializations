@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Exact correction-support and regular square-lift audit for gap one.
 
-Run at the repo root (requires standard Python and C++17):
+Run at the repo root (requires standard Python and g++ with C++17).
+Measured 22.2 s wall clock at bound 999983 with the lag scan running
+concurrently (not a portable runtime guarantee):
     python code/verify/pr93_horizontal_square_lift_tail.py --bound 999983
 
 No factorization of growing sextic values. Only finite reduction and p^j
