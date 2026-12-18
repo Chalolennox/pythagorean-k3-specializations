@@ -133,3 +133,15 @@ root signs at m=5 and 6 using the original-root formula. Both
 scripts executed successfully locally. Archived large primalities
 remain subject to the archive's stated qualification. Independent
 review and full CI pending.
+
+## 5. Subsequent regular square-correction tail result
+
+See horizontal_regular_square_lift_tail.md. Writing Z_m as raw distinct
+split-prime parity times the even-positive-valuation correction with
+beta*chi=-1 yields a power-saving reciprocal-period bound for
+regular p^2 lifts. These moderate-prime corrections admit a uniform
+density truncation, without a conjectural squarefree-value assumption.
+The precise omitted exceptional/very-large corrections and raw split
+parity still remain. A verified finite two-cell model at the same
+gap-one progression gives an explicit necessary compensation budget,
+not recurrence of the actual full sign.
