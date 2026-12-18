@@ -1,0 +1,21 @@
+Command: python code/verify/pr93_horizontal_primary_phase_lag.py
+seed negative cells [245, 265, 295, 315]
+other raw primary primes by q-power [(17, 206), (289, 18), (4913, 2)]
+primary residue 7 mod 4913 lag mod510 330
+reversal start cells [245, 265, 295, 315, 425, 445, 475, 495]
+raw interference summed across cells 0.6200369874960362
+correction interference summed across cells 0.0002413161892511557
+finite reversal lower on m=5 mod10 0.14470042541793554
+finite reversal lower / all starts 0.014470042541793553
+necessary omitted-negative duty under eventual constancy 0.07235021270896777
+PASS
+
+Stderr and runtime:
+active=3831 hits=11918 candidate primes=10486
+active=5159 hits=12088 candidate primes=15427
+
+real	0m19.154s
+user	0m16.998s
+sys	0m2.094s
+
+Exit code 0. Existing BSGS and Kummer helpers fetched at a6eb530. Exact finite computation, not full-tail verification. AI-assisted with ChatGPT GPT-6.2.
