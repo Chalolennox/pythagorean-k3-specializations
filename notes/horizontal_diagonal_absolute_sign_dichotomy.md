@@ -141,26 +141,45 @@ eventual periodicity of the absolute transition sequence if Q is
 eventually constant. These claims are conditional, not an assertion
 that the actual periodicity question has been settled.
 
-## 5. Existing finite exact-data check
+## 5. Corrected finite exact-data check
 
-From the archived root signs in
-notes/data/pr93_zero_twist_both_branches_9_output.txt (branch 0, n=2..9)
-and a fresh rational elliptic addition / exact Jacobi run, without
-refactoring the sextics:
+The prior version mistakenly read the **zero-twisted** root numbers
+from notes/data/pr93_zero_twist_both_branches_9_output.txt as original
+root numbers. That archive is explicitly a twist computation, and its
+values are unchanged; they must not be substituted for W in this note.
+
+Recompute the untwisted signs from F.28 / Appendix B of paper/paper.md
+using data/factorizations.json and exact rational elliptic addition.
+This agrees with the original-curve table in F.31:
+
+| n | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|
+| Original W | − | − | − | − | + | + | − | + |
+| Zero-twist W (not used) | − | − | − | + | + | − | − | − |
+
+The distinction changes the joint states:
 
 | n | J1(n) | J2(n) | W_(n+1)W_(n+2) | Q_n |
 |---|---|---|---|---|
 |2|+|+|+|+|
-|3|+|+|-|-|
-|4|-|-|+|+|
-|5|-|-|-|-|
-|6|+|+|+|+|
-|7|+|-|+|-|
+|3|+|+|+|+|
+|4|-|-|-|-|
+|5|-|-|+|+|
+|6|+|+|-|-|
+|7|+|-|-|+|
 
-Thus the six available joint states happen to give Q_n=(-1)^n.
-This is finite-data evidence ONLY, not a period-two conjecture or
-a recurrence proof. The root signs themselves were reused from the
-archive rather than independently recalculated here.
+Thus Q agrees with (-1)^n in **one of six**, not six of six,
+and with (-1)^(n+1) in five of six. Neither frequency is evidence
+of a limiting agreement or any recurrence theorem. The earlier
+finite-sample alternation claim is withdrawn.
+
+Replay: python scripts/verify_horizontal_original_sign_replay.py.
+The calculation verifies all archived factor products, distinctness,
+SymPy primality tests and local characters; large-factor primalities
+are still taken from the archive rather than independently certified.
+Sections 1–4 and their exact conditional density bounds depend only
+on character/rotation data and abstract node-sign inequalities, not
+on this finite sample; they are unchanged.
 
 ## 6. Reproduction and scope
 
