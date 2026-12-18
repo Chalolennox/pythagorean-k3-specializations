@@ -288,3 +288,13 @@ corrections. The uniform moderate-prime regular-square
 tail lemma means a separate estimate for every moving
 eligibility correction in that range is no longer needed.
 Recurrence for the full Z product on m=5 mod10 is still open.
+
+## 7. Subsequent circle-lag construction
+
+See horizontal_circle_lag_square_tail.md for a uniform moving-lag
+return theorem for the actual moderate regular corrections, with
+arbitrary real angular displacement. Finite 17-primary cross-cell
+lags reverse the truncated horizontal edge even on arbitrarily
+small real near-returns. This supplies an explicit lag obstruction
+for the omitted parity under eventual original constancy, not a
+proof that the remaining unrestricted tail is lag-continuous.
