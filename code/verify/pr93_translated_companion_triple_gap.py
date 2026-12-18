@@ -94,14 +94,14 @@ def verify():
     print("M",M,"lcm",L,"exception-compatible pairs",compatible)
     # Real interval: if x in [1/1000,1/25], bound |y| between
     # 43/1000 and 283/1000, and both neighbor x values outside
-    # the two negative-d x intervals (0,0.042), (2,2.042).
+    # the two negative-d x intervals (0,0.042), (2,2.043).
     lo=Q(1,1000); hi=Q(1,25); ylo=Q(43,1000); yhi=Q(283,1000)
     assert lo*(2-2*hi)>ylo*ylo and 2*hi<yhi*yhi
     small_lower=(1-yhi)**2+1-hi
     small_upper=(1-ylo)**2/(1-hi)**2+1-lo
     large_lower=(1+ylo)**2+1-hi
     assert small_lower>Q(42,1000) and small_upper<2
-    assert large_lower>Q(2042,1000)
+    assert large_lower>Q(2043,1000)
     assert hi<Q(42,1000)
     print("real bounds",small_lower,small_upper,large_lower)
     print("local perturbation checks", checks, "PASS")
