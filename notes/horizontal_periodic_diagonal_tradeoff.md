@@ -148,11 +148,16 @@ Consequences:
 
 ## 3. Much smaller specific target: alternating correlation
 
-The available exact-data Q values for n=2,...,7 happen to equal
-(-1)^n. Do NOT infer periodicity from this finite pattern.
-Compute the exact limiting agreement baseline of A with this
-period-two predictor (which would also be the Q baseline if W
-were eventually of either fixed sign).
+The earlier six-point motivation for this predictor was erroneous:
+it substituted zero-twist root numbers for the original ones.
+The corrected Q values for n=2,...,7 are +,+,-,+,-,+; agreement
+with (-1)^n is 1/6, and with its negative 5/6 (see corrected
+section 5 of horizontal_diagonal_absolute_sign_dichotomy.md and
+scripts/verify_horizontal_original_sign_replay.py).
+Neither is an asymptotic inference. The calculation below is entirely
+independent of those samples: it computes the exact limiting
+agreement baseline of A with the period-two predictor, which would
+also be the Q baseline if W were eventually of either fixed sign.
 
 Reuse K1 finite period 20580 and its signed EDS recurrence at
 23,4241, combine with the finite K2 masks at 307,7743563
