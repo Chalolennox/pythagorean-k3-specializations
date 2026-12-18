@@ -3,10 +3,11 @@
 Continues horizontal_regular_square_lift_tail.md,
 horizontal_split_cubic_unweighted_progressions.md, and the earlier
 constrained near-return/variable-gap constructions. Original nP,
-m=5 mod10. An unconditional moving-lag theorem for the moderate
-regular square corrections, and exact finite primary-reversal lags.
-No recurrence theorem for the complete original root sign.
-Independent review and full CI pending.
+m=5 mod10. Proof given (AI-derived, independent human review pending):
+a moving-lag theorem for the controlled edge (raw split primes p<=Y_N
+and regular square corrections p<=X_N); Observed: exact finite-model
+primary-reversal lags. No recurrence theorem for the complete original
+root sign. Full CI of this revision pending.
 
 ## 1. Circle and congruence coordinates
 
@@ -18,8 +19,14 @@ alone, is required. To retain local signs, lift this rotation to
     (theta,a mod M) -> (theta+alpha,a+1 mod M)
 
 for each finite M. These states are equidistributed in the product
-Haar measure: on each fixed residue class, the rotation by M alpha is
-irrational. The full compact arithmetic state is the inverse limit,
+Haar measure: on each fixed residue class m=a+kM, Weyl's criterion
+applies. For nonzero integer h the average of exp(2 pi i h (a+kM) alpha)
+is a bounded geometric sum divided by its length, with ratio
+exp(2 pi i h M alpha) != 1. Hence it tends to zero. This gives the
+interval frequency on every residue class, and thus on every finite
+union of residue classes. For a fixed finite prime set, approximation
+by finite-depth classes gives the same rule for its local signs,
+with error bounded by the deep-hit duties in Section 3. The full compact arithmetic state is the inverse limit,
 the product of the real circle and the profinite integer coordinate.
 
 Write Z_m=R_m E_m as in the previous note, R_m the raw distinct
@@ -72,8 +79,9 @@ The controlled horizontal edge is
     A_(N,Y)(m)=R_(<=Y)(m) R_(<=Y)(m+1)
               E^reg_(<=X_N)(m) E^reg_(<=X_N)(m+1).
 
-For every target real angle delta in R/Z there exist Y_N->infinity
-and positive lags L_N<=log N eventually, with 10|L_N,
+For every target real angle delta in R/Z, and every preassigned
+positive function b(N)->infinity, there exist Y_N->infinity and
+positive lags L_N<=min(b(N),log N) eventually, with 10|L_N,
 L_N alpha mod1 -> delta, such that
 
     #{m<=N-L_N-1, m=5 mod10:
@@ -115,16 +123,32 @@ the lag, no factor growing with L. By the power-tail theorem,
 
 For fixed Y,K the conditioned error bound for the controlled
 edge product is the sum of d(Y,K) and this last bound.
-Choose an increasing Y_j making the second bound tend to zero,
-then K_j making the first tend to zero. Multiples of the
-required finite modulus have dense angle along the real circle;
-choose L_j positive with angle within 1/j of delta. Choose
-increasing N_j so large that Y_j<=X_N, errors for N>=N_j are
-at most (the above bound plus 1/j), and N_j>=exp(L_j).
-On N_j<=N<N_(j+1) use Y_j,L_j. Then j->infinity, L_N<=log N,
-and the required mismatch is o(N). No effective rate of Y_N
-is needed. This is genuine simultaneous low-prime freezing
-and moving-cutoff regular-tail control.
+Choose an increasing Y_j>=j making the second bound at most 1/j,
+then choose K_j making the first at most 1/j. Multiples of the
+resulting FIXED finite modulus have dense angle along the real circle;
+choose a positive L_j with angle within 1/j of delta. Only AFTER
+choosing L_j choose an increasing prefix threshold N_j so large that,
+for EVERY N>=N_j,
+
+    Y_j <= X_N,    min(b(N),log N) >= L_j,
+    conditioned controlled-edge error <= 3/j.
+
+The last inequality follows from the fixed-stage limsup bound <=2/j;
+the first two hold eventually since X_N and b(N) tend to infinity.
+In the logarithmic case the second can be enforced by taking
+N_j >= ceil(exp(L_j)). Require N_j>N_(j-1). For N_j<=N<N_(j+1)
+use Y_N=Y_j and L_N=L_j. Then j->infinity, Y_N->infinity, the
+lag satisfies both upper bounds, and the required mismatch is o(N).
+
+This diagonal argument needs no quantitative simultaneous approximation
+bound: the order of quantifiers is fixed cutoff/depth, then finite lag,
+then arbitrarily large prefix threshold. In particular log log N, or
+any slower preassigned diverging bound, works in place of log N. It
+does NOT furnish a rate for Y_N or a practical lag at a prescribed N.
+Prescribing a growth rate for Y_N as well would be a different problem.
+The explicit finite lag in Section 6 is not a practical instance of
+this diagonal asymptotic regime. This answers the mathematical issue
+raised in the 18 December 17:48 UTC review.
 
 No claim is made for raw split primes p>Y_N, exceptional
 regularity failures (elliptic Wieferich primes), or regular
@@ -181,7 +205,9 @@ fixed real arc; the target arc is its translate. For fixed L
 the endpoints lost at the prefix boundary are negligible.
 
 In particular the finite model reverses on >96.28206% of
-starts in B arbitrarily close to the SAME real angle.
+starts in B arbitrarily close to the SAME real angle. This truncated
+frequency is unconditional; the inference that the omitted parity
+must reverse at the same frequency requires eventual constancy of W.
 This is a lag version of, and stronger pointwise matching
 than, the previous separate-cell frequency bound.
 
