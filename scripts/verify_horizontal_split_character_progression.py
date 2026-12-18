@@ -4,12 +4,15 @@
 Uses the original-root replay helper and archived factors, no new
 factorization. The proof of the reduction is in
 notes/horizontal_split_cubic_unweighted_progressions.md.
+Standard library mode: python scripts/verify_horizontal_split_character_progression.py --stdlib-only
+Archived prime factors are premises in this mode; see helper docstring.
+Measured runtime under 1 s in stdlib mode.
 """
 from fractions import Fraction as Q
 from math import gcd, prod
 from pathlib import Path
 import json
-from verify_horizontal_original_sign_replay import add, F, jac, signs, S2
+from verify_horizontal_original_sign_replay import add, F, jac, signs, S2, primality_scope
 
 p = 23
 
@@ -26,6 +29,7 @@ def add_mod(R, P):
     return X,(m*(x-X)-y)%p
 
 def main():
+    print(primality_scope())
     R = None
     table = {}
     print('m mod 10, point mod 23, F(t) class, (F/23), C_m')
