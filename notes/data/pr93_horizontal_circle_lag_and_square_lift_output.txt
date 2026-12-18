@@ -1,0 +1,41 @@
+Command: python code/verify/pr93_horizontal_circle_lag_square.py
+M 330540387764232956468115628325970026164256816573739360
+lag 49377775826159940201989453137475032358547504543868054293600 j 8787 lag mod 510 210
+signed angle enclosure -1.0597632220156237e-05 -1.0597632220156237e-05
+depth>=3 conditional duty upper 1.9331565857985686e-06
+finite edge reversal lower 0.9999980668434142
+PASS
+
+Stderr and runtime:
+active=7 hits=30 candidate primes=21
+active=7 hits=22 candidate primes=30
+
+real	0m8.791s
+user	0m7.741s
+sys	0m1.030s
+
+Command: python code/verify/pr93_horizontal_square_lift_tail.py --bound 999983
+correction candidates 5159 prime hits 12088
+regular lift rows 12088 exceptional primes []
+compatible regular rows at m,m+1 [7120, 7323]
+cutoff 100 square upper incidence pair 0 even upper incidence pair 0
+cutoff 1000 square upper incidence pair 0.000540907133357698 even upper incidence pair 0.00053900153424984
+cutoff 10000 square upper incidence pair 0.000664030976883755 even upper incidence pair 0.000662061947423176
+cutoff 100000 square upper incidence pair 0.000673815417533239 even upper incidence pair 0.000671845858226168
+cutoff 1000000 square upper incidence pair 0.000674561039134711 even upper incidence pair 0.000672591475520896
+p197 example m=65445: exact valuation two, next endpoint absent
+PASS: square lifts
+best cells 295 85 combined interference 0.0371793703586858
+split duty 0.0371747247370881 even duty 4.645621597707704e-06
+finite positive product lower / progression 0.018878835875319886  / all indices 0.0018878835875319887
+PASS
+
+Stderr and runtime:
+active=5159 hits=12088 candidate primes=15427
+active=3831 hits=11918 candidate primes=10486
+
+real	0m22.193s
+user	0m20.352s
+sys	0m1.783s
+
+Executed concurrently in one scratch directory from source fetched at 7b603bd. Both exit codes zero. Finite exact arithmetic checks only; no full-root or asymptotic certification. AI-assisted evidence, independent human review pending.
