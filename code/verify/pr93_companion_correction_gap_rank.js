@@ -62,3 +62,17 @@ function det(a){return a.length===1?a[0][0]:a[0].reduce((s,x,j)=>s+(-1)**j*x*det
 assert(det(matrix)===-96);
 console.log("pair-frequency matrix",matrix,"determinant",det(matrix));
 for(let j of [1,4,6,9,11,14,16,19]){try{let m=pair(j);if(m.every(v=>v===0))console.log("forbidden negative pair lag",j)}catch(e){console.log("optional lag",j,"not certified",String(e))}}
+
+D0=[E(3),sub(ONE,E(3))];
+function negOriginal(x,j){
+ let v=(x+2*j*mid(E(4)))%(4*S);if(v<0)v+=4*S;let c=2*mid(E(3));
+ return v>c&&v<4*S-c;
+}
+let originalMass={};
+for(let {len,x} of cells(Array.from({length:14},(_,i)=>i)))if(negOriginal(x,0)){
+ let j=1;while(j<=13&&!negOriginal(x,j))j++;assert(j<=13,"long sextic return");
+ originalMass[j]=add(originalMass[j]||ZERO,len);
+}
+assert(JSON.stringify(Object.keys(originalMass))===JSON.stringify(["2","11","13"]));
+assert(Object.values(originalMass).every(v=>lower(v)>0));
+console.log("original correction negative-return masses",originalMass);
