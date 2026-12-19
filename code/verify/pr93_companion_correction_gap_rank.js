@@ -76,3 +76,15 @@ for(let {len,x} of cells(Array.from({length:14},(_,i)=>i)))if(negOriginal(x,0)){
 assert(JSON.stringify(Object.keys(originalMass))===JSON.stringify(["2","11","13"]));
 assert(Object.values(originalMass).every(v=>lower(v)>0));
 console.log("original correction negative-return masses",originalMass);
+
+D0=[E(1),E(2),E(3),sub(ONE,E(3)),sub(ONE,E(2)),sub(ONE,E(1))];
+function Hneg(x,j){let z=(x+2*j*mid(E(4)))%(4*S);if(z<0)z+=4*S;let a=2*mid(E(1)),b=2*mid(E(2));return z>a&&z<b||z>4*S-b&&z<4*S-a}
+function Oneg(x,j){let z=(x+2*j*mid(E(4)))%(4*S);if(z<0)z+=4*S;let c=2*mid(E(3));return z>c&&z<4*S-c}
+let table={};
+for(let {len,x} of cells([0,1,2])){
+ let o=Oneg(x,0)&&!Oneg(x,1)&&Oneg(x,2),v=isneg(x,0)&&!isneg(x,1)&&isneg(x,2);assert(!(o&&v));let label=o?"O":v?"V":"N";
+ let h=[0,1,2].map(j=>Hneg(x,j)?1:0).join("");if(!table[h])table[h]={O:ZERO,V:ZERO,N:ZERO};table[h][label]=add(table[h][label],len);
+}
+let expected={"100":{"O":[0,0,0,0,0],"V":[0,0,0,0,0],"N":[1,0,0,0,-2]},"101":{"O":[0,0,0,0,0],"V":[0,0,0,0,0],"N":[0,-2,-2,0,2]},"110":{"O":[0,0,0,0,0],"V":[0,0,0,0,0],"N":[1,0,0,0,-2]},"111":{"O":[0,0,0,0,0],"V":[0,0,0,0,0],"N":[-2,0,4,0,2]},"001":{"O":[0,0,0,0,0],"V":[0,0,0,0,0],"N":[1,0,0,0,-2]},"000":{"O":[0,2,0,0,0],"V":[-1,2,0,0,2],"N":[0,0,0,0,0]},"011":{"O":[0,0,0,0,0],"V":[0,0,0,0,0],"N":[1,0,0,0,-2]},"010":{"O":[0,-2,0,-2,2],"V":[-2,0,-2,2,4],"N":[2,0,0,0,-4]}};
+for(const w of Object.keys(expected))assert(JSON.stringify(table[w])===JSON.stringify(expected[w]),"gap allocation coefficients");
+console.log("allocation and octic block",table);
