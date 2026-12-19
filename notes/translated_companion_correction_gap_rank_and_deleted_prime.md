@@ -178,3 +178,41 @@ c in (.39805,.39808), delta in (.4674016,.4674196).
 The code uses no root-number factorizations at large orbit indices.
 The actual full companion correction rank, gaps, and deleted-prime
 continuity remain unproved. Independent review pending.
+
+
+## 5. Matched-progression comparison with the original correction
+
+The five-gap law {5,8,9,17,22} from the odd-branch relative
+transfer is NOT the appropriate comparator. On this same translated
+progression, under eventual W=-1, the negative set of C_O=-g_F
+is (c,1-c). Split at its two boundaries shifted by j=0,...,13;
+the extended certificate checks that its first-return set is
+exactly {2,11,13}, with positive per-index masses
+\[
+M^{O}_2=2\delta-2c,\qquad
+M^{O}_{11}=6-2c-11\delta,\qquad
+M^{O}_{13}=-5+2c+9\delta.
+\]
+The masses sum to 1-2c and their return-length weighted sum is 1.
+The companion correction negative-return set on the SAME progression
+and same sign convention is {2,3,5}, as in section 1. Both laws
+belong unconditionally to their respective real carrier words,
+but conditionally only to the actual arithmetic corrections.
+In particular, all five DISTINCT gap lengths across the two
+corrections, {2,3,5,11,13}, must recur infinitely often in the
+indicated correction after the hypothetical cutoff, not all five
+in either correction individually.
+
+Under the hypothesis the original and companion negative sets
+are disjoint. The three joint states (-,+), (+,-), (+,+)
+occur with positive measures; (-,-) is forbidden. Indeed
+g_H=-1 only in the side intervals where g_F=-1.
+Unconditionally, simultaneous negative corrections imply W=+1:
+vertical equality entails g_H=-1, so C_O=-1 and g_F=-1 give W=+1.
+Infinitely many such simultaneous negative corrections would
+therefore prove positive original infinitude. Their occurrence
+is not established here. This comparison does not assume that
+a finite observed pattern must recur in the actual arithmetic words.
+
+Executed extended code/verify/pr93_companion_correction_gap_rank.js:
+all cell order checks to lag 13 and the three original return masses pass.
