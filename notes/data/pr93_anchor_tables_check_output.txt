@@ -1,0 +1,8 @@
+n=3 nP+T: a=1 l=5 q=7 h=41 signF=- | nP: r0=7 b0=-31 q0=3 h0=41 signF=- | N match OK
+n=4 nP+T: a=20/3 l=561/8 q=31 h=689 signF=- | nP: r0=31 b0=-161 q0=20 h0=689 signF=- | N match OK
+n=5 nP+T: a=187/3 l=-4305 q=23 h=49081 signF=+ | nP: r0=23 b0=69409 q0=187 h0=49081 signF=- | N match OK
+n=6 nP+T: a=574 l=2047837/8 q=2239 h=3603685 signF=- | nP: r0=2239 b0=917447 q0=1722 h0=3603685 signF=- | N match OK
+n=7 nP+T: a=10951/3 l=183900990 q=39889 h=1476087601 signF=- | nP: r0=39889 b0=-1351283519 q0=10951 h0=1476087601 signF=+ | N match OK
+n=8 nP+T: a=854360/3 l=-365693412159/8 q=603521 h=816413467841 signF=- | nP: r0=603521 b0=1095624421759 q0=854360 h0=816413467841 signF=- | N match OK
+n=9 nP+T: a=11131203 l=-45088289607790 q=27466831 h=1172020019840081 signF=- | nP: r0=27466831 b0=1475839438907201 q0=33393609 h0=1172020019840081 signF=- | N match OK
+ALL CHECKS PASSED
