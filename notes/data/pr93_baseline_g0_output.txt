@@ -1,0 +1,5 @@
+g0 lower 0.5000010999359786 upper 0.500001099943808
+g0-1/2 lower bound x1e6: 1.0999359785774232
+g0 > 1/2: True
+matches note's enclosure to 1e-15: True
+PASS

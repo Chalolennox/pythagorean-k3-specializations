@@ -1,0 +1,6 @@
+symbolic checks PASS
+even discriminant prime incidences 212
+hypotenuse prime incidences 8156
+odd discriminant prime incidences 10900
+parameters 5036
+nontorsion seed: denominator x(3P) = 2583982741436788903201

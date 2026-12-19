@@ -1,0 +1,13 @@
+C++ scan, g++ -O3 -std=c++17:
+exception 29 12 hits 0
+exception 797 136 hits 0
+count 9589 exceptions 2 all support numerator 11186861360 high odd support numerator 808800177 scale 1000000000000
+runtime 0.31 s
+
+Python 3 exact rational replay:
+23 hits [(2, 18), (8, 18)] depth 1; derivative 9
+dyadic chart mod 8 reflection PASS; even twist units [5, 1, 5, 1, 5, 1, 5, 1, 5, 1, 5, 1, 5, 1, 5, 1]
+all support tail upper 0.20895793312344335 high odd rare tail upper 0.04294726195345495
+rare masses upper 0.11423906390838834 0.043351662041954946
+mean bounds 0.2715218721832233 0.5867033240839099
+hybrid sign lower bounds 0.43311582105443425 0.5306819715567043

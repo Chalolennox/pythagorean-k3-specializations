@@ -1,0 +1,15 @@
+# Sextic carrier correction: exact prime support and conditional frequencies
+
+2026-12-18. AI-derived; independent review pending. Uses translated_sextic_octic_joint_carrier_aperiodicity.md, triple_eligible_support_and_cubic_norm.md and translated_octic_boundary_large_prime_parity.md. On m=864k+3 let F=v^6 D(t), g_F=sign(F), W original, E=W g_F (notation E here is a sign, not the elliptic curve).
+
+Let A={p>=5:p|F, (gamma(t)/p)=+1}, gamma=2t(1-t²), and I={p>=5:p=3 mod4, v_p(F) odd}. The stable wild factor is -1 on the middle cylinder and hypotenuse primes have local +1 by the translated squareclass (see triple_eligible_support_and_cubic_norm.md). Thus W=-(-1)^|A|.
+
+The already established F=10 mod16 gives v2(F)=1 and F/2=1 mod4. Also v3(F)=3 on the whole cylinder: t=31/49 mod27 with v a unit, D'(t)=6t^5-120t³-48t divisible by3, so t perturbations divisible by27 preserve D mod81. The anchor F=-212434371414 has v3(F)=3. Normalized v^6 does not alter valuation. Therefore the tame modulo-four character gives (-1)^|I|=-sign(F), so g_F=-(-1)^|I|. Consequently
+    E=(-1)^|A symmetric_difference I|.
+There is no octic support in this correction. For a p|F, p>=5 with exponent e, its correction factor is
+    - (gamma(t)/p) (-1/p)^e.
+If e is odd the factor is -( -gamma(t)/p); if e is even it is -(gamma(t)/p). Equivalently for p=1 mod4 or even exponent use the original eligibility; for p=3 mod4 with odd exponent reverse eligibility. Thus one must not identify the raw Gaussian parity with the eligible-prime parity, even in this cylinder. At m=3, |F|=2*3³*23*83*2060749, eligible set empty as in the triple norm note, I={23,83}, and E=+1. This verifies one case, not a law of even symmetric difference.
+
+Under eventual W=-1, E=-g_F eventually. With c=u(1+sqrt(s0))/2~.39806634354 from the joint-carrier note, the negative frequency of E must be exactly 1-2c~.2038673129195, and positive frequency 2c~.7961326870805; the same on every fixed arithmetic subprogression. At lag one in progression index the residual horizontal negative frequency must be 2-4c~.407734625839. All decimal values are approximate evaluations of exact integrals. Moreover on two equal-phase arcs immediately on either side of c, the full correction must be opposite signs. Every fixed finite set of correction prime clocks has identical distribution on these arcs by the valuation-depth periodic approximation theorem (eligibility is a locally constant residue condition on F-root discs), so the remaining prime tail under that hypothesis must have conditional negative frequency exactly 1/2 on their union, also after conditioning on any finite collection of local clocks of positive density. This is a necessary large-prime pattern, not a contradiction: no density estimate for this full symmetric-difference parity is known.
+
+The local formula and density reduction do not prove either parity infinitely often for the original. In particular finite correction factors cannot be assumed to approximate the full correction in density. Independent review pending.

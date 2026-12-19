@@ -1,0 +1,9 @@
+resultant 1123200
+13 degrees [1, 1, 1, 2, 3]
+19 degrees [1, 7]
+29 degrees [1, 2, 5]
+43 degrees [8]
+reduction 17 root 0 point (1, 1) #J 20 trace -2
+reduction 19 root 15 point (5, 3) #J 22 trace -2
+det -8
+PASS
