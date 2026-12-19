@@ -46,3 +46,21 @@ Neither establishes a complete-sign counterpart of this example.
 Reproduce: node code/verify/pr93_simultaneous_correction_gap2_witness.js
 Executed successfully (all prime checks and phase inequalities PASS).
 Independent review pending.
+
+
+## Local visibility of the sextic in the full correction
+
+A further exact modular ladder check shows v_83(F_326)=1:
+the homogeneous value is 1079=83*13 mod 83^2, with a unit
+denominator. At k=327,328 the homogeneous residues mod 83
+are 43 and 64 (both units). Since 83 is eligible and inert
+at k=326, its individual factor in C_O=(-1)^|A triangle I_F|
+is +1 at all three samples, even though its inert odd-depth
+factor in g_F changes from -1 to +1. At k=328, prime 397
+is eligible, split mod 4, with v_397(F)=1 (normalized unit
+7 mod 397 for the projective ladder value); its correction
+factor is -1. These are exact statements about local factors,
+independent of the unscanned primes and not about the full
+global correction signs. The lost 83 bit demonstrates failure
+of prime-by-prime recovery of the sextic carrier from the
+correction. It does not exclude recovery via the other primes.
