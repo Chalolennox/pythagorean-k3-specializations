@@ -27,9 +27,9 @@ At all four d_{n+1} is nonzero square modulo the indicated prime. Each witness p
 
 ## 3. Exact single-prime isolation by two crossed twists
 
-On the lag-12 progression let N=|F_{n+12}|, p=149, N'=N/p^v_p(N). Choose positive integer u=1 mod p and u=p^{-1} mod N' by CRT, h=p u. This uses division by the single known prime and no factorization of the rest. Then h=1 mod N', and v_p(h d_n)=2 with normalized unit square modulo p (d_n/p=121 mod p). For all shifted sextic primes other than p, the local correction is unchanged by multiplication by h, including ramified ones. At p the new corrected local factor is +1 rather than -1. Define G_{n,s}(d)=W(E_{n+s})W(E_{n+s}^(d))/(sign(d) C2 C3). Consequently
+On the lag-12 progression let N=|F_{n+12}|, p=149, N'=N/p^v_p(N). Choose positive integer u=1 mod p and u=p^{-1} mod 24N' by CRT, h=p u. This uses division by the single known prime and no factorization of the rest. Then h=1 mod N', and v_p(h d_n)=2 with normalized unit square modulo p (d_n/p=121 mod p). For all shifted sextic primes other than p, the local correction is unchanged by multiplication by h, including ramified ones. At p the new corrected local factor is +1 rather than -1. Define G_{n,s}(d)=W(E_{n+s})W(E_{n+s}^(d))/(sign(d) C2 C3). Consequently
     G_{n,12}(d_n)/G_{n,12}(h d_n)=-1
-on the entire progression. This is an exact independent-of-other-sextic-primes signed comparison between two modified twists of the shifted curve. The rationality of h is unconstrained by any desire to keep the original vertical twist unchanged, so this is an additional comparison, not a previously known scalar R value.
+on the entire progression. This is an exact independent-of-other-sextic-primes signed comparison between two modified twists of the shifted curve. Moreover h=1 mod24 and h>0, so h is a local square at 2,3 and infinity. The wild and real factors in G are therefore identical for d_n and h d_n. Thus the actual global root numbers satisfy W(E_{n+12}^(d_n)) W(E_{n+12}^(h d_n))=-1 on the whole progression, not only their normalized transfer. The rationality of h is unconstrained by any desire to keep the original vertical twist unchanged, so this is an additional comparison, not a previously known scalar R value.
 
 ## 4. Scope
 
