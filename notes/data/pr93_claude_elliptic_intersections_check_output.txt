@@ -1,0 +1,37 @@
+== A. hit lists
+computed list equals note list (p<=1100): True  number of primes with hits: 13
+1229 (616, [137, 479], [287, 329])
+1367 (690, [], [98, 592])
+7 order 6 hits ([], [])
+103 order 54 hits ([], [])
+== B. exact multiples
+[98]P: t mod 529 = 271  v23(x)= 0  v23(D(t))= 1
+[690]P: v1367(x)= -2  v1367(y)= -3  (bits of numerator of x: 296955)
+[592]P x equals [98]P x: False
+D(853) mod 1367 = 0  D'(853) mod 1367 = 1130
+t mod 1367 at n=98,592: [853, 853]
+== C. identities
+identities hold at 200 random rational points: True
+Res(D,-2B) = 25506531517000712192  equals 2^17*7*103*519521^2: True
+p=7 gcd(D,B)=[1, 3] order(P)=6 hit indices=[]
+p=103 gcd(D,B)=[1, 37] order(P)=54 hit indices=[]
+p=519521 gcd(D,B)=[1, 422073, 97449] order(P)=698 hit indices=[]
+== D. densities and means
+2/lcm(92,616) = 1/7084 ; product of marginals = 1/14168
+rho = 1367/471960 0.00289643190100856
+H(B=1100) = 2652
+Mean(C^1100) = 1893512058387209035625729/3808533921159897012962970 0.49717610439728893  even = 0.1805149583555178  odd = 0.81383725043906
+H1 = 304980
+classes: 884  E(C^1100|E_1367) = -9671430535617358295920/12879100216482743522097 -0.7509399238341051
+note value matches: True
+shift = 661042277109446439526132/151960503454279890817222503 0.004350092702268081  matches note: True
+new mean = 0.501526197099557
+table row X=+1: [0.32740716806364806, 0.42118088413499644]
+table row X=-1: [0.07881911586500359, 0.172592831936352]
+== E. extra
+[592]P: t mod 529 = 271  v23(D(t))= 1
+roots -37491, 134939 are roots of gcd poly mod 519521: [True, True]  sum/product: True True
+disc(X^3-30X^2-24X-1) = 452709
+#L_d(F_p), d=1, p=7,11: 12 14
+#L_d(F_p), d=-1, p=7,11: 4 10
+runtime 11.7 s
