@@ -183,4 +183,10 @@ s, prime, order, eligible residue, offset
 13 heights distinguished. All 4096 phases checked.
 Extra hit at offset 4 exactly at j = 1588 mod 4096.
 PASS
+=== verify_ruler_isogeny.py ===
+Seed p, N, Q, t: 360637 360448 (219199, 353726) 141439
+Orders of R and P: 360448 180224 target square tests: +--
+8-torsion counts at 577 on Jprime and J: 64, 32
+Auxiliary exponent: 5525520 initial binary depth: 7
+PASS
 All orbit checks passed.

@@ -1,6 +1,6 @@
 # How far the ruler encoding extends
 
-PR #93. AI-assisted with ChatGPT (GPT-6). **Proof given, independent human review pending.** The explicit finite certificate is an observation verified by modular arithmetic. The all-level conclusion for actual eligible hits remains open.
+PR #93. AI-assisted with ChatGPT (GPT-6). **Proof given, independent human review pending.** The explicit finite certificate is an observation verified by modular arithmetic. The all-level conclusion for actual eligible hits remains open. A [subsequent isogeny argument](ruler_isogeny.md) gives a conditional theorem under a single primitive-point density prediction.
 
 ## A twelve-level measurement on the original odd orbit
 

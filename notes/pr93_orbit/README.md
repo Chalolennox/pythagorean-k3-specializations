@@ -13,6 +13,7 @@ PR #93 research supplement. AI-assisted with ChatGPT (GPT-6). **Proof given, ind
 7. [Dyadic bit and prime contributions](dyadic_prime_link.md) identifies two opposite local sign conditions, computes their exact character coefficient and exhibits a simultaneous gap-two switch.
 8. [Dyadic levels of sextic primes](dyadic_levels.md) proves half-period exclusion, classifies the local precision needed for each prime and isolates three successive correction bits on one progression. The [odd-branch census](../data/pr93_dyadic_levels.csv) covers primes through 10,000.
 9. [Ruler extension](ruler_extension.md) verifies eligible hits at levels 3 through 14 and a 4096-phase readout on one subprogression. It distinguishes the finite primary conditions at arbitrary levels from the open all-level accessibility question.
+10. [Primitive points on the 2-isogenous curve](ruler_isogeny.md) gives an exact halving law for the finite tests and a conditional all-level theorem under the Lang–Trotter primitive-point density prediction for one rational pair.
 
 The three finite prime sets in items 1, 3 and 4 serve different purposes. In particular the 32,768 patterns belong to a specified part of a sign. The remaining primes would have to supply a particular word on each class under eventual negativity. Showing a failure on arbitrarily late blocks is still open.
 
@@ -46,7 +47,7 @@ The first equality uses the [original sign formula](../../scripts/verify_horizon
 
 ## Reproduction
 
-From the repository root, use Python 3.10+ with SymPy and assertions enabled. The [optional replay](../../code/verify/pr93_orbit/replay.py) runs fourteen checks and compares the regenerated nine-point table with [the CSV](../data/pr93_orbit64.csv). To compare the full transcript and run the repository checks use
+From the repository root, use Python 3.10+ with SymPy and assertions enabled. The [optional replay](../../code/verify/pr93_orbit/replay.py) runs fifteen checks and compares the regenerated nine-point table with [the CSV](../data/pr93_orbit64.csv). To compare the full transcript and run the repository checks use
 
 ```sh
 python3 -B code/verify/pr93_orbit/replay.py > /tmp/pr93_orbit_replay.txt
@@ -55,4 +56,4 @@ python3 code/validate.py
 python3 code/verify_factorizations.py
 ```
 
-The fourteen checks took about 22 seconds with Python 3.12.16 and SymPy 1.14.0. See [the captured transcript](../data/pr93_orbit_replay.txt). The original sample uses [archived factors](../../data/factorizations.json) and assumes primality for the large listed factors. A question mark at 10 or 11 means that the sample does not assign an original sign there. The finite modular experiments do not extrapolate those signs. The real inequalities use the linked angular bounds. These checks are optional and leave default CI unchanged.
+The fifteen checks took about 24 seconds with Python 3.12.16 and SymPy 1.14.0. See [the captured transcript](../data/pr93_orbit_replay.txt). The original sample uses [archived factors](../../data/factorizations.json) and assumes primality for the large listed factors. A question mark at 10 or 11 means that the sample does not assign an original sign there. The finite modular experiments do not extrapolate those signs. The real inequalities use the linked angular bounds. These checks are optional and leave default CI unchanged.
