@@ -16,6 +16,7 @@ PR #93 research supplement. AI-assisted with ChatGPT (GPT-6). **Proof given, ind
 10. [Primitive points on the 2-isogenous curve](ruler_isogeny.md) gives an exact halving law for the finite tests and a conditional all-level theorem under the Lang–Trotter primitive-point density prediction for one rational pair.
 11. [A sufficient index-factor bound](primitive_window.md) calculates the finite-test proportions and removes very large prime index factors by a height estimate. The middle-range inequality is open.
 12. [Prime cancellation](prime_cancellation.md) gives all 4096 added sign words on each fixed ruler phase, exact gap-two frequencies for two added primes and, under the primitive-point hypothesis, arbitrary finite windows and a divergent mean count.
+13. [Gap-two parity at ordinary prime cutoffs](tail_recurrence.md) proves all 29-bit change patterns for every cutoff from 238373 to 316188. It gives a recurrence lower bound and a conditional positive-density result for the actual remaining products.
 
 The three finite prime sets in items 1, 3 and 4 serve different purposes. In particular the 32,768 patterns belong to a specified part of a sign. The remaining primes would have to supply a particular word on each class under eventual negativity. Showing a failure on arbitrarily late blocks is still open.
 
@@ -49,7 +50,7 @@ The first equality uses the [original sign formula](../../scripts/verify_horizon
 
 ## Reproduction
 
-From the repository root, use Python 3.10+ with SymPy and assertions enabled. The [optional replay](../../code/verify/pr93_orbit/replay.py) runs seventeen checks and compares the regenerated nine-point table with [the CSV](../data/pr93_orbit64.csv). To compare the full transcript and run the repository checks use
+From the repository root, use Python 3.10+ with SymPy and assertions enabled. The [optional replay](../../code/verify/pr93_orbit/replay.py) runs eighteen checks and compares the regenerated nine-point table with [the CSV](../data/pr93_orbit64.csv). To compare the full transcript and run the repository checks use
 
 ```sh
 python3 -B code/verify/pr93_orbit/replay.py > /tmp/pr93_orbit_replay.txt
@@ -58,4 +59,4 @@ python3 code/validate.py
 python3 code/verify_factorizations.py
 ```
 
-The seventeen checks took about 25 seconds with Python 3.12.16 and SymPy 1.14.0. See [the captured transcript](../data/pr93_orbit_replay.txt). The original sample uses [archived factors](../../data/factorizations.json) and assumes primality for the large listed factors. A question mark at 10 or 11 means that the sample does not assign an original sign there. The finite modular experiments do not extrapolate those signs. The real inequalities use the linked angular bounds. These checks are optional and leave default CI unchanged.
+The eighteen checks took about 27 seconds with Python 3.12.16 and SymPy 1.14.0. See [the captured transcript](../data/pr93_orbit_replay.txt). The original sample uses [archived factors](../../data/factorizations.json) and assumes primality for the large listed factors. A question mark at 10 or 11 means that the sample does not assign an original sign there. The finite modular experiments do not extrapolate those signs. The real inequalities use the linked angular bounds. These checks are optional and leave default CI unchanged.
