@@ -247,4 +247,10 @@ Archived sample (large primalities assumed), reference, positive C, positive W: 
 Inert exceptions at the period primes: [(16931, 8499, {2248: 0, 6251: 0})]
 14-prime bound and conservative edge floor: 0.002839695874443422 0.4082310591731785
 PASS
+=== verify_phase_tracking.py ===
+Model only. Blocks, mismatches with linear decay, cubic decay, fixed offset:
+100 2 53 69
+1000 2 338 655
+10000 2 1479 6503
+PASS
 All orbit checks passed.
