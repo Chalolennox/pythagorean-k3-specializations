@@ -133,4 +133,11 @@ Joint counts at weights 16 and 32 for n=0..7: 5, 1, 1, 1
 All three normalized classes permute residues through 12 bits for both slopes.
 First-active-bit offset parity: 01000101010001000100010101000101
 PASS
+=== verify_dyadic_prime_link.py ===
+1229 period 616 sextic hits (index, t, symbol) [(137, 39, 1), (287, 176, -1), (329, 176, -1), (479, 39, 1)]
+9749 period 1624 sextic hits (index, t, symbol) [(83, 1156, 1), (1541, 1156, 1)]
+Conditional means: 75/77 201/203 character coefficient: -18/2233
+Both primes at adjacent odd slots, either order, starts mod 17864 [4789, 13073]
+At n = 4141 + 8932*k both designated signs equal (-1)^k.
+PASS
 All orbit checks passed.
