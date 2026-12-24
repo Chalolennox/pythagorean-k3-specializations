@@ -1,0 +1,11 @@
+e=(0, 0): |C|=64 dmin=6 weights={0: 1, 6: 16, 8: 30, 10: 16, 16: 1}
+  radius-2 received words: 8768
+e=(0, 1): |C|=64 dmin=6 weights={0: 1, 6: 16, 8: 30, 10: 16, 16: 1}
+  radius-2 received words: 8768
+e=(1, 0): |C|=64 dmin=6 weights={0: 1, 6: 16, 8: 30, 10: 16, 16: 1}
+  radius-2 received words: 8768
+e=(1, 1): |C|=64 dmin=6 weights={0: 1, 6: 16, 8: 30, 10: 16, 16: 1}
+  radius-2 received words: 8768
+quoted word in code for e in [(0, 0), (0, 1), (1, 0), (1, 1)] weight 10
+Walsh values: [4]
+ALL CHECKS PASSED

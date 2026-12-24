@@ -1,0 +1,37 @@
+# A small-chunk paired exclusion criterion for unrestricted core-tail alignment
+
+2026-12-17. Proof given, AI-derived; independent review pending. Read PR93 head 58be96ebb4f9efcd0e1305a613c5a5a712567fdb, folded_packet_neutrality_core_tail_covariance.md, split_cubic_ordinary_clock_primary_separation.md, split_cubic_growing_order_compensation.md and nodal_companion_combined_variable_gap_transfer.md. No full-tail estimate, positive-root-number infinitude or Problem H closure. Main and PR83 untouched.
+
+## 1. The covariance target is stronger than needed for infinitude
+
+On U=A union B (A=163 mod510, B=463 mod510), put P=S_Y L Q_R with fixed Y=999983 and any fixed finite ordinary core Q_R and 17-free periodic L, and V=(S/S_Y)(Q/Q_R). Thus PV=S L Q. Let E_N be the average conditional on U up to N. The archived separation gives limsup |E_N P|<=a, with conservative a=.011821169+1/547=.01364932256489945. If PV=+1 eventually, then liminf Cov_N(P,V)>=1-a^2=.9998136959935193. Therefore any strict smaller liminf covariance already rules out eventual equality; the earlier limsup bound <1-a was stronger and gives positive lower mismatch density. No actual bound on unrestricted covariance is supplied here.
+
+For any finite sample and e=Pr(P!=V), let m=E P and b=E[P 1_(P!=V)]. Exactly Cov=1-2e-m^2+2mb<=1-2e+b^2<=(1-e)^2. Hence a lower mismatch fraction >1-sqrt(1-a)=.006848109584893125 would even imply the stronger covariance target <1-a. This is a quantitative interpretation, not an independent way to prove that mismatch fraction.
+
+## 2. Fixed-gap paired chunk
+
+For every eta>0 choose a fixed positive gap h with h=300 mod510, such that the finite core satisfies
+ liminf_N Pr_A(P(n+h)=-P(n)) >= 1-a-eta.
+Here Pr_A averages over n in A with n+h<=N, each endpoint paired with a distinct point of B; missing endpoints are O_h(1). Proof: write P as its 17-free finite-product part times the p547 seed and the remaining 17-interacting split factors. All ordinary 17-divisible periods are inactive on the cells, including the p=17 valuation digit. Approximate the 17-free part by one fixed periodic sign H with period M coprime to17 and total conditional approximation error on A and B <=eta (truncate finitely many valuation depths). Choose h a positive multiple of lcm(30,M) with h=11 mod17, by CRT. This gives h=300 mod510 and freezes H exactly. The p547 seed reverses outside its square cylinder of A relative density 1/547. The other interacting factors can interfere at either endpoint only on combined upper incidence <.011821169, by the archived finite cutoff audit. Union bound proves the result with no assumption of independence. One can also restrict to the explicit guard of pairs avoiding all these bad cylinders and depth exceptions: it has lower conditional density >=1-a-eta, and P reverses at every retained pair. h is chosen AFTER the finite core and eta, and fixed BEFORE the N limit.
+
+Let g_N(h)=Pr_A(V(n+h)=V(n)), where V is the FULL unrestricted omitted tail. On each pair where P reverses and V agrees, PV reverses, so exactly one endpoint is a mismatch. Pairs are disjoint, and A,B have equal density, hence
+ limsup_N Pr_U(PV=-1) >= (limsup_N g_N(h)-a-eta)/2,
+and the same inequality with liminf on both sides.
+A limsup agreement strictly above a+eta (~1.365% with arbitrarily small eta) is sufficient for infinitely many mismatches (indeed positive upper conditional mismatch density); liminf above it gives positive lower conditional mismatch density. Equivalently, on the explicitly reversing guard it suffices to find infinitely many pairs with agreeing full tails, even without positive density. If aiming specifically at the earlier strong covariance threshold, liminf g_N(h)>a+eta+2(1-sqrt(1-a))=.027345541734685702+eta suffices by section1. Eventual equality instead forces limsup g_N(h)<=a+eta for every such chosen h. No tail-smallness or convergence of individual packet sums is needed as a hypothesis. This is a strictly localized agreement target, not a proof of it.
+
+## 3. Support exclusions and their actual limitation
+
+For fixed h>2, an ordinary raw support prime on both endpoints must have reduction order dividing 2(h+j) for some j in {-2,-1,0,1,2}. Indeed the possible x-coordinate targets are infinity, 1 (points +/-P), and 1+/-i (non-T 2-torsion). Doubling maps each target to 0 or +/-2P in the elliptic group. Subtracting the doubled endpoint equations proves the divisibility. Hence r_p<=2(h+2) for any such shared prime. This is an exact all-prime common-support exclusion.
+
+For the mixed split/ordinary or split/split case use the fixed-gap geometric target argument already in nodal_companion_combined_variable_gap_transfer.md. The split targets form one geometric Galois orbit of size12 (archived irreducibility), while each ordinary target has degree <=2. Translation by rational hP preserves field of definition; it cannot map one type to the other. For split/split, one intersection over characteristic zero would by Galois transitivity identify the whole finite split set with its translate. That is impossible for a nonzero nontorsion translation. For ordinary/ordinary there is no intersection over characteristic zero for h>2 by the previous doubling argument. These disjoint finite algebraic point sets can intersect in reductions at only finitely many primes: choose a common number field and clear coordinate denominators of the finite nonzero differences on projective charts. Consequently beyond a finite reduction-order threshold depending on h all raw high-order split and ordinary supports are private to the endpoints. This extends the existing companion variable-gap argument to these particular ordinary targets, but proves no sign independence or agreement. In particular privacy does not imply the needed >1.365% agreement. The existing abstract interpolation obstruction in split_cubic_growing_order_compensation.md already shows that primary and divisibility exclusions alone cannot bound actual parity alignment.
+
+## 4. Executed finite-shell paired test
+
+Replayed existing exact prime and multiplicity-hit CSVs p<=1000000 in the local container. Matched n in A to n+h in B up to 10^7. Three fixed illustrative gaps 300,3360,360360 constructed by requiring h=300 mod510 and multiples of lcm(30,17-free integers<=T), T=0,8,12 respectively. These are NOT claimed to freeze the complete finite core at cutoff 10k or100k. Instead measured actual finite-core reversals and actual finite-shell agreements directly. For P=S_old Q_old, V=(S_new/S_old)(Q_new/Q_old), counts (h,old,new,pairs,core reverses,tail agrees,both):
+300,10000,100000,19607,9796,9837,4925
+300,100000,1000000,19607,9824,9612,4853
+3360,10000,100000,19601,9781,9832,4889
+3360,100000,1000000,19601,9766,9686,4841
+360360,10000,100000,18901,9478,9409,4793
+360360,100000,1000000,18901,9600,9436,4785
+In every both-event pair the new relative sign reverses (asserted pointwise). Tail agreements ~49-50%; actual good-pair chunk ~24.7-25.4%. This diagnostic is only for two finite shells and finite sample, not evidence certifying a positive lower bound for FULL tail agreement. No new prime scan, full CI, or independent review. Archived replay code pr93_paired_shell_chunk.py reads previously generated CSVs; executed equivalent local script, not a second post-commit run. The next target is to prove even a small amount of full-tail agreement on the guarded cross-cell pairs, possibly using a parity-sensitive theorem for private supports; the existing support bounds alone do not solve it.

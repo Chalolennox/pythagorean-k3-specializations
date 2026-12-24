@@ -1,0 +1,73 @@
+--- p=976177
+PASS p prime
+PASS f(235175)=0
+PASS f'(235175)=629206
+PASS Q=(1-t,y) on J
+PASS P on J
+PASS i^2=-1
+PASS T0,T1 on J
+PASS T0,T1 are 2-torsion, distinct
+    gamma=14996, (-3/p)=1, (gamma/p)=-1
+PASS (-3/p)=+1
+PASS (gamma/p)=-1
+PASS [8](43393, 555355)= (1, 1)
+PASS [8](193722, 607395)= (741003, 195074)
+PASS [4](210727, 93841)= (0, 0)
+PASS [4](5416, 386678)= (197419, 0)
+--- p=753937
+PASS p prime
+PASS f(302941)=0
+PASS f'(302941)=321224
+PASS Q=(1-t,y) on J
+PASS P on J
+PASS i^2=-1
+PASS T0,T1 on J
+PASS T0,T1 are 2-torsion, distinct
+    gamma=120042, (-3/p)=1, (gamma/p)=-1
+PASS (-3/p)=+1
+PASS (gamma/p)=-1
+PASS [4](129878, 17628)= (1, 1)
+PASS [4](293785, 718814)= (450997, 282856)
+PASS [2](294493, 104897)= (0, 0)
+PASS [2](386598, 279237)= (164056, 0)
+PASS (198978, 235110) on J, [3]A=O, y!=0
+PASS (438244, 181163) on J, [3]A=O, y!=0
+PASS (459578, 19623) on J, [3]A=O, y!=0
+PASS (662389, 225305) on J, [3]A=O, y!=0
+PASS 4 distinct x, 8 distinct nonidentity points
+PASS p=753937 gamma=120042
+--- sec 11.5 p=125329
+PASS p prime
+PASS i^2=-1 and i is the smaller root
+    all roots of f(1-x): [10263, 37280, 45627, 79704, 88051, 115068]
+PASS roots equal displayed list (six, distinct)
+PASS x=10263: x(x^2-2x+2) nonzero square
+PASS x=10263: c sign -, gamma sign +
+PASS x=37280: x(x^2-2x+2) nonzero square
+PASS x=37280: c sign +, gamma sign -
+PASS x=45627: x(x^2-2x+2) nonzero square
+PASS x=45627: c sign +, gamma sign -
+PASS x=79704: x(x^2-2x+2) nonzero square
+PASS x=79704: c sign +, gamma sign -
+PASS x=88051: x(x^2-2x+2) nonzero square
+PASS x=88051: c sign +, gamma sign -
+PASS x=115068: x(x^2-2x+2) nonzero square
+PASS x=115068: c sign -, gamma sign +
+--- sec 11.5 p=136057
+PASS p prime
+PASS i^2=-1 and i is the smaller root
+    all roots of f(1-x): [10781, 49139, 53012, 83047, 86920, 125278]
+PASS roots equal displayed list (six, distinct)
+PASS x=10781: x(x^2-2x+2) nonzero square
+PASS x=10781: c sign -, gamma sign -
+PASS x=49139: x(x^2-2x+2) nonzero square
+PASS x=49139: c sign -, gamma sign +
+PASS x=53012: x(x^2-2x+2) nonzero square
+PASS x=53012: c sign -, gamma sign -
+PASS x=83047: x(x^2-2x+2) nonzero square
+PASS x=83047: c sign -, gamma sign -
+PASS x=86920: x(x^2-2x+2) nonzero square
+PASS x=86920: c sign -, gamma sign +
+PASS x=125278: x(x^2-2x+2) nonzero square
+PASS x=125278: c sign -, gamma sign -
+ALL PASS

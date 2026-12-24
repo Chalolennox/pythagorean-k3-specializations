@@ -1,0 +1,9 @@
+ddf D mod 5 [(3, 6)]
+ddf D mod 29 [(2, 2), (4, 4)]
+section 1 polynomial facts PASS
+{'1mod8': 556, '15mod16': 283, 'odd': 2260, '3cls': 703, '3cls_witness': 9}
+section 2/3 group-order checks PASS
+
+real	0m7.054s
+user	0m6.979s
+sys	0m0.004s

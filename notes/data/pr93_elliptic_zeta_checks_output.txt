@@ -1,0 +1,33 @@
+A1 Y^2=4X^3+(8/3)X+80/27 (g2=-8/3, g3=-80/27): OK
+A2 x=1+i is a root of x^3-2x^2+2x: OK
+A3 S=O first t_n: ['0', '3/4', '-40/9'] ; Psi, Vieta, A^2+B^2=1 on 20 points: OK
+A3 S=T first t_n: ['-1', '-7', '31/49'] ; Psi, Vieta, A^2+B^2=1 on 20 points: OK
+B1 active primes 5<=p<=100 (period, qualifying n): {83: (39, [12, 16, 23, 27])}
+B2 sum W=31, sum v=20, m_100=20/39, m_100+2/3=46/39: OK
+C p=7: (5,1) on J and D; f'(1-x)=6
+C p=163: (116,68) on J and D; f'(1-x)=99
+C #J(F_7)=12, #J(F_163)=166, gcd=2, f' = 6, 99: OK
+D1 ell=3 |Res(h,poly)| equals the stated factorisation: True
+D1 ell=4 |Res(h,poly)| equals the stated factorisation: True
+D1 ell=5 |Res(h,poly)| equals the stated factorisation: True
+D1 ell=6 |Res(h,poly)| equals the stated factorisation: True
+D2 stated odd prime factors pass Miller-Rabin (12 bases): OK
+D3 3 19 18 - +
+D3 3 797 219 - -
+D3 3 7351 4295 - -
+D3 4 7 4 - -
+D3 4 103 38 - -
+D3 4 257 112 + +
+D3 4 96001 56138 + -
+D3 5 23 6 + -
+D3 5 1303 1145 - +
+D3 5 109386611 3016047 + +
+D3 5 129482728939 118739708957 - -
+D3 6 4073 344 - -
+D3 6 5273 4145 - +
+D3 6 4573216980961 2330679909894 + +
+D4 survivors: [(4, 257, 112), (5, 109386611, 3016047), (6, 4573216980961, 2330679909894)]
+D5 ell=4 p=257 Q=(112,105) ord(Q)=4 m=ord(P)=30 accessible n mod m: none (ord(Q) does not divide m)
+D5 ell=5 p=109386611 Q=(3016047,39605448) ord(Q)=5 m=ord(P)=54701375 accessible n mod m: {'Q': [10940275], '-Q': [43761100]}
+D5 ell=6 p=4573216980961 Q=(2330679909894,1709055264717) ord(Q)=6 m=ord(P)=1143304629513 accessible n mod m: none (ord(Q) does not divide m)
+total runtime 0.0 s
