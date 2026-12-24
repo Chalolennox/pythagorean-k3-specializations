@@ -33,7 +33,7 @@ def poly_gcd(a,b):
     return a
 
 
-def active(u, primes):
+def active(u, primes, include_inert=False):
     # A multiple of u in ord(P) implies a multiple of 2u in #J.
     # The Hasse interval has length < 2u for the whole scan.
     assert 4*isqrt(LIMIT)+4 < 2*u and LIMIT+1+isqrt(4*LIMIT) < 2*u*u
@@ -47,7 +47,7 @@ def active(u, primes):
             continue
         r,H = walk(q)
         assert r%u == 0
-        if any(H.values()):
+        if any(H.values()) or (include_inert and q%4 == 3 and H):
             candidates[q] = (r, sorted(a for a in H if H[a]))
     return candidates
 
