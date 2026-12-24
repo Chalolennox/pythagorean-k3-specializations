@@ -165,4 +165,22 @@ n mod 32, D(n)/64 mod 8, negative-prime list at n,n+2,n+4
 Ruler triples, k=0..7: +++ -++ +++ --- +++ -++ +++ --+
 Negative counts per period: 4 2 1. Product: ++-
 PASS
+=== verify_ruler_extension.py ===
+Odd multiplier U/L: 68877947
+s, prime, order, eligible residue, offset
+3 1229 616 137 0
+4 4021 2064 1507 2
+5 7349 3616 2421 14468
+6 16381 8256 3331 1826
+7 74101 37248 2185 24584
+8 78277 13056 5037 10732
+9 458981 229888 41119 134750
+10 2564053 1283072 152319 11446206
+11 20357 10240 1481 20616
+12 727541 364544 123691 598506
+13 14043973 7020544 693417 15645544
+14 360637 180224 15189 766484
+13 heights distinguished. All 4096 phases checked.
+Extra hit at offset 4 exactly at j = 1588 mod 4096.
+PASS
 All orbit checks passed.

@@ -8,6 +8,7 @@ checks = (
     'verify_gap_two_returns', 'verify_reused_primes', 'verify_correction_transfer',
     'verify_single_flip', 'verify_orbit_translation', 'orbit64', 'orbit_sample',
     'verify_dyadic_corrections', 'verify_dyadic_prime_link', 'verify_dyadic_levels',
+    'verify_ruler_extension',
 )
 
 if __name__ == '__main__':
