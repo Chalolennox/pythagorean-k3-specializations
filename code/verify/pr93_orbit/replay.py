@@ -9,7 +9,7 @@ checks = (
     'verify_single_flip', 'verify_orbit_translation', 'orbit64', 'orbit_sample',
     'verify_dyadic_corrections', 'verify_dyadic_prime_link', 'verify_dyadic_levels',
     'verify_ruler_extension', 'verify_ruler_isogeny',
-    'verify_primitive_window',
+    'verify_primitive_window', 'verify_prime_cancellation',
 )
 
 if __name__ == '__main__':
