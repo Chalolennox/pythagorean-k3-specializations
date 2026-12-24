@@ -100,20 +100,33 @@ This leaves just one of the twelve [previously necessary words](gap_two_loop.md)
 
 Let $j$ count steps of two from a block start. A single frequency with a constant term gives an exact binary **change input** at integer samples,
 
-$
+$$
 u(t)=\frac23\big(1-\cos(2\pi t/3)\big),\qquad
 b_j=u(j+1),\qquad b_{j+1}=b_j\oplus u(j).
-$
+$$
 
 Indeed the samples of $u$ cycle through $0,1,1$, and those of $b$ through $1,1,0$. Equivalently $b_{j+2}=b_j\oplus b_{j+1}$ with $b_0=b_1=1$. The smooth signal satisfies $u''+(2\pi/3)^2(u-2/3)=0$. Only its integer samples are bits. Initializing the same change input with $b_0=0$ gives the complementary word $001001$. This ambiguity matches the common sign left undetermined by the vertical check.
 
 No reset is necessary across block starts. Each $n_s=172831+19033609371972s$ is $1\bmod6$. At $m=n_s+2j$ the required negative-sign bit for the all-negative original is therefore
 
-$
+$$
 b^*(m)=[3\nmid m+1]=\frac23\big(1-\cos(2\pi(m+1)/3)\big).
-$
+$$
 
 There is also an elliptic realization of this input. On $J$ modulo 3, $2P=(1/4,-5/8)\equiv(1,2)=-P$, so $P$ has order three. Thus $b^*(m)=[(m+1)P\ne O\bmod3]$. This test uses the oriented point since $P$ and $-P$ have the same abscissa but distinct outputs. In particular this period-three extension cannot agree on all signed indices with a function of $t_m$ alone, which is even in $m$. Its specified values on the triggered blocks remain consistent. The prime 3 serves as a reference clock here. No equality with the actual product over primes above 467 is assumed.
+
+## Comparison with the computed odd indices through 9P
+
+Starting at $n=1$ uses the same residue modulo six as the block starts. This compares the proposed extensions outside the specified trigger. It does not test a triggered six-slot block. Use the [archived replay](../data/pr93_orbit_replay.txt) with its large-prime assumptions and write 1 for a negative correction.
+
+| Odd index | 1 | 3 | 5 | 7 | 9 |
+|---|---:|---:|---:|---:|---:|
+| Correction through 467 | 0 | 0 | 0 | 0 | 0 |
+| Remaining correction | 0 | 1 | 1 | 1 | 0 |
+| Initial bit 1 | 1 | 1 | 0 | 1 | 1 |
+| Initial bit 0 | 0 | 0 | 1 | 0 | 0 |
+
+The [odd-orbit census](../data/pr93_dyadic_levels.csv) gives only one sextic hit through 467 on these indices. At $3P$, 307 is eligible, inert and occurs to exponent one, so the two membership bits cancel. The remaining bits thus equal the full correction bits. The initial-zero extension matches three positions, the initial-one extension two. Neither fits. Indeed the observed edge word `1001` complements the common predicted edge word `0110` at every step. Equivalently the data equal the initial-zero extension XOR $j\bmod2$ for $n=2j+1$ through $j=4$. This finite observation makes no prediction at $11P$.
 
 ## Repeat the phase-tracking experiment on both outputs
 
