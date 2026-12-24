@@ -182,3 +182,5 @@ See `CITATION.cff`.
 ### PR #93 research replay (draft; not default CI)
 
 The [review follow-up and reproduction commands](notes/pr93_review_followup_2026-12-17.md) document the geometric zeta and nodal-companion research checks, including regenerated finite-cutoff inputs, the GMP order certificates and the full-circle SymPy replays. The latter describe rational parameters or finite reduction orders, not full root-number parity along the thin orbit. All-prime tail control and Problem H remain open. These research commands are optional, require the dependencies named in the manifest, and are not part of the default validate workflow.
+
+The [odd-orbit supplement](notes/pr93_orbit/README.md) collects the norm returns, prescribed prime patterns, correction under translation and dyadic orbit addition law. It includes a ten-check replay and separates the finite calculations from the open all-prime question.
