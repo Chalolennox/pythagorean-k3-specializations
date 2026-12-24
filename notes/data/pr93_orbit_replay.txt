@@ -265,4 +265,20 @@ linear 59996 1 0 3
 cubic 56236 2182 0 1582
 fixed 38801 9210 11 11978
 PASS
+=== verify_nine_flow.py ===
+n, compact coordinate, control, fitted correction, exact transfer, model W, model V
+1 0.000000000 1 1 1 1 1 fit
+2 -0.600000000 -1 1 -1 -1 1 fit
+3 0.689655172 1 -1 1 -1 -1 fit
+4 0.412196914 -1 1 -1 -1 1 fit
+5 -0.970195504 1 -1 -1 -1 1 fit
+6 0.256672480 -1 -1 -1 1 -1 fit
+7 0.859824167 -1 -1 1 1 1 fit
+8 -0.334220348 -1 1 -1 -1 1 fit
+9 -0.192936483 1 1 1 1 1 fit
+10 0.942109676 1 1 -1 1 -1 model only
+11 0.162720340 1 1 1 1 1 model only
+12 -0.862662411 -1 1 -1 -1 1 W checked, V by transfer
+Admissible open threshold interval: 2047837/7978405 365693412159/1094168607041
+PASS
 All orbit checks passed.

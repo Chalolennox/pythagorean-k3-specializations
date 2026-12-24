@@ -20,6 +20,7 @@ PR #93 research supplement. AI-assisted with ChatGPT (GPT-6). **Proof given, ind
 14. [Gap-two error recurrence](gap_two_loop.md) separates the correction tail from the reference. The unique shortest separating word is `10101`. Primes through 467 realize it on explicit progressions.
 15. [Phase tracking in continuous time](phase_tracking.md) realizes the required five-edge word with a rotation and threshold outputs. Exponential tracking gives eventual agreement while a cubic phase-error equation gives infinitely many mismatches of density zero. These are model results.
 16. [Coupled vertical observer](vertical_observer.md) separates detectable and shared errors. Two opposition readings five odd steps apart determine both six-slot controls and, on the 467 progression, the distinct tail words required for either curve to stay constant.
+17. [A continuous model for all nine sign pairs](nine_flow.md) integrates the original branch one step at a time. The transfer factor is exact and a single fitted threshold reproduces both signs through 9P, with an additional check at 12P.
 
 The three finite prime sets in items 1, 3 and 4 serve different purposes. In particular the 32,768 patterns belong to a specified part of a sign. The remaining primes would have to supply a particular word on each class under eventual negativity. Showing a failure on arbitrarily late blocks is still open.
 
@@ -53,7 +54,7 @@ The first equality uses the [original sign formula](../../scripts/verify_horizon
 
 ## Reproduction
 
-From the repository root, use Python 3.10+ with SymPy and assertions enabled. The [optional replay](../../code/verify/pr93_orbit/replay.py) runs twenty-one checks and compares the regenerated nine-point table with [the CSV](../data/pr93_orbit64.csv). To compare the full transcript and run the repository checks use
+From the repository root, use Python 3.10+ with SymPy and assertions enabled. The [optional replay](../../code/verify/pr93_orbit/replay.py) runs twenty-two checks and compares the regenerated nine-point table with [the CSV](../data/pr93_orbit64.csv). To compare the full transcript and run the repository checks use
 
 ```sh
 python3 -B code/verify/pr93_orbit/replay.py > /tmp/pr93_orbit_replay.txt
@@ -62,4 +63,4 @@ python3 code/validate.py
 python3 code/verify_factorizations.py
 ```
 
-The twenty-one checks took about 50 seconds with Python 3.12.16 and SymPy 1.14.0. See [the captured transcript](../data/pr93_orbit_replay.txt). The original sample uses [archived factors](../../data/factorizations.json) and assumes primality for the large listed factors. A question mark at 10 or 11 means that the sample does not assign an original sign there. The finite modular experiments do not extrapolate those signs. The real inequalities use the linked angular bounds. These checks are optional and leave default CI unchanged.
+The twenty-two checks took about 50 seconds with Python 3.12.16 and SymPy 1.14.0. See [the captured transcript](../data/pr93_orbit_replay.txt). The original sample uses [archived factors](../../data/factorizations.json) and assumes primality for the large listed factors. A question mark at 10 or 11 means that the sample does not assign an original sign there. The finite modular experiments do not extrapolate those signs. The real inequalities use the linked angular bounds. These checks are optional and leave default CI unchanged.
