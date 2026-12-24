@@ -7,6 +7,7 @@ checks = (
     'verify_six_norm_returns', 'verify_twin_gap_two', 'verify_tail_patterns',
     'verify_gap_two_returns', 'verify_reused_primes', 'verify_correction_transfer',
     'verify_single_flip', 'verify_orbit_translation', 'orbit64', 'orbit_sample',
+    'verify_dyadic_corrections',
 )
 
 if __name__ == '__main__':

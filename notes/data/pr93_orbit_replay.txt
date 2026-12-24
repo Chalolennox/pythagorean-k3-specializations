@@ -125,4 +125,12 @@ n  phi4  phi5  original  control  correction
 t_12 715261479620720863226721359/772197012066820054261251600
 Control pairs at state 1101: [(1, 1, 1), (17, -1, -1), (33, 1, 1), (49, 1, -1)]
 PASS
+=== verify_dyadic_corrections.py ===
+Bit weight 16 at n=1..16: 0100010001000100
+Bit weight 32 at n=1..16: 0001010000010100
+Bit weight 64 at n=1..16: 0110110100111000
+Joint counts at weights 16 and 32 for n=0..7: 5, 1, 1, 1
+All three normalized classes permute residues through 12 bits for both slopes.
+First-active-bit offset parity: 01000101010001000100010101000101
+PASS
 All orbit checks passed.
