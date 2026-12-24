@@ -253,4 +253,16 @@ Model only. Blocks, mismatches with linear decay, cubic decay, fixed offset:
 1000 2 338 655
 10000 2 1479 6503
 PASS
+=== verify_vertical_observer.py ===
+First trigger on the 467 progression: s, n, phase bounds 29 551974671960019 0.4795125724919341 0.479512572492378
+Two opposition readings. Density bounds: 0.0285399822817083 0.028540027973500505
+Reference sign margin > 0.017 turns. Six-slot bits: 010000, 110000
+All five-reading histories ambiguous: ['00000', '00001', '00010', '00100', '01000', '10000']
+Archived odd pairs through 9 (factor assumptions): [(1, 1), (-1, -1), (-1, 1), (1, 1), (1, 1)]
+First trigger at n=49. On the 467 progression: flat W requires 01101, flat V requires 11101.
+Phase models only. 60000 vertices each. Neither, V only, W only, both:
+linear 59996 1 0 3
+cubic 56236 2182 0 1582
+fixed 38801 9210 11 11978
+PASS
 All orbit checks passed.

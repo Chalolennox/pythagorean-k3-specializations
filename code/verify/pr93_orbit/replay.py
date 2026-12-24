@@ -10,7 +10,7 @@ checks = (
     'verify_dyadic_corrections', 'verify_dyadic_prime_link', 'verify_dyadic_levels',
     'verify_ruler_extension', 'verify_ruler_isogeny',
     'verify_primitive_window', 'verify_prime_cancellation', 'verify_tail_recurrence',
-    'verify_gap_two_loop', 'verify_phase_tracking',
+    'verify_gap_two_loop', 'verify_phase_tracking', 'verify_vertical_observer',
 )
 
 if __name__ == '__main__':
