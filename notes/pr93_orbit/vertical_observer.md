@@ -96,6 +96,25 @@ $$
 
 This leaves just one of the twelve [previously necessary words](gap_two_loop.md) for a constant original sign on these blocks. The two candidate words differ in their first bit. Every other word forces a sign change on **both** curves. If $W$ is negative throughout, $h_{\rm tail}=110110$, a repetition of `110`. If $W$ is positive throughout, $h_{\rm tail}=001001$. Both require equal tail signs across the three pairs at index difference six. Failure of even one equality forces both original signs within the block. This is a local repetition requirement, without an assertion of period three along the whole sequence.
 
+## An abstract input for the repeated word
+
+Let $j$ count steps of two from a block start. A single frequency with a constant term gives an exact binary **change input** at integer samples,
+
+$
+u(t)=\frac23\big(1-\cos(2\pi t/3)\big),\qquad
+b_j=u(j+1),\qquad b_{j+1}=b_j\oplus u(j).
+$
+
+Indeed the samples of $u$ cycle through $0,1,1$, and those of $b$ through $1,1,0$. Equivalently $b_{j+2}=b_j\oplus b_{j+1}$ with $b_0=b_1=1$. The smooth signal satisfies $u''+(2\pi/3)^2(u-2/3)=0$. Only its integer samples are bits. Initializing the same change input with $b_0=0$ gives the complementary word $001001$. This ambiguity matches the common sign left undetermined by the vertical check.
+
+No reset is necessary across block starts. Each $n_s=172831+19033609371972s$ is $1\bmod6$. At $m=n_s+2j$ the required negative-sign bit for the all-negative original is therefore
+
+$
+b^*(m)=[3\nmid m+1]=\frac23\big(1-\cos(2\pi(m+1)/3)\big).
+$
+
+There is also an elliptic realization of this input. On $J$ modulo 3, $2P=(1/4,-5/8)\equiv(1,2)=-P$, so $P$ has order three. Thus $b^*(m)=[(m+1)P\ne O\bmod3]$. This test uses the oriented point since $P$ and $-P$ have the same abscissa but distinct outputs. In particular this period-three extension cannot agree on all signed indices with a function of $t_m$ alone, which is even in $m$. Its specified values on the triggered blocks remain consistent. The prime 3 serves as a reference clock here. No equality with the actual product over primes above 467 is assumed.
+
 ## Repeat the phase-tracking experiment on both outputs
 
 Keep the actual common correction fixed on the two sides of a comparison. This isolates the effect of replacing the phase $\theta$ by $\theta+d$. The common sign cancels in each error test. If $0<|d|<1/500$ is constant, the neighborhoods crossed at the two $G$ boundaries and six $R$ boundaries are disjoint by the verified endpoint separations. The exact asymptotic proportions on any fixed odd progression are therefore
