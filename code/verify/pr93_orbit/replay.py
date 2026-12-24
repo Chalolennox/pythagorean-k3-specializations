@@ -11,7 +11,7 @@ checks = (
     'verify_ruler_extension', 'verify_ruler_isogeny',
     'verify_primitive_window', 'verify_prime_cancellation', 'verify_tail_recurrence',
     'verify_gap_two_loop', 'verify_phase_tracking', 'verify_vertical_observer',
-    'verify_nine_flow',
+    'verify_nine_flow', 'verify_boundary_reciprocity',
 )
 
 if __name__ == '__main__':

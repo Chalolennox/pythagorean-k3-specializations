@@ -81,7 +81,7 @@ $$
 \widehat V_n=-p_n\operatorname{sgn}((3r_n+1)F_*H_*).
 $$
 
-The pole alignment motivates the particular threshold within the fitting interval. It supplies no all-index proof.
+The pole alignment motivates the particular threshold within the fitting interval. [Boundary reciprocity](boundary_reciprocity.md) gives a separate arithmetic characterization of the two factors and an exact Jacobi formula for the fitted sign. Agreement with the original root number at all indices remains open.
 
 ## Reproduction
 
