@@ -140,4 +140,27 @@ Conditional means: 75/77 201/203 character coefficient: -18/2233
 Both primes at adjacent odd slots, either order, starts mod 17864 [4789, 13073]
 At n = 4141 + 8932*k both designated signs equal (-1)^k.
 PASS
+=== verify_dyadic_levels.py ===
+Two-torsion overlap excluded at all eight candidate primes.
+s, sextic support, eligible support, nonconstant local correction
+0 58 32 54
+1 19 13 18
+2 11 7 7
+3 5 2 3
+4 1 1 1
+5 2 2 2
+6 1 0 1
+Eligible sign difference frequency under 16L on odd indices: 58/13447
+Limiting correction difference frequency under 32L times odd lifts: 1823/102144
+L 15235678159622614269879700997514492447762935852316094266343632909119232561281444528424914064140382184371474734604418669538764723461176755346356775030794648042442306169375
+n mod 32, D(n)/64 mod 8, negative-prime list at n,n+2,n+4
+1 0 [1229, 4021, 0]
+5 1 [0, 0, 0]
+9 6 [1229, 0, 0]
+13 7 [0, 0, 0]
+17 4 [1229, 4021, 7349]
+21 5 [0, 0, 0]
+25 2 [1229, 0, 0]
+29 3 [0, 0, 0]
+PASS
 All orbit checks passed.
