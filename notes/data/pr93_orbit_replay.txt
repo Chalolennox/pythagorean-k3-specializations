@@ -189,4 +189,10 @@ Orders of R and P: 360448 180224 target square tests: +--
 8-torsion counts at 577 on Jprime and J: 64, 32
 Auxiliary exponent: 5525520 initial binary depth: 7
 PASS
+=== verify_primitive_window.py ===
+Local counts checked at 3, 5, 7, 11. Height bounds checked through 100.
+Factors through 1000000: 78491
+Finite product enclosure, units of 1e-18: 984900107879554157 984900107879632647
+Infinite product lower bound, units of 1e-18: 984899122979446277
+PASS. This is a finite-test limit, not the density of primitive primes.
 All orbit checks passed.
