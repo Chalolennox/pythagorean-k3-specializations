@@ -162,5 +162,7 @@ n mod 32, D(n)/64 mod 8, negative-prime list at n,n+2,n+4
 21 5 [0, 0, 0]
 25 2 [1229, 0, 0]
 29 3 [0, 0, 0]
+Ruler triples, k=0..7: +++ -++ +++ --- +++ -++ +++ --+
+Negative counts per period: 4 2 1. Product: ++-
 PASS
 All orbit checks passed.

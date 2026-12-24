@@ -108,3 +108,38 @@ To see the choice of progression, the three target index residues require $n\equ
 | 4 | −−− | 1/8 | +++ |
 
 These frequencies hold on every fixed nonempty open real phase interval by irrational rotation on each progression. For example, phases $(0.24,0.25)$ give $\widetilde W=+1$ at all three positions, using $0.294<\omega<0.297$ and the [negative arc radius below 0.103](../odd_negative_returns.md). There the same last column would be required of the remaining correction. This imposes four exact requirements on the primes above 10,000. The finite construction does not prove that the remaining signs violate any of them infinitely often.
+
+## The exact ruler word and a single-position test
+
+Index the starts by $n_k=7438520765+4Lk$ with $k\ge0$. Put $m_k=(n_k-1)/4$. The [ruler valuation law](dyadic_corrections.md) gives $v_2(D(n_k)/64)=v_2(m_k)$. Here $m_k=1859630191+Lk$ and both coefficients are $7\bmod8$. Consequently
+
+$$
+m_k\equiv-(k+1)\pmod8,\qquad
+\min(3,v_2(m_k))=\min(3,v_2(k+1)).
+$$
+
+The cap is essential. The two unbounded valuations need not agree. Write $r=v_2(k+1)$ and let $B_k$ be the triple of known eligible signs through 10,000 at $n_k,n_k+2,n_k+4$. Its three minus indicators are exactly
+
+$$
+\boxed{(\mathbf1_{r\ge1},\ \mathbf1_{r\ge2},\ \mathbf1_{r=2}).}
+$$
+
+In particular 7349 enters at ruler height **exactly two** and leaves at height three or higher. The table in progression order is
+
+| $k\bmod8$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| Capped height | 0 | 1 | 0 | 2 | 0 | 1 | 0 | 3 |
+| $B_k$ | +++ | −++ | +++ | −−− | +++ | −++ | +++ | −−+ |
+| Required remaining eligible signs under eventual negativity | −−− | +−− | −−− | +++ | −−− | +−− | −−− | ++− |
+
+The signs at each fixed column have least periods 2, 4 and 8 in $k$. The third column detects the difference between heights two and three, so this finite word has least period eight. The unbounded ruler sequence is aperiodic. Restricting the starts to a real arc preserves the relative frequencies, but may skip entries of the displayed cycle.
+
+**Horizontal consequence.** Let $T_k$ denote the triple of eligible signs above 10,000. For every positive odd $M$, shifting $k$ by $4M$ preserves the first two signs of $B_k$ and flips the third exactly at $k\equiv3\bmod4$. At such starts, writing $i=n_k+4$, one obtains the unconditional identity
+
+$$
+W_i W_{i+16LM}=-T_{k,3}T_{k+4M,3},
+$$
+
+where column numbers start at one. Thus equality of the two remaining signs forces exactly one positive original root number. Eventual negativity requires the two remaining signs to differ on every sufficiently late such pair. As a further necessary block test, over eight successive starts the three column products of $T_k$ must be $(+,+,-)$, since the known columns have 4, 2 and 1 negative entries. The product test alone is weaker than the pointwise prescription.
+
+Any prescribed finite set of additional primes with $s_p\le4$ can be removed from this pair test by taking $M$ divisible by their odd parts $u_p$. Then $r_p\mid16LM$ at each of them and its eligible sign agrees at the two indices. This applies to the eligible sign, which depends only on reduction. It does not simultaneously remove infinitely many primes or force the remaining signs to agree.

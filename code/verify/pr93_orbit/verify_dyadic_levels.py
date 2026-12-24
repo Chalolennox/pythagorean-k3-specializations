@@ -154,6 +154,8 @@ def check_products(data):
     print('L', L)
     print('n mod 32, D(n)/64 mod 8, negative-prime list at n,n+2,n+4')
     seen = {}
+    triples = []
+    assert (start-1)//4 == 1859630191 and L % 8 == 7
     for j in range(16):
         n = start+4*j*L
         d = (multiple(n)-n*pow(5,-1,M)) % 512
@@ -166,11 +168,29 @@ def check_products(data):
             active = (word%2 == 0, word%4 == 0, word == 4)[i]
             assert hits == ([(p0,residue,1)] if active else [])
             block.append(p0 if active else 0)
+        # The start runs backwards through the low three bits of k+1.
+        m = (n-1)//4
+        assert m % 8 == -(j+1) % 8
+        level = min(3, ((j+1) & -(j+1)).bit_length()-1)
+        assert min(3, (m & -m).bit_length()-1) == level
+        bits = tuple(int(p != 0) for p in block)
+        assert bits == (level >= 1, level >= 2, level == 2)
+        triples.append(bits)
         entry = word,block
         assert seen.setdefault(n%32,entry) == entry
     assert len(seen) == 8
     for a,(word,block) in sorted(seen.items()):
         print(a,word,block)
+    assert triples[:8] == triples[8:]
+    cycle = triples[:8]
+    assert [sum(column) for column in zip(*cycle)] == [4,2,1]
+    for k in range(8):
+        for odd in (1,3,5,7):
+            shifted = cycle[(k+4*odd)%8]
+            diff = tuple(x^y for x,y in zip(cycle[k],shifted))
+            assert diff == (0,0,int(k%4 == 3))
+    print('Ruler triples, k=0..7:', *(''.join('-' if b else '+' for b in t) for t in cycle))
+    print('Negative counts per period: 4 2 1. Product: ++-')
     print('PASS')
 
 
