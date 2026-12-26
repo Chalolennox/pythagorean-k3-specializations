@@ -291,4 +291,17 @@ n, eligibility symbol, first and second linear symbols, reversed symbol
 6 1 1 1 -1
 Primitive signed coefficient pairs through height 2 surviving 1..6: [(-1, -1), (1, -2)]
 Both directions checked at 1..36. Local differences at 5P verified. PASS
+=== verify_period_six_match.py ===
+Archive through 9P (factor assumptions): 01110 model through 13P: 0111001
+Model density for aligned 01110 and 011100: 0.09600436854857636 0.09600436854857636
+Maximum consecutive matches by starting phase: [6, 5, 4, 3, 2, 7]
+slot, p, order, isolated hit: 0 1483 761 50
+slot, p, order, isolated hit: 1 1811 313 77
+slot, p, order, isolated hit: 2 2131 1031 13
+slot, p, order, isolated hit: 3 2267 383 59
+slot, p, order, isolated hit: 4 2339 1171 567
+slot, p, order, isolated hit: 5 2851 1451 48
+slot, p, order, isolated hit: 6 3083 1549 665
+slot, p, order, isolated hit: 7 3539 1787 340
+PASS
 All orbit checks passed.
