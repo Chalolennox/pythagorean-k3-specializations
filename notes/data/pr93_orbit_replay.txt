@@ -304,4 +304,15 @@ slot, p, order, isolated hit: 5 2851 1451 48
 slot, p, order, isolated hit: 6 3083 1549 665
 slot, p, order, isolated hit: 7 3539 1787 340
 PASS
+=== verify_five_cutoff.py ===
+Start and modulus: 43247101581865991862417649180490464867885821346088699314362272665712245865044426271 753382524483224886271118718628229217645601302462291948380406958891501867828059462337144823845123916760000
+Y, eligible, inert, ineligible, correction: 1483 00100 01010 01010 01110
+Y, eligible, inert, ineligible, correction: 3541 00000 01110 11011 01110
+Reference on (0.31,0.32): 01010
+Offset and independent columns: 0 [(1, 0, 1), (1, 1, 1), (1, 1, 0)]
+Offset and independent columns: 2 [(1, 0, 1), (1, 1, 1), (1, 1, 0)]
+Offset and independent columns: 4 [(1, 0, 1), (1, 1, 1), (1, 1, 0)]
+Offset and independent columns: 6 [(1, 0, 1), (1, 1, 1), (1, 1, 0)]
+Offset and independent columns: 8 [(1, 0, 1), (1, 0, 0), (1, 1, 0)]
+PASS
 All orbit checks passed.
