@@ -42,7 +42,7 @@ Write e_+,e_- for upper conditional densities of E_N in (a), OR the upper condit
     q_+ + q_- <= .205167565503062 + e_+ + e_-.
 In particular the desired strict sum test follows from the improved sufficient condition
     e_+ + e_- < .794832434496938.
-For the literal fixed-cutoff tail T=C^{>5}=C, without absorbing H_reg into the controlled factor, the two negative frequencies differ from those of R_N by at most 2*.007316 in total. Thus q_+^fixed+q_-^fixed <= .219799614503062+e_++e_-, and e_++e_-<.780200434496938 suffices for the strict inequality with this fixed cutoff itself. The moving-controlled version above is slightly weaker as an obligation.
+For the literal fixed-cutoff tail T=C^{>5}=C, without absorbing H_reg into the controlled factor, the two negative frequencies differ from those of R_N by at most 2*.007316 in total. Thus q_+^fixed+q_-^fixed <= .219799565503062+e_++e_-, and e_++e_-<.780200434496938 suffices for the strict inequality with this fixed cutoff itself. The moving-controlled version above is slightly weaker as an obligation.
 
 No eventual-negativity hypothesis is used. Since the controlled B=H_reg has the same limiting distribution on both intervals, the inequality gives positive signs on positive upper/lower density as in opposite_interval_cutoff.md. Alternatively on one positive-control interval alone,
     lower Pr(W=+1 | I_+) >= 1-.007316-.102583782751531-e_+
