@@ -24,6 +24,7 @@ PR #93 research supplement. AI-assisted with ChatGPT (GPT-6). **Proof given, ind
 18. [Boundary reciprocity](boundary_reciprocity.md) identifies the two fitted boundaries as the zeros of the two primitive linear forms of height at most two representing the eligibility Jacobi symbol. The reversed symbol gives the fitted correction for all positive indices.
 19. [Period-six matches](period_six_match.md) counts aligned repetitions of the observed odd-index pattern in the fitted model, supplies eight independent finite-cutoff choices, and gives consequences for the full correction.
 20. [Five positions beyond a cutoff](five_cutoff.md) combines the observed correction word with the sparse eligible-prime progression. Fifteen local choices isolate two disjoint prime populations above any fixed cutoff of at least 5519.
+21. [Unit specialization](unit_specialization.md) recovers the original sign from the count at $-1$ modulo 29. The [return arc argument](unit_return_arc.md) forces arbitrarily many distinct primes $3\bmod4$ of odd valuation per row and gives all four residues in each row by varying one common unit. It also gives an explicit three-eligible-prime progression. The remaining eligible parity at $-1$ is open.
 
 The three finite prime sets in items 1, 3 and 4 serve different purposes. In particular the 32,768 patterns belong to a specified part of a sign. The remaining primes would have to supply a particular word on each class under eventual negativity. Showing a failure on arbitrarily late blocks is still open.
 
@@ -65,5 +66,7 @@ diff -u notes/data/pr93_orbit_replay.txt /tmp/pr93_orbit_replay.txt
 python3 code/validate.py
 python3 code/verify_factorizations.py
 ```
+
+Two standalone checks for item 21 are outside that replay. The [unit specialization check](../../code/verify/pr93_orbit/verify_unit_specialization.py) requires SymPy and took about 3.4 seconds in [review](https://github.com/Chalolennox/pythagorean-k3-specializations/pull/93#issuecomment-8124216587). The [return arc check](../../code/verify/pr93_orbit/verify_unit_return_arc.py) uses only the Python standard library and took about 1.6 seconds with Python 3.12.16. Both require assertions enabled.
 
 The twenty-five checks took about 60 seconds with Python 3.12.16 and SymPy 1.14.0. See [the captured transcript](../data/pr93_orbit_replay.txt). The original sample uses [archived factors](../../data/factorizations.json) and assumes primality for the large listed factors. A question mark at 10 or 11 means that the sample does not assign an original sign there. The finite modular experiments do not extrapolate those signs. The real inequalities use the linked angular bounds. These checks are optional and leave default CI unchanged.
