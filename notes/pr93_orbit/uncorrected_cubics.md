@@ -56,6 +56,24 @@ In that case pair the three-element factors and apply $(a,b)\mapsto(-b,a)$ simul
 
 The [gap-two exclusion](../uncorrected_gap_two.md) proves that at least one of the combined counts at any two consecutive odd indices $n,n+2$ is 1 modulo 4. The corresponding claim for the original slice does not follow.
 
+## Pairing the opposite pairs inside the original cubic
+
+**Observation for Problem H.** Write $X_n=\{z\bmod N:z^3=Dz\}$. If an algebraic symmetry pairs the nonzero pairs $\{z,-z\}$ with one another, with no pair left fixed, for infinitely many n, then Problem H follows. Indeed each matched pair of pairs accounts for four roots, leaving zero alone. The symmetry must act **inside** $X_n$. The rotation at $3P$ above uses the reflected cubic and fails that requirement.
+
+A precise sufficient condition is a map $J_n:X_n\to X_n$ with
+$$
+J_n^2(z)=-z.
+$$
+It is a permutation since its fourth power is the identity. It commutes with negation and fixes zero, the unique self-opposite root. Every nonzero orbit has length four, since N is odd. At $6P$ the nine original roots admit such a pairing. At $3P$ the three original roots cannot.
+
+In fact $X_n$ has an explicit vector space structure over $\mathbb F_3$. For $N>1$ use
+$$
+x\oplus y=(x+y)\left(1-\frac{3xy}{2D}\right)\pmod N.
+$$
+The denominator is a unit. On each local three-root set $\{0,r,-r\}$ this gives $r\oplus r=-r$, $r\oplus(-r)=0$ and zero as identity, exactly ternary addition. Singleton factors are trivial. CRT proves the assertion, with the zero space for $N=1$. Thus a linear $J_n$ exists exactly in even dimension: pair basis vectors and rotate as above for sufficiency, and use the four-cycle count for necessity. Choosing a basis and pairing it after establishing even dimension only restates the parity test. The open target is a construction on infinitely many indices that does not assume this parity.
+
+**Restriction on a formula for the symmetry.** When $X_n$ is nontrivial, no single-variable polynomial modulo N can realize $J_n$. More generally any map respecting reduction modulo every prime power exactly dividing N would induce a map on each local root set, because each local root lifts to a global tuple by CRT. On any three-root factor the induced map would square to the transposition exchanging the nonzero roots. This is impossible since a square of a permutation is even. This also excludes rational formulas with unit denominators on all roots. A successful quarter-turn in the nontrivial case must mix information between prime-power components.
+
 ## Checks
 
 All N here are squarefree by the [verified archive through 9](both_norm_ranks.md). Counts via local factors are:
