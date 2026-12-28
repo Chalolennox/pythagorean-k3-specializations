@@ -1,6 +1,6 @@
 # Summation kernels inside the original cubic space
 
-PR #93. AI-assisted with ChatGPT. Proof and [exact verifier](../../code/verify/pr93_orbit/verify_summation_kernel.py) supplied, independent review pending.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. See the [exact verifier](../../code/verify/pr93_orbit/verify_summation_kernel.py).
 
 **Result.** On two explicit infinite progressions the original cubic space contains 26 disjoint copies of the nine-element addition law from $6P$ and $7P$. Summing their decoded values gives exactly $9^{25}$ actual cubic roots per output on the selected support. On one progression there is also an eligible prime where all three marked readings vanish. This gives an obstruction to exhausting the space by the marked pairs. The parity of the other primes remains open.
 

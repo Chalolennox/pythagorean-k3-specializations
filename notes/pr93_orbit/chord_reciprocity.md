@@ -1,6 +1,6 @@
 # Reciprocity for a quadratic chord against the sextic
 
-PR #93. AI-assisted with ChatGPT. Pointwise proof supplied, independent review pending. The reciprocity statement holds even for chords with nonsplit quadratic, with one explicit defect. On the first orbit it gives a period-three character and a fixed quadratic-field comparison for the actual transition. Neither distinct-prime parity nor infinitude of positive signs is decided.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. The reciprocity statement holds even for chords with nonsplit quadratic, with one explicit defect. On the first orbit it gives a period-three character and a fixed quadratic-field comparison for the actual transition. Neither distinct-prime parity nor infinitude of positive signs is decided.
 
 ## Statement
 
@@ -126,4 +126,4 @@ It follows that $(S/N)=(d/N)=-\operatorname{sgn}(M)(C/\delta)$. Finally $M\equiv
 
 ## Reproduction
 
-Run [verify_chord_reciprocity.py](../../code/verify/pr93_orbit/verify_chord_reciprocity.py) with Python 3.10+, SymPy and assertions. The verifier checks the pseudo-division and resultant identities, both content primes, 16231 admissible slopes with $|a|\le400$, $2\le b\le200$, extra exceptional slopes, 65 successive orbit chords, all eight archived transitions through 9, and the local discrepancy at 23. The sample uses the [certified archive](both_norm_ranks.md). No full CI or independent global root-number computation was run.
+Run [verify_chord_reciprocity.py](../../code/verify/pr93_orbit/verify_chord_reciprocity.py) with Python 3.10+, SymPy and assertions. The verifier checks the pseudo-division and resultant identities, both content primes, 16231 admissible slopes with $|a|\le400$, $2\le b\le200$, extra exceptional slopes, 65 successive orbit chords, all eight archived transitions through 9, and the local discrepancy at 23. The sample uses the [factor archive](both_norm_ranks.md). No independent global root-number computation was run.

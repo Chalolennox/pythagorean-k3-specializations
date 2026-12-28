@@ -1,6 +1,6 @@
 # Square cubic counts off the rational driver
 
-PR #93. AI-assisted with ChatGPT. Unconditional proof, independent review pending. This combines the reflection identity in the [paper](../../paper/paper.md) and the [cubic count](norm_parity_cubic.md) with the squarefree sieve for a binary sextic. It does not settle Problem H on the orbit.
+PR #93. AI-assisted with ChatGPT. Proof given using the cited binary form sieve, independent human review pending. This combines the reflection identity in the [paper](../../paper/paper.md) and the [cubic count](norm_parity_cubic.md) with the squarefree sieve for a binary sextic. It does not settle Problem H on the orbit.
 
 ## Theorem
 
@@ -28,19 +28,19 @@ Retain squarefree N. For each $p\mid N$ the two local cubics have one or three r
 $$
 A(t)A(-t)\equiv N\equiv3\pmod4.
 $$
-Each count is a power of 3 by CRT, so exactly one exponent is even. In the integer equation $z^3-Dz=hN$, each root represented by $0\le z<N$ gives exactly one integer h. This proves the same assertion for that count.
+Each count is a power of 3 by CRT, so exactly one exponent is even. In the integer equation $z^3-Dz=hN$, each root represented by $0\le z<N$ gives exactly one integer h. This establishes the same assertion for that count.
 
 For the [original global sign](../../code/root_number_formula.py) the primitive triple is $(v^2-u^2,\pm2uv,v^2+u^2)$. For both signs the circle coordinates reduce to $(15,0)\bmod16$ and the first coordinate is 1 modulo 3. Thus $w_2=-1,w_3=1$ and $(2/(v^2+u^2))=1$. Consequently the sign is $(-1)^a$ when the count is $3^a$. This local check matters away from the orbit.
 
 ## Infinitely many pairs
 
-Use Greaves's binary form sieve in the congruence and region version of [Lemke Oliver and Thorne, *Rank growth of elliptic curves in nonabelian extensions*, Lemma 6.2](https://arxiv.org/pdf/1810.04018#page=13). Choose an open disk with closure inside $0<u<v<1$, $u/v\in I$, and dilate by H. The sextic is separable, with discriminant $2^6 3^{18}23^2$ at $v=1$. There is no fixed prime square on the residue class. At 2 and 3 the value is a unit, and at every other prime we can further prescribe $(u,v)\equiv(1,0)$ modulo that prime by CRT. The sieve therefore yields a positive constant times $H^2$ asymptotically. Every squarefree value forces a primitive pair since any common prime divides F to at least the sixth power. This proves the claim for $k=0$.
+Use Greaves's binary form sieve in the congruence and region version of [Lemke Oliver and Thorne, *Rank growth of elliptic curves in nonabelian extensions*, Lemma 6.2](https://arxiv.org/pdf/1810.04018#page=13). Choose an open disk with closure inside $0<u<v<1$, $u/v\in I$, and dilate by H. The sextic is separable, with discriminant $2^6 3^{18}23^2$ at $v=1$. There is no fixed prime square on the residue class. At 2 and 3 the value is a unit, and at every other prime we can further prescribe $(u,v)\equiv(1,0)$ modulo that prime by CRT. The sieve therefore yields a positive constant times $H^2$ asymptotically. Every squarefree value forces a primitive pair since any common prime divides F to at least the sixth power. This establishes the claim for $k=0$.
 
 ## Forcing large counts on both sides
 
 There are infinitely many primes p with a simple root r of $F(T,1)$ in $\mathbb F_p$ where both $-1$ and $2r(1-r^2)$ are nonzero squares. To see this, fix a root $\theta$ in characteristic zero and take an integral primitive element of $\mathbb Q(\theta,i,\sqrt{2\theta(1-\theta^2)})$. Its monic minimal polynomial h has a root modulo infinitely many primes. Indeed after translation let $c=h(0)\ne0$. For any proposed finite list with product L, the integer $h(cLj)/c$ is 1 modulo L and has absolute value greater than 1 for large j. A prime divisor lies outside the list. Express the three generators as rational polynomials in the primitive element and exclude primes dividing denominators, the sextic discriminant or 6. Reducing the identities at such a root gives the required squares. The root cannot be $0,\pm1$.
 
-Select k distinct such primes outside the prior modulus. At each, impose $v\equiv1\bmod p^2$ and a lift of $u\equiv r\bmod p$ for which $p^2\nmid F(u,1)$. Simplicity excludes just one of the p lifts. Both reflected cubics now have three roots at each selected prime. Apply the same sieve to the enlarged class. The new primes are forced to depth one and all other local checks are unchanged. This proves the theorem.
+Select k distinct such primes outside the prior modulus. At each, impose $v\equiv1\bmod p^2$ and a lift of $u\equiv r\bmod p$ for which $p^2\nmid F(u,1)$. Simplicity excludes just one of the p lifts. Both reflected cubics now have three roots at each selected prime. Apply the same sieve to the enlarged class. The new primes are forced to depth one and all other local checks are unchanged. This establishes the theorem.
 
 ## Approximation to the orbit pair at 2P
 

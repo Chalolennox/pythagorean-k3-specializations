@@ -1,6 +1,6 @@
 # A quartic lift of reversed boundary reciprocity to the original family
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending. This note gives identities at individual odd indices, with no averages or cutoffs. They determine relative signs. They do not settle the absolute original sign.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. This note gives identities at individual odd indices, with no averages or cutoffs. They determine relative signs. They do not settle the absolute original sign.
 
 ## Statement
 
@@ -93,4 +93,4 @@ F(t_{n_0})\equiv78\cdot83^2\pmod{83^3}.
 $$
 The calculation adds $40P$ and $38P$ successively 49 times to $27P$ modulo $83^3$, with only unit denominators. As $39P$ reduces to the identity, $39\cdot83^2 P$ lies in the third formal neighborhood by the formal group law. Hence every $n=3849+78\cdot83^2 k$ for $k\ge0$ is odd and has $v_{83}(F_n)=2$ and $(3U/83)=-1$. Other even-valuation primes may still cancel this factor at $h=1$.
 
-[Verifier](../../code/verify/pr93_orbit/verify_quartic_boundary.py) with Python 3.10+, SymPy and assertions. Symbolic calculations, the excluded residues, the dyadic table, 33 odd specializations through 65 and the lift at 83 passed. The run used the repository helper supplied via the GitHub connector. No independent root-number engine or full CI was run.
+[Verifier](../../code/verify/pr93_orbit/verify_quartic_boundary.py) with Python 3.10+, SymPy and assertions. Symbolic calculations, the excluded residues, the dyadic table, 33 odd specializations through 65 and the lift at 83 passed. The run used the repository helper. No independent root-number engine was run.

@@ -1,6 +1,6 @@
 # Two cubic planes at 6P and 7P and their simultaneous returns
 
-PR #93. AI-assisted with ChatGPT. Proof and [exact verifier](../../code/verify/pr93_orbit/verify_sum_transport.py) supplied, independent review pending.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. See the [exact verifier](../../code/verify/pr93_orbit/verify_sum_transport.py).
 
 **Result.** We construct a linear map $X_6\oplus X_7\to X_n$ of rank four on an infinite progression. On another progression with $n=13k$ it factors through two planes at $6kP$ and $7kP$. All 81 sums are distinct. Elliptic addition supplies the indices. The map requires additional choices of marked elements and a local divisibility test. Its rank at $k=1$ remains unknown.
 
@@ -72,9 +72,9 @@ $$
 \longmapsto
 \iota_{13k}(x,y,0,0)\oplus\iota_{13k}(0,0,z,w).
 $$
-The first four witnesses recover the input coefficients and the last four recover them from the sum. This proves injectivity on $U\oplus V$ and compatibility with the two rotations. Reading the four source witness coordinates on arbitrary source vectors extends the map to a surjection from $X_{6k}\oplus X_{7k}$ onto the same image, possibly with kernel.
+The first four witnesses recover the input coefficients and the last four recover them from the sum. This establishes injectivity on $U\oplus V$ and compatibility with the two rotations. Reading the four source witness coordinates on arbitrary source vectors extends the map to a surjection from $X_{6k}\oplus X_{7k}$ onto the same image, possibly with kernel.
 
-Even requiring $t_{6k},t_{7k},t_{13k}<-1$ leaves infinitely many triples. Indeed $J(\mathbb R)$ is a connected circle since the cubic has only one real zero. The progression of $kP$ is dense because P has infinite order. For $kP$ in a sufficiently small punctured neighborhood of the identity, each of its multiples by 6, 7 and 13 has x-coordinate greater than 2.
+Even requiring $t_{6k},t_{7k},t_{13k}<-1$ leaves infinitely many triples. Indeed $J(\mathbb R)$ is a connected circle since the cubic has only one real zero. The progression of $kP$ is dense because P has infinite order. Take a circle coordinate in $\mathbb R/\mathbb Z$ sending O to 0. Since x has a pole at O and is nonnegative on the real locus, choose $0<\epsilon<1/2$ so $0<|z|<\epsilon$ implies $x(z)>2$. For $0<|z|<\epsilon/13$ the representatives $6z,7z,13z$ all have absolute value strictly between 0 and $\epsilon$, without wraparound. Thus all three parameters are below $-1$ simultaneously. On every further progression of k with nonzero step, the step times P remains nontorsion. Equidistribution gives this sufficient set relative frequency $2\epsilon/13$ on that progression.
 
 ## The literal sum at k = 1
 

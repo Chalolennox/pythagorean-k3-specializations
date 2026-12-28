@@ -1,3 +1,4 @@
+# Observed runtime about 0.87 s with assertions enabled (standard library).
 """Exact replay for balanced_congruent_twists.md. Python 3.10+, standard library.
 AI-assisted with ChatGPT. Uses the published root-number table as input.
 """

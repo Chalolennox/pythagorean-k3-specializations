@@ -1,6 +1,6 @@
 # Horizontal vector transport and maximal simultaneous control runs
 
-PR #93. AI-assisted with ChatGPT. Proof and [exact verifier](../../code/verify/pr93_orbit/verify_horizontal_vectors.py) supplied, independent review pending. This note concerns the original nP branch. A horizontal map uses chosen arithmetic coordinates. It is not induced on residues by elliptic addition alone.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. See the [exact verifier](../../code/verify/pr93_orbit/verify_horizontal_vectors.py). This note concerns the original nP branch. A horizontal map uses chosen arithmetic coordinates. It is not induced on residues by elliptic addition alone.
 
 ## The map
 
@@ -46,7 +46,7 @@ Use $P=(1,1)$ on $J:y^2=x^3-2x^2+2x$, $t_m=1-x(mP)$. The rows give offset h, pri
 |1|6907|1151|6|2893|5218|5218|
 |1|2131|1031|388|1690|934|0|
 
-With A as the local basis each pair of rows has the form $(1,\pm1),(1,0)$. This proves independence throughout the progression.
+With A as the local basis each pair of rows has the form $(1,\pm1),(1,0)$. The determinant is $\mp1$, so both rows remain independent throughout the progression.
 
 The central index is even. By the [orbit transfer theorem](../original_orbit_nodal_transfer_density.md), $p_*=767397887$ has period $r=47965488$ for P modulo $p_*$. Our progression satisfies $n\equiv12930364\bmod rp_*$. Reduction modulo $p_*^2$ is fixed since the reduction kernel from level two to one has order $p_*$. Direct addition in the verifier gives
 $$
@@ -70,4 +70,4 @@ H^Z_{k\leftarrow j}=i_k H_{k\leftarrow j}\pi_j.
 $$
 Then $H^Z_{k\leftarrow j}i_j=i_k H_{k\leftarrow j}$ and $\pi_k H^Z_{k\leftarrow j}=H_{k\leftarrow j}\pi_j$. The same composition law follows from $\pi_j i_j=I$. These identities on the corrected spaces are ternary, and are field-linear on their transported lines.
 
-For the [uncorrected pair](uncorrected_companion_rotations.md), extend $s_j$ by zero in the common correction block and $q_j$ by ignoring that block. Extend the vertical maps by the identity there. Both uncorrected spaces are even-dimensional. Rotate the marked line, extend over the even-dimensional kernel of the extended $q_j$, then transfer the rotation vertically over the even-dimensional extra complement. For these choices all displayed maps on the full uncorrected spaces are field-linear. They still have only one field dimension of horizontal image. This proves a commuting pair of horizontal and vertical transfers on a maximal run without implying whole-space rotations on the corrected family.
+For the [uncorrected pair](uncorrected_companion_rotations.md), extend $s_j$ by zero in the common correction block and $q_j$ by ignoring that block. Extend the vertical maps by the identity there. Both uncorrected spaces are even-dimensional. Rotate the marked line, extend over the even-dimensional kernel of the extended $q_j$, then transfer the rotation vertically over the even-dimensional extra complement. For these choices all displayed maps on the full uncorrected spaces are field-linear. They still have only one field dimension of horizontal image. This gives a commuting pair of horizontal and vertical transfers on a maximal run without implying whole-space rotations on the corrected family.

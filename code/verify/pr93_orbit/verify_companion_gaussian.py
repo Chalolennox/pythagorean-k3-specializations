@@ -1,3 +1,4 @@
+# Observed runtime about 0.82 s with assertions enabled (SymPy).
 """Companion Gaussian transfer on nP. Python 3.10+, SymPy, assertions on.
 AI-assisted with ChatGPT. The first nine indices avoid the exceptional residue.
 """

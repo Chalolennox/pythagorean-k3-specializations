@@ -1,3 +1,4 @@
+# Observed runtime about 1.0 s with assertions enabled (SymPy).
 """Gaussian cubic descent. Python 3.10+, SymPy, assertions on. AI-assisted."""
 import json
 from fractions import Fraction as Q

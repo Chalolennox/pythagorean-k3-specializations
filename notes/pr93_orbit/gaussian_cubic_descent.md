@@ -1,6 +1,6 @@
 # Can Gaussian conjugation supply the rotation on the original roots?
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending. Conjugation distinguishes the original roots from the reflected ones. It does not itself give the required square root of minus the identity. A rotation on the larger space can preserve the original roots only under a stronger parity condition than the existence of an internal rotation.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. Conjugation distinguishes the original roots from the reflected ones. It does not itself give the required square root of minus the identity. A rotation on the larger space can preserve the original roots only under a stronger parity condition than the existence of an internal rotation.
 
 ## The Gaussian cubic
 
@@ -53,7 +53,7 @@ Even on Y alone, a single inert divisor gives a three-element Gaussian local fac
 
 ## Exact examples
 
-The [verifier](../../code/verify/pr93_orbit/verify_gaussian_descent.py) constructs Gaussian roots and rotations on both branches for $1\le n\le9$ using the [certified archive factors](both_norm_ranks.md).
+The [verifier](../../code/verify/pr93_orbit/verify_gaussian_descent.py) constructs Gaussian roots and rotations on both branches for $1\le n\le9$ using the [archived factors](both_norm_ranks.md).
 
 | n | $(a,b)$ on $nP$ | $(a,b)$ on $nP+T$ |
 |---:|---:|---:|
@@ -73,4 +73,4 @@ $$
 $$
 both square to negation. The first keeps all nine original roots inside, the second keeps only zero. The coordinate choices use the prime decomposition. The construction presupposes the required dimensions and supplies no infinitude conclusion for Problem H.
 
-Python 3.10+, SymPy and assertions. The 18 orbit checks, seven exhaustive small Gaussian rings including prime powers, and the progression check passed with the archive supplied via the GitHub connector. No full CI was run.
+Python 3.10+, SymPy and assertions. The 18 orbit checks, seven exhaustive small Gaussian rings including prime powers, and the progression check passed with the archive.

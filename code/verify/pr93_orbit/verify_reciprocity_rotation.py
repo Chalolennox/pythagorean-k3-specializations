@@ -1,3 +1,4 @@
+# Observed runtime about 0.82 s with assertions enabled (SymPy).
 """Two quadratic reciprocity readings of companion transfer primes.
 Python 3.10+, SymPy, assertions. AI-assisted with ChatGPT.
 """

@@ -1,6 +1,6 @@
 # How far apart must matched cubic pairs be?
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending. This is a separate restriction on constructing internal rotations in the ordinary residue metric. See [reflected sums](reflected_sums.md) for the arithmetic cancellation.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. This is a separate restriction on constructing internal rotations in the ordinary residue metric. See [reflected sums](reflected_sums.md) for the arithmetic cancellation.
 
 ## Three negation signs
 
@@ -35,12 +35,12 @@ Let $f(y)$ be the indicator in $\mathbb F_2$ of the cubic roots for $D'$ modulo 
 $$
 f(y-d)+f(y)+f(y+d)=0\qquad (0\ne y\bmod K).
 $$
-If $d=0\bmod K$ this contradicts the existence of a nonzero root modulo K. Otherwise the additive order of d modulo K is at least 7. Applying the recurrence at $y=jd$ for $1\le j\le5$ gives $f(3d)=f(6d)=f(0)=1$ by period three. Choose $q^r\Vert K$ not dividing d. Both $3d,6d$ are nonzero roots there, hence units with square $D'$ by the local three-root description. Subtraction gives $q^r\mid27d^2$, impossible. This proves $H\ge m-2d$ for each m.
+If $d=0\bmod K$ this contradicts the existence of a nonzero root modulo K. Otherwise the additive order of d modulo K is at least 7. Applying the recurrence at $y=jd$ for $1\le j\le5$ gives $f(3d)=f(6d)=f(0)=1$ by period three. Choose $q^r\Vert K$ not dividing d. Both $3d,6d$ are nonzero roots there, hence units with square $D'$ by the local three-root description. Subtraction gives $q^r\mid27d^2$, impossible. This establishes $H\ge m-2d$ for each m.
 
 The exclusion of 5 matters. At $N=35,D=29$ the list $7,8,13,15$ has minimum width 2, less than $\lceil7/3\rceil$.
 
 ## Checks and scope
 
-The [verifier](../../code/verify/pr93_orbit/verify_cubic_pair_spacing.py) tested all 24,178 unit cases for odd moduli from 5 through 400 prime to 3, including 2,289 with nonempty matchable root lists. It tests the block bound only when 5 is absent. It also checks the primitive sextic modulo 5, the example $t=3/8$ with minimum width 185953, and the first nine $nP$ positions with the [archive](both_norm_ranks.md). These passed with the archive and primality helper supplied via the GitHub connector. No full CI was run.
+The [verifier](../../code/verify/pr93_orbit/verify_cubic_pair_spacing.py) tested all 24,178 unit cases for odd moduli from 5 through 400 prime to 3, including 2,289 with nonempty matchable root lists. It tests the block bound only when 5 is absent. It also checks the primitive sextic modulo 5, the example $t=3/8$ with minimum width 185953, and the first nine $nP$ positions with the [archive](both_norm_ranks.md). These passed with the archive and primality helper.
 
 This bound concerns distances between opposite pairs in the specified residue coordinates. It leaves open arbitrary long-range pairings, indices with only the zero root and the infinitude question.

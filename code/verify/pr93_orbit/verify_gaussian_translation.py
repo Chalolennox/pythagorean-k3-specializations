@@ -1,3 +1,4 @@
+# Observed runtime about 1.1 s with assertions enabled (SymPy).
 """Gaussian translation on nP. Python 3.10+, SymPy, assertions. AI-assisted."""
 import json
 from fractions import Fraction as Q
@@ -44,7 +45,17 @@ def overlaps():
                 if bit == "1":
                     w = (w*z).rem(d)
             lin = s.gcd(d, w-z).monic()
-            roots = [int(-q.monic().nth(0)) % p for q, _ in lin.factor_list()[1]]
+            # All these squarefree gcds have degree at most two. Avoid
+            # factor_list's backend-specific conversion for large moduli.
+            assert lin.degree() <= 2
+            c = int(lin.nth(0))
+            if lin.degree() == 2:
+                b0 = int(lin.nth(1))
+                roots = [(-b0 + int(r))*pow(2, -1, p) % p
+                         for r in s.sqrt_mod((b0*b0 - 4*c) % p, p, all_roots=True)]
+            else:
+                roots = [-c % p] if lin.degree() == 1 else []
+            assert all(int(lin.eval(u)) % p == 0 for u in roots)
             assert len(set(roots)) == len(roots) == lin.degree()
             for u in roots:
                 t = 1-u

@@ -1,3 +1,4 @@
+# Observed runtime about 1.1 s with assertions enabled (SymPy).
 """Eligibility quartic, fixed tower and two square hits. AI-assisted with ChatGPT.
 Run with Python 3.10+, SymPy and assertions. Assumes the common-twist bridge.
 """

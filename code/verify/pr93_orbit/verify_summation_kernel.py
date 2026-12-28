@@ -1,3 +1,4 @@
+# Observed runtime about 3.4 s with assertions enabled (SymPy).
 """Orbit summation kernel for PR #93. AI-assisted with ChatGPT.
 Python 3.10+, SymPy (via the order verifier). Run with assertions.
 """

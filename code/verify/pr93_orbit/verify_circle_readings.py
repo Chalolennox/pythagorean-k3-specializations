@@ -1,3 +1,4 @@
+# Observed runtime about 0.02 s with assertions enabled (standard library).
 """Check the fixed normalized slopes on the rational circle. PR #93.
 Python 3.10+, standard library. AI-assisted with ChatGPT.
 """

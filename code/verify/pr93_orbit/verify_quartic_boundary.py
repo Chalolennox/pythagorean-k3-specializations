@@ -1,3 +1,4 @@
+# Observed runtime about 1.3 s with assertions enabled (SymPy).
 """Reciprocity for the two boundaries on the original twists. AI-assisted.
 Python 3.10+ with SymPy and assertions. Uses the root-number bridge as input.
 """

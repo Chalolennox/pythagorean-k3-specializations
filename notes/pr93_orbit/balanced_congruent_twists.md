@@ -1,6 +1,6 @@
 # A balanced elliptic family with the same companion twist
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending. The sign formulas concern an auxiliary family on the same odd orbit as the original. The original absolute root numbers remain open.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. The sign formulas concern an auxiliary family on the same odd orbit as the original. The original absolute root numbers remain open.
 
 ## Algebraic construction
 
@@ -65,4 +65,4 @@ W(\mathcal E(h^*d))=G A_3\operatorname{sgn}d.
 $$
 This last selection uses two algebraic families according to the valuation. The single unadjusted family already proves the half-density statement without that choice. Neither the half-density nor the $5/6$ agreement asserts an absolute-sign estimate on the original curve.
 
-[Verifier](../../code/verify/pr93_orbit/verify_balanced_congruent_twists.py) ran with standard Python 3, using Theorem 3.40 as input. Exact rational checks passed at the 48 odd indices from 3 to 97, including the Jacobi computation and the transfer identity, and for 24 quartets of unit residues. No independent root-number engine or full repository CI was run.
+[Verifier](../../code/verify/pr93_orbit/verify_balanced_congruent_twists.py) ran with standard Python 3, using Theorem 3.40 as input. Exact rational checks passed at the 48 odd indices from 3 to 97, including the Jacobi computation and the transfer identity, and for 24 quartets of unit residues. No independent root-number engine was run.

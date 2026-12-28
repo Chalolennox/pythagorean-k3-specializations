@@ -1,3 +1,4 @@
+# Observed runtime about 0.52 s with assertions enabled (SymPy).
 """Replay the 6+7 cubic-space transport. Python 3.10+, SymPy.
 AI-assisted with ChatGPT. Run with assertions enabled.
 """

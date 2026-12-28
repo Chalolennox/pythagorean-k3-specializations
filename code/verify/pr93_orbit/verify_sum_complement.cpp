@@ -1,3 +1,5 @@
+// Observed runtime about 2.2 s with assertions enabled, excluding compilation.
+// g++ -O2 -std=c++17 code/verify/pr93_orbit/verify_sum_complement.cpp -o /tmp/verify_sum_complement && /tmp/verify_sum_complement
 // PR #93. AI-assisted with ChatGPT. Compile with g++ -std=c++17 -O2.
 #include <algorithm>
 #include <cassert>

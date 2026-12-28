@@ -1,3 +1,4 @@
+# Observed runtime about 5.5 s with assertions enabled (standard library).
 """Four-cell and lag test on 557 + 1032 k. AI-assisted with ChatGPT.
 Python 3.10+ with assertions. Uses the census checked by verify_dyadic_levels.py.
 """

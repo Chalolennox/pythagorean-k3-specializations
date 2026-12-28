@@ -1,6 +1,6 @@
 # Gaussian translation and a one-step formula for the full correction
 
-PR #93. AI-assisted with ChatGPT. Proof and finite certificates supplied, independent review pending. On the first branch there is a recurrence driven by one rational chord parameter and one cubic count. It still requires a new arithmetic count at each step. No infinitude assertion for Problem H follows.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. On the first branch there is a recurrence driven by one rational chord parameter and one cubic count. It still requires a new arithmetic count at each step. No infinitude assertion for Problem H follows.
 
 ## Signs and spaces
 
@@ -88,7 +88,7 @@ Thus removal affects only common primes, all split with both cubics trivial by t
 $$
 [H]=[6rs]=[-6t_k]=[D_k]\quad\text{in }\mathbb F_p^\times/\mathbb F_p^{\times2}.
 $$
-The last equality follows from $((t_k^2-1)/3)^3=t_k^2(1+t_k^2)$ modulo p and the driver square condition. In particular H is a unit modulo L. By simple lifting the two ternary eigenspaces over L for H are isomorphic, prime by prime, to the respective direct sums at i and j. At a nonshared prime one can lift a square root of $H/D_k$ and scale the roots. At a shared prime there is only zero. No inert prime is shared, so $e(L)=e(N_i)+e(N_j)$. This proves both versions of the formula. The same multiplier applies to the [companion correction](companion_gaussian_descent.md), since the transfer multiplies both the corrected and uncorrected signs equally.
+The last equality follows from $((t_k^2-1)/3)^3=t_k^2(1+t_k^2)$ modulo p and the driver square condition. In particular H is a unit modulo L. By simple lifting the two ternary eigenspaces over L for H are isomorphic, prime by prime, to the respective direct sums at i and j. At a nonshared prime one can lift a square root of $H/D_k$ and scale the roots. At a shared prime there is only zero. No inert prime is shared, so $e(L)=e(N_i)+e(N_j)$. This establishes both versions of the formula. The same multiplier applies to the [companion correction](companion_gaussian_descent.md), since the transfer multiplies both the corrected and uncorrected signs equally.
 
 As a check, the first transition has $Q=4T^2-3T$, $M=97543=23\cdot4241$. Both primes give an anti-invariant axis, so $C_2/C_1=+1$. At the transition from 31 to 32, $23^2\Vert L$ and $(-H/23)=1$. The extra line cancels that local anti-invariant contribution. This local check does not assign the entire sign at 32.
 
@@ -106,4 +106,7 @@ Consequently a linear map from a fixed window of the other Gaussian spaces into 
 
 ## Verification
 
-Run [verify_gaussian_translation.py](../../code/verify/pr93_orbit/verify_gaussian_translation.py) with Python 3.10+, SymPy and assertions. The [rank verifier](../../code/verify/pr93_orbit/verify_both_norm_ranks.py) supplies recursive primality checks. The three resultants, the sharpness witness, a local common-prime removal example, the rational transitions and paired identities through index 33, and the archived sign checks through 9 passed. Checks used the helper and archive supplied via the GitHub connector. No full CI or independent global root-number engine was run.
+Run [verify_gaussian_translation.py](../../code/verify/pr93_orbit/verify_gaussian_translation.py) with Python 3.10+, SymPy and assertions. The [rank verifier](../../code/verify/pr93_orbit/verify_both_norm_ranks.py) supplies recursive primality checks. The three resultants, the sharpness witness, a local common-prime removal example, the rational transitions and paired identities through index 33, and the archived sign checks through 9 passed. Checks used the helper and archive. No independent global root-number engine was run.
+
+
+**Observed on replay.** With SymPy 1.14.0 and python-flint 0.9.0, the former factor-list conversion failed at lag three. The squarefree rational-root gcds here have degree at most two. The verifier now checks that bound and uses the quadratic formula modulo each odd prime. It checks every root by substitution and requires as many distinct roots as the degree. Both backends give the same surviving roots.

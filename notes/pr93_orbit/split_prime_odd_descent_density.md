@@ -11,7 +11,7 @@ Use J:y²=x³-2x²+2x, P=(1,1), g(s)=s³-30s²-24s-1, D(t)=g(t²), Q a point wit
 
 Proof: for p=1 mod4 the rational two-torsion x-coordinates are 0,1+i,1-i. The standard squareclass homomorphisms x-e on J(F_p) together give full 2-descent, kernel 2J(F_p). At P the first class is +1 and the latter two are (i/p)=(2/p). At Q the latter classes are those of t+-i since -1 is a square. Their product is (s+1/p), which is forced +1. The class of x is the class of 1-t. Conversely these tests put Q in P+2J(F_p). For p=3 mod4 J has exactly one nonzero rational two-torsion point; the x-squareclass map of the 2-isogeny has kernel the dual-isogeny image, of index2 because the two isogenous curves have equal finite-field cardinality and rational kernels of order2. This image equals 2J(F_p), also of index2. Thus P lies in 2J(F_p), and square x is sufficient; y²=(1-t)(1+s) is equivalent to the extra square test on 1+s. All coordinate exceptions are excluded by D(0),D(+-1),D(+-i) nonzero at the allowed primes. This is exact existence in a coset, not existence of an odd multiple of P.
 
-## 2. Galois tower with explicitly certified ranks
+## 2. Galois tower with explicit rank witnesses
 
 Let L be the S3 splitting field of g, s_1,s_2,s_3 its roots. Let A be the multiquadratic degree64 field with radicands d=2,5,29,41,337,7757; L∩A=Q by the unique quadratic subfield Q(sqrt69) of L. For singleton witness density use B=LA (degree384); for the all-prime and split-cubic density use B=L(sqrt2) (degree12). Both choices have the same ranks below; all witnesses actually split the stronger base LA.
 
@@ -34,7 +34,7 @@ Third intermediate layer M3=M2(i), i²=-1; degree2 because p=415039 splits M2 bu
 Fourth layer M4=M3(sqrt(t_i+i):i=1,2,3). Since (t_i+i)(t_i-i)=u_i² and -1 is square in M3, any conjugate of a radical squareclass is one of these three classes, regardless of t or i sign. Normality follows. Rank<=3. Exact witnesses splitting M3:
   p=5617009, s=[1644067,4588533,5001448], t=[3836394,637553,1118402], i=2717351, last bits 101;
   p=11728921, s=[2865076,8972600,11620196], t=[3597217,1227771,3235694], i=313921, last bits 001.
-S3 conjugates of the first span the even subspace and the second adds an odd vector. Rank3, hence degree8. Each witness has prime p (trial division suffices), all the required earlier radicals are squares, and the indicated modular roots and bit evaluations are explicitly certified. All fields are Galois over Q; rational primes outside finitely many radicand/bad primes are unramified. Normality and the rank calculations hold for both choices of B.
+S3 conjugates of the first span the even subspace and the second adds an odd vector. Rank3, hence degree8. Each witness has prime p (trial division suffices), all the required earlier radicals are squares, and the indicated modular roots and bit evaluations are checked by the witness computations. All fields are Galois over Q; rational primes outside finitely many radicand/bad primes are unramified. Normality and the rank calculations hold for both choices of B.
 
 ## 3. Exact count, not a heuristic product of unrelated local probabilities
 

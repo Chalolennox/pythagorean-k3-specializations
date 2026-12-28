@@ -1,6 +1,6 @@
 # Recovering the original sign from a unit parameter
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending. The unit count at $-1$ determines the sign, even at repeated primes. Computing that count on infinitely many indices remains a separate problem.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. The unit count at $-1$ determines the sign, even at repeated primes. Computing that count on infinitely many indices remains a separate problem.
 
 Use the [coupled reflection](coupled_reflection.md) and [original cubic](norm_parity_cubic.md). On $J:y^2=x^3-2x^2+2x$, $P=(1,1)$, take $t=1-x(nP)=u/v$ reduced,
 $$
@@ -67,7 +67,7 @@ H_{p^j}(\lambda)=(1+a)(2+(-D/p))+p^{\min(k,\lfloor2j/3\rfloor)}
 1&\text{otherwise}.
 \end{cases}
 $$
-Here $(-D/p)$ denotes a Legendre symbol. The first term comes from nonzero x. For $x=0$, solutions with both $y^3$ and $\lambda D y$ separately zero have valuation at least $\max(\lceil j/3\rceil,j-k)$, producing the power of p shown. All other solutions require equal valuations $3v_p(y)=k+v_p(y)<j$. Thus $k=2h$, $3h<j$, and $y=p^h z$ with z a unit satisfying $z^2=-D(\lambda/p^k)\bmod p^{j-3h}$. Each of zero or two unit roots lifts in $p^{2h}$ ways to z modulo $p^{j-h}$. This proves the formula.
+Here $(-D/p)$ denotes a Legendre symbol. The first term comes from nonzero x. For $x=0$, solutions with both $y^3$ and $\lambda D y$ separately zero have valuation at least $\max(\lceil j/3\rceil,j-k)$, producing the power of p shown. All other solutions require equal valuations $3v_p(y)=k+v_p(y)<j$. Thus $k=2h$, $3h<j$, and $y=p^h z$ with z a unit satisfying $z^2=-D(\lambda/p^k)\bmod p^{j-3h}$. Each of zero or two unit roots lifts in $p^{2h}$ ways to z modulo $p^{j-h}$. This establishes the formula.
 
 ## Periodic tests on the orbit
 
@@ -94,6 +94,6 @@ Here $F(t)=t^6-30t^4-24t^2-1$. The verifier adds P through $(d-1)P$ modulo $p^2$
 
 ## Checks and scope
 
-The [verifier](../../code/verify/pr93_orbit/verify_unit_specialization.py) directly counts pairs for every unit D and every parameter at odd N through 101 and at 125, 243, 343 and 729. All 650,349 cases passed, as did the same number of negative-square checks, minimality and the progression certificates. The archive replay checks $n=1,\ldots,9$ and 12 by local factors using [repository data](../../data/factorizations.json) supplied via the GitHub connector. It assumes the archived prime lists, checking their products and distinctness. No full CI was run.
+The [verifier](../../code/verify/pr93_orbit/verify_unit_specialization.py) directly counts pairs for every unit D and every parameter at odd N through 101 and at 125, 243, 343 and 729. All 650,349 cases passed, as did the same number of negative-square checks, minimality and the progression certificates. The archive replay checks $n=1,\ldots,9$ and 12 by local factors using [repository data](../../data/factorizations.json). It assumes the archived prime lists, checking their products and distinctness.
 
 The unit specialization supplies a new exact test for the sign. It leaves open positive-sign infinitude on the original orbit.

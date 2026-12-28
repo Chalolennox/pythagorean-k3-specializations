@@ -1,3 +1,4 @@
+# Observed runtime about 0.33 s with assertions enabled (python-flint).
 """12P and its reflection. PR #93, AI-assisted with ChatGPT.
 Run with Python 3.10+ and python-flint (tested with 0.9.0).
 Proof by exact checks, independent review pending.

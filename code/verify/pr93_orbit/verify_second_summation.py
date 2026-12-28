@@ -1,3 +1,4 @@
+# Observed runtime about 5.8 s with assertions enabled (SymPy).
 """Second summation on the original orbit, PR #93. AI-assisted with ChatGPT.
 Run with assertions, Python 3.10+ and SymPy.
 """

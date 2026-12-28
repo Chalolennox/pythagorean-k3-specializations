@@ -1,6 +1,6 @@
 # Explicit whole rotations of the uncorrected original
 
-PR #93. AI-assisted with ChatGPT. Proof and [verifier](../../code/verify/pr93_orbit/verify_uncorrected_rotations.py) supplied, independent review pending.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. See the [verifier](../../code/verify/pr93_orbit/verify_uncorrected_rotations.py).
 
 ## Addition including the repeated-prime coordinates
 

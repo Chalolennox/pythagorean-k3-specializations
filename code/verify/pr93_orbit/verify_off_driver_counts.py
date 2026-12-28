@@ -1,3 +1,4 @@
+# Observed runtime about 1.3 s with assertions enabled (SymPy).
 """Checks for off-driver square solution counts. Python 3.10+, SymPy.
 AI-assisted with ChatGPT. Run with assertions from the repository root.
 """

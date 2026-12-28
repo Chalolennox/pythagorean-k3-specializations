@@ -1,6 +1,6 @@
 # Reverse vector transfer from an arbitrary companion rotation
 
-PR #93. AI-assisted with ChatGPT. Linear algebra proof and [finite tests](../../code/verify/pr93_orbit/verify_reverse_transfer.py) supplied, independent review pending.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. See the [finite tests](../../code/verify/pr93_orbit/verify_reverse_transfer.py).
 
 ## What the input must supply
 
@@ -56,11 +56,11 @@ Z=U\oplus JU\oplus W,\qquad W=\ker\phi\cap\ker(\phi J).
 $$
 Indeed $\phi u=0$, $\phi Ju=u$ for $u\in U$, so each z has components $\phi Jz$, $J\phi z$, and the remainder in W. The new map acts as T on U, sends $Ju$ to $JTu$, and agrees with J on the J-stable W. Hence $(J')^2=-I$.
 
-The change has rank at most r because it factors through U. For any descending operator D, $\pi(D-J)|_E=-\pi J|_E$ has rank r. This proves optimality even among all linear changes that make the projection intertwine. Also $J'$ and J agree on the section S constructed above.
+The change has rank at most r because it factors through U. For any descending operator D, $\pi(D-J)|_E=-\pi J|_E$ has rank r. This establishes optimality even among all linear changes that make the projection intertwine. Also $J'$ and J agree on the section S constructed above.
 
 ## The 7P example with zero compression
 
-Use the [certified CRT coordinates](vector_transfer.md) on the 729 companion vectors at 7P. Write $(x,u,v)$ in three ternary pairs. The first pair is in the marked original basis, and the remaining pairs are the four new directions in increasing prime order. Let $T(a,b)=(-b,a)$ and take
+Use the [observed CRT coordinates](vector_transfer.md) on the 729 companion vectors at 7P. Write $(x,u,v)$ in three ternary pairs. The first pair is in the marked original basis, and the remaining pairs are the four new directions in increasing prime order. Let $T(a,b)=(-b,a)$ and take
 $$
 J(x,u,v)=(u,-x,Tv),\qquad\pi(x,u,v)=x.
 $$

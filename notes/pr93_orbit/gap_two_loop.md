@@ -41,7 +41,7 @@ $$
 \mathcal D_5+\mathcal D_5=\mathbb F_2^5\setminus\{10101\}.
 $$
 
-This proves minimality for separating two arbitrary control words with one fixed XOR mask. In particular, on a six-position block with $\Delta k=10101$, the tail changes needed to keep the original sign constant belong to
+This establishes minimality for separating two arbitrary control words with one fixed XOR mask. In particular, on a six-position block with $\Delta k=10101$, the tail changes needed to keep the original sign constant belong to
 
 $$
 10101+\mathcal D_5=\{00100,00101,01001,01011,01101,10010,
@@ -73,7 +73,7 @@ The only primes through 467 hitting the odd sextic are the four below, by exhaus
 
 Indeed at $s=0$ the modular checks give exactly these hits. The step is the lcm of $39,92,163\cdot307,227\cdot467$. The last two factors preserve reduction modulo the corresponding prime squares, since the kernel of reduction from $p^2$ to $p$ has exponent $p$. Thus $k=011001$ and $\Delta k=10101$ throughout. The remaining product $H$ includes every correction prime above 467.
 
-More generally a certified subset of these starts has density among odd indices
+More generally an explicit subset of these starts has density among odd indices
 
 $$
 \frac{3213}{39\cdot83}\cdot 2\cdot6\cdot\frac2{46}
@@ -104,6 +104,6 @@ $$
 \ge 2\ell+(1-4\ell)b.
 $$
 
-This is the frequency of the required input, using $\Delta e+\Delta h=\Delta x+\Delta k$. In the larger cutoff range, omit the coordinate $u=16931$ from the independent choices and absorb its prime into the background. The other fourteen are independent of that entire background by the preceding verification and finite approximation. The same conditional sign calculation as for the eligible cutoff gives $b\ge0.00283969$. Using the certified arc enclosure yields a lower bound **strictly above 0.40823** for the displayed lower limit.
+This is the frequency of the required input, using $\Delta e+\Delta h=\Delta x+\Delta k$. In the larger cutoff range, omit the coordinate $u=16931$ from the independent choices and absorb its prime into the background. The other fourteen are independent of that entire background by the preceding verification and finite approximation. The same conditional sign calculation as for the eligible cutoff gives $b\ge0.00283969$. Using the stated arc enclosure yields a lower bound **strictly above 0.40823** for the displayed lower limit.
 
 Thus an upper limit below 0.40823 for changes of the actual omitted correction on any one such cutoff would give positive lower density of both original signs. No such estimate has been proved. The 467 test instead needs only infinitely many individual violations, without estimating a mean.

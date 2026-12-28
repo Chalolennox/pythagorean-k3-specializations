@@ -1,6 +1,6 @@
 # Pairing original cubic roots using two marked quadratic orders
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending. There is a full rotation of the original root space at $7P$ and a rotation on a four-dimensional subspace at infinitely many indices with $t<-1$. The remaining dimension has unknown parity.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. There is a full rotation of the original root space at $7P$ and a rotation on a four-dimensional subspace at infinitely many indices with $t<-1$. The remaining dimension has unknown parity.
 
 ## The direct comparison preserves every direction
 
@@ -106,4 +106,4 @@ Each progression visits every open subinterval of $t<-1$ infinitely often, by th
 
 ## Checks
 
-The [verifier](../../code/verify/pr93_orbit/verify_order_pair_rotation.py) checks both bad-norm exclusions, all five modular point orders and residues, the return classes, the full local calculations at $7P$ in both sets of coordinates and the rotation on the two paired types and on all four. All passed with the repository factor archive and primality helper supplied via the GitHub connector. No full CI or independent review was run.
+The [verifier](../../code/verify/pr93_orbit/verify_order_pair_rotation.py) checks both bad-norm exclusions, all five modular point orders and residues, the return classes, the full local calculations at $7P$ in both sets of coordinates and the rotation on the two paired types and on all four. All passed with the repository factor archive and primality helper.

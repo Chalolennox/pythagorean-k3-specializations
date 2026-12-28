@@ -1,12 +1,14 @@
 # Square-divisor Dirichlet model and periodic approximation obstruction
 
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. The full orbit tail remains open.
+
 ## Exact ordinary-integer model
 
 For positive integers m define g(m)=(-1)^{#{p: v_p(m)>0 is even}}. This is multiplicative. Writing q=p^{-s}, its local series is 1+q-q^2+q^3-...=(1+2q)/(1+q). Hence for Re(s)>1,
 
 D_g(s)=zeta(s) product_p (1-2p^{-2s}/(1+p^{-s})).
 
-The correction product converges absolutely locally uniformly for Re(s)>1/2. Its value at s=1 is positive. The mean of g is product_p (1-2/[p(p+1)]). Indeed, the density of positive even p-adic valuation is (1-1/p) sum_{j>=1}p^{-2j}=1/[p(p+1)]. Finite prime and valuation truncations are periodic by CRT. The upper density of omitted primes p>Y with p^2|m is bounded by sum_{p>Y}p^{-2}, by counting multiples up to X (only p<=sqrt(X) contribute). Fixed-prime valuation truncation errors are bounded by p^{-K}. This proves the mean and periodic approximation in density without a Tauberian assumption.
+The correction product converges absolutely locally uniformly for Re(s)>1/2. Its value at s=1 is positive. The mean of g is product_p (1-2/[p(p+1)]). Indeed, the density of positive even p-adic valuation is (1-1/p) sum_{j>=1}p^{-2j}=1/[p(p+1)]. Finite prime and valuation truncations are periodic by CRT. The upper density of omitted primes p>Y with p^2|m is bounded by sum_{p>Y}p^{-2}, by counting multiples up to X (only p<=sqrt(X) contribute). Fixed-prime valuation truncation errors are bounded by p^{-K}. This establishes the mean and periodic approximation in density without a Tauberian assumption.
 
 ## Candidate orbit correction
 
@@ -26,4 +28,4 @@ On a frozen progression, eventual negativity forces the residual to equal minus 
 
 ## Status
 
-Proved: ordinary multiplicative model, Euler product, mean, periodic approximation, abstract density and spectral obstruction. Open: identification with the complete nonlinear correction, fixed-prime control where needed, and uniform large-prime parity tail on the actual elliptic orbit. No claim of positive-root-number infinitude for the original family follows yet.
+Proof given for the ordinary multiplicative model, Euler product, mean, periodic approximation, abstract density and spectral obstruction. Open: identification with the complete nonlinear correction, fixed-prime control where needed, and uniform large-prime parity tail on the actual elliptic orbit. No claim of positive-root-number infinitude for the original family follows yet.

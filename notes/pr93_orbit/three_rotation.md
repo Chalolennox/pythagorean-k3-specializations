@@ -1,6 +1,6 @@
 # Three indices: cancellation inside the block and an endpoint obstruction
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending. The new obstruction concerns rotations assembled separately at each rational prime, even with a bounded-rank change. It does not exclude arbitrary rotations mixing different primes on a subsequence.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. The new obstruction concerns rotations assembled separately at each rational prime, even with a bounded-rank change. It does not exclude arbitrary rotations mixing different primes on a subsequence.
 
 ## The exact target
 
@@ -77,7 +77,7 @@ $$
 w_{2m+1}=w_{m+2}w_m^3-w_{m-1}w_{m+1}^3,\qquad
 w_{2m}/2=w_m\left[w_{m+2}(w_{m-1}/2)^2-w_{m-2}(w_{m+1}/2)^2\right]
 $$
-use the first identity modulo 4. In the second, for m odd one divided square is 1 and the other 0 modulo 4, giving $m\bmod4$. For m even use the undivided form $w_{2m}=(w_m/2)(w_{m+2}w_{m-1}^2-w_{m-2}w_{m+1}^2)$, whose bracket is zero modulo 4. This proves the induction.
+use the first identity modulo 4. In the second, for m odd one divided square is 1 and the other 0 modulo 4, giving $m\bmod4$. For m even use the undivided form $w_{2m}=(w_m/2)(w_{m+2}w_{m-1}^2-w_{m-2}w_{m+1}^2)$, whose bracket is zero modulo 4. This establishes the induction.
 
 The denominators satisfy $b_j=|w_j|$. Indeed P has nonsingular reduction at every finite prime on this minimal model. At odd primes the division polynomial vanishes modulo p precisely at a multiple reducing to the identity, so neither neighbor vanishes then. At 2 the same assertion about neighbors follows from the congruences. Thus $x(jP)=1-w_{j-1}w_{j+1}/w_j^2$ has no cancellation. See [Stange, section 6, Theorem 14](https://arxiv.org/abs/1108.3051) for nonsingular reduction.
 
@@ -101,4 +101,4 @@ Indeed $K=\ker((J-L)|_U)$ has $J K\subset U$ and $K\cap JK=0$: otherwise a nonze
 
 This excludes any uniformly bounded-rank modification of prime-preserving operators as a rotation valid throughout an arithmetic progression, even on a fixed real arc. It does not exclude special infinite subsets, general cross-prime operations, or a direct construction on X alone.
 
-[Verifier](../../code/verify/pr93_orbit/verify_three_rotation.py), Python 3.10+ with assertions. The division-value tests through 81, sample triples, real template, modular incidences and CRT replay passed using the archived factor rows. Independent global root-number computations and full CI were not run.
+[Verifier](../../code/verify/pr93_orbit/verify_three_rotation.py), Python 3.10+ with assertions. The division-value tests through 81, sample triples, real template, modular incidences and CRT replay passed using the archived factor rows. Independent global root-number computations were not run.

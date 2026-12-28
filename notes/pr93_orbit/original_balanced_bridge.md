@@ -1,6 +1,6 @@
 # Comparing the original family with the balanced congruent twists
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending. Work on odd $n>1$ with the [orbit conventions](README.md). Write $E=E_t$, $t=t_n=u/v$, $F=F(t)$, $F_n=v^6F$, $J_0=t(1-2t)(-1-t)$, $H=FJ_0$ and $\mathcal E(h):Y^2=X^3-h^2X$. Write $Z(h)=W(\mathcal E(h))$. The [balanced family note](balanced_congruent_twists.md) gives the table for Z and conditional equidistribution of the unit. The new results are an exact comparison for every common twist, a balanced twist of the original with the same j-invariant, and a test for the untwisted sign using two fixed polynomial twists.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. Work on odd $n>1$ with the [orbit conventions](README.md). Write $E=E_t$, $t=t_n=u/v$, $F=F(t)$, $F_n=v^6F$, $J_0=t(1-2t)(-1-t)$, $H=FJ_0$ and $\mathcal E(h):Y^2=X^3-h^2X$. Write $Z(h)=W(\mathcal E(h))$. The [balanced family note](balanced_congruent_twists.md) gives the table for Z and conditional equidistribution of the unit. The new results are an exact comparison for every common twist, a balanced twist of the original with the same j-invariant, and a test for the untwisted sign using two fixed polynomial twists.
 
 ## 1. Dyadic comparison for every twist
 
@@ -83,4 +83,4 @@ Run the [verifier](../../code/verify/pr93_orbit/verify_original_balanced_bridge.
 | 7 | + | - | - | - |
 | 9 | + | - | - | - |
 
-Twisted signs in this table are formula evaluations. No independent root-number engine or full CI was run. The local execution used the helper and archived rows supplied directly from the GitHub connector.
+Twisted signs in this table are formula evaluations. No independent root-number engine was run. The local execution used the helper and archived rows.

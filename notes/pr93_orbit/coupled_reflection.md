@@ -1,6 +1,6 @@
 # Coupling the reflected coordinate to the original root
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending.
 
 On the original $nP$ branch put $t=1-x(nP)=u/v$ in lowest terms, $D=2uv(v^2-u^2)$ and $N=|u^6-30u^4v^2-24u^2v^4-v^6|$. Use the [original root number formula](norm_parity_cubic.md) and [uncorrected ordered pairs](uncorrected_cubics.md). All congruences on coordinates are modulo N. The counting statements work for every odd N with D a unit. Read signs $+1,-1$ as $1,3\bmod4$.
 
@@ -74,6 +74,6 @@ At $3P$ the independent count is 9 and the projected count is 3. At $6P$ the ind
 
 ## Verification and limit
 
-The [verifier](../../code/verify/pr93_orbit/verify_coupled_reflection.py) exhaustively computed the sets for all 2,107 unit choices of D over odd moduli through 101, and the counts for 120,933 unit parameter cases. The first nine original positions were checked by local factors using the [certified archive](both_norm_ranks.md) supplied via the GitHub connector. All passed. No full CI was run.
+The [verifier](../../code/verify/pr93_orbit/verify_coupled_reflection.py) exhaustively computed the sets for all 2,107 unit choices of D over odd moduli through 101, and the counts for 120,933 unit parameter cases. The first nine original positions were checked by local factors using the [factor archive](both_norm_ranks.md). All passed.
 
 These identities supply a pair model for the original and distinguish the exceptional fiber from the unit fibers. They do not predict how often B is 1 modulo four on the orbit or give a faster way to evaluate that parity.

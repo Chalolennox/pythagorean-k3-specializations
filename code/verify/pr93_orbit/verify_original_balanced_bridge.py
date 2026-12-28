@@ -1,3 +1,4 @@
+# Observed runtime about 1.7 s with assertions enabled (SymPy).
 """PR93 balanced comparison with the original family. AI-assisted.
 Run with Python 3.10+, SymPy and assertions. Published local signs are inputs.
 """

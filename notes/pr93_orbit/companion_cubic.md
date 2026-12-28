@@ -1,6 +1,6 @@
 # A single cubic and a relative class kernel for the actual companion
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending. This uses the [orbit transfer](../original_orbit_nodal_transfer_density.md), the [exceptional local formula](../full_circle_nodal_transfer.md) and the [original count](norm_parity_cubic.md). It gives a constructed class kernel for the sign, with no assertion of a canonical Selmer interpretation or positive-sign infinitude.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. This uses the [orbit transfer](../original_orbit_nodal_transfer_density.md), the [exceptional local formula](../full_circle_nodal_transfer.md) and the [original count](norm_parity_cubic.md). It gives a constructed class kernel for the sign, with no assertion of a canonical Selmer interpretation or positive-sign infinitude.
 
 ## Turn the transfer into a change of modulus
 

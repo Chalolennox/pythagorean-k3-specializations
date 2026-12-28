@@ -1,6 +1,6 @@
 # Transferring vectors between the original and its companion at the same index
 
-PR #93. AI-assisted with ChatGPT. Proof and [7P verifier](../../code/verify/pr93_orbit/verify_7p_vector_transfer.py) supplied, independent review pending. The maps are on the two constructed cubic spaces. No map between rational points of the elliptic curves is implied.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. See the [7P verifier](../../code/verify/pr93_orbit/verify_7p_vector_transfer.py). The maps are on the two constructed cubic spaces. No map between rational points of the elliptic curves is implied.
 
 ## Split transfer
 

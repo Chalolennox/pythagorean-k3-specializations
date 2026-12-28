@@ -1,8 +1,8 @@
 # A second summation on the original orbit and a complete family of order readings
 
-PR #93. AI-assisted with ChatGPT. Proof and [exact verifier](../../code/verify/pr93_orbit/verify_second_summation.py) supplied, independent review pending.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. See the [exact verifier](../../code/verify/pr93_orbit/verify_second_summation.py).
 
-**Results.** Two fixed additional readings give 13 simultaneous field lines entirely on axes missed by the three earlier readings. These coexist with the [previous 26 lines](summation_kernel.md) on explicit infinite progressions. More generally every original cubic root is the reading of a single member of a one-parameter family. This proves completeness of the varying family and leaves the parity of its dimension open.
+**Results.** Two fixed additional readings give 13 simultaneous field lines entirely on axes missed by the three earlier readings. These coexist with the [previous 26 lines](summation_kernel.md) on explicit infinite progressions. More generally every original cubic root is the reading of a single member of a one-parameter family. This establishes completeness of the varying family and leaves the parity of its dimension open.
 
 ## One integer parameter reaches every root
 
@@ -34,7 +34,7 @@ The affine chart with unit norm omits exactly the projective unit $[Z]$. Its ord
 $$
 h/3-1,\qquad h/3,\qquad h/3.
 $$
-All three are positive. Choose the local slope for each prescribed root, and take $k=0$ locally at every ineligible prime. The Chinese remainder theorem combines these choices into one integer. Lifting its residue to higher powers preserves admissibility and each root lifts uniquely by simplicity. This proves the theorem, including $N=1$ by triviality.
+All three are positive. Choose the local slope for each prescribed root, and take $k=0$ locally at every ineligible prime. The Chinese remainder theorem combines these choices into one integer. Lifting its residue to higher powers preserves admissibility and each root lifts uniquely by simplicity. This establishes the theorem, including $N=1$ by triviality.
 
 **Pairing consequence.** For any list of $d$ invisible axes, group the first $2\lfloor d/2\rfloor$ in pairs. Prescribe two roots, one supported on the first member of each pair and one on the second, with all selected entries nonzero. The theorem gives two integers realizing them simultaneously across the list, one integer per root. Their restrictions give a field line on each pair. Thus the varying family realizes a maximal pairing, with at most one axis left over. This argument chooses slopes after specifying support. It supplies no independent reason why $d$ should be even.
 

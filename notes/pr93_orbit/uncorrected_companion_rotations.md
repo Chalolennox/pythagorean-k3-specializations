@@ -40,7 +40,7 @@ The resulting signs in the three real regions are
 | Even, $\epsilon=+1$ | $+-$ | $--$ | $-+$ |
 | Even, $\epsilon=-1$ | $++$ | $-+$ | $--$ |
 
-Multiplying by the class and region masses gives
+Multiplying by the class and region masses gives the exact column. **Observed** decimals are quadrature estimates only. No deduction uses a rounded value.
 
 | $(G,H)$ | Exact density | Approximation |
 |---|---|---:|
@@ -54,6 +54,6 @@ $$
 \frac{c/2+\delta a}{1/2+\delta(1-2b)}
 \approx0.719277850989.
 $$
-The remaining agreement indices have no individual rotations. The approximations use $a\approx0.20386731291947445$ and $b\approx0.07685480232922639$ from real quadrature, without certified error bounds. These frequencies apply to the uncorrected spaces only.
+The remaining agreement indices have no individual rotations. **Observed numerical inputs.** The approximations use $a\approx0.20386731291947445$ and $b\approx0.07685480232922639$ from real quadrature, without certified error bounds. These frequencies apply to the uncorrected spaces only.
 
 For a direct infinitude argument, odd indices with $-3<t<-2$ give $++$ and odd indices with $-8<t<-7$ give $--$. Both intervals have positive real measure and recur on every fixed odd-index progression. In particular this applies to the progression $3621+8924j$ of the two prescribed planes in the rotation note. On the first interval, the given uncorrected original rotation extends to the full uncorrected companion while retaining the prescribed planes. No assertion about the parity of the remaining corrected dimensions follows.

@@ -1,3 +1,5 @@
+// Observed runtime about 5.9 s with assertions enabled, excluding compilation.
+// g++ -O2 -std=c++17 code/verify/pr93_orbit/count_norm_cubic.cpp -o /tmp/count_norm_cubic && /tmp/count_norm_cubic
 // Direct cubic counts for the two original branches through n=3.
 // AI-assisted with ChatGPT. C++17, no factor table or prime tests.
 #include <cstdint>

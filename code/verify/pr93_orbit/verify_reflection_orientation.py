@@ -1,3 +1,4 @@
+# Observed runtime about 1.0 s with assertions enabled (SymPy).
 """Rational-height reflection pairing inside negative transfer.
 Python 3.10+, SymPy. AI-assisted with ChatGPT. Run with assertions.
 """

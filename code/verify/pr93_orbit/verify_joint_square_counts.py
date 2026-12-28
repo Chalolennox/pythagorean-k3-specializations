@@ -1,3 +1,4 @@
+# Observed runtime about 0.57 s with assertions enabled (SymPy).
 """Off-driver joint cubic counts and the reflection comparison.
 Python 3.10+, SymPy, assertions. AI-assisted with ChatGPT.
 """

@@ -1,6 +1,6 @@
 # Five odd positions beyond a prime cutoff
 
-PR #93. AI-assisted with ChatGPT (GPT-6). Proof supplied, independent review pending. The congruences and parity reductions are unconditional given the linked original sign law. Eventual negativity is a hypothesis only where indicated. No all-prime recurrence or rank claim.
+PR #93. AI-assisted with ChatGPT (GPT-6). Proof given, independent human review pending. The congruences and parity reductions are unconditional given the linked original sign law. Eventual negativity is a hypothesis only where indicated. No all-prime recurrence or rank claim.
 
 ## What is forced
 

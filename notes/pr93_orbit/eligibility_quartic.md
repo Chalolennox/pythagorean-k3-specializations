@@ -1,6 +1,6 @@
 # The eligibility quartic and distinct-prime parity
 
-PR #93. AI-assisted with ChatGPT. Pointwise proof supplied, independent review pending. This gives an exact twist for the distinct-prime sign, a reciprocity law for the correction at repeated primes, a limitation of the earlier twists and an equivalent formulation of the original sign over fixed number fields. No distribution or infinitude assertion for either original sign is made.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. This gives an exact twist for the distinct-prime sign, a reciprocity law for the correction at repeated primes, a limitation of the earlier twists and an equivalent formulation of the original sign over fixed number fields. No distribution or infinitude assertion for either original sign is made.
 
 ## An eligibility representative of degree four
 
@@ -84,4 +84,4 @@ This rank belongs to a multiplicative group in a fixed tower, **not** to the ell
 
 ## Verification
 
-[Python verifier](../../code/verify/pr93_orbit/verify_eligibility_quartic.py), Python 3.10+, SymPy and assertions. Symbolic identities, field polynomials, 33 odd points through 65, four archived factorizations and both lifts passed. The original and quartic-twist pairs at indices $3,5,7,9$ were $(-,+),(-,-),(+,+),(+,-)$ by the formulas. The run used the repository helper and archive via the GitHub connector and assumes the supplied large factors are prime. No independent global root-number computation or full CI was run.
+[Python verifier](../../code/verify/pr93_orbit/verify_eligibility_quartic.py), Python 3.10+, SymPy and assertions. Symbolic identities, field polynomials, 33 odd points through 65, four archived factorizations and both lifts passed. The original and quartic-twist pairs at indices $3,5,7,9$ were $(-,+),(-,-),(+,+),(+,-)$ by the formulas. The run used the repository helper and archive and assumes the supplied large factors are prime. No independent global root-number computation was run.

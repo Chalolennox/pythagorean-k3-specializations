@@ -1,3 +1,4 @@
+# Observed runtime about 3.5 s with assertions enabled (standard library).
 """Ideal-labelled mod-3 zeta law. Python 3.10+, assertions. AI-assisted.
 
 Evaluate by integer Dirichlet convolution on the divisor lattice model.

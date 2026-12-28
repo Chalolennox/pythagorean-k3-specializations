@@ -1,6 +1,6 @@
 # How reciprocity changes the two-interval sum
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending. The finite calculation was run with the [standard-library verifier](../../code/verify/pr93_orbit/verify_reciprocity_tails.py). The results concern exact character products along the odd branch. The original eligible-prime parity beyond a cutoff remains open.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. The finite calculation was run with the [standard-library verifier](../../code/verify/pr93_orbit/verify_reciprocity_tails.py). The results concern exact character products along the odd branch. The original eligible-prime parity beyond a cutoff remains open.
 
 ## A formula for any fixed cutoff
 
@@ -79,4 +79,4 @@ Finally impose these 25 p-adic zeros provisionally in the profinite index space 
 
 In particular, even after fixing the three sextic character tail words and the eligible sets through Y, both boundary words can still vary over all $2^{10}$ assignments. Equivalently the reversed boundary characters alone impose no deterministic restriction on those five-slot sextic character words. The unknown eligible parity **above** Y can still be correlated with any of them. No bound on the original correction sum follows solely from this joint support result.
 
-Reproduction from the repository root with Python 3.10 or newer and assertions enabled: `python3 -B code/verify/pr93_orbit/verify_reciprocity_tails.py`. The exact run passed, including the Y=89 support check, 25 prime witnesses and binary rank. Full CI and independent review pending.
+Reproduction from the repository root with Python 3.10 or newer and assertions enabled: `python3 -B code/verify/pr93_orbit/verify_reciprocity_tails.py`. The exact run passed, including the Y=89 support check, 25 prime witnesses and binary rank. Independent human review pending.

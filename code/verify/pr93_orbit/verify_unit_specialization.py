@@ -1,3 +1,4 @@
+# Observed runtime about 4.2 s with assertions enabled (SymPy).
 """Unit and singular fibers of coupled reflection. Python 3.10+, SymPy.
 AI-assisted with ChatGPT. Run with assertions.
 """

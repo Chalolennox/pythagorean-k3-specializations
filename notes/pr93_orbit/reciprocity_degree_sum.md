@@ -1,6 +1,6 @@
 # Summing the correction by degree and the contribution from V
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending. The extensions beyond the quadratic fit are specified choices. This note proves a growth theorem for an actual prime population of the boundary V. The parity of the original correction remains open.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. The extensions beyond the quadratic fit are specified choices. This note proves a growth theorem for an actual prime population of the boundary V. The parity of the original correction remains open.
 
 ## Conventions and first stages
 
@@ -26,7 +26,7 @@ In fact $q_+(A_3)=q_-(A_3)=1/2$ on any fixed real intervals of positive length. 
 $$
 x(\epsilon P+Q)=1+2\epsilon z(Q)+z(Q)^2+O(z(Q)^3)
 $$
-with integral coefficients, by expansion of the addition law. Thus $v_2(t)=j+1$. Shifting n by $2^{j+1}$ preserves the stratum and changes z by a quantity of valuation $j+1$ by the formal law. The resulting change of t has valuation $j+2$ since the linear term dominates all higher differences. The signed odd unit of u mod 4 therefore toggles, since v is an odd square. A shift by $2^{j+2}$ preserves this unit. Each fixed stratum has equal frequencies of the two units even conditional on a real interval, by equidistribution on each residue class. The remaining strata have vanishing total density as j grows. Taking the absolute odd part inserts the real factor $\operatorname{sgn}u$, which can be held fixed along with $A_2$ by subdividing the real intervals. This proves $(S_3,D_3)=(1,0)$.
+with integral coefficients, by expansion of the addition law. Thus $v_2(t)=j+1$. Shifting n by $2^{j+1}$ preserves the stratum and changes z by a quantity of valuation $j+1$ by the formal law. The resulting change of t has valuation $j+2$ since the linear term dominates all higher differences. The signed odd unit of u mod 4 therefore toggles, since v is an odd square. A shift by $2^{j+2}$ preserves this unit. Each fixed stratum has equal frequencies of the two units even conditional on a real interval, by equidistribution on each residue class. The remaining strata have vanishing total density as j grows. Taking the absolute odd part inserts the real factor $\operatorname{sgn}u$, which can be held fixed along with $A_2$ by subdividing the real intervals. This establishes $(S_3,D_3)=(1,0)$.
 
 ## A prime count that grows in density
 
@@ -81,4 +81,4 @@ $$
 $$
 At fixed n it tends to C as $z\uparrow1$. Averaging over either real interval first at fixed z removes the $(-z)^{M_d}$ term by growth in density. The remaining average tends to zero as $z\uparrow1$. Hence the averaged-first procedure yields half negative frequency on each interval. Identifying this with the true arithmetic answer requires a separate limit-interchange argument. No such identification is claimed. The exact correction can be recovered at every finite index before averaging, while the high-degree behavior with the index growing remains essential.
 
-[Exact finite checks](../../code/verify/pr93_orbit/verify_reciprocity_degree_sum.py) ran with Python 3. The checks cover 16 prime indices, witnesses 191 and 11777, 37 dyadic switches, the complete n=3 factor example and binomial and Abel identities through count 100. No full CI or independent review.
+[Exact finite checks](../../code/verify/pr93_orbit/verify_reciprocity_degree_sum.py) ran with Python 3. The checks cover 16 prime indices, witnesses 191 and 11777, 37 dyadic switches, the complete n=3 factor example and binomial and Abel identities through count 100.

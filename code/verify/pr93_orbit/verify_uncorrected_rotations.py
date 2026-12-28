@@ -1,3 +1,4 @@
+# Observed runtime about 0.17 s with assertions enabled (standard library).
 """Whole rotations of the uncorrected cubic space. AI-assisted with ChatGPT.
 Python 3.10+, standard library. Run with assertions. The exhaustive
 constructor is a definition for small inputs, not a fast counting algorithm.

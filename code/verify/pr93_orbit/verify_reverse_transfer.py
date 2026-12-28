@@ -1,3 +1,4 @@
+# Observed runtime about 1.6 s with assertions enabled (python-flint).
 """Reverse vector transfer at 7P. PR #93. AI-assisted with ChatGPT.
 Python 3.10+ and python-flint. Run with assertions enabled.
 """

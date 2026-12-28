@@ -1,6 +1,6 @@
 # Norm-one parity without listing primes and a restriction on rational formulas
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending. These are pointwise results. They do not establish a fast rank algorithm or solve Problem H.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. These are pointwise results. They do not establish a fast rank algorithm or solve Problem H.
 
 ## Two different inputs
 
@@ -40,7 +40,7 @@ The proof uses local decomposition. The following evaluation does not. Since N i
 | 3P | −40/9 | 2377273841 | 3 | 4 | − |
 | 3P+T | 31/49 | 3933969841 | 1 | 3 | − |
 
-The six counts passed in about 4.3 seconds on the test host. Signs use the local prefactor above. At 4P the direct scan would already take 320862181411886319 iterations. No larger scan or full CI was run.
+The six counts passed in about 4.3 seconds on the test host. Signs use the local prefactor above. At 4P the direct scan would already take 320862181411886319 iterations. No larger scan was run.
 
 ## A restriction on constructing the units
 
@@ -52,12 +52,12 @@ N_{K/\mathbb Q}(c)=-3456,\quad
 N_{K/\mathbb Q}(\gamma(\theta))=-186624,\quad
 N_{K/\mathbb Q}(-6\theta)=-46656.
 $$
-These follow by evaluating the monic F at $1,-1,0,i,-i$. The first norm is negative, and the two ratios are $1/54$ and $2/27$, neither a rational square. Therefore neither c nor c divided by the relevant radicand is a square in K. This proves c stays nonsquare in each quadratic extension. In particular the closed point above $\theta$ is fixed by the involution $\sigma$ over K.
+These follow by evaluating the monic F at $1,-1,0,i,-i$. The first norm is negative, and the two ratios are $1/54$ and $2/27$, neither a rational square. Therefore neither c nor c divided by the relevant radicand is a square in K. This establishes c stays nonsquare in each quadratic extension. In particular the closed point above $\theta$ is fixed by the involution $\sigma$ over K.
 
 **Valuation argument.** Infinitely many such specializations would imply $g\sigma(g)=1$ identically because Q is rational and a nonzero rational function on a curve has finitely many zeros. At the fixed closed point the two orders agree and sum to zero, hence both vanish. In the affine ring $L[t,y]/(y^2-(1-t)(1+t^2))$, represent g as $A/B$ with A and B nonzero modulo $t-\theta$ by localizing at this point. Outside finitely many primes of L, A and B have integral coefficients and both remain units on that fiber: invert them in the finite field extension $L[y]/(y^2-c)$ and clear the finitely many denominators in the inverse identities.
 
 At any allowed prime outside this fixed exceptional set, $v$ is a unit since $u,v$ are coprime and $\theta$ is integral. Thus $t\equiv\theta$ there, y is integral by the curve equation, and both A and B evaluate to units. Hence $g(Q)$ has valuation zero even at those allowed primes. At all other nonexceptional finite primes it is a unit by hypothesis. All the values in question are therefore S-units for **one fixed finite S**, enlarged by the archimedean places.
 
-By Siegel's theorem for a nonconstant function on a genus-one curve over the number field L, only finitely many such Q can exist. See Silverman, [The Arithmetic of Elliptic Curves](https://www.pdmi.ras.ru/~lowdimma/BSD/Silverman-Arithmetic_of_EC.pdf), second edition, Corollary IX.3.2.2. This proves the theorem.
+By Siegel's theorem for a nonconstant function on a genus-one curve over the number field L, only finitely many such Q can exist. See Silverman, [The Arithmetic of Elliptic Curves](https://www.pdmi.ras.ru/~lowdimma/BSD/Silverman-Arithmetic_of_EC.pdf), second edition, Corollary IX.3.2.2. This establishes the theorem.
 
 In particular no fixed finite list of nonconstant rational formulas produces even one admissible unit per index on an infinite subsequence. Constants have fixed support and cannot see new primes. The argument does not exclude varying formulas, a larger covering curve, or a direct shortcut for $C(Q)\bmod4$.

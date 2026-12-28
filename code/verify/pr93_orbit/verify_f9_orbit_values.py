@@ -1,3 +1,4 @@
+# Observed runtime about 0.72 s with assertions enabled (SymPy).
 """Arithmetic F9 planes on the original orbit. Python 3.10+, SymPy.
 AI-assisted with ChatGPT. Run with assertions.
 """
@@ -21,6 +22,21 @@ def third():
         assert isprime(p)
         assert [x for x in range(p) if not (1+6*x*(1+x))%p and not sextic(x)%p] == [k]
         assert pow(1-k,(p-1)//2,p) == p-1
+    # Four different nonzero projective types, then the zero type.
+    start, step = 4467089039, 4526107716
+    types = set()
+    for p, d in [(83,39), (197,92), (307,163), (1319,654), (823,426)]:
+        assert step % d == 0
+        t = orbit(p, d, start % d)
+        assert pow(2*t*(1-t*t), (p-1)//2, p) == 1
+        A, B = values(t, p)
+        if p != 823:
+            assert A or B
+            slope = B*pow(A, -1, p) % p if A else None
+            types.add(-1 if slope == p-1 else slope)
+        else:
+            assert (A, B) == (0, 0)
+    assert types == {0, None, 1, -1}
     p = 823
     t = orbit(p,426,215)
     assert t == 816 and values(t,p) == (0,0)
@@ -74,6 +90,9 @@ def replay(entries):
         record = archive[n]
         ps = sorted(map(int,record["known_primes" if n==10 else "primes"]))
         assert all(isprime(p) for p in ps) and len(set(ps)) == len(ps)
+        if n == 10:
+            assert ps == [547, 2557, 12323894684537]
+            assert [p for p in ps if pow(D, (p-1)//2, p) == 1] == [547, 12323894684537]
         M = prod(ps)
         assert N%M==0 and gcd(N//M,M)==1 and (M==N)==(n!=10)
         triples,types = [],[]

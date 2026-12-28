@@ -64,4 +64,4 @@ for either sign sigma. A common-prefix strict gap below or above 1 on an unbound
 
 The auxiliary comparison M_n is useful precisely because its prime tail is controlled by a real geometric identity. The above equality shows why ordinary-prime tail parity cannot in general be assumed to decay merely by increasing a prime cutoff. The object to control in the actual problem is the relative correction (symmetric difference of the two prime populations), not the inert prime population alone.
 
-Proof supplied; no new factorization, numerical estimate of the actual q sum, full CI or independent review. All new arguments use standard formal-group valuation isometry and elementary continued-fraction/rotation bounds; no assumption about distribution of large actual prime divisors.
+Proof given, independent human review pending. No new factorization or estimate of the actual q sum is claimed. All new arguments use standard formal-group valuation isometry and elementary continued-fraction/rotation bounds; no assumption about distribution of large actual prime divisors.

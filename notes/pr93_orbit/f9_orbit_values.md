@@ -1,6 +1,6 @@
 # Multiplication by i on the original orbit values
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending. Uses the [marked order elements](order_pair_rotation.md). This note computes the action inside individual cubic root spaces. No transition law between successive indices or infinitude of positive signs is inferred.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. Uses the [marked order elements](order_pair_rotation.md). This note computes the action inside individual cubic root spaces. No transition law between successive indices or infinitude of positive signs is inferred.
 
 ## Computing three vectors
 
@@ -57,8 +57,8 @@ At $10P$ the readings of B and C are independent already on the two eligible fac
 
 ## A direction missed by the first two elements
 
-At $p=823$, $n\equiv215\bmod426$, the previous pair vanishes at the eligible root $t=816$. With $z=(ab/3)s_2/v^2$ the new element divided by v is $1+3(b/a)z$. Substituting both possible signs of $a/b=\sqrt{1-t}$ gives normalized readings $C/v^2=154$ or $669=-154\bmod823$. Hence C is nonzero there independently of this sign. On the earlier progression $n\equiv4467089039\bmod4526107716$, the four-dimensional subspace from A and B is zero at this coordinate. Therefore C raises the proven lower bound on dimension to five. It does not determine the parity of the full space.
+At $p=823$, $n\equiv215\bmod426$, the previous pair vanishes at the eligible root $t=816$. With $z=(ab/3)s_2/v^2$ the new element divided by v is $1+3(b/a)z$. Substituting both possible signs of $a/b=\sqrt{1-t}$ gives normalized readings $C/v^2=154$ or $669=-154\bmod823$. Hence C is nonzero there independently of this sign. On the earlier progression $n\equiv4467089039\bmod4526107716$, the four-dimensional subspace from A and B is zero at this coordinate. More explicitly, restrict the four type indicators in the [odd-function space U](order_pair_rotation.md) to the witnesses at $83,197,307,1319$. With the matching order and orientations they form a signed permutation matrix. All four indicators vanish at the fifth witness 823 since odd functions vanish at $(0,0)$. Appending C gives a block triangular matrix with nonzero fifth diagonal entry for either square-root choice. Thus $\dim X\ge5$ on that progression. It does not determine the parity of the full space.
 
 ## Verification
 
-The [verifier](../../code/verify/pr93_orbit/verify_f9_orbit_values.py) uses the [archived prime lists](../../data/factorizations.json), checking products, coprimality of the remaining cofactor and SymPy primality screens. It does not certify large primes independently. It prints the integer cycles and checks the cubic equation, linearity and $J^2=-I$ on all nine roots of each indicated plane, with the stated restriction at 10. All checks passed using connector-supplied inputs. No full CI was run.
+The [verifier](../../code/verify/pr93_orbit/verify_f9_orbit_values.py) uses the [archived prime lists](../../data/factorizations.json), checking products, coprimality of the remaining cofactor and SymPy primality screens. It does not certify large primes independently. It prints the integer cycles and checks the cubic equation, linearity and $J^2=-I$ on all nine roots of each indicated plane, at 6, 7, 10 and 12. At 10 the modulus is exactly $547\cdot2557\cdot12323894684537$. The first and third factors supply the two displayed coordinates, and 2557 contributes only zero. The nine tested residues there use B and C. No coordinate at a divisor of the remaining cofactor and no row at 11 enters that check. All checks passed using the linked archive.

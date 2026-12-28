@@ -1,6 +1,6 @@
 # How much of negative transfer is paired by reflection?
 
-PR #93. AI-assisted with ChatGPT. Proof and interval computation supplied, independent review pending. We order reduced rationals $t=u/v$, $v>0$, by $H(t)=\max(|u|,v)$, omitting $t=\pm1$. These are height densities, not orbit frequencies. There is no claim of absolute sign equidistribution.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. We order reduced rationals $t=u/v$, $v>0$, by $H(t)=\max(|u|,v)$, omitting $t=\pm1$. These are height densities, not orbit frequencies. There is no claim of absolute sign equidistribution.
 
 ## The orientation question
 
@@ -66,7 +66,7 @@ At P put $e=1/(P+1)^2$, $o=Pe$. There are exactly two simple sextic roots, the o
 $$
  b_1=\frac{P-1}{P(P+1)},\qquad b_2=o+e/2-b_1.
 $$
-To see this, on the exceptional side $C_P=-1$ has mass $o+e/2$ by the [exceptional local law](../full_circle_nodal_transfer.md), with masses relative to the whole projective chart. At odd sextic depth one, d has depth one and $C_P=-1$. This event has mass $b_1$. At odd sextic depth at least three, d has depth two with square unit and $C_P=+1$. Indeed, lift the root $719407763$ of $F(t,1)$ modulo $P^3$. At that lift $d/P^2\equiv389940442\bmod P$ is a nonzero square, as checked below. The derivative of d is a unit. This proves both depth assertions and leaves exactly $b_2$ of the negative correction in positive even sextic depth. These depths matter because the P factor of T is negative precisely at positive even **sextic** depth.
+To see this, on the exceptional side $C_P=-1$ has mass $o+e/2$ by the [exceptional local law](../full_circle_nodal_transfer.md), with masses relative to the whole projective chart. At odd sextic depth one, d has depth one and $C_P=-1$. This event has mass $b_1$. At odd sextic depth at least three, d has depth two with square unit and $C_P=+1$. Indeed, lift the root $719407763$ of $F(t,1)$ modulo $P^3$. At that lift $d/P^2\equiv389940442\bmod P$ is a nonzero square, as checked below. The derivative of d is a unit. This establishes both depth assertions and leaves exactly $b_2$ of the negative correction in positive even sextic depth. These depths matter because the P factor of T is negative precisely at positive even **sextic** depth.
 
 Multiply independently chosen triples coordinatewise, writing $(a,b,c)$ for the result before the other inert primes. Then
 $$
@@ -87,4 +87,4 @@ In each case partition the prime set into k sets with divergent sums. In a finit
 
 ## Verification
 
-The [interval verifier](../../code/verify/pr93_orbit/verify_reflection_orientation.py) uses the repository's joint local tables, checks real brackets and the P lift, and computes $r_p$ by a polynomial gcd for $p<100000$. At 23 it counts only rational roots. The product is rounded outward using integers. For the tail use $r_p\le6$, $p+1=4j$ and $\sum_{j>Y/4}12/(4j)^2\le3/Y$ at $Y=100000$. The density expressions are multi-affine in $g,h,Z$ before division, so the quotient with positive denominator is bounded by its corner values. The bounds and the non-flipping example passed under Python with SymPy and assertions. No full CI or independent global sign engine was run.
+The [interval verifier](../../code/verify/pr93_orbit/verify_reflection_orientation.py) uses the repository's joint local tables, checks real brackets and the P lift, and computes $r_p$ by a polynomial gcd for $p<100000$. At 23 it counts only rational roots. The product is rounded outward using integers. For the tail use $r_p\le6$, $p+1=4j$ and $\sum_{j>Y/4}12/(4j)^2\le3/Y$ at $Y=100000$. The density expressions are multi-affine in $g,h,Z$ before division, so the quotient with positive denominator is bounded by its corner values. The bounds and the non-flipping example passed under Python with SymPy and assertions. No independent global sign engine was run.

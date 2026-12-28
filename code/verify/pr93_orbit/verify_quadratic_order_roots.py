@@ -1,3 +1,4 @@
+# Observed runtime about 2.9 s with assertions enabled (SymPy).
 """Relative quadratic order model for the original cubic count.
 Python 3.10+, SymPy. AI-assisted with ChatGPT. Enable assertions.
 """

@@ -1,6 +1,6 @@
 # What the reflected sum forgets
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending. The obstruction below is local. It does not rule out a global reciprocity relation on the elliptic orbit.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. The obstruction below is local. It does not rule out a global reciprocity relation on the elliptic orbit.
 
 ## Sums and the original slice
 
@@ -61,4 +61,4 @@ This concerns all local driver points above the sextic. It does **not** show tha
 
 ## Checks
 
-The [verifier](../../code/verify/pr93_orbit/verify_reflected_sums.py) uses direct cubic enumeration on small odd moduli, including prime powers, and the [archive](both_norm_ranks.md) for the original branch through $9P$. All 1,236,273 ordered unit triples for odd moduli through 63 and the nine orbit positions passed with the archive supplied via the GitHub connector. The orbit check reuses the certified factorizations. The infinite-prime assertion uses the proof above. No full CI was run.
+The [verifier](../../code/verify/pr93_orbit/verify_reflected_sums.py) uses direct cubic enumeration on small odd moduli, including prime powers, and the [archive](both_norm_ranks.md) for the original branch through $9P$. All 1,236,273 ordered unit triples for odd moduli through 63 and the nine orbit positions passed with the archive. The orbit check reuses the archived factorizations. The infinite-prime assertion uses the proof above.

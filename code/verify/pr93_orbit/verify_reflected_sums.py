@@ -1,3 +1,4 @@
+# Observed runtime about 1.3 s with assertions enabled (SymPy).
 """Reflected sums, reference sign and three-count identity. Python 3.10+, SymPy.
 AI-assisted with ChatGPT. Use assertions.
 """

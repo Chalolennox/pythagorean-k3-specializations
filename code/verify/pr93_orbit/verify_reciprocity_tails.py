@@ -1,3 +1,4 @@
+# Observed runtime about 0.17 s with assertions enabled (standard library).
 """PR93. Verify the five simultaneous reciprocity tail witnesses.
 AI-assisted with ChatGPT. Python 3.10+, standard library only.
 """

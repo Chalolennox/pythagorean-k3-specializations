@@ -1,6 +1,6 @@
 # A zeta coefficient law for the Gaussian determinants
 
-PR #93. AI-assisted with ChatGPT. Pointwise proof and exact checks supplied, independent review pending. A fixed pair of ideal-counting series determines the original determinant and the full correction. A second quadratic extension gives the raw conjugation determinant. The coefficient recursion takes no Gaussian roots, eigenspace dimensions or root numbers as inputs. The values at the special orbit ideals still pose a parity problem. There is no infinitude or fast-evaluation claim.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. A fixed pair of ideal-counting series determines the original determinant and the full correction. A second quadratic extension gives the raw conjugation determinant. The coefficient recursion takes no Gaussian roots, eigenspace dimensions or root numbers as inputs. The values at the special orbit ideals still pose a parity problem. There is no infinitude or fast-evaluation claim.
 
 ## The fixed arithmetic data
 
@@ -47,7 +47,7 @@ U(\mathfrak a)=
                   \mathfrak b\ne\mathfrak a}}
  U(\mathfrak b)U(\mathfrak d)A(\mathfrak e).
 $$
-Every U on the right has strictly smaller norm. This proves existence and uniqueness directly. It also gives a formula containing only the two input series. Set $K_*=B/A$ and $\Phi(H)=H_3/H_2$. Then
+Every U on the right has strictly smaller norm. This establishes existence and uniqueness directly. It also gives a formula containing only the two input series. Set $K_*=B/A$ and $\Phi(H)=H_3/H_2$. Then
 $$
 U=\prod_{j\ge0}\Phi^j(K_*).
 $$
@@ -75,7 +75,7 @@ $$
 $$
 Here $1\pm x^3=(1\pm x)^3$ in characteristic three. The product of these local solutions satisfies (1), so by uniqueness it is U. Its coefficient at every positive power of $\mathfrak p$ is $-\eta$. This proof uses the prime decomposition, while (1) can be evaluated without it.
 
-The [norm-rank proof](both_norm_ranks.md) shows $\mathfrak a_n$ has norm $N_n$, prime to 6. Exactly one prime ideal above each $p\mid N_n$ divides $\mathfrak a_n$, of residue degree one, with $\theta\equiv t_n$. This includes 23, where the two rational roots are simple. For $D_n=2u_nv_n(v_n^2-u_n^2)$ the local characters are $(\pm D_n/p)$ since $D_n=v_n^4\gamma(t_n)$. Thus $U^+$ contributes a minus exactly at a fixed ternary axis and $U^-$ at an anti-invariant axis. This proves the determinant lines. Finally $G_n=(-1/N_n)$ and $C_n=G_nW_n$ prove the last line.
+The [norm-rank proof](both_norm_ranks.md) shows $\mathfrak a_n$ has norm $N_n$, prime to 6. Exactly one prime ideal above each $p\mid N_n$ divides $\mathfrak a_n$, of residue degree one, with $\theta\equiv t_n$. This includes 23, where the two rational roots are simple. For $D_n=2u_nv_n(v_n^2-u_n^2)$ the local characters are $(\pm D_n/p)$ since $D_n=v_n^4\gamma(t_n)$. Thus $U^+$ contributes a minus exactly at a fixed ternary axis and $U^-$ at an anti-invariant axis. This establishes the determinant lines. Finally $G_n=(-1/N_n)$ and $C_n=G_nW_n$ prove the last line.
 
 ## Why the labels matter
 
@@ -94,6 +94,6 @@ On squarefree ideals (1) reduces to $UT=Z$ on the divisor lattice. Equivalently 
 
 ## Verification and scope
 
-Run [verify_gaussian_zeta.py](../../code/verify/pr93_orbit/verify_gaussian_zeta.py) with Python 3.10+ and assertions. Seven coefficient tables through 100000 passed against a separate local sign sieve, along with 1302 direct cubic checks, both labels over 307 and the local depth-two check. The full table at $D=168$ includes $N_2=97543$. The nine archived positions passed using subset convolution on the [certified squarefree divisor lattices](both_norm_ranks.md). The large archive checks use the supplied divisors, not a full table to those norms. No full CI or independent global root-number engine was run.
+Run [verify_gaussian_zeta.py](../../code/verify/pr93_orbit/verify_gaussian_zeta.py) with Python 3.10+ and assertions. Seven coefficient tables through 100000 passed against a separate local sign sieve, along with 1302 direct cubic checks, both labels over 307 and the local depth-two check. The full table at $D=168$ includes $N_2=97543$. The nine archived positions passed using subset convolution on the [archived squarefree divisor lattices](both_norm_ranks.md). The large archive checks use the supplied divisors, not a full table to those norms. No independent global root-number engine was run.
 
 This is a pointwise law independent of the cubic as computational input. It does not give a recurrence among finitely many preceding orbit signs. In particular the squarefree restriction shows why a sign prediction along infinitely many orbit positions remains a separate question.

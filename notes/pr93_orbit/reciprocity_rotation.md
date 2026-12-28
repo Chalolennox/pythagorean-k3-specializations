@@ -1,6 +1,6 @@
 # A reciprocity construction of companion rotations at positive transfer
 
-PR #93. AI-assisted with ChatGPT. Proof and finite certificates supplied, independent review pending. There is a full construction at $7P$ and an unconditional 26-dimensional quotient on infinitely many indices with $R_n=+1$. The kernel on those indices has unknown parity. This does not establish Problem H.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. There is a full construction at $7P$ and an unconditional 26-dimensional quotient on infinitely many indices with $R_n=+1$. The kernel on those indices has unknown parity. This does not establish Problem H.
 
 ## Inputs and the two directions of reciprocity
 
@@ -45,7 +45,7 @@ The readings can be formed without the sign as an input, but the construction us
 
 ## A full example and a counterexample
 
-On the [certified orbit through 9](both_norm_ranks.md) the positive transfers occur at $1,3,7,9$. The original space vanishes at 1 and 9.
+On the [orbit sample through 9](both_norm_ranks.md) the positive transfers occur at $1,3,7,9$. The original space vanishes at 1 and 9.
 
 At $7P$ take $Q=\{2239\}$. This is a genuine pole prime with $v_{2239}(d_7)=-3$. In order of increasing eligible prime
 $$
@@ -82,4 +82,4 @@ On the constructed positive-transfer returns, the original problem reduces exact
 
 ## Verification
 
-Run the verifier with Python 3.10+, SymPy and assertions. It uses the projective abscissa recurrence from orbit_local and the recursive prime certificate in [verify_both_norm_ranks.py](../../code/verify/pr93_orbit/verify_both_norm_ranks.py). The sample, modular hits, index congruences, integer determinants, squared operators and extra-axis certificate passed with dependencies and archive supplied via the GitHub connector. Independent global root-number computation and full CI were not run.
+Run the verifier with Python 3.10+, SymPy and assertions. It uses the projective abscissa recurrence from orbit_local and the recursive prime certificate in [verify_both_norm_ranks.py](../../code/verify/pr93_orbit/verify_both_norm_ranks.py). The sample, modular hits, index congruences, integer determinants, squared operators and extra-axis certificate passed with dependencies and archive. Independent global root-number computation was not run.

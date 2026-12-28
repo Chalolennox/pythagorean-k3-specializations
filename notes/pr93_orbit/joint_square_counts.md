@@ -26,7 +26,7 @@ The [reflected cubic](uncorrected_cubics.md) has $A(t)A(-t)\equiv\operatorname{r
 
 ## On the actual orbit
 
-At odd indices on $nP$ the [orbit transfer](../original_orbit_nodal_transfer_density.md) gives $R=\operatorname{sgn}d=(-1)^{|T|}$. At $5P$ the rational d is strictly negative, hence also on a real open arc. Every progression of odd indices visits this arc infinitely often by irrational rotation. This proves joint opposite square status on every such progression, without sieving any sextic values.
+At odd indices on $nP$ the [orbit transfer](../original_orbit_nodal_transfer_density.md) gives $R=\operatorname{sgn}d=(-1)^{|T|}$. At $5P$ the rational d is strictly negative, hence also on a real open arc. Every progression of odd indices visits this arc infinitely often by irrational rotation. This establishes joint opposite square status on every such progression, without sieving any sextic values.
 
 Take in particular the [reciprocity progression](reciprocity_rotation.md) with 26 certified eligible axes and 13 certified transfer axes. The congruence checks there hold on the entire progression, before selecting the positive-transfer arc. Selecting the negative arc instead gives infinitely many indices with
 $$
@@ -67,4 +67,4 @@ The original prefactor $-w_2w_3(2/(u^2+v^2))$ is therefore 1 throughout. The tra
 | $3/50$ | 9 | 81 | $(+,+)$ |
 | $-3/50$ | 3 | 243 | $(-,-)$ |
 
-These examples avoid the exceptional residue directly. The sufficient extra congruence at the exceptional prime is only used for the sieve. The [verifier](../../code/verify/pr93_orbit/verify_joint_square_counts.py) checks the table, two further orientations and the $5P$ counterexample to unconditional reflection agreement. Python 3.10+, SymPy and assertions. The test uses the repository local formula and the transfer law, without an independent global root-number engine or full CI.
+These examples avoid the exceptional residue directly. The sufficient extra congruence at the exceptional prime is only used for the sieve. The [verifier](../../code/verify/pr93_orbit/verify_joint_square_counts.py) checks the table, two further orientations and the $5P$ counterexample to unconditional reflection agreement. Python 3.10+, SymPy and assertions. The test uses the repository local formula and the transfer law, without an independent global root-number engine.

@@ -1,6 +1,6 @@
 # A two-sided test on opposite real intervals
 
-PR #93. AI-assisted with ChatGPT (GPT-6). Proof supplied, independent human review pending. The bound below controls the regular eligible-even factors in a moving prime range. The full tail test remains open.
+PR #93. AI-assisted with ChatGPT (GPT-6). Proof given, independent human review pending. The bound below controls the regular eligible-even factors in a moving prime range. The full tail test remains open.
 
 ## What the sum measures
 

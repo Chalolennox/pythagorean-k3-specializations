@@ -1,6 +1,6 @@
 # Counting the remaining directions on the 6k, 7k, 13k progression
 
-PR #93. AI-assisted with ChatGPT. Proof with a [finite certificate](../../code/verify/pr93_orbit/verify_sum_complement.cpp), independent review pending. Compile with g++ -O2 -std=c++17 and assertions enabled.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. See the [finite check](../../code/verify/pr93_orbit/verify_sum_complement.cpp). Compile with g++ -O2 -std=c++17 and assertions enabled.
 
 Use the [four transported directions](sum_transport.md) and put
 $$
@@ -12,7 +12,9 @@ r(j)=\#\{p\mid N_n:p\notin S,\ (D_n/p)=1\}.
 $$
 Here p ranges over distinct primes. Write $r_Y(j)$ for the same count restricted to $p\le Y$.
 
-**Certified results.** At the first index $n=2001459530733559$, $r_{20000000}(0)=0$. On the entire progression the range of $r_{7000}(j)$ is exactly $0,1,\ldots,21$, each on an infinite arithmetic progression. In particular $r(j)\ge21$ infinitely often, so $|X_n|\ge 3^{25}=847288609443$ there. No upper bound of 21 on the unrestricted count follows.
+**Observed in the two finite enumerations.** At the first index $n=2001459530733559$, $r_{20000000}(0)=0$. The scan through 7000 supplies the residues below.
+
+**Proof given from those residues.** On the entire progression the range of $r_{7000}(j)$ is exactly $0,1,\ldots,21$, each on an infinite arithmetic progression. In particular $r(j)\ge21$ infinitely often, so $|X_n|\ge 3^{25}=847288609443$ there. No upper bound of 21 on the unrestricted count follows.
 
 ## Proof of recurrence
 
@@ -28,7 +30,7 @@ The verifier enumerates all residues in these periods. Exactly the four primes i
 * For 4519 the residues are $510,1140\bmod1151$. For 6907 they are $165,334\bmod1151$. These are disjoint, and 0 omits both.
 * Each of the other 18 primes can be included or omitted by choosing a hit or 0 in its own period.
 
-These 20 groups have pairwise coprime periods. The Chinese remainder theorem realizes all $2^{18}\cdot4\cdot3$ support patterns, each infinitely often. The maximum is $18+2+1=21$. Every intermediate size occurs. Each resulting progression also admits infinitely many triples on the simultaneous $t<-1$ arc by the density argument in the linked note.
+These 20 groups have pairwise coprime periods. The Chinese remainder theorem realizes all $2^{18}\cdot4\cdot3$ support patterns, each infinitely often. The maximum is $18+2+1=21$. Every intermediate size occurs. Each resulting progression has nonzero k-step, so the [common interval argument](sum_transport.md) gives a positive relative frequency of simultaneous $t_{6k},t_{7k},t_{13k}<-1$.
 
 ## First index
 

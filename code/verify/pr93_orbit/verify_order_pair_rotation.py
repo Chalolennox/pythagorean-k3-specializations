@@ -1,3 +1,4 @@
+# Observed runtime about 0.52 s with assertions enabled (SymPy).
 """Order readings and internal ternary rotations. Python 3.10+, SymPy.
 AI-assisted with ChatGPT. Run with assertions.
 """

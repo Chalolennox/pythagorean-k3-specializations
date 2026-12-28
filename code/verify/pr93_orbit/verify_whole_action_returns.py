@@ -1,3 +1,4 @@
+# Observed runtime about 2.3 s with assertions enabled (standard library).
 """Preserve the 6P and 7P axes and test independent extra axes.
 PR #93. AI-assisted with ChatGPT. Python 3.10+, standard library.
 """

@@ -1,3 +1,4 @@
+# Observed runtime about 1.4 s with assertions enabled (SymPy).
 """Opposite-pair spacing for the original cubic. Python 3.10+, SymPy.
 AI-assisted with ChatGPT. Run with assertions.
 """

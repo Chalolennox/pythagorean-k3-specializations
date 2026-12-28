@@ -1,3 +1,4 @@
+# Observed runtime about 0.37 s with assertions enabled (standard library).
 """Exact finite checks for the degree expansion in reciprocity_degree_sum.md.
 AI-assisted with ChatGPT. Python 3.10+ standard library, assertions enabled.
 """

@@ -1,6 +1,6 @@
 # Starting a progression at two whole-space rotations
 
-PR #93. AI-assisted with ChatGPT. Proof and [finite verifier](../../code/verify/pr93_orbit/verify_whole_action_returns.py) supplied, independent review pending. This concerns a new progression through $k=1$, distinct from the progression in [sum transport](sum_transport.md).
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. See the [finite verifier](../../code/verify/pr93_orbit/verify_whole_action_returns.py). This concerns a new progression through $k=1$, distinct from the progression in [sum transport](sum_transport.md).
 
 ## What actually returns
 
@@ -50,7 +50,7 @@ $$
 >
 \prod_{\ell\in S,\ \ell>8640}(2\ell+1).
 $$
-Consequently at most 16 distinct periods can divide the product of the three remaining group orders. At least 32 periods are coprime to $M_S$. Take B from any 32 such rows. This is an existence argument and does not specify which 32. The Chinese remainder theorem combines any table choices on B with $k=1\bmod M_S$. This proves the claim.
+Consequently at most 16 distinct periods can divide the product of the three remaining group orders. At least 32 periods are coprime to $M_S$. Take B from any 32 such rows. This is an existence argument and does not specify which 32. The Chinese remainder theorem combines any table choices on B with $k=1\bmod M_S$.
 
 In particular, for every $b,c\ge0$ with $b+c\le32$ there is a progression with
 $$

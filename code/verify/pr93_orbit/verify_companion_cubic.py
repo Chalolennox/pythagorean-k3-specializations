@@ -1,3 +1,4 @@
+# Observed runtime about 0.13 s with assertions enabled (standard library).
 """Companion cubic and relative class kernel. AI-assisted with ChatGPT.
 Python 3.10+, standard library. Run with assertions enabled.
 """

@@ -1,3 +1,4 @@
+# Observed runtime about 1.2 s with assertions enabled (SymPy).
 """Both original branches, n=1..9. Python 3.10+, SymPy. AI-assisted.
 Run with assertions. Inputs: the archived factors and the paper's local formula.
 """

@@ -1,6 +1,6 @@
 # Gaussian rotations for the corrected and uncorrected companion
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending. We work on the original $nP$ orbit. The companion is the twist $E_t^{(d)}$ at the same t, distinct from the driver translate $nP+T$.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. We work on the original $nP$ orbit. The companion is the twist $E_t^{(d)}$ at the same t, distinct from the driver translate $nP+T$.
 
 There are two questions. Does twisting change the Gaussian cubic at the sextic primes? And what linear spaces encode the **full** corrected and uncorrected companion signs? Outside the exceptional classes the first answer is no. The second requires the contribution of the other primes.
 
@@ -86,4 +86,4 @@ The table uses the actual companion V and the matched uncorrected companion. The
 
 At $2P$, $T=\{3,7,19,1259,3511\}$, so the corrected space has dimension six and the uncorrected one has dimension eight. A preserving rotation can pair the single original axis with the axis at 3, pair the other four transfer axes in twos and pair the two anti-fixed axes. It cannot keep the original one-dimensional axis invariant. At $3P$, $T=\{3,31\}$ and the dimensions are three and four. Every ambient rotation loses at least one original fixed-space direction there.
 
-[Verifier](../../code/verify/pr93_orbit/verify_companion_gaussian.py) using Python 3.10+, SymPy and assertions. The rational identity, congruences, Gaussian root dimensions, signs against the [archived base and octic rows](../period9_global_signs.csv) at 2 through 9, and rotation criteria passed. The full CRT models and rotations were also built through 3. Higher rows only need the transfer parity and use the [verified sextic archive](both_norm_ranks.md). The run used repository inputs from the GitHub connector. No full CI or independent global root-number engine was run.
+[Verifier](../../code/verify/pr93_orbit/verify_companion_gaussian.py) using Python 3.10+, SymPy and assertions. The rational identity, congruences, Gaussian root dimensions, signs against the [archived base and octic rows](../period9_global_signs.csv) at 2 through 9, and rotation criteria passed. The full CRT models and rotations were also built through 3. Higher rows only need the transfer parity and use the [verified sextic archive](both_norm_ranks.md). The run used repository inputs. No independent global root-number engine was run.

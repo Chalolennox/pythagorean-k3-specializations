@@ -1,3 +1,4 @@
+# Observed runtime about 0.62 s with assertions enabled (SymPy).
 """Horizontal vector transfer on nP. PR #93. AI-assisted with ChatGPT.
 Python 3.10+, SymPy, assertions enabled. Run from this repository.
 """

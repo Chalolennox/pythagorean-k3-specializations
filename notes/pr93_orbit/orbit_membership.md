@@ -1,6 +1,6 @@
 # Which primitive pairs occur on the original orbit?
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending. This explains the restriction on the [off-driver construction](off_driver_counts.md). It gives no root-sign infinitude assertion.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. This explains the restriction on the [off-driver construction](off_driver_counts.md). It gives no root-sign infinitude assertion.
 
 Let $J:y^2=x^3-2x^2+2x$, $P=(1,1)$ and $T=(0,0)$. Write $t=u/v$ with $v>0$ and $\gcd(u,v)=1$. Then
 $$

@@ -1,6 +1,6 @@
 # Testing joint uniformity on the 4021 progression
 
-PR #93. AI-assisted with ChatGPT. Proof supplied, independent review pending. The numerical densities below are exact periodic calculations rounded for display. They apply to the finite eligible-prime product. No nonuniformity of the full twist signs is asserted.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. The numerical densities below are exact periodic calculations rounded for display. They apply to the finite eligible-prime product. No nonuniformity of the full twist signs is asserted.
 
 ## The test with actual signs
 
@@ -60,4 +60,4 @@ $$
 $$
 Here 4021 flips on every step. For the product L of the other factors the change frequency for B is $(1+\operatorname{avg}L(k)L(k+1))/2$. This is computed without a real phase filter. In particular, unbounded count discrepancy already proves both signs infinitely often. A subsequential limit $d\ne\delta$ for the tail change frequency gives both signs with proportion at least $|d-\delta|/2-o(1)$ on that subsequence. Equality of frequencies would not imply matching changes edge by edge. The required discrepancy for the actual tail is open.
 
-[Run the verifier](../../code/verify/pr93_orbit/verify_four_cell_cutoff.py) with Python 3.10+ and assertions. It prints the exact fractions. The census is supplied by [the level verifier](../../code/verify/pr93_orbit/verify_dyadic_levels.py). The table and edge calculation passed using the repository CSV and the eligible rows were checked again by affine enumeration at all primes from 5 through 10000. No full CI or independent global root-number computation was run.
+[Run the verifier](../../code/verify/pr93_orbit/verify_four_cell_cutoff.py) with Python 3.10+ and assertions. It prints the exact fractions. The census is supplied by [the level verifier](../../code/verify/pr93_orbit/verify_dyadic_levels.py). The table and edge calculation passed using the repository CSV and the eligible rows were checked again by affine enumeration at all primes from 5 through 10000. No independent global root-number computation was run.

@@ -1,6 +1,6 @@
 # The uncorrected sign as a pair of reflected cubics
 
-PR #93. AI-assisted with ChatGPT. Pointwise proof supplied, independent review pending. The identity applies to the original $nP$ branch. It does not prove positive-sign infinitude for the corrected curve.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. The identity applies to the original $nP$ branch. It does not prove positive-sign infinitude for the corrected curve.
 
 For $t=1-x(nP)=u/v$ set $D=2uv(v^2-u^2)$, $F_n=u^6-30u^4v^2-24u^2v^4-v^6$ and $N=|F_n|$. Then N is odd, prime to 3, and $\gcd(D,N)=1$. Use
 $$
@@ -90,4 +90,4 @@ All N here are squarefree by the [verified archive through 9](both_norm_ranks.md
 |8|3|9|27|−|
 |9|1|81|81|+|
 
-[Python verifier](../../code/verify/pr93_orbit/verify_uncorrected_cubics.py), standard library with assertions. The nine rows and 158 direct small-modulus checks passed, including mixed prime powers, odd and even depths and the failure of the unlifted formula at 49. The run used the repository factor archive supplied directly by the GitHub connector. No new large factorization or full CI was run.
+[Python verifier](../../code/verify/pr93_orbit/verify_uncorrected_cubics.py), standard library with assertions. The nine rows and 158 direct small-modulus checks passed, including mixed prime powers, odd and even depths and the failure of the unlifted formula at 49. The run used the repository factor archive. No new large factorization was run.

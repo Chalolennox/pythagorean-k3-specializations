@@ -44,4 +44,4 @@ The sum bound vanishes while the difference bounds are $4m\ell/3$ for positive a
 
 For the original correction through 83 the odd-index negative prefix frequency is $b=1/819$ by the [first nonlinear calculation](first_nonlinear_interval_margin.md). Even if its remaining tail sum tends to one, zero positive density would require $q_+\to818/819$ and $q_-\to1/819$ for this particular prefix. The V example does not establish either frequency for the original arithmetic tail. The original sign question remains open.
 
-Checks executed with Python standard-library modular arithmetic for the V support through 191 and depth at 52P. Both elementary max identities were also checked on rational grids with denominators 10 and 20. No full repository CI or independent review.
+Checks executed with Python standard-library modular arithmetic for the V support through 191 and depth at 52P. Both elementary max identities were also checked on rational grids with denominators 10 and 20.

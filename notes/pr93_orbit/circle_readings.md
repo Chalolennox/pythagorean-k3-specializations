@@ -1,6 +1,6 @@
 # Field lines on the rational circle and the size of the unseen subspace
 
-PR #93. AI-assisted with ChatGPT. Proof and [finite independence certificate](../../code/verify/pr93_orbit/verify_circle_readings.py) supplied, independent review pending. All density statements here use rational parameter height. They give no orbit density.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. See the [finite independence check](../../code/verify/pr93_orbit/verify_circle_readings.py). All density statements here use rational parameter height. They give no orbit density.
 
 ## What holds unconditionally
 
@@ -77,4 +77,4 @@ $$
 $$
 The [verifier](../../code/verify/pr93_orbit/verify_circle_readings.py) gives 14 triples $(p,t,z_p)$ with $F(t)=0$, $3z_p^2=-\gamma(t)$ and $p\equiv1\bmod3$. Simplicity lifts the indicated root and square roots to $\mathbb Q_p$ by Hensel's lemma, including $\sqrt{-3}$ and hence $\sqrt{\gamma(t)}$. Thus these are reductions of embeddings of $M$. All the ratios are units there. Raising each to $(p-1)/3$ and writing the result in the three cube roots of unity gives a ternary row. Any global cube relation must annihilate all rows. Exact elimination gives rank 14. In particular the limiting invisible fraction is $1/4782969$ and the paired fraction is $4782968/4782969$. These are asymptotic statements with no practical height threshold asserted.
 
-Run `python code/verify/pr93_orbit/verify_circle_readings.py` from the repository root. The finite computation certifies independence only. The density and pairing conclusions follow from the arguments above.
+Run `python code/verify/pr93_orbit/verify_circle_readings.py` from the repository root. The finite computation checks independence only. The density and pairing conclusions follow from the arguments above.

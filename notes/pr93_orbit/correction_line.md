@@ -1,6 +1,6 @@
 # Removing a persistent correction line and alternating between two real arcs
 
-PR #93. AI-assisted with ChatGPT. Proof and [finite verifier](../../code/verify/pr93_orbit/verify_correction_line.py) supplied, independent review pending. This gives a simultaneous descent at 7P and a conditional growth theorem. Infinitely many successful descents remain open.
+PR #93. AI-assisted with ChatGPT. Proof given, independent human review pending. See the [finite verifier](../../code/verify/pr93_orbit/verify_correction_line.py). This gives a simultaneous descent at 7P and a conditional growth theorem. Infinitely many successful descents remain open.
 
 ## A single normalization on both arcs
 

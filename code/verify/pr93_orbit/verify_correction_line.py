@@ -1,3 +1,4 @@
+# Observed runtime about 2.2 s with assertions enabled (python-flint).
 """7P: remove one persistent reflected axis and descend.
 PR #93. AI-assisted with ChatGPT. Python 3.10+, python-flint.
 """
