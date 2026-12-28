@@ -1,0 +1,13 @@
+PASS 83 39 12 33 split True row 1679
+PASS 307 163 3 132 split True row 605
+PASS 757 356 72 458 split True row 124
+PASS 1187 611 571 776 split True row 1039
+PASS 1483 761 50 846 split True row 925
+PASS 1619 847 325 356 split True row 463
+PASS 1747 899 229 1383 split True row 1373
+PASS 2131 1031 388 1690 split True row 1437
+PASS 2267 383 59 287 split False row 557
+CRT residue 40567166395435353024916440067215921597105471583920
+CRT modulus 56459133772635660688351390673519289995511328689660
+Ranks split, all, all+gamma 8 9 11
+PASS explicit saturated ring-genus cell certificate

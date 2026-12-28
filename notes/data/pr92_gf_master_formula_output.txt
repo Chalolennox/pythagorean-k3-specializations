@@ -1,0 +1,4 @@
+n=3 numerator coefficients (z^0..): ['0', '20', '-3/2', '23/8', '-7/8', '15/32', '1/32']
+matches owner's G*(z) numerator/32: ok
+tail laws agree with direct lifting (n=2 strata (0,2),(1,2),(2,2)), 5 sd
+PASS

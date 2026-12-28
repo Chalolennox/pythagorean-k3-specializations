@@ -1,0 +1,15 @@
+Selected output of executed standalone Python certificate (setup omitted).
+independence rows (a,delta,gamma,2) [1, 6, 11, 15]
+split flags [False, False, False, False, False, True, True, True, False]
+local rows ['(2, x + 1)', '(2, x**2 + x + 1)', '(3, x**5/3 + 4*x**4/9 + 5*x**3/3 + 16*x**2/9 + 7/9)', '(3, x**5/3 + 4*x**4/9 + 5*x**3/3 + 16*x**2/9 + x + 7/9)', '(23, x + 5)', '(23, x - 5)', '(23, x**2 + 9)', 'real negative theta', 'real positive theta']
+delta,P [0, 0, 0, 0, 0, 0, 0, 0, 0] delta,T [1, 0, 1, 0, 0, 0, 0, 0, 0] 2a,2 [1, 0, 1, 0, 0, 0, 0, 0, 0]
+branch parity fixed-column-rank K M upperK upperM
+0 0 0 0 9 14
+0 1 0 0 9 14
+1 0 1 0 10 14
+1 1 1 0 10 14
+PASS fixed norm-direction bounds
+seed t 1351283519/1591132321 good primes [62653, 238858259, 138886167672809043791, 210834378622780780591]
+finite Hilbert rows [608, 192, 100, 1031, 1617, 1792, 512, 870, 1591, 465, 545] rank 10
+real Hilbert row 819 finite XOR 819
+PASS saturation witness (primality of large factors uses archived Magma certificate)

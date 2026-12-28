@@ -1,0 +1,6 @@
+(1) G(x)=Res_z(h,q_x) at 25 integer points: PASS
+(2a) R2,R3,R4 equal the stated integers: PASS
+(2b) stated factorizations multiply to |R3|,|R4|; all factors are probable primes: PASS
+(3) p=83: ord(P)=39, eligible central order-3 classes [13, 26]
+(3) p=74101: ord(P)=37248, eligible central order-3 classes [12416, 24832]
+(4) p=18637: ord(P)=9368, 4684P=(3767,0), neighbours not eligible: PASS

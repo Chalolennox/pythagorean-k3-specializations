@@ -1,0 +1,23 @@
+Fresh replays of original scripts, 2026-12-05. AI-authored; no human review.
+Exact decomposition PASS; C_star bit length 111076162; raw SHA256 8d9c602b23f3a218b3fd27591646196d0d3966c0a18a5eccb8ed0e7f2d631fa8
+All five seed factors recursively Lucas-certified, all ineligible.
+gcd C,N9=12322012854290288356884872690966373976975754920210078570509630770234637370141084824016519
+old factor 27269502419 exponent 1
+old factor 505725298418800171 exponent 1
+old factor 941088050120417071 exponent 1
+old factor 949422469729513196700385704989772978754361 exponent 1
+residual bits 111076162
+psi5391 bits 9063575
+gcd residual,psi5391=1
+L bits 14650 gcd C,L 1 gcd C,B 1
+inner pair degree 12
+pair polynomial degree 66
+pair sqf degree 36 content 1024 lead -2378319447354996608275153158144
+M degree 12
+triple resultant bits 197676
+content gcd 1
+lead gcd 1
+B gcd 1
+triple gcd 1
+Actual raw residual and full original replay logs in PR92_R1_frobenius_archive.zip (ZIP integrity PASS); not committed binary.
+Consolidated repository source is adapted from the rerun originals; not separately executed.

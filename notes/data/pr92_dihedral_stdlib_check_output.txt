@@ -1,0 +1,17 @@
+PASS Res(D,B) = 452709 = 3^9*23
+PASS B(t)B(-t)g'(t^2)^2 = 69*3^8*t^4 mod D
+PASS g sign changes on (-1,-1/2),(-1/2,0),(0,31): two negative roots, one positive
+PASS local data at 23: theta=5: beta=20 (nonsquare); theta=-5(409 mod 529): beta=23*7
+row real 1 1 -1
+row 23:+5 -1 -1 1
+row 23:-5 1 -1 -1
+(r,s)= (0, 0) killed at ['23:+5']
+(r,s)= (0, 1) killed at ['real', '23:+5', '23:-5']
+(r,s)= (1, 0) killed at ['23:-5']
+(r,s)= (1, 1) killed at ['real']
+PASS twisted pair (-69,-2beta) trivial at both simple 23-adic roots
+NOT CHECKED here: real places beyond sign of g, 2-adic, 3-adic, remaining 23 places, global argument
+
+real	0m0.032s
+user	0m0.024s
+sys	0m0.008s

@@ -1,0 +1,22 @@
+AI-authored (ChatGPT), 2026-12-05. No human review.
+Fresh archive replay from actual R1.gmp.raw and original compiled programs.
+raw SHA256 70cc7f4f6d2fe7cafeb62db2f279275e6a14c17333b2c7e6751ac17d801589d7 bits 111614673
+mod 3 1 PASS
+mod 23 10 PASS
+mod 101 89 PASS
+mod 599 0 PASS
+mod 1009 243 PASS
+mod 10007 7755 PASS
+mod 1000003 820846 PASS
+mod 1000033 706183 PASS
+DIRECT RATIONAL TARGET CHECKS=146 INFINITY=0 PASS
+LAYER2 p=14351261 r=7176020 d=20
+Y=20000000 primes=1270604 affected=2195 exponent2=1 hits=0 eligible=0 seed_hits=0 seed_eligible=0
+Y=20000000 primes=1270604 affected=2195 skipped_layer2=1 infinity=5 gcd_hits=0 seed_hits=0 other_hits=0 actual_hits=0
+prime count 1270607 product bits 28847901
+gcd=1198
+factor 2 exponent 538200
+factor 599 exponent 2
+gcd leftover=1 remaining bits=111076454
+Raw byte count 13951839. Signed length header +13951835. ZIP integrity test PASS.
+Binary separately preserved in PR92_R1_exact_archive.zip, not uploaded to Git via connector.

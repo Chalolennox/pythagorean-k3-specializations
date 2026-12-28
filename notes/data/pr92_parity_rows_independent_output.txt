@@ -1,0 +1,5 @@
+B=100 primes=23 active=1 forcing_ones=204922/999000 mean_eligible_numerator=102461/999001 tail_odd=896540/999001
+B=1000 primes=166 active=8 forcing_ones=339802/999000 mean_eligible_numerator=238169/999001 tail_odd=796926/999001
+B=10000 primes=1227 active=74 forcing_ones=393644/999000 mean_eligible_numerator=347869/999001 tail_odd=739440/999001
+gap-two disjointness and symmetry asserts PASSED for all primes 5..10000
+runtime (wall time omitted from archived copy)

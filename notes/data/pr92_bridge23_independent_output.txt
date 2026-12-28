@@ -1,0 +1,29 @@
+ord(P mod 23) = 10 (expect 10)
+classes n mod r with 23 | N_n: [2, 8]  t = [18, 18] (n = +-2 mod 10, both t = -5 = 18 mod 23)
+e=1: n = 2 mod 10; classes with v=e: 22, v>e: [3], normalized units a bijection onto F_23^*: True, squares among them: 11/22
+e=2: n = 32 mod 230; classes with v=e: 22, v>e: [17], normalized units a bijection onto F_23^*: True, squares among them: 11/22
+e=3: n = 3942 mod 5290; classes with v=e: 22, v>e: [15], normalized units a bijection onto F_23^*: True, squares among them: 11/22
+e=4: n = 83292 mod 121670; classes with v=e: 22, v>e: [2], normalized units a bijection onto F_23^*: True, squares among them: 11/22
+e=5: n = 326632 mod 2798410; classes with v=e: 22, v>e: [16], normalized units a bijection onto F_23^*: True, squares among them: 11/22
+e=6: n = 45101192 mod 64363430; classes with v=e: 22, v>e: [10], normalized units a bijection onto F_23^*: True, squares among them: 11/22
+compatible 23-adic digits of the root: [3, 17, 15, 2, 16, 10]  n_6 = 688735492
+kappa(n) = S R sgn(F) is constant on classes mod 6: NO, 6 mixed classes
+kappa(n) = S R sgn(F) is constant on classes mod 10: yes
+    {0: 1, 1: -1, 2: -1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: -1, 9: -1}
+kappa(n) = S R sgn(F) is constant on classes mod 30: yes
+    {0: 1, 1: -1, 2: -1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: -1, 9: -1, 10: 1, 11: -1, 12: -1, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: -1, 19: -1, 20: 1, 21: -1, 22: -1, 23: 1, 24: 1, 25: 1, 26: 1, 27: 1, 28: -1, 29: -1}
+kappa(n) = S R sgn(F) is constant on classes mod 60: yes
+kappa(n) = -((u-5v)/23) whenever 23 does not divide F (proved-by-reduction mod 23, checked), kappa = -1 when 23 | F (n = +-2 mod 10)
+identity C = (-1)^e R verified for n = 1..150; kappa on n = 2 mod 10: [-1]
+B(t)B(-t)g'(t^2)^2 == 69*3^8*t^4 in Q[t]/D : True
+n=2: F mod p^2 = 8030658 (note: 8030658) v_p(F) = 0
+n=3: F mod p^2 = 4289052 (note: 4289052) v_p(F) = 0
+n=5: F mod p^2 = 1465414 (note: 1465414) v_p(F) = 1
+p=2851: t0 = 2083, D(t0) = 0, gamma = 156 (Euler -1), delta Euler 1
+chord identity (l(x0)^2 - delta) = b_n b_m b_(n+m) holds mod 47 for 113 pairs (n,m)
+p=5: #J = 8 (note 8), trace = -2 (note -2), disc of char poly mod 23 = 7, 23^2 | #J: False
+p=3313: #J = 3312 (note 3312), trace = 2 (note 2), disc of char poly mod 23 = 0, 23^2 | #J: False
+
+real	0m21.814s
+user	0m21.582s
+sys	0m0.012s

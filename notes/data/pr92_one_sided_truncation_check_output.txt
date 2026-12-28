@@ -1,0 +1,2 @@
+truncation identity and monotone convergence ok on 20000 random (Q,u)
+PASS

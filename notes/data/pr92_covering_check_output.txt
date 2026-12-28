@@ -1,0 +1,9 @@
+owner index digits 298
+owner index leaves uncovered: 0 primes <= 50000, 1131 primes in (5e4, 1e6]; first [50777, 51563, 52103, 52583, 52973]
+Y=50000 accessible=344 singleton_powers=93 digits(lcm)=287 logM*logY/Y=0.143
+Y=100000 accessible=642 singleton_powers=145 digits(lcm)=491 logM*logY/Y=0.130
+Y=200000 accessible=1191 singleton_powers=249 digits(lcm)=932 logM*logY/Y=0.131
+Y=300000 accessible=1699 singleton_powers=352 digits(lcm)=1401 logM*logY/Y=0.136
+Y=500000 accessible=2759 singleton_powers=539 digits(lcm)=2283 logM*logY/Y=0.138
+Y=700000 accessible=3710 singleton_powers=704 digits(lcm)=3095 logM*logY/Y=0.137
+Y=1000000 accessible=5123 singleton_powers=933 digits(lcm)=4260 logM*logY/Y=0.135

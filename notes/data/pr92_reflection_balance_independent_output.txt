@@ -1,0 +1,10 @@
+Y = 20000
+p mod 12 =  1  I!=2  primes  330   e_p = j_p:  320   e_p != j_p:   10   (primes with e_p+j_p > 0: 10)
+p mod 12 =  1  I=2   primes  225   e_p = j_p:  198   e_p != j_p:   27   (primes with e_p+j_p > 0: 27)
+p mod 12 =  5  I!=2  primes  355   e_p = j_p:  328   e_p != j_p:   27   (primes with e_p+j_p > 0: 27)
+p mod 12 =  5  I=2   primes  215   e_p = j_p:  174   e_p != j_p:   41   (primes with e_p+j_p > 0: 46)
+p mod 12 =  7  I!=2  primes  245   e_p = j_p:  231   e_p != j_p:   14   (primes with e_p+j_p > 0: 15)
+p mod 12 =  7  I=2   primes  324   e_p = j_p:  324   e_p != j_p:    0   (primes with e_p+j_p > 0: 38)
+p mod 12 = 11  I!=2  primes  248   e_p = j_p:  228   e_p != j_p:   20   (primes with e_p+j_p > 0: 20)
+p mod 12 = 11  I=2   primes  318   e_p = j_p:  250   e_p != j_p:   68   (primes with e_p+j_p > 0: 73)
+violations of the theorem (p = 7 mod 12, I = 2, e != j): []

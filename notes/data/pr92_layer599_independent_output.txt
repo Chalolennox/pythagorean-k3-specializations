@@ -1,0 +1,6 @@
+layer2 p=14351261 r=7176020 d=20
+Y=20000000 primes tested=1270604 affected(599|r)=2195 layer2=1 max v599=2 sextic hits=0
+
+real	1m38.054s
+user	1m37.705s
+sys	0m0.008s

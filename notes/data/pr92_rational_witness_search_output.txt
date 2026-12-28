@@ -1,0 +1,51 @@
+/opt/pyvenv/lib/python3.13/site-packages/sympy/polys/polytools.py:6282: SymPyDeprecationWarning: 
+
+Ordered comparisons with modular integers are deprecated.
+
+            Use e.g. int(a) < int(b) instead of a < b.
+
+See https://docs.sympy.org/latest/explanation/active-deprecations.html#modularinteger-compare
+for details.
+
+This has been deprecated since SymPy version 1.13. It
+will be removed in a future version of SymPy.
+
+  return sorted(factors, key=key)
+ROW 2 0 digits 5 S [4241] lattices 2 candidates 80 orig 3 4
+RESULT 2 0 None tries 0 unknown 0
+ROW 2 1 digits 3 S [823] lattices 3 candidates 120 orig -7 1
+RESULT 2 1 None tries 0 unknown 0
+ROW 3 0 digits 10 S [307] lattices 3 candidates 120 orig -40 9
+RESULT 3 0 (3, 7, 6, {1229: 1}, 0.5275071124607182) tries 1 unknown 0
+ROW 3 1 digits 10 S [] lattices 1 candidates 1 orig 31 49
+RESULT 3 1 (0, 1, 1, {}, 0.0) tries 1 unknown 0
+ROW 4 0 digits 18 S [4372373] lattices 2 candidates 80 orig -561 400
+RESULT 4 0 None tries 0 unknown 0
+ROW 4 1 digits 16 S [5982317269] lattices 2 candidates 80 orig 161 961
+RESULT 4 1 None tries 0 unknown 0
+ROW 5 0 digits 29 S [12281] lattices 4 candidates 160 orig 34440 34969
+RESULT 5 0 (-158, 67, 13, {242870323: 1}, 0.48389312895504877) tries 16 unknown 6
+ROW 5 1 digits 27 S [32079199, 21478240030528002427] lattices 3 candidates 118 orig -69409 529
+RESULT 5 1 None tries 0 unknown 0
+ROW 6 0 digits 41 S [6907, 42860533277935211047396357] lattices 2 candidates 79 orig -2047837 2965284
+RESULT 6 0 None tries 0 unknown 0
+ROW 6 1 digits 39 S [10786212765010455097276823633] lattices 2 candidates 80 orig -917447 5013121
+RESULT 6 1 None tries 0 unknown 0
+ROW 7 0 digits 55 S [346414885467478394713, 1504836637469463028067] lattices 2 candidates 80 orig -1471207920 119924401
+RESULT 7 0 None tries 0 unknown 0
+ROW 7 1 digits 56 S [238858259, 210834378622780780591] lattices 1 candidates 40 orig 1351283519 1591132321
+RESULT 7 1 None tries 0 unknown 0
+ROW 8 0 digits 73 S [55102940955616303821050453] lattices 2 candidates 80 orig 365693412159 729931009600
+RESULT 8 0 None tries 0 unknown 0
+ROW 8 1 digits 71 S [8456963754372181] lattices 2 candidates 80 orig -1095624421759 364237597441
+RESULT 8 1 (-9417101, 27690688, 44, {2747951213988721902538633147: 1}, 0.6181514006910757) tries 2 unknown 0
+ROW 9 0 digits 91 S [] lattices 1 candidates 1 orig 360706316862320 1115133122044881
+RESULT 9 0 (0, 1, 1, {}, 0.0) tries 1 unknown 0
+ROW 9 1 digits 91 S [83, 412824010409, 472497673951447] lattices 6 candidates 237 orig -1475839438907201 754426805182561
+RESULT 9 1 (185617946390673, 25519736877200, 86, {1072021243069434072852638025948909083950427653569848650421: 1}, 0.9406409897353779) tries 20 unknown 17
+ROW 10 1 digits 113 S [1009, 3580555487435623, 22085981153898979, 514182363436225319787643322205506400496631] lattices 6 candidates 239 orig 5623396687955417273 5979893522075890561
+RESULT 10 1 None tries 0 unknown 0
+ROW 11 1 digits 135 S [491, 37157059, 17257011513996899591] lattices 3 candidates 119 orig -18451786408106133183649 41916048174422594852689
+RESULT 11 1 (1204428626154394, 1055121342626271, 93, {354976149347589976925044578918845535461951517262627622480879351: 1}, 0.666631046268483) tries 21 unknown 18
+ROW 12 0 digits 163 S [83, 18397, 3022285517285783321] lattices 12 candidates 473 orig 715261479620720863226721359 772197012066820054261251600
+RESULT 12 0 (-1070722119633, 909200136899, 74, {5466524953807969080324983645338439263495570605569: 1}, 0.44740398751492017) tries 5 unknown 4

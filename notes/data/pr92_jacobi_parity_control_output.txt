@@ -1,0 +1,8 @@
+B=100 active=1 v>=2=8695 v>=3=378 partial_mean=0.616663430 full_mean=-0.000002002 partial_gap=0.233325325 full_gap=-0.333333333 tail_gap=-0.077773774 cov_partial_tail=-0.315186742 partial_full_cov=0.000001335
+B=1000 active=8 v>=2=8861 v>=3=378 partial_mean=0.543108022 full_mean=-0.000002002 partial_gap=0.217971972 full_gap=-0.333333333 tail_gap=-0.050920921 cov_partial_tail=-0.322234000 partial_full_cov=0.021736403
+B=10000 active=82 v>=2=8957 v>=3=378 partial_mean=0.382916150 full_mean=-0.000002002 partial_gap=0.100848849 full_gap=-0.333333333 tail_gap=-0.018782783 cov_partial_tail=-0.331439111 partial_full_cov=0.014833500
+B=20000 active=150 v>=2=8958 v>=3=378 partial_mean=0.351498796 full_mean=-0.000002002 partial_gap=0.079047047 full_gap=-0.333333333 tail_gap=-0.013317317 cov_partial_tail=-0.332280639 partial_full_cov=0.013031698
+B=50000 active=330 v>=2=8960 v>=3=378 partial_mean=0.318990352 full_mean=-0.000002002 partial_gap=0.064424424 full_gap=-0.333333333 tail_gap=-0.012228228 cov_partial_tail=-0.332545537 partial_full_cov=0.009246580
+B=100000 active=632 v>=2=8960 v>=3=378 partial_mean=0.300862261 full_mean=-0.000002002 partial_gap=0.057897898 full_gap=-0.333333333 tail_gap=-0.011123123 cov_partial_tail=-0.332689328 partial_full_cov=0.008176176
+B=200000 active=1144 v>=2=8960 v>=3=378 partial_mean=0.285110540 full_mean=-0.000002002 partial_gap=0.052148148 full_gap=-0.333333333 tail_gap=-0.009925926 cov_partial_tail=-0.332815715 partial_full_cov=0.007456790
+PASS; finite-prime valuation parity; wall 11.458307314000194

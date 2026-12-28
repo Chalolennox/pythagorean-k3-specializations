@@ -1,0 +1,14 @@
+83 39 12 rP=O: True v_p(D)=1: True stable: True chi 1 True CRT: True
+307 163 3 rP=O: True v_p(D)=1: True stable: True chi 1 True CRT: True
+757 356 72 rP=O: True v_p(D)=1: True stable: True chi 1 True CRT: True
+1187 611 571 rP=O: True v_p(D)=1: True stable: True chi 1 True CRT: True
+1483 761 50 rP=O: True v_p(D)=1: True stable: True chi 1 True CRT: True
+1619 847 325 rP=O: True v_p(D)=1: True stable: True chi 1 True CRT: True
+1747 899 229 rP=O: True v_p(D)=1: True stable: True chi 1 True CRT: True
+2131 1031 388 rP=O: True v_p(D)=1: True stable: True chi 1 True CRT: True
+2267 383 59 rP=O: True v_p(D)=1: True stable: True chi -1 True CRT: True
+CRT A matches: True L matches: True 60|A,L: True
+x(4P)= 961/400
+v2(x(4P)) = -4 ; x(3P) denominator v3 = -2 ; x(10P) v23 = -2
+exceptional-prime facts: True
+failures: 0

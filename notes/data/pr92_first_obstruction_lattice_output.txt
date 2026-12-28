@@ -1,0 +1,17 @@
+AI-authored diagnostic output summary; no human check.
+Actual JS tool calculations on gzip-decoded archived 5123 rows, blob 0476f8f38c9dfaa254cd3898f28255dd0f368ded. Not an independent prime scan.
+FIRST columns: X,survive,earlier,tail,tail_g1,tail_d_small,tail_d_mid,tail_d_large,all_tail,all_small,all_mid,all_large,pairs,pd
+100 21 31 47 28 0 0 47 67 0 0 67 90 64
+1000 316 489 194 109 0 2 192 383 0 6 379 479 332
+10000 3203 5893 903 538 0 0 903 2195 3 1 2192 2500 1609
+100000 32132 65559 2308 1330 0 2 2306 6843 0 7 6836 7076 4079
+LATTICE columns: X,total,prime_r,composite_r,r_le_2X,r_le_10X,r_gt_X2,p_le_10X,m_sq_lt_r,short_lt_r_01,short_lt_r_001,short_le_Xhalf,short_le_Xthird,upper_median_h_over_r
+100 28 10 18 4 16 1 9 10 5 0 1 0 0.35912698412698413
+1000 109 15 94 28 66 0 23 16 12 0 1 0 0.5349761526232114
+10000 538 71 467 137 420 0 214 10 53 5 1 0 0.5662828643556431
+100000 1330 176 1154 718 1330 0 1330 3 134 15 0 0 0.5241481481481481
+Here h is shortest squared length. Small/mid/large refer to d<=X^(1/3), X^(1/3)<d<=sqrt X, d>sqrt X. The all_* sets can overlap. pd counts distinct (p,d). First ties choose smallest p. All counts conditional on p<=10^6.
+Separate JS point-count and root checks:
+p=2621 N=2680 x roots and y²: (65,1584),(271,1694),(1072,2600),(1551,730),(2352,2574),(2558,1368), all y² nonzero squares.
+p=93491 N=94022 x roots and y²: (6819,83947),(14743,60780),(42222,44353),(51271,89028),(78750,46182),(86674,49740), all y² nonzero squares.
+No claim that the standalone Python reconstruction was executed.

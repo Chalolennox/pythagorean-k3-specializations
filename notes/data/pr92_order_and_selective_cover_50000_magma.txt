@@ -1,0 +1,125 @@
+# User-reported Magma runs, 2026-12-04
+## Stage 1: order exclusion
+Magma V2.30-1 seed 2498555407, CPU 0.350; bound 50000; 5131 primes, 542 qualifying, max order 24926, max critical R 24329, 1620 order checks, 9756 gap-two checks. Both PASS.
+R digits excluded surviving aboveR minus plus firstMinus firstPlus
+2 1 0 542 0 0 1 0 307
+3 1 0 542 0 1 0 12281 0
+4 2 0 542 0 0 0 0 0
+5 2 1 541 1 2 1 197 547
+7 3 4 538 4 0 0 0 0
+8 3 6 536 6 0 1 0 14177
+9 4 10 532 10 3 0 83 0
+11 5 16 526 16 0 0 0 0
+13 6 24 518 24 0 0 0 0
+16 6 27 515 27 0 0 0 0
+19 9 41 501 41 0 0 0 0
+25 11 57 485 57 1 0 14177 0
+32 15 83 459 83 0 0 0 0
+50 22 117 425 117 0 0 0 0
+100 41 190 352 189 0 0 0 0
+200 90 278 264 275 1 0 45179 0
+500 218 353 189 348 0 0 0 0
+1000 433 413 129 399 0 0 0 0
+Zero hits certify only truncated emptiness.
+
+## Stage 2: see pr92_arbitrary_gap_subgroup_50000_magma.txt
+Original pasted output preserved, truncated by MagmaCell; regression and 194/200 multiplier summary visible. Initial invalid += script failed parsing; corrected explicit assignments ran.
+
+## Stage 3: threshold and covering (user output)
+======================================
+SUBGROUP THRESHOLD OPTIMIZATION
+======================================
+Prime bound: 50000
+Full orbit check bound: 2000
+Progress p=7933 tested=1000 qualifying=94 accessible=65 clauses=98 CPU=0.540
+Progress p=17401 tested=2000 qualifying=205 accessible=138 clauses=208 CPU=0.640
+Progress p=27479 tested=3000 qualifying=316 accessible=207 clauses=306 CPU=0.760
+Progress p=37847 tested=4000 qualifying=404 accessible=259 clauses=378 CPU=0.870
+Progress p=48623 tested=5000 qualifying=525 accessible=335 clauses=478 CPU=1.020
+
+======================================
+THRESHOLD DISTRIBUTION
+======================================
+Primes tested: 5131
+Qualifying primes: 542
+Accessible primes: 344
+Inaccessible qualifying primes: 198
+Independent full orbit checks: 301
+Unchanged threshold: 90
+Strict improvement: 254
+At most half original threshold: 239
+Improvement above half: 15
+Maximum accessible order threshold: 24329
+Maximum subgroup threshold: 24329
+
+R=2 order_survivors=542 subgroup_survivors=249
+R=5 order_survivors=541 subgroup_survivors=192
+R=10 order_survivors=532 subgroup_survivors=156
+R=20 order_survivors=501 subgroup_survivors=119
+R=32 order_survivors=459 subgroup_survivors=104
+R=50 order_survivors=425 subgroup_survivors=95
+R=100 order_survivors=352 subgroup_survivors=82
+R=200 order_survivors=264 subgroup_survivors=75
+R=500 order_survivors=189 subgroup_survivors=70
+R=1000 order_survivors=129 subgroup_survivors=57
+R=2000 order_survivors=87 subgroup_survivors=46
+R=5000 order_survivors=48 subgroup_survivors=35
+R=10000 order_survivors=19 subgroup_survivors=19
+
+Largest threshold reductions:
+p=42299 order=21129 Rsub=3 Rord=7043 reduction=7040
+p=26119 order=13142 Rsub=2 Rord=6571 reduction=6569
+p=24967 order=12494 Rsub=2 Rord=6247 reduction=6245
+p=47701 order=23708 Rsub=2 Rord=5927 reduction=5925
+p=22807 order=11314 Rsub=2 Rord=5657 reduction=5655
+p=22679 order=11314 Rsub=2 Rord=5657 reduction=5655
+p=22279 order=11246 Rsub=2 Rord=5623 reduction=5621
+p=48311 order=8006 Rsub=2 Rord=4003 reduction=4001
+p=15511 order=7778 Rsub=2 Rord=3889 reduction=3887
+p=35291 order=17665 Rsub=5 Rord=3533 reduction=3528
+p=13127 order=6598 Rsub=2 Rord=3299 reduction=3297
+p=43627 order=21833 Rsub=7 Rord=3119 reduction=3112
+p=30059 order=15005 Rsub=5 Rord=3001 reduction=2996
+p=16963 order=8499 Rsub=3 Rord=2833 reduction=2830
+p=16883 order=8427 Rsub=53 Rord=2809 reduction=2756
+
+======================================
+SELECTIVE PRIME-POWER COVER
+======================================
+Unique clauses: 491
+Singleton clauses: 93
+Mandatory index digits: 287
+
+======================================
+INDEX COMPRESSION RESULTS
+======================================
+Full LCM digits: 10592
+All qualifying reflection LCM digits: 688
+Accessible reflection LCM digits: 585
+Mandatory lower bound digits: 287
+Greedy index digits: 298
+Optimized index digits: 298
+Greedy steps: 8
+Redundant prime factors removed: 0
+Optimized/full log-height ratio=0.028054510327538964358
+Optimized/reflection log-index ratio=0.50847640944188585388
+GLOBAL COVER OPTIMALITY: OPEN
+Optimized index:
+1410981193743058943224135850199698314135389848272275424600521280028391489486688799114118555845387313558060833027938643925066474044760702721971800773126832448012053067213133216997120565552971666611557603692850380620810517634614907110344107965425908925014261909516369051088932712490165483946807324000
+PREVIOUS MAGMA REGRESSION: PASS
+
+======================================
+THRESHOLD EQUIVALENCES: PASS
+GAP TWO DISJOINTNESS: PASS
+COVERING CONDITIONS: PASS
+ALL MULTIPLIER EXCLUSIONS: PASS
+DIRECT EC VERIFICATION: PASS
+TOTAL CPU: 1.180
+======================================
+Both neighbor signatures are empty
+within the specified prime bound.
+No global emptiness claim.
+
+# 1.8s · Magma V2.30-1 | 1.28s | 32.09MB | seed 1779570369
+
+Log-height ratio label in original output refers to log index, not log rational-coordinate height.

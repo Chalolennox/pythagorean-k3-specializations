@@ -1,0 +1,7 @@
+2R = (Fraction(25, 4), Fraction(-35, 8))
+m=1: t=-1/2 w=1/2 s=6 F*=7  gamma=-3w^2 OK, d_full=s^2 OK, witness identity OK
+m=2: t=25/24 w=-35/144 s=420 F*=11673602351  gamma=-3w^2 OK, d_full=s^2 OK, witness identity OK
+m=3: t=-529/2738 w=-35673/101306 s=7919406 F*=30235053112133498741  gamma=-3w^2 OK, d_full=s^2 OK, witness identity OK
+m=4: t=1442401/117600 w=1726556399/49392000 s=1450307375160 F*=7200227466112124925097913468082254401  gamma=-3w^2 OK, d_full=s^2 OK, witness identity OK
+genus of cover (RH): 3
+ALL CHECKS PASSED

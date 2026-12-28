@@ -1,0 +1,8 @@
+B=100 primes=23 active=1 centres=999000 mean_eligible=0.102563 tail_odd=896540/999001 (0.897437) forcing_ones=204922/999000 (0.205127) 00/01/10/11=[794078, 102461, 102461, 0] changed_since_last=-
+B=1000 primes=166 active=8 centres=999000 mean_eligible=0.238407 tail_odd=796926/999001 (0.797723) forcing_ones=339802/999000 (0.340142) 00/01/10/11=[627024, 169901, 169901, 32174] changed_since_last=120296
+B=10000 primes=1227 active=74 centres=999000 mean_eligible=0.348217 tail_odd=739440/999001 (0.740179) forcing_ones=393644/999000 (0.394038) 00/01/10/11=[542617, 196822, 196822, 62739] changed_since_last=98560
+B=20000 primes=2260 active=156 centres=999000 mean_eligible=0.392981 tail_odd=719305/999001 (0.720024) forcing_ones=409704/999000 (0.410114) 00/01/10/11=[514452, 204852, 204852, 74844] changed_since_last=42775
+B=50000 primes=5131 active=344 centres=999000 mean_eligible=0.441590 tail_odd=702264/999001 (0.702966) forcing_ones=422898/999000 (0.423321) 00/01/10/11=[490814, 211449, 211449, 85288] changed_since_last=46367
+B=100000 primes=9590 active=642 centres=999000 mean_eligible=0.470034 tail_odd=691161/999001 (0.691852) forcing_ones=431234/999000 (0.431666) 00/01/10/11=[475543, 215617, 215617, 92223] changed_since_last=27651
+B=200000 primes=17982 active=1191 centres=999000 mean_eligible=0.498367 tail_odd=680560/999001 (0.681241) forcing_ones=438614/999000 (0.439053) 00/01/10/11=[461252, 219307, 219307, 99134] changed_since_last=27527
+PASS finite cutoff only; no large integer factorization. wall=10.513s

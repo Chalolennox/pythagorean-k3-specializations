@@ -1,0 +1,6 @@
+n = 1 classes hit: 20 of 64
+n = 2 classes hit: 64 of 64
+n = 3 classes hit: 64 of 64
+n = 6 classes hit: 64 of 64
+n = 9 classes hit: 64 of 64
+PASS

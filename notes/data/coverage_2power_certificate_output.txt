@@ -1,0 +1,27 @@
+m= 2 split primes tested= 9 rank= 3
+113 15 26 2 (26, 10, 12) (1, -1, -1) 6
+233 89 61 116 (61, 204, 131) (-1, 1, 1) 1
+233 144 61 116 (61, 149, 131) (-1, -1, 1) 3
+PASS all seven square products excluded; full m-division and character independent.
+m= 4 split primes tested= 4 rank= 3
+113 15 26 2 (26, 10, 12) (1, -1, -1) 6
+257 16 112 105 (112, 95, 46) (-1, 1, 1) 1
+257 241 112 105 (112, 127, 46) (-1, -1, 1) 3
+PASS all seven square products excluded; full m-division and character independent.
+m= 8 split primes tested= 5 rank= 3
+1201 49 276 185 (276, 226, 168) (-1, -1, 1) 3
+1201 1152 276 185 (276, 324, 168) (-1, 1, 1) 1
+2129 372 365 176 (365, 2121, 2015) (1, 1, -1) 4
+PASS all seven square products excluded; full m-division and character independent.
+m= 16 split primes tested= 27 rank= 3
+2113 65 1233 1025 (1233, 1167, 957) (-1, 1, 1) 1
+2113 2048 1233 1025 (1233, 1297, 957) (-1, -1, 1) 3
+266369 32776 112449 106879 (112449, 79672, 88917) (-1, 1, -1) 5
+PASS all seven square products excluded; full m-division and character independent.
+m= 32 split primes tested= 11 rank= 3
+295873 9263 58677 116938 (58677, 49413, 138477) (-1, -1, -1) 7
+295873 286610 58677 116938 (58677, 67939, 138477) (-1, 1, -1) 5
+556289 110388 531836 203313 (531836, 421447, 141424) (1, 1, -1) 4
+PASS all seven square products excluded; full m-division and character independent.
+m= 64 split primes tested= 11 rank= 0
+INCOMPLETE: no assertion of containment or independence.

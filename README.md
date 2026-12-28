@@ -178,3 +178,86 @@ MIT, see `LICENSE`. This covers the code, the data and the text.
 ## Citation
 
 See `CITATION.cff`.
+
+### Problem H: December 1 research replay (human review pending)
+
+- [Fourier tails](notes/PROBLEM_H_FOURIER_TAILS_2026-12-01.md) and [consolidated Magma replay](code/magma/problem_h_fourier_replay.m).
+- [Normalized Fourier experiment](notes/KUMMER_NORMALIZED_FOURIER_1E7_2026-12-01.md) and [owner transcript reconstructed from chat and preserved tables](notes/data/normalized_fourier_1e7_owner_output.txt). Exact flat-array source recovery pending; consolidated replay is not that source.
+- [Active-order diagonal bounds](notes/KUMMER_ACTIVE_ORDER_DIAGONAL_2026-12-01.md): conditional on characteristic-zero independence, human review pending. No global parity result.
+
+Magma runs are owner-executed, not CI tests.
+
+
+### Torus correction research replay (PR #92, December 2026)
+
+These are research-branch results, not a solution of Problem H. See the [AI review and replay report](notes/REVIEW_TORUS_LIFTED_BLOCK_AND_CERTIFICATES_2026-12-07.md) and [growing-order truncation bound](notes/TORUS_GROWING_ORDER_FULL_CORRECTION_2026-12-07.md). No independent human review.
+
+| Replay from the repository root | Dependencies | Observed runtime / scope |
+| --- | --- | --- |
+| python code/verify/torus_target_order_resultant.py | Python 3, SymPy | 0.12 s local replay; orders 2–6 and order-9 diagnostics |
+| g++ -O3 code/verify/torus_exceptional_order_certificate.cpp -lgmpxx -lgmp -o /tmp/torus_order && /tmp/torus_order 450 | C++, GMP development headers | 23.3 s local replay; all 36 gcd rows |
+| g++ -O3 code/verify/torus_primary_aligned_order_scan.cpp -lgmpxx -lgmp -o /tmp/torus_aligned && /tmp/torus_aligned 8 | C++, GMP development headers | Archived first-primary-layer result; runtime not remeasured in this review |
+| python code/verify/torus_first_block_log_quotient.py 20000 | Python 3 standard library | Claude replay about 11 s; regular-prime scan, exceptional primes reported separately |
+| g++ -O2 code/verify/torus_exceptional_scan.cpp -o /tmp/torus_exceptional && /tmp/torus_exceptional 100000 | C++ compiler supporting __int128 | Claude replay about 0.6 s; no fresh replay of the two-million bound |
+
+The first two replays match the corresponding archived arithmetic; the remaining runtime and execution status are explicitly distinguished. These commands are manual research replays, not additional validated CI targets. The local lifting, higher-rank and conditional Vojta arguments still require mathematical review. The external 30m archive is not supplied by this table.
+
+### PR #92 norm and doubling checks
+
+AI-assisted with ChatGPT. Proof given in the linked research notes, independent human review pending. **Observed** on 28 December 2026 with Python 3.12.16, SymPy 1.14.0, NumPy 2.3.5 and g++ with assertions enabled. Run each header command from the repository root. Approximate seconds exclude compilation. The three density calculations read the linked scan outputs. For an independent replay, redirect the scan output to a temporary file and pass its path instead. The finite sieves leave primes above the cutoff uncontrolled.
+
+| Program | Dependencies | Seconds | Replay |
+|---|---|---:|---|
+| [dyadic_seed_return_certificate.py](code/verify/dyadic_seed_return_certificate.py) | SymPy | 0.8 | [Output](notes/data/pr92_dyadic_seed_return_certificate.txt) |
+| [dyadic_seed_return_density.py](code/verify/dyadic_seed_return_density.py) | NumPy | 0.2 | [Output](notes/data/pr92_dyadic_seed_return_density.txt) |
+| [dyadic_seed_return_scan.cpp](code/verify/dyadic_seed_return_scan.cpp) | C++17 | 2 | [Output](notes/data/pr92_dyadic_seed_return_scan.txt) |
+| [full_multinorm_integer_witnesses.py](code/verify/full_multinorm_integer_witnesses.py) | standard library | 0.03 | [Output](notes/data/pr92_full_multinorm_integer_witnesses.txt) |
+| [multinorm_conic_surface.py](code/verify/multinorm_conic_surface.py) | SymPy | 1.1 | [Output](notes/data/pr92_multinorm_conic_surface.txt) |
+| [norm_translation_clock_scan.cpp](code/verify/norm_translation_clock_scan.cpp) | C++17 | 2.8 | [Output](notes/data/pr92_norm_translation_clock_scan.txt) |
+| [norm_translation_conditional_crt.py](code/verify/norm_translation_conditional_crt.py) | NumPy | 3.5 | [Output](notes/data/pr92_norm_translation_conditional_crt.txt) |
+| [orbit_allocation_density.py](code/verify/orbit_allocation_density.py) | standard library | 4.6 | [Output](notes/data/pr92_orbit_allocation_density.txt) |
+| [orbit_allocation_scan.cpp](code/verify/orbit_allocation_scan.cpp) | C++17 | 6.4 | [Output](notes/data/pr92_orbit_allocation_scan.txt) |
+| [projective_sphere_doubling_resultant.py](code/verify/projective_sphere_doubling_resultant.py) | SymPy | 0.5 | [Output](notes/data/pr92_projective_sphere_doubling_resultant.txt) |
+| [rational_conic_allocation_sieve.py](code/verify/rational_conic_allocation_sieve.py) | SymPy, NumPy | 0.7 | [Output](notes/data/pr92_rational_conic_allocation_sieve.txt) |
+| [rational_conic_norm_comparison.py](code/verify/rational_conic_norm_comparison.py) | SymPy | 0.6 | [Output](notes/data/pr92_rational_conic_norm_comparison.txt) |
+
+#### Research notes from 8 December
+
+- [Actual component norms on the positive spherical octant (2026-12-08)](notes/ROOT_PARITY_ACTUAL_NORM_MAGNITUDES_2026-12-08.md)
+- [Central norm state versus constant norm controls: finite intersection with element norms (2026-12-08)](notes/ROOT_PARITY_CENTRE_NORM_INTERSECTION_2026-12-08.md)
+- [Pairing component counts: candidate-field balance and finite scan (2026-12-08)](notes/ROOT_PARITY_COMPONENT_PAIRING_BALANCE_2026-12-08.md)
+- [Common-field norm translation without equality of values (2026-12-08)](notes/ROOT_PARITY_CONSTANT_CONTROL_NORM_TRANSLATION_2026-12-08.md)
+- [Dyadic seed 3P: prime-uniform local return theorem and exact exponent sieve (2026-12-08)](notes/ROOT_PARITY_DYADIC_SEED_RETURN_2026-12-08.md)
+- [Even multiples: dyadic correction and obstruction on all doubling covers (2026-12-08)](notes/ROOT_PARITY_EVEN_MULTIPLE_MULTINORM_2026-12-08.md)
+- [When can a second elliptic law intersect the original rational circle orbit infinitely? (2026-12-08)](notes/ROOT_PARITY_FULL_CIRCLE_INTERSECTION_CLASSIFICATION_2026-12-08.md)
+- [Full rational unit circle: infinite norm translations by the congruent-number-6 curve (2026-12-08)](notes/ROOT_PARITY_FULL_CIRCLE_NORM_TRANSLATION_FAMILY_2026-12-08.md)
+- [Explicit full integer multinorm witnesses at 3P, 6P, 9P (2026-12-08)](notes/ROOT_PARITY_FULL_MULTINORM_INTEGER_WITNESSES_2026-12-08.md)
+- [All affine multiplication covers and finite algebraic witness curves (2026-12-08)](notes/ROOT_PARITY_MULTINORM_ALL_CURVE_OBSTRUCTION_2026-12-08.md)
+- [Moving norm multipliers: quadric bundle and a fitted conic surface (2026-12-08)](notes/ROOT_PARITY_MULTINORM_CONIC_SURFACE_2026-12-08.md)
+- [Intrinsic squarefree norm allocations and finiteness of fixed ratio squareclasses (2026-12-08)](notes/ROOT_PARITY_MULTINORM_SQUAREFREE_RATIO_FINITENESS_2026-12-08.md)
+- [Three canonical sign components as nested ideal norms and spherical states (2026-12-08)](notes/ROOT_PARITY_NORM_SPHERE_2026-12-08.md)
+- [Central norm-sphere point: exact criterion and finite exclusion sieve (2026-12-08)](notes/ROOT_PARITY_NORM_SPHERE_CENTRE_2026-12-08.md)
+- [Two-field multinorm formulation of norm-translation recurrence (2026-12-08)](notes/ROOT_PARITY_NORM_TRANSLATION_MULTINORM_2026-12-08.md)
+- [Common-field norm recurrence: forbidden-prime sieve and power-suborbit obstruction (2026-12-08)](notes/ROOT_PARITY_NORM_TRANSLATION_RECURRENCE_SIEVE_2026-12-08.md)
+- [Actual orbit allocation: square-coordinate mass and exact CRT density bound (2026-12-08)](notes/ROOT_PARITY_ORBIT_ALLOCATION_SIEVE_TRANSFER_2026-12-08.md)
+- [Transfer to the elliptic orbit: conditional CRT component sieve and Fourier variance criterion (2026-12-08)](notes/ROOT_PARITY_ORBIT_CONDITIONAL_CRT_SIEVE_2026-12-08.md)
+- [Norm-one Pell dynamics: recurrence and separation from neutral eligible support (2026-12-08)](notes/ROOT_PARITY_PELL_NORM_ONE_SEPARATION_2026-12-08.md)
+- [Projective norm sphere and elliptic doubling: exact no-cancellation law (2026-12-08)](notes/ROOT_PARITY_PROJECTIVE_SPHERE_DOUBLING_LAW_2026-12-08.md)
+- [Reverse generalization: projective constant-field norm law on the positive sphere (2026-12-08)](notes/ROOT_PARITY_PROJECTIVE_SPHERE_NORM_LAW_2026-12-08.md)
+- [Free quadric bundle: splitting invariant and primitive multinorm criterion (2026-12-08)](notes/ROOT_PARITY_QUADRIC_PRIMITIVE_MULTINORM_2026-12-08.md)
+- [Rational-conic allocation sieve and reflection symmetry (2026-12-08)](notes/ROOT_PARITY_RATIONAL_CONIC_ALLOCATION_SIEVE_2026-12-08.md)
+- [Rational Pythagorean conic as compatible norm-law comparison domain (2026-12-08)](notes/ROOT_PARITY_RATIONAL_CONIC_COMPATIBLE_NORM_LAW_2026-12-08.md)
+- [Residual completely split norm filtration retaining the central 9P case (2026-12-08)](notes/ROOT_PARITY_RESIDUAL_NORM_FILTRATION_2026-12-08.md)
+
+#### Component scans and scope
+
+**Observed on 28 December 2026.** From the repository root, compile either C++ file below with g++ -O3 -std=c++17 and run the binary with arguments 50000 1000000. Run the two JavaScript files with Node.js from the same root. The checks use the archived factors and assume their primality. Times exclude compilation.
+
+| Program | Seconds | Result |
+|---|---:|---|
+| [Component pairs](code/verify/component_pair_scan.cpp) | 3.2 | [All ten rows](notes/data/pr92_component_pair_scan.csv) match the note |
+| [Residual scan](code/verify/residual_norm_scan.cpp) | 2.7 | [CSV](notes/data/residual_norm_scan.csv) reproduced byte for byte |
+| [Norm values](code/verify/root_parity_norm_values.js) | 0.24 | [CSV](notes/data/root_parity_norm_values.csv) reproduced byte for byte |
+| [Sphere](code/verify/root_parity_sphere.js) | 0.24 | [Original and translated states](notes/data/pr92_root_parity_sphere.csv) |
+
+The [earlier activation proposal](notes/PROBLEM_H_GRH_CONDITIONAL_ACTIVATION_PARITY_2026-12-07.md) is withdrawn for its stated arithmetic sectors, which are eventually empty. Only formal estimates survive. The [smooth-order reduction](notes/PROBLEM_H_GRH_SMOOTH_ORDER_PART_REDUCTION_2026-12-07.md) records the remaining range.

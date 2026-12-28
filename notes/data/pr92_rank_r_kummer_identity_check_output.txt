@@ -1,0 +1,6 @@
+m = 3 r = 2 ok
+m = 4 r = 2 ok
+m = 5 r = 2 ok
+m = 3 r = 3 ok
+m = 4 r = 3 ok
+PASS

@@ -1,0 +1,8 @@
+l = 5 count 24 <= bound 85090.2
+l = 7 count 8 <= bound 31098.9
+l = 11 count 0 <= bound 8085.2
+l = 13 count 1 <= bound 4928.3
+l = 17 count 0 <= bound 2222.3
+l = 19 count 0 <= bound 1588.1
+l = 23 count 0 <= bound 902.3
+PASS

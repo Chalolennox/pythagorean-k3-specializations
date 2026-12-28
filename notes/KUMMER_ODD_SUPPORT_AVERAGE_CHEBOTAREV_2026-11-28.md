@@ -1,0 +1,15 @@
+# Odd support and average Chebotarev
+Proof given, human review pending. Complements Addenda 27, 30, 31. No full support theorem claimed.
+
+For odd prime q let C_q count exact-order-q characters of Q=J(F_p)/<P>, F_q=C_q/(q-1), mu_q=1/(q(q-1)). Then 1[q|I]<=F_q. Existing monomial Hecke GRH estimate for C_q has error O_F(q² sqrt X polylog(qX)); dividing by q-1 and summing over primes L<q<=Y yields normalized upper bound O_F(1/(L log L)+Y² X^-1/2 polylog X). Thus unweighted support is controlled through X^(1/4-epsilon), improving the 1/6 cutoff (which remains the weighted L1 cutoff).
+
+Full rational q-torsion implies p=1 mod q and q²|#J(F_p). For p~X,q~Y<=O(sqrt X), write #J=j q². Hasse gives O(X/Y²) possible j and O(sqrt X/Y+1) integers p per j satisfying the progression. Summing over q gives O(X^(3/2)/Y²+X/Y), negligible normalized for Y>X^(1/4+epsilon). This does not cover the transition or cyclic obstruction. Rank-one g-I has unique projective annihilator lambda; q|I iff lambda a_P=0. No p=1 mod q constraint in this case. Existing height estimate O(D³/log X) for ord_p P<=D controls q>X^(2/3+epsilon).
+
+## Corrected Haar variance
+In unrestricted full affine Haar model F_q takes values 0,1,q+1. The last event has probability r=1/(q²|GL2(F_q)|), where |GL2|=q(q-1)²(q+1). Therefore E F_q²=mu_q+q(q+1)r=1/(q(q-1))+1/(q²(q-1)²), and Var F_q=mu_q exactly. This corrects an algebraic simplification error in the chat (the earlier claimed 1/(q-1)² is false). Over determinant-restricted base fields the exact second moment can differ; uniform O(q^-2) follows by finite-index comparison. Under independent unrestricted affine factors, Var sum_{Y<q<=2Y} F_q ~ 1/(Y log Y) up to constant factors. Haar independence is not arithmetic independence.
+
+## Average Chebotarev attempt
+E_q(X)=sum_{Np<=X}F_q-mu_q pi_F(X). Hypothetical signed bound |sum_{Y<q<=2Y} E_q| << sqrt X Y^(3/2+epsilon) extends cutoff to 1/3, not 2/3. To reach 2/3 by this form requires exponent 3/4 (with margin). No such bound proved. Naive arithmetic second moment of sum(F_q-mu_q) uses mixed monomial characters at qr, normalized degree O(qr); summing pair errors O(Y^4 sqrt X polylog) yields only 1/8. No improvement. These estimates conditional on stated Hecke GRH and uniform conductors. No literature theorem asserted without verification.
+
+## One-sided application
+Given Supp (unweighted odd support tail), bounded capped finite-primary weights f=min(M, product of fixed-primary exact weights with exponent cutoffs) satisfy W>=f-M 1[omitted odd index prime]. Fixed-level Chebotarev, then removing exponent cutoffs, Supp with fixed M, infinite Haar convergence and monotone convergence as M grows yield liminf arithmetic mean W>=1. Thus extreme weighted tails unnecessary for this lower bound. Full accessibility requires all prime powers, not merely U in qQ for each q: the latter condition alone is insufficient when q² divides exponent. A weaker valid support hypothesis is that the density of primes with U nonzero in some omitted q-primary quotient tends to zero. Neither hypothesis proved. Support divergence does not imply global parity variation. No Problem H conclusion.

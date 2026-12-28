@@ -1,0 +1,1 @@
+Y=60000000 affected primes=6146 classes tested=4039656 sextic hits=0 eligible hits=0

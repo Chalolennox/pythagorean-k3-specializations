@@ -1,0 +1,27 @@
+exact p_r: [(0, 0.0), (1, 0.625), (2, 0.1875), (3, 0.140625), (4, 0.01953125), (5, 0.017578125), (6, 0.007080078125), (7, 0.001922607421875), (8, 0.0005645751953125)]  sum 1.0  E[2^r] 4.999999999959755
+unweighted total 131581 mean 2^r 4.788837294138212
+  r=1: observed 84424 expected 82238.1 z=+7.62
+  r=2: observed 23582 expected 24671.4 z=-6.94
+  r=3: observed 17672 expected 18503.6 z=-6.11
+  r=4: observed 2606 expected 2569.9 z=+0.71
+  r=5: observed 2090 expected 2312.9 z=-4.64
+  r=6: observed 882 expected 931.6 z=-1.63
+  r=7: observed 241 expected 253.0 z=-0.75
+  r=8: observed 64 expected 74.3 z=-1.19
+  r=9: observed 16 expected 19.2 z=-0.73
+  r=10: observed 3 expected 5.1 z=-0.95
+  r=11: observed 1 expected 1.3 z=-0.27
+  sum z^2 = 171.6 over 10 cells
+weighted by n_p total 165866 mean 2^r 4.978705702193337
+  r=1: observed 103681 expected 103666.2 z=+0.05
+  r=2: observed 31149 expected 31099.9 z=+0.28
+  r=3: observed 23256 expected 23324.9 z=-0.45
+  r=4: observed 3173 expected 3239.6 z=-1.17
+  r=5: observed 2938 expected 2915.6 z=+0.41
+  r=6: observed 1219 expected 1174.3 z=+1.30
+  r=7: observed 330 expected 318.9 z=+0.62
+  r=8: observed 95 expected 93.6 z=+0.14
+  r=9: observed 18 expected 24.2 z=-1.26
+  r=10: observed 5 expected 6.5 z=-0.58
+  r=11: observed 2 expected 1.6 z=+0.28
+  sum z^2 = 5.9 over 10 cells

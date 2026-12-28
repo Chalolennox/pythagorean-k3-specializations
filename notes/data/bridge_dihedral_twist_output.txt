@@ -1,0 +1,12 @@
+PASS resultant, relative norm identity, cubic real roots and local cubic polynomial
+original obstruction row real 1 1 -1
+original obstruction row 23:+5 -1 -1 1
+original obstruction row 23:-5 1 -1 -1
+excluded central extension coefficients 0 0 at 23:+5
+excluded central extension coefficients 0 1 at real,23:+5,23:-5
+excluded central extension coefficients 1 0 at 23:-5
+excluded central extension coefficients 1 1 at real
+twist PASS 23:+5
+twist PASS 23:-5
+twist PASS 3:+1 and 3:-1 (local norm inputs)
+PASS exact local checks; dyadic/remaining-23 projection and global proof in note

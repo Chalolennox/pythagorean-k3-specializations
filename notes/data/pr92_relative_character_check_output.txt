@@ -1,0 +1,23 @@
+A: tail laws Pr(I>=2^R), E[I 1(I>=2^R)], Pr(W>=2^R), R=11..39: PASS
+A: E W = G(1) = 1  E W^2 = G(2) = 5  Pr(W>0) = G(1/2) = 7118798977/18790481920 0.37885132522455284
+A: E W^s, s=0.5: direct 0.5944985693  G(2^(s-1)) 0.5944985693
+A: E W^s, s=1.5: direct 1.9268755715  G(2^(s-1)) 1.9268755715
+A: E W^s, s=2.5: direct 25.8238140142  G(2^(s-1)) 25.8238140143
+B: q=3, 60000 samples (Monte Carlo; sd of E B about 1/sqrt(T) times a few)
+   k=1  E n_k 1.3312 (exact 1.3333)   E B 0.9996 (1)   E D 0.11055 (exact 0.11111)
+   k=2  E n_k 1.4442 (exact 1.4444)   E B 0.9998 (1)   E D 0.04938 (exact 0.04938)
+   k=3  E n_k 1.4880 (exact 1.4815)   E B 0.9976 (1)   E D 0.01816 (exact 0.01783)
+   E R_q 0.11055 (exact 0.11111)
+B: q=5, 30000 samples (Monte Carlo; sd of E B about 1/sqrt(T) times a few)
+   k=1  E n_k 1.1980 (exact 1.2000)   E B 0.9982 (1)   E D 0.03997 (exact 0.04000)
+   k=2  E n_k 1.2380 (exact 1.2400)   E B 0.9992 (1)   E D 0.00955 (exact 0.00960)
+   k=3  E n_k 1.2513 (exact 1.2480)   E B 0.9992 (1)   E D 0.00202 (exact 0.00198)
+   E R_q 0.03997 (exact 0.04000)
+C: q=3 |G|=3888   max|C_q - (Pi+(q-1)Th_10)/q| = 9.96e-16   max|A_q - sum_k Th_k1/q| = 9.69e-16
+   Gram matrix of Theta_(1,0), Theta_(k,1), k=0..2 (rounded): diagonal [1.0, 1.0, 1.0, 1.0], max off-diagonal 2.65e-17
+   <Pi,Theta> max |.| = 4.13e-16;  <Pi,Pi> = 3.0000 (Pi is inflated from GL_2, so disjoint from Theta; degree 8)
+   L(R_q) = 5.333333 vs 2(q^2-1)/q = 5.333333;  L(C_q/(q-1)) = 4.000000 vs q+1 = 4
+C: q=5 |G|=300000   max|C_q - (Pi+(q-1)Th_10)/q| = 1.60e-15   max|A_q - sum_k Th_k1/q| = 1.41e-15
+   Gram matrix of Theta_(1,0), Theta_(k,1), k=0..4 (rounded): diagonal [1.0, 1.0, 1.0, 1.0, 1.0, 1.0], max off-diagonal 1.04e-17
+   <Pi,Theta> max |.| = 2.15e-16;  <Pi,Pi> = 5.0000 (Pi is inflated from GL_2, so disjoint from Theta; degree 24)
+   L(R_q) = 9.600000 vs 2(q^2-1)/q = 9.600000;  L(C_q/(q-1)) = 6.000000 vs q+1 = 6

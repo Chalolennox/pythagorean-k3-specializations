@@ -1,0 +1,6 @@
+cubic-times-cubic factorisations of D with |a|<=200: [] (parity argument shows none exist)
+p 7 root 3 symbol of (1-t)(1+t^2): 1
+p 7 root 4 symbol of (1-t)(1+t^2): -1
+p 2621 #J 2680 rational targets 6 pairs/signs with order>2: 30 of 30
+p 93491 #J 94022 rational targets 6 pairs/signs with order>2: 30 of 30
+gcd of #J: 2

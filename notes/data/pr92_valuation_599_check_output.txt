@@ -1,0 +1,8 @@
+order of P mod 599: 306
+n=9  v599(D(t_n))=1  (trusted 599-adic digits: 80 of 80)
+  chi_599(n=9) = -1 ; t mod 599^2 = 325759
+  mod p^2: t=325759 D=5391  D/p=9  D'(t) mod p=157
+n=315  v599(D(t_n))=1  (trusted 599-adic digits: 80 of 80)
+  mod p^2: t=159237 D=53910  D/p=90  D'(t) mod p=157
+n=40707  v599(D(t_n))=2  (trusted 599-adic digits: 80 of 80)
+  mod p^2: t=65194 D=0  D/p=0  D'(t) mod p=157

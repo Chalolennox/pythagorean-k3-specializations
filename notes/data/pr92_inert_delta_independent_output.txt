@@ -1,0 +1,33 @@
+307 163 23 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True ('exact v_p(F_h)=1:', True)
+467 227 94 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+541 288 8 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True ('exact v_p(F_h)=1:', True)
+631 338 6 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True ('exact v_p(F_h)=1:', True)
+1283 635 312 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+1483 761 221 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+1493 748 276 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+1747 899 147 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+1811 313 77 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+2131 1031 13 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True ('exact v_p(F_h)=1:', True)
+2179 1075 702 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+2267 383 59 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True ('exact v_p(F_h)=1:', True)
+2339 1171 567 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+2851 1451 5 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True ('exact v_p(F_h)=1:', True)
+2999 1482 968 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+3011 1491 182 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+3083 1549 665 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+3491 1735 1322 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+3907 661 132 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+4003 2003 995 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+4987 2529 1034 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+5227 2633 393 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+5519 677 85 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+5779 2903 642 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+6011 3033 2069 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+6203 3153 2657 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+6421 3244 184 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+6841 1723 339 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+6871 3450 1502 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+6907 1151 138 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+7499 3833 1344 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+8147 4087 292 rP=O mod p: True t_{h+k pr}=t_h mod p^2: True v_p(D(t_h))=1: True chi=-1: True 
+rows failing: 0 of 32

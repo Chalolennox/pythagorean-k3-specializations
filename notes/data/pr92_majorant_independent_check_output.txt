@@ -1,0 +1,3 @@
+local inequality ok on 20000 random (l-group, u, level) triples
+product majorant and Moebius identity ok on 5000 random composite cases
+PASS

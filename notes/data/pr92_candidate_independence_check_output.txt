@@ -1,0 +1,13 @@
+(1) p=2621  roots [65, 271, 1072, 1551, 2352, 2558]  all cubic values nonzero squares: True  #J = 2680
+(1) p=93491  roots [6819, 14743, 42222, 51271, 78750, 86674]  all cubic values nonzero squares: True  #J = 94022
+    gcd(2680, 94022) = 2 ; 94022 % 2621 = 2287 ; 2680 % 93491 = 2680
+(2) primes examined 33857, h splits completely at 1386 (0.04094; 1/24 = 0.04167)
+(3) primes with six roots tested (p < 4e5): 1386;  weight distribution of #{i : c_i non-residue}:
+    weight 0: observed 24, Binomial(6,1/2) expected 21.7
+    weight 1: observed 130, Binomial(6,1/2) expected 129.9
+    weight 2: observed 320, Binomial(6,1/2) expected 324.8
+    weight 3: observed 428, Binomial(6,1/2) expected 433.1
+    weight 4: observed 320, Binomial(6,1/2) expected 324.8
+    weight 5: observed 138, Binomial(6,1/2) expected 129.9
+    weight 6: observed 26, Binomial(6,1/2) expected 21.7
+    chi-square (6 dof) = 1.83; parity of weight: even 690, odd 696

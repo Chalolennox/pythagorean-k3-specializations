@@ -1,0 +1,40 @@
+cubic discriminant 452709 squareclass 69
+local signed sextic symbols mod 3 period 3 residues 0..r-1 [1, -1, -1]
+local signed sextic symbols mod 23 period 10 residues 0..r-1 [1, -1, 0, 1, -1, -1, -1, 1, 0, -1]
+p23 first lift n=2,12,22 normalized digits [7, 20, 10] unit slope 13
+valuation 1 root class 2 modulus 10 opposite units [(42, 13), (2, 7)]
+valuation 2 root class 32 modulus 230 opposite units [(32, 9), (262, 22)]
+valuation 3 root class 3942 modulus 5290 opposite units [(3942, 12), (14522, 15)]
+valuation 4 root class 83292 modulus 121670 opposite units [(448302, 13), (83292, 20)]
+valuation 5 root class 326632 modulus 2798410 opposite units [(3125042, 12), (326632, 22)]
+PASS exact reciprocity n=1..40 [((0, -1), 15), ((0, 1), 17), ((1, -1), 2), ((1, 1), 5), ((2, -1), 1)]
+PASS archive 24 hashes 202601 active primes
+window 0 200000 total 1.105887740801
+class -1 primes 1081 E 0.183318337384 J 0.206253189128 total share 0.352270409 signed 0.022934851744
+class 0 primes 1 E 0.000000000000 J 0.200000000000 total share 0.180850183 signed 0.200000000000
+class 1 primes 859 E 0.315062506136 J 0.201253708154 total share 0.466879408 signed -0.113808797982
+window 0 1000000 total 1.229734836330
+class -1 primes 4724 E 0.213253148669 J 0.239581955366 total share 0.368238006 signed 0.026328806697
+class 0 primes 1 E 0.000000000000 J 0.200000000000 total share 0.162636687 signed 0.200000000000
+class 1 primes 3831 E 0.345906477716 J 0.230993254579 total share 0.469125307 signed -0.114913223137
+window 0 5000000 total 1.339021899373
+class -1 primes 20564 E 0.239064379366 J 0.266639475460 total share 0.377666605 signed 0.027575096094
+class 0 primes 1 E 0.000000000000 J 0.200000000000 total share 0.149362755 signed 0.200000000000
+class 1 primes 17334 E 0.374465344496 J 0.258852700051 total share 0.472970640 signed -0.115612644446
+window 0 30000000 total 1.450419015716
+class -1 primes 110103 E 0.266930441529 J 0.295071131164 total share 0.387475320 signed 0.028140689634
+class 0 primes 1 E 0.000000000000 J 0.200000000000 total share 0.137891187 signed 0.200000000000
+class 1 primes 92497 E 0.401890396609 J 0.286527046414 total share 0.474633493 signed -0.115363350195
+window 200000 30000000 total 0.344531274915
+class -1 primes 109022 E 0.083612104145 J 0.088817942036 total share 0.500477195 signed 0.005205837890
+class 0 primes 0 E 0.000000000000 J 0.000000000000 total share 0.000000000 signed 0.000000000000
+class 1 primes 91638 E 0.086827890474 J 0.085273338260 total share 0.499522805 signed -0.001554552214
+window 1000000 30000000 total 0.220684179386
+class -1 primes 105379 E 0.053677292860 J 0.055489175798 total share 0.494672835 signed 0.001811882937
+class 0 primes 0 E 0.000000000000 J 0.000000000000 total share 0.000000000 signed 0.000000000000
+class 1 primes 88666 E 0.055983918893 J 0.055533791834 total share 0.505327165 signed -0.000450127059
+window 10000000 30000000 total 0.066899940698
+class -1 primes 70545 E 0.016560956079 J 0.017013937555 total share 0.501867315 signed 0.000452981475
+class 0 primes 0 E 0.000000000000 J 0.000000000000 total share 0.000000000 signed 0.000000000000
+class 1 primes 59400 E 0.016591726430 J 0.016733320634 total share 0.498132685 signed 0.000141594204
+PASS finite diagnostic; discriminant component exact, residual split-cubic parity open

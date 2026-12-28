@@ -1,0 +1,10 @@
+owner's compatible lifts: det mod 16 equals the listed character values: ok
+chi16: Gamma_8 -> (Z/16)^x is a homomorphism lifting det mod 8: ok
+|Gamma_16| = 8192, 32 per coset, closed under products (20000 random pairs): ok
+Smith table of rebuilt Gamma_16:
+  [0, 5120, 512, 384, 128]
+  [0, 1024, 768, 0, 0]
+  [0, 0, 64, 120, 40]
+  [0, 0, 0, 22, 9]
+  [0, 0, 0, 0, 1]
+matches the owner's certified table: PASS

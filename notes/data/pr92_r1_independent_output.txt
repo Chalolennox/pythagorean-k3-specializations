@@ -1,0 +1,23 @@
+# Independent checks of the archived R1 (Claude, 2026-12-05)
+SHA256 70cc7f4f6d2fe7cafeb62db2f279275e6a14c17333b2c7e6751ac17d801589d7
+v_2(R1) = 538200, v_599(R1) = 2
+bits(R1/(2^v2 599^2)) ~ 111076454.5 (archive: 111076454)
+SHA256 70cc7f4f6d2fe7cafeb62db2f279275e6a14c17333b2c7e6751ac17d801589d7
+R1 bits 111614673
+  p=83 roots=[19, 33, 34, 51, 52, 66]  independent=19  archive R1 mod p=19  MATCH
+  p=307 roots=[40, 133, 148, 161, 176, 269]  independent=33  archive R1 mod p=33  MATCH
+  p=557 roots=[53, 83, 265, 294, 476, 506]  independent=432  archive R1 mod p=432  MATCH
+  p=811 roots=[53, 342, 377, 436, 471, 760]  independent=2  archive R1 mod p=2  MATCH
+  p=823 roots=[8, 126, 365, 460, 699, 817]  independent=533  archive R1 mod p=533  MATCH
+  p=911 roots=[59, 69, 332, 581, 844, 854]  independent=689  archive R1 mod p=689  MATCH
+  p=1229 roots=[40, 148, 177, 1054, 1083, 1191]  independent=1054  archive R1 mod p=1054  MATCH
+  p=1493 roots=[201, 347, 410, 1085, 1148, 1294]  independent=1335  archive R1 mod p=1335  MATCH
+  p=1601 roots=[166, 234, 306, 1297, 1369, 1437]  independent=1214  archive R1 mod p=1214  MATCH
+  p=1811 roots=[444, 607, 797, 1016, 1206, 1369]  independent=1415  archive R1 mod p=1415  MATCH
+  p=2083 roots=[836, 886, 1034, 1051, 1199, 1249]  independent=1730  archive R1 mod p=1730  MATCH
+  p=2293 roots=[551, 754, 819, 1476, 1541, 1744]  independent=1548  archive R1 mod p=1548  MATCH
+  p=2351 roots=[178, 626, 901, 1452, 1727, 2175]  independent=347  archive R1 mod p=347  MATCH
+  p=2399 roots=[89, 343, 399, 2002, 2058, 2312]  independent=1555  archive R1 mod p=1555  MATCH
+modcheck: 14 completely split primes, all match: PASS
+SIEVE (own block-remainder code, 6 min): primes <= 2000000: 148933 tested; dividing R1: [2, 599]
+R1 mod N_9 = 0 (N_9 = 599 * 27269502419 * 505725298418800171 * 941088050120417071 * 949422469729513196700385704989772978754361, all four large factors proved prime, all chi = -1)

@@ -1,0 +1,35 @@
+class witness (7, x + 3) (0, 1, 1, 0, -1, 0) 483
+class witness (7, x - 3) (0, 1, -1, 0, 1, 0) 483
+class witness (7, x**2 + 2*x + 2) (0, 1, -2, 0, 0, 0) 1127
+class witness (7, x**2 - 2*x + 2) (0, 1, 2, 0, 0, 0) 1127
+class witness (19, x + 2) (0, 1, 1, 0, 0, 0) 38
+class witness (19, x - 2) (0, 1, -1, 0, 0, 0) 38
+class witness (47, x + 9) (0, 2, -2, -2, 1, -1) 18048
+class witness (47, x - 9) (0, 2, -2, 1, 1, 0) 6486
+class witness (71, x + 16) (1, 1, 1, 0, 0, 0) 852
+class witness (71, x - 16) (1, -1, 1, 0, 0, 0) 852
+class witness (83, x + 18) (0, 0, 2, -2, -1, 0) 1328
+class witness (83, x + 32) (0, 0, 2, -1, -1, 0) 166
+class witness (83, x + 33) (0, 1, -2, -2, 2, 0) 747
+class witness (83, x - 33) (0, 1, 2, -2, -2, 0) 747
+class witness (83, x - 32) (0, 0, 2, 1, -1, 0) 166
+class witness (83, x - 18) (0, 0, 2, 2, -1, 0) 1328
+class witness (103, x + 37) (0, 0, 1, -2, 1, 0) 824
+class witness (103, x - 37) (0, 0, 1, 2, 1, 0) 824
+class witness (113, x + 25) (0, 1, 2, -1, -1, 0) 339
+class witness (113, x - 25) (0, 1, -2, -1, 1, 0) 339
+PASS S-class group trivial by Minkowski
+basis rank 11 [(-1, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 1), (0, 0, 0, 0, 1, -1), (0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 1, 1), (0, 0, 0, 1, 0, 0), (0, 1, -1, -1, 0, -1), (0, 1, -1, -1, 1, 0), (0, 1, 0, -1, 0, 2), (0, 1, 0, 2, 0, 1), (1, -2, 1, 0, 0, 0)]
+gamma (0, 6, 0, -6, 0, 0)
+real survivors 1024
+local (3, x**5/3 + 4*x**4/9 + 5*x**3/3 + 16*x**2/9 + 7/9) e/f 3 1 ring 3 squares 1 survivors 512
+local (3, x**5/3 + 4*x**4/9 + 5*x**3/3 + 16*x**2/9 + x + 7/9) e/f 3 1 ring 3 squares 1 survivors 256
+local (23, x + 5) e/f 1 1 ring 23 squares 11 survivors 128
+local (23, x - 5) e/f 1 1 ring 23 squares 11 survivors 32
+local (23, x**2 + 9) e/f 2 2 ring 529 squares 264 survivors 8
+local (2, x + 1) e/f 2 1 ring 32 squares 2 survivors 4
+local (2, x**2 + x + 1) e/f 2 2 ring 1024 squares 24 survivors 2
+final masks [0, 41]
+0 1
+41 -11*x**5/9 - 11*x**3/9 - 5*x/9
+PASS C=0

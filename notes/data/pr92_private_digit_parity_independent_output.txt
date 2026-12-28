@@ -1,0 +1,14 @@
+(1) p = 609613 own BSGS: r = {304516} residues [42950, 85900, 218616, 261566]
+    archive entry for 609613 agrees; 5123 distinct eligible primes <= 1e6 in the archive
+(2) toy systems with a private digit tested: 389; (i) forced prime power divides least period, (ii) conditional bound, (iii) mu - 2I bound: all hold
+(3) B  clocks selected forced  min-period digits  full-period digits  exact mu-2I (Fractions)
+    3000     24     17       18     38                 42                  0.094442583081329
+    10000    74     39       40     103                125                 0.090069337536123
+    30000    218    94       94     283                365                 0.060187237641039
+    100000   642    225      226    803                1090                0.042165193078601
+    300000   1699   570      572    2294               2978                0.035365306053612
+    1000000  5123   1562     1562   7086               9150                0.029995426809734
+(4) n = 0 mod 4: 2 of 76129 residues of the odd component activate 609613
+(4) n = 2 mod 4: 2 of 76129 residues of the odd component activate 609613
+(4) greedy joint CRT: 58 clocks chosen, 161 skipped, L has 190 digits; a -> a + 4 L0 switches 58 -> 57 active (only 609613 drops)
+PASS

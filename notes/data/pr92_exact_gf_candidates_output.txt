@@ -1,0 +1,24 @@
+owner's compatible lifts: det mod 16 equals the listed character values: ok
+chi16: Gamma_8 -> (Z/16)^x is a homomorphism lifting det mod 8: ok
+|Gamma_16| = 8192, 32 per coset, closed under products (20000 random pairs): ok
+fast Smith classifier reproduces the level-16 table: True
+generators of Gamma_16: 5
+homomorphisms psi32: Gamma_16 -> (Z/32)^x lifting det mod 16: 4
+psi32 #0: |Gamma_32| = 262144, 4 generators, 1426 unresolved classes, 4 lifts psi64
+psi32 #1: |Gamma_32| = 262144, 3 generators, 1426 unresolved classes, 0 lifts psi64
+psi32 #2: |Gamma_32| = 262144, 2 generators, 1426 unresolved classes, 0 lifts psi64
+psi32 #3: |Gamma_32| = 262144, 2 generators, 1426 unresolved classes, 4 lifts psi64
+distinct level-64 Smith tables over all (psi32, psi64): 1
+table realised by 8 pairs; rows u=0..6, cols v=0..6 (6 = truncated):
+   [0, 5242880, 524288, 393216, 98304, 24576, 8192]
+   [0, 1048576, 786432, 0, 0, 0, 0]
+   [0, 0, 65536, 122880, 30720, 7680, 2560]
+   [0, 0, 0, 22528, 6912, 1728, 576]
+   [0, 0, 0, 0, 704, 216, 72]
+   [0, 0, 0, 0, 0, 22, 9]
+   [0, 0, 0, 0, 0, 0, 1]
+  G(z) series r=0..12: ['0', '5/8', '3/16', '9/64', '5/256', '9/512', '29/4096', '63/32768', '37/65536', '153/1048576', '41/1048576', '333/33554432', '687/268435456']
+  numerator coefficients of G(z) (4-z)(8-z): ['0', '20', '-3/2', '23/8', '-7/8', '15/32', '9/256', '-3/512', '17/8192', '-3/16384', '17/262144', '-3/524288', '1/524288', '0']
+  G(1) check: 1.0
+
+[exited with code 0]
