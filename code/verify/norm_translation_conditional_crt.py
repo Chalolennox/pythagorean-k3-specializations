@@ -1,3 +1,6 @@
+# python3 -B code/verify/norm_translation_conditional_crt.py notes/data/pr92_norm_translation_clock_scan.txt
+# Python 3.10+, NumPy, assertions enabled. Observed runtime about 3.5 s.
+"""Bound survival by conditioning on the finite prime periods. Input is the scan output in argv[1]."""
 from math import gcd,lcm
 from collections import defaultdict,Counter
 from fractions import Fraction as Q

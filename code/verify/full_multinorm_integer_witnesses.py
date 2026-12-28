@@ -1,3 +1,5 @@
+# python3 -B code/verify/full_multinorm_integer_witnesses.py
+# Python 3.10+, standard library, assertions enabled. Observed runtime about 0.03 s.
 """Exact full-sextic support-primitive integer witnesses, original orbit."""
 from math import gcd, prod
 from fractions import Fraction as Q

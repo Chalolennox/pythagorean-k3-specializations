@@ -1,3 +1,6 @@
+# python3 -B code/verify/dyadic_seed_return_certificate.py
+# Python 3.10+, SymPy, assertions enabled. Observed runtime about 0.8 s.
+"""Check the doubling resultant, recursive Lucas witnesses and the 6P norm identity."""
 from math import gcd, prod, isqrt
 from fractions import Fraction as Q
 import sympy as s

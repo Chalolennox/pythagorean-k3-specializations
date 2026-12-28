@@ -1,3 +1,5 @@
+# python3 -B code/verify/rational_conic_norm_comparison.py
+# Python 3.10+, SymPy, assertions enabled. Observed runtime about 0.6 s.
 """Rational conic comparison: exact primitive control norm and small target-support scan."""
 from fractions import Fraction as Q
 from math import gcd,isqrt

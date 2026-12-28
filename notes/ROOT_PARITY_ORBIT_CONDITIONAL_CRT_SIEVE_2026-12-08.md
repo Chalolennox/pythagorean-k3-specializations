@@ -52,4 +52,4 @@ where C_{pq} counts pairs of hit residues agreeing modulo gcd(r_p,r_q). Only com
 
 Literature checked in this turn: publisher HTML/snippets for Bhakta--Loughran--Rydin Myerson--Nakahara, The elliptic sieve and Brauer groups, doi:10.1112/plms.12520, and abstracts for Verzobio, Primitive divisors of sequences associated to elliptic curves, arXiv:1906.00632. Neither supplies the required estimates for our nonrational sextic target; no theorem from them applied. No new proof of global density zero or root-number variation. Main and PR83 unchanged.
 
-Reproduction: code/verify/norm_translation_clock_scan.cpp and code/verify/norm_translation_conditional_crt.py. The C++ and conditional routine were executed in the container. The Fraction moment loop was run separately and is appended in the archived Python script; no claim of running the entire combined file as a single invocation.
+Reproduction: code/verify/norm_translation_clock_scan.cpp and code/verify/norm_translation_conditional_crt.py. The [combined run](data/pr92_norm_translation_conditional_crt.txt) includes the exact moment loop and uses [all 371 clocks](data/pr92_norm_translation_clock_scan.txt).

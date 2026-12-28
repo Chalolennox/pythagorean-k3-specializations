@@ -1,3 +1,5 @@
+// g++ -O3 -std=c++17 code/verify/orbit_allocation_scan.cpp -o /tmp/orbit_allocation_scan && /tmp/orbit_allocation_scan
+// Observed runtime about 6.4 s without compilation. Keep assertions enabled.
 // Compile: g++ -O3 -std=c++17 orbit_allocation_scan.cpp -o orbit_allocation_scan
 // Run: ./orbit_allocation_scan > orbit_allocation_scan.txt
 #include <iostream>

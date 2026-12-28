@@ -1,0 +1,4 @@
+797 219 219 (-1, -1, -1)
+12113 4310 11629 (1, -1, 1)
+363773 363173 62923 (1, -1, -1)
+PASS: no inert prime simultaneously eligible at Q and 2Q

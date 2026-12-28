@@ -1,3 +1,5 @@
+# python3 -B code/verify/projective_sphere_doubling_resultant.py
+# Python 3.10+, SymPy, assertions enabled. Observed runtime about 0.5 s.
 """Exact resultant certificate: no common forbidden support at Q and 2Q."""
 import sympy as s
 from math import prod

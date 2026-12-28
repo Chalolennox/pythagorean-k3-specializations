@@ -52,4 +52,4 @@ For a finite interval 1<=n<=N, each single cylinder count differs from N times p
 
 ## 5. Reproduction
 
-code/verify/orbit_allocation_scan.cpp reproduces the independent candidate scan with clock output and count assertions (formatting/comments and assertions added to executed source). code/verify/orbit_allocation_density.py reproduces exact Fraction calculations with command-line path; run with emitted scan file. All cited numerical results actually executed this turn. No main or PR83 changes.
+code/verify/orbit_allocation_scan.cpp reproduces the independent candidate scan with clock output and count assertions (formatting/comments and assertions added to executed source). code/verify/orbit_allocation_density.py reproduces exact Fraction calculations with command-line path; run with emitted scan file. The [archived scan](data/pr92_orbit_allocation_scan.txt) and [density replay](data/pr92_orbit_allocation_density.txt) reproduce all five upper bounds. The 371 clock rows, after removing the clock prefix, match the [independent scan](data/pr92_norm_translation_clock_scan.txt) byte for byte. No main or PR83 changes.

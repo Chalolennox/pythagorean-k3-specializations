@@ -1,3 +1,5 @@
+# python3 -B code/verify/rational_conic_allocation_sieve.py
+# Python 3.10+, SymPy, NumPy, assertions enabled. Observed runtime about 0.7 s.
 """Finite cutoff rational-conic allocation sieve; no full factorization."""
 import numpy as np
 from sympy import primerange

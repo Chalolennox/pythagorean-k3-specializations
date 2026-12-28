@@ -1,3 +1,5 @@
+// g++ -O3 -std=c++17 code/verify/norm_translation_clock_scan.cpp -o /tmp/norm_translation_clock_scan && /tmp/norm_translation_clock_scan 100000
+// Observed runtime about 2.8 s without compilation. Keep assertions enabled.
 #include <cstdio>
 #include <vector>
 #include <cmath>
