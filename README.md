@@ -248,3 +248,16 @@ AI-assisted with ChatGPT. Proof given in the linked research notes, independent 
 - [Rational-conic allocation sieve and reflection symmetry (2026-12-08)](notes/ROOT_PARITY_RATIONAL_CONIC_ALLOCATION_SIEVE_2026-12-08.md)
 - [Rational Pythagorean conic as compatible norm-law comparison domain (2026-12-08)](notes/ROOT_PARITY_RATIONAL_CONIC_COMPATIBLE_NORM_LAW_2026-12-08.md)
 - [Residual completely split norm filtration retaining the central 9P case (2026-12-08)](notes/ROOT_PARITY_RESIDUAL_NORM_FILTRATION_2026-12-08.md)
+
+#### Component scans and scope
+
+**Observed on 28 December 2026.** From the repository root, compile either C++ file below with g++ -O3 -std=c++17 and run the binary with arguments 50000 1000000. Run the two JavaScript files with Node.js from the same root. The checks use the archived factors and assume their primality. Times exclude compilation.
+
+| Program | Seconds | Result |
+|---|---:|---|
+| [Component pairs](code/verify/component_pair_scan.cpp) | 3.2 | [All ten rows](notes/data/pr92_component_pair_scan.csv) match the note |
+| [Residual scan](code/verify/residual_norm_scan.cpp) | 2.7 | [CSV](notes/data/residual_norm_scan.csv) reproduced byte for byte |
+| [Norm values](code/verify/root_parity_norm_values.js) | 0.24 | [CSV](notes/data/root_parity_norm_values.csv) reproduced byte for byte |
+| [Sphere](code/verify/root_parity_sphere.js) | 0.24 | [Original and translated states](notes/data/pr92_root_parity_sphere.csv) |
+
+The [earlier activation proposal](notes/PROBLEM_H_GRH_CONDITIONAL_ACTIVATION_PARITY_2026-12-07.md) is withdrawn for its stated arithmetic sectors, which are eventually empty. Only formal estimates survive. The [smooth-order reduction](notes/PROBLEM_H_GRH_SMOOTH_ORDER_PART_REDUCTION_2026-12-07.md) records the remaining range.

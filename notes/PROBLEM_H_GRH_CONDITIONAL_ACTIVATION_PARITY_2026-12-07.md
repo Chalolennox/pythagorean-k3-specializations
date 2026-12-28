@@ -3,7 +3,7 @@
 **Correction (2026-12-07): the selected sectors in Sections 2 and 6 are eventually EMPTY.** Since Q_p has at most two cyclic generators, exp Q_p<=p^delta implies I_p<=p^(2delta), hence r_p>>p^(1-2delta) by Hasse. But r_p<=RV, p>=V^C, C(1/2-3delta)>5, and R=V^o(1) for both choices. These are incompatible for all sufficiently large N. The composite aligned bound in Section 1 and the conditional-moment calculation are retained as formal estimates only; the claimed nontrivial arithmetic extension is withdrawn. See PROBLEM_H_GRH_SMOOTH_ORDER_PART_REDUCTION_2026-12-07.md for the nonvacuous replacement and precise residual range. Independent review pending.
 
 
-AI-authored proof given, independent human review pending. Continues PROBLEM_H_GRH_COMPOSITE_ROUGH_SUPPORT_DELETION, PROBLEM_H_GRH_JOINT_PRIMARY_QUOTIENT_SIEVE and PROBLEM_H_OVERLAPPING_ROUGH_BLOCK_PARITY_EXTENSION. Uses archived rank-two affine adelic openness, target independence, uniform Dedekind-zeta GRH prime-ideal bound, fixed-depth hybrid local/height inputs. No new external source verified or numerical execution. New result includes an entire specified arithmetic sector without a read-degree, block-count, or support-cardinality assumption; it does not prove H_pi or H.
+AI-authored proof given, independent human review pending. Continues PROBLEM_H_GRH_COMPOSITE_ROUGH_SUPPORT_DELETION, PROBLEM_H_GRH_JOINT_PRIMARY_QUOTIENT_SIEVE and PROBLEM_H_OVERLAPPING_ROUGH_BLOCK_PARITY_EXTENSION. Uses archived rank-two affine adelic openness, target independence, uniform Dedekind-zeta GRH prime-ideal bound, fixed-depth hybrid local/height inputs. No new external source verified or numerical execution. The proposed arithmetic sector is eventually empty. Only the formal estimates are retained. Neither H_pi nor H follows.
 
 ## 1. Aligned estimate for arbitrary composite rough levels
 
@@ -26,7 +26,7 @@ As in the composite rough-support note, if b<=V<=Y, all prime bases >T=floor(c l
  << tau(b)/(b² log Z)+b² Z^-sigma log² Z.
 This is uniform in the prescribed a, an upper bound, not a parity correlation estimate.
 
-## 2. Entire arithmetic sector and parameters
+## 2. Withdrawn application — Entire arithmetic sector and parameters
 
 Use the fixed-depth hybrid of the earlier notes, q=599^h fixed sufficiently large (chosen after the uniform pair count), T=floor(c log N), M_0=q*product_(ell<=T,ell!=599) ell^floor(C0 log T/log ell) for fixed C0>=4, coarse modulus M'=M/599² and fine modulus M<=sqrt N as in the fixed-depth proof; choose c sufficiently small. Put g_N=log log N, Y=N log N/(q g_N), U=sqrt Y. Keep all frozen ordinary factors r_p|M_0 and usual rare factors p<=Y or r_p<=U.
 
@@ -39,7 +39,7 @@ The factorization into small-base r_0 and rough d is unique. No squarefree assum
  (B) V=exp((log N)^a0), R=(log N)^gamma, fixed 0<a0<1, gamma>=0, a0+gamma<1.
 Take C fixed with C sigma>5 in either case. Then V grows faster than any fixed power of log N, V^C<Y eventually, and the selected prime range is nonempty as an interval (no assertion on actual count of selected primes). One can select any subset of this sector as well, with identical uniform bounds. The symbol C here is unrelated to the exceptional masks and to C0.
 
-## 3. Conditional activation mass
+## 3. Withdrawn application — Conditional activation mass
 
 Fix a coarse class a_0 mod M'. Averaging over all coarse classes, the uniform rough-CRT expectation of sum_d X_d is <=sum_(selected p)12/r_p by exact CRT and the union bound inside each group. Hasse and the previous weighted accessible quotient GRH estimate imply the latter sum is O(g_N), by dyadic summation over p>=V^C up to Y. The constants are independent of fixed q for all sufficiently large N. As in the previous matching proofs, restrict to seed n=9 mod306, n=1 mod10, n=alpha mod q, remove small-prime shallow rare ambiguity, and apply Markov to retain a fixed positive relative fraction of the seed coarse classes on which sum E X_d<=K_q g_N, for a sufficiently large fixed K_q. This survival fraction is bounded below independently of q; K_q may depend on q. The two fine types v_599(n-alpha)=h or h+1 have the previous fixed fractions d0,d1 and opposite distinguished rare signs.
 
@@ -59,7 +59,7 @@ For choice (A) this is O_q(1)+o(1), since R=g_N, J=O_q(g_N), log V=log N/g_N² a
 
 This is a genuine conditional mass bound, not a bound on the degree of the dependency graph. It allows unbounded read degree and many distinct periods. It uses the arithmetic alignment of the actual sextic hits to obtain the uniform estimate over the shared residue.
 
-## 4. Factorial moments with avoidance, without independence of the blocks
+## 4. Formal estimate only — factorial moments with avoidance, without independence of the blocks
 
 In a retained coarse class, the ordinary product is prod_d(1-2X_d). Let Z_l be the intermediate rare avoidance forbidden indicator on n mod l for each prime T<l<=T³ (at most twelve forbidden residues, ignoring order congruence as before), and let U_0=prod_l(1-Z_l). These Z_l are independent in the uniform rough CRT model because they use different prime coordinates; their sum of means <=C_A for an absolute constant, and E U_0>=rho>0 uniformly. No independence between Z_l and the ordinary blocks is assumed.
 
@@ -71,10 +71,10 @@ For the signed avoidance product U_0 prod_d(1-2X_d), write all factors as 1+w_i,
  (2K g_N+C_A)^(J+1)/(J+1)!.
 Take C_q sufficiently large in J=ceil(C_q g_N); the factorial lower bound j!>=(j/e)^j yields o(1). The avoidance-only expansion has the same conclusion. This proves the needed remainder with no bound on read degree or count of simultaneously correlated blocks other than their arithmetic conditional mass.
 
-## 5. Transfer to integer progressions and match
+## 5. Withdrawn application — Transfer to integer progressions and match
 
 For a fine class mod M inside a retained coarse class, its actual progression length L=N/M+O(1)>>sqrt N, step coprime to all block and avoidance moduli. Any monomial of degree j<=J+1 (including in the absolute remainder) has period bounded by the product of its constituent moduli and magnitude <=2^j. Its empirical mean discrepancy is <=2^(j+1) product of moduli/L. There are at most floor(V) ordinary blocks by exact period and <=T³ avoidance blocks; sum of all moduli O(V²) for large N. Total discrepancy for degrees through J+1 is bounded by exp(O(J log V+log(2J)))/L=o(1), since J log V=o(log N) in both choices (A),(B). The fine-class averages of U_0 and U_0 prod G_d therefore agree with their uniform CRT means up to o(1) uniformly. The means depend on the coarse class but not on the fine 599 digit type, and E U_0>=rho. Match equal added signs surviving avoidance across the two types within each retained coarse class. The minimum counts for each sign give at least (d1 rho-o(1))*N/M' disjoint pairs per such class, as in the earlier proofs. Frozen signs and shallow small rare signs agree; R_599 reverses. This gives >=c0 N/q disjoint hybrid reversals before deletion of the remaining included rare interference, with c0>0 independent of q and the selected sector, since the Markov survival fraction and avoidance product lower bound were uniform. The fixed-depth rare estimates O(N/(q log q))+o(N/q) apply to arbitrary disjoint matching; choose q sufficiently large relative to c0, then N sufficiently large. The remaining pairs number >=c_*N, for fixed c_*>0.
 
-## 6. Scope
+## 6. Withdrawn application — Scope
 
 Example delta=1/12 gives sigma=1/4; C=24 works. Choice (A) then includes the entire shallow-primary moderate-exponent sector with r_0<=log log N, d<=exp(log N/(log log N)^2), p>=exp(24 log N/(log log N)^2) and p<=Y. Choice (B) with a0=1/2,gamma=1/4 permits r_0<=(log N)^(1/4), d<=exp(sqrt(log N)), p>=exp(24 sqrt(log N)). Both allow arbitrary prime powers, arbitrary numbers of shared coordinates, arbitrary numbers of distinct residual periods up to V, and widely separated rough factors. This is not a claim that these sectors exhaust the actual population or that they have positive density of prime incidence. Other shallow-primary ordinary factors with larger frozen part, larger residual moduli, smaller p outside the new range, large quotient exponent, deep-primary factors and p>Y remain unresolved (some separate subclasses covered by earlier notes). The far rare tail remains open. The full W factorization and oriented-pair criterion are unchanged; the matching is not a common shift. No estimate of favorable residual orientation, no solution of H_pi or H. No numerical execution or new external verification. Main, canonical paper and PR83 unchanged.

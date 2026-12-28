@@ -4,7 +4,7 @@ AI-authored, independent review pending. Follows ROOT_PARITY_ACTUAL_NORM_MAGNITU
 
 ## 1. Exact scan
 
-Executed C++17 finite-field orbit scan for all good primes <=50000, n=2..1000000, both branches. For each p, enumerate sextic roots t and retain those with gamma(t)=2t(1-t²) square nonzero. Classify via chi69 and chi_beta for beta=t(-t³+30t+2). Walk P to O to get the period and hit classes. On translated branch use x(nP+T)=2/x(nP); O and T cannot produce a good-prime sextic hit (t=1 at T, D(1)=-54; at O homogeneous leading coefficient is 1). Count each rational prime at most once per index. Archive code/verify/component_pair_scan.cpp is reconstructed from executed source (only header/comments/include change), not independently rerun. No full-factor claims for these indices. Counts and cutoff measures:
+Executed C++17 finite-field orbit scan for all good primes <=50000, n=2..1000000, both branches. For each p, enumerate sextic roots t and retain those with gamma(t)=2t(1-t²) square nonzero. Classify via chi69 and chi_beta for beta=t(-t³+30t+2). Walk P to O to get the period and hit classes. On translated branch use x(nP+T)=2/x(nP); O and T cannot produce a good-prime sextic hit (t=1 at T, D(1)=-54; at O homogeneous leading coefficient is 1). Count each rational prime at most once per index. Observed on replay of [the committed scan](../code/verify/component_pair_scan.cpp) on 28 December 2026. All ten rows below match the [complete output](data/pr92_component_pair_scan.csv), with branch 0 for nP and 1 for nP+T. No full-factor claims for these indices. Counts and cutoff measures:
 
 B | branch | pair23 nonempty | pair13 nonempty | pair12 nonempty | centre
 1000 | nP | 6316 | 4209 | 2191 | 780453
