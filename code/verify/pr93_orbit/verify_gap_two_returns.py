@@ -68,6 +68,7 @@ for h in (2,4,6,8):
     B=(b*X-a)**2*Y**2-2*((b*X+a)*(a*X+2*b)-4*a*b*X)*Y+(a*X-2*b)**2
     R=resultant(F(1-X),resultant(F(1-Y),B,Y),X)
     assert R!=0
+    assert abs(int(R)).bit_length() == {2:263, 4:817, 6:1715, 8:2970}[h]
     print('lag',h,'nonzero resultant, residue mod 101:',int(R%101))
 from orbit_local import choices, xcoord
 

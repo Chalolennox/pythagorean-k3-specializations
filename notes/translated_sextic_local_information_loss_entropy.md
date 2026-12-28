@@ -3,7 +3,7 @@
 Continues translated_simultaneous_correction_gap2_witness.md and
 translated_companion_correction_gap_rank_and_deleted_prime.md.
 Same progression \(Q_k=[864k+3]P+T\).
-This is an information-theoretic restatement and exact local calculation,
+AI-assisted with ChatGPT. This is an information-theoretic restatement and exact local calculation,
 not a proof of absolute signs or a claim of positive entropy rate.
 
 At an inert prime let \(S_p\) be the indicator of a positive odd
@@ -23,15 +23,37 @@ The complete reduction cycle has length 13, with four F hits:
 | 11 | 18 | yes | 5 | 4067 | 3154 |
 | 12 | 65 | no | 78 | 2241 | 4731 |
 
-The coordinates in the last two columns are the homogeneous
-projective ladder outputs evaluated without additional normalization;
-the denominators are units. Exact modular ladder replay gave
-the projective x-coordinate of [864*13]P mod 83^3 as
-(423809:192892), with second coordinate 28*83^2.
-Thus the formal depth is one and all slopes modulo 83 are units
-(13,65,72,30 in the displayed homogeneous chart).
-The prime was already certified regular in earlier inert square
-scans. In each of the four hit classes the exact positive
+**Correction, 28 December 2026. Proof given, independent human review pending.**
+The last two columns are raw ladder outputs. Their scale changes on return.
+For $k=h+13j$, divide the homogeneous value by the sixth power of its
+denominator unit **before** taking differences. For example the first
+two denominators for $h=0$ are 49 and 69 modulo 83. The affine values
+$D(t_k)/83$ are 40 and 50 modulo 83. Here $D(t)=t^6-30t^4-24t^2-1$.
+
+| h | Constant A | Slope B | $j=-A/B\bmod83$ |
+|---:|---:|---:|---:|
+|0|40|10|79|
+|1|35|29|36|
+|11|33|54|4|
+|12|25|73|44|
+
+To see linearity, take the parameter $z=-x/y$ at O. Exact rational
+addition gives $z(39P)=7\cdot83\bmod83^2$. A step in j adds
+$[288](39P)$, of formal depth one. Write $864h+3=39q+r$,
+$0<r<39$. At $(x,y)=rP$ the translated parameter is $t=1-2/x$.
+The invariant differential $dx/(2y)$ has leading term $dz$ at O,
+so the first-order change of t is $(4y/x^2)dz$. Hence
+$$
+ t_{h+13j}\equiv 1-2/x+(4y/x^2)(q+288j)z(39P)\pmod{83^2}.
+$$
+Taylor expansion gives $D(t_{h+13j})/83=A+Bj\bmod83$.
+The [replay](../code/verify/pr93_translated_gap2_replay.py) also checks
+every digit by a separate projective calculation. All four slopes
+are units. At each subsequent depth the step multiplied by 83 lifts
+one level deeper, with the same nonzero leading coefficient after
+division by the corresponding power of 83. Thus exactly one of the
+83 next digits increases the valuation at each stage.
+In each of the four hit classes the exact positive
 valuation geometric law gives odd parity with probability 83/84
 and positive even parity with probability 1/84. Outside those
 classes (9/13 of samples), both bits are zero.

@@ -4,7 +4,7 @@ Continues translated_sextic_local_information_loss_entropy.md,
 translated_companion_correction_gap_rank_and_deleted_prime.md, and
 translated_simultaneous_correction_gap2_witness.md. Same progression
 \(m=864k+3\), same normalized companion correction \(C_V=-g_H C_O\).
-AI-derived; independent review pending.
+AI-assisted with ChatGPT. Proof given, independent human review pending.
 
 ## 1. Conditional allocation entropy
 
@@ -64,21 +64,21 @@ no limit exchange or positive entropy rate is claimed.
 
 ## 2. Literal p=83 correction cannot independently generate gap 2
 
-The earlier p=83 table gives four F hits per 13 residues, 0,1,11,12,
-with 1,11 eligible and 0,12 ineligible. Simple regular lifting
-gives the first p-adic digits of their square-hit parameters j
-on k=h+13j:
-   h=0: 7; h=1:81; h=11:12; h=12:24.
-These follow from the archived homogeneous values F(h) mod 83^2
-and slopes (13,65,72,30), solving the four linear congruences.
+**Correction, 28 December 2026.** The [normalized lift table](translated_sextic_local_information_loss_entropy.md)
+gives four hits at $h=0,1,11,12$ in $k=h+13j$. The eligible ones
+are 1 and 11. In this order the four square-hit digits are
+**79, 36, 4, 44** modulo 83. The earlier calculation differenced
+homogeneous values at different unit scales. This changes the digits
+but preserves the two incompatibilities below.
+
 The correction bit is negative on eligible even-depth hits or
 ineligible odd-depth hits. A negative gap-two start for the
 literal single-prime correction must be at h=11 or h=12:
-- h=11: the first negative requires j=12 mod83; the positive
-  middle point at h=12 requires even depth, j=24 mod83.
+- h=11: the first negative requires j=4 mod83; the positive
+  middle point at h=12 requires even depth, j=44 mod83.
 - h=12: the positive middle point at h=0 (next cycle) requires
-  j+1=7 mod83, while the negative endpoint at h=1 (next cycle)
-  requires j+1=81 mod83.
+  j+1=79 mod83, while the negative endpoint at h=1 (next cycle)
+  requires j+1=36 mod83.
 Both impossible. This is exact, and concerns the literal local
 correction, not the truncated original-root model multiplied by
 the full real carrier.
@@ -97,6 +97,14 @@ Their three-bit hit-mask histograms in binary order 0,...,7 are
   149,2,2,0,2,0,0,0 (period 155),
   391,2,2,0,2,0,0,0 (period 397),
   467,2,2,0,2,0,0,0 (period 473).
+
+**Mask convention.** Bit j of the XOR is the parity of the number of
+eligible hits at $k+j$. It is one for $E_X=-1$. The [fixed-place
+factor](translated_middle_companion_bias_cutoff.md) is $-1$, so
+$W_X=-E_X$ is **positive** at a set bit. This differs from the
+negative-sign convention for the octic block B above. Thus mask
+5 (101) gives $(+,-,+)$ and mask 2 (010) gives $(-,+,-)$.
+The latter has probability $103975256557/754383963515$.
 Exact XOR convolution by CRT gives
 \(\Pr(W_X=(+,-,+))=870154334756/58087565190655\).
 In the all-negative octic block B=111, g_F=-1 at all three
@@ -123,3 +131,13 @@ and numerical entropy evaluation were executed. The interval
 certificate has been updated accordingly. No empirical root
 number extrapolation, independence across arbitrary primes, or
 proof of positive-sign infinitude is claimed.
+
+## Reproduction
+
+**Observed.** Run `python3 -I code/verify/pr93_translated_gap2_replay.py`
+from the repository root with assertions enabled (standard library,
+about 0.3 s). The [transcript](data/pr93_translated_gap2_replay.txt)
+records all four lifts, all six histograms and both probabilities
+in reduced form. The replay regenerates the eligible clocks by
+walking the reductions through 1000. The original interval measure
+in Section 1 remains a separate input.

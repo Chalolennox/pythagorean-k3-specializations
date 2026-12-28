@@ -10,7 +10,9 @@ For **every fixed $Y\ge5519$** there is an infinite arithmetic progression of st
 * At every position an odd number of primes above $Y$ have odd valuation and $(69/p)=-1$.
 * At every position the actual root number is $(-1)^d$, where $d$ counts the primes above $Y$ of odd valuation with $(69/p)=+1$, together with the eligible primes above $Y$ of positive even valuation.
 
-These two populations are disjoint. If all five original signs are negative, every position must therefore have at least two distinct primes above $Y$, one in each population. This counts at least ten prime-position incidences. For all sufficiently large $Y$ they are ten distinct primes, by the four nonzero lag resultants in [gap-two returns](gap_two_returns.md). The same construction is available inside the [sparse progression](../original_sparse_cutoff_largest_prime_compensation.md) with its first 1483 seed, as a separate choice of starting class.
+These two populations are disjoint. If all five original signs are negative, every position must therefore have at least two distinct primes above $Y$, one in each population. This counts at least ten prime-position incidences. For all sufficiently large $Y$ they are ten distinct primes, by the four nonzero lag resultants in [gap-two returns](gap_two_returns.md). A sufficient explicit threshold for ten distinct primes is $Y\ge 2^{2970}$, since the [gap-two verifier](../../code/verify/pr93_orbit/verify_gap_two_returns.py) bounds the bit lengths of the four absolute resultants by 263, 817, 1715 and 2970 respectively. This deliberately coarse bound requires no factorization.
+
+**Separate starting classes.** The aligned construction above has $n\equiv1\bmod12$. The worked cutoffs 1483 and 3541 below use the [sparse progression](../original_sparse_cutoff_largest_prime_compensation.md) with $n\equiv11\bmod12$. For $Y\ge5519$ the construction also gives the three stated properties on a refinement of this second class. The two phase conditions are alternatives.
 
 ## Notation and the two bits needed for a positive sign
 
@@ -73,7 +75,7 @@ The following entries give $(p,h)$ at each offset $i$. Prescribe $n+i\equiv h\bm
 
 The integers $p r_p$ are pairwise coprime, prime to $5M$, and $p\nmid r_p$ for each selected prime. In the sparse version $n\equiv50\bmod761$ gives $k\equiv215\bmod761$ as required. At each hit, $F(t_h)$ and $F(t_{h+r_p})$ differ modulo $p^2$. Thus the [formal lifting argument](../horizontal_regular_square_lift_tail.md) gives one simple zero in the free $p$-adic digit coordinate and allows either valuation parity arbitrarily close to that zero. Eligibility stays fixed.
 
-For clarity, the [finite-set argument](../untwisted_256.md) permits imposing these choices even if additional primes through $Y$ have orders involving the selected primes. In the profinite integers put the fifteen selected coordinates at their respective zeros and hold the indicated order classes fixed. For any other retained prime $q$, each exact zero condition has empty interior in the remaining coordinates. Indeed one can still vary the $q$-coordinate arbitrarily deeply, preserving the order class modulo $r_q$, through infinitely many distinct points by the nontorsion formal translation. There are only finitely many sextic zeros. Avoid the finite union of these closed sets, then freeze the other retained factors on a small cylinder. Now vary the selected digits more deeply to choose finite valuations. All conditions are then realized on ordinary arithmetic progressions.
+For clarity, the [finite-set argument](../untwisted_256.md) permits imposing these choices even if additional primes through $Y$ have orders involving the selected primes. In the profinite integers put the fifteen selected coordinates at their respective zeros and hold the indicated order classes fixed. For any other retained prime $q$, each exact zero condition has empty interior in the remaining coordinates. Indeed one can still vary the $q$-coordinate arbitrarily deeply, preserving the order class modulo $r_q$, through infinitely many distinct points by the nontorsion formal translation. There are only finitely many sextic zeros. Within any open cylinder satisfying the earlier requirements, the free q-coordinate still contains an open ball. Shrink it to avoid this finite zero set, preserving previously imposed conditions. Repeat for the finitely many other primes, then freeze the other retained factors on a small cylinder. Now vary the selected digits more deeply to choose finite valuations. All conditions are then realized on ordinary arithmetic progressions.
 
 Changing valuation parity at a selected hit changes our triple by
 $$
@@ -95,7 +97,7 @@ $$
 A_{>Y}+N_{>Y}=B_{>Y}+d,\qquad
 A=A_{\le Y}+N_{>Y}+B_{>Y}+d=d.
 $$
-This proves the stated result. On the same real interval as before, the full correction word is exactly $01110$ if and only if the five $d$ bits are $00100$. More generally, any $d$ bit equal to zero suffices for a positive sign.
+This gives the three properties on each choice of starting class. On the same real interval as before, the full correction word is exactly $01110$ if and only if the five $d$ bits are $00100$. More generally, any $d$ bit equal to zero suffices for a positive sign.
 
 ## Quantifiers and remaining issue
 
