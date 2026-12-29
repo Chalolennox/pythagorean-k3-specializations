@@ -1,5 +1,7 @@
 # The unconditional nine-root descent at 10P
 
+**Pointwise update:** The owner supplied the remaining factorization and [the full 10P transfer is now certified](ten_full_transfer.md). The formerly unresolved signs and matrix at this index are settled; this note is retained as the historical conditional argument.
+
 PR #93. AI-assisted with ChatGPT. Proof and [integer verifier](../../code/verify/pr93_orbit/verify_ten_projection.py) supplied. This is a selected-original result. It does not determine the whole original root number.
 
 Use the exact [uncorrected product model](uncorrected_tower.md) $U=X\oplus Y\oplus E_0$, with $X=\{z:z^3=Dz\bmod N\}$ and $Y=\{z:z^3=-Dz\bmod N\}$. At $10P$,
