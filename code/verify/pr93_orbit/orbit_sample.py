@@ -35,12 +35,12 @@ def check():
     for n, point in enumerate(points(12), 1):
         phi = encode(point)
         control = (-1)**n * (1 if F(1-point[0]) > 0 else -1)
-        if n in (10, 11):
+        if n == 11:
             print(n, format(phi%16,'04b'), format(phi%32,'05b'), '?', control, '?')
         else:
             w = original(n)
             print(n, format(phi%16,'04b'), format(phi%32,'05b'), w, control, w*control)
-    assert [original(i) for i in range(1,10)] == [1,-1,-1,-1,-1,1,1,-1,1]
+    assert [original(i) for i in range(1,11)] == [1,-1,-1,-1,-1,1,1,-1,1,1]
     twelfth = list(points(12))[-1]
     x, y = rational_add(twelfth, twelfth)
     q = -x/(2*y)
