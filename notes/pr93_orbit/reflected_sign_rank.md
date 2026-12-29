@@ -25,7 +25,7 @@ For necessity the image must itself be a field subspace. For sufficiency transpo
 
 ## Original branch computations
 
-The previous map uses shared eligible primes and the transfer columns of $d(-t)$. In these rows there is at most one eligible target prime $3\bmod4$. When present it is covered by any one nonzero transfer column, so the displayed pole suffices. No complete factorization of d is needed.
+The previous map uses shared eligible primes and the transfer columns of $d(-t)$. Except for the newly completed 10P row, in these rows there is at most one eligible target prime $3\bmod4$. When present it is covered by any one nonzero transfer column, so the displayed pole suffices. No complete factorization of d is needed.
 
 | n | $R(t)$ | $R(-t)$ | $\rho$ | $W(t)$ | $V(-t)$ | $r=a$ | pole used |
 |---:|:---:|:---:|:---:|:---:|:---:|---:|---:|
@@ -38,15 +38,16 @@ The previous map uses shared eligible primes and the transfer columns of $d(-t)$
 |7|+|+|−|+|−|2|2239|
 |8|−|−|+|−|−|1| |
 |9|+|+|+|+|+|0| |
+|10|−|−|−|+|−|4|7, 3, 1367|
 |12 (conditional)|−|−|+|−|−|3|79|
 
 At $6P$ the reflected companion has the shared axis $42860533277935211047396357$ and $v_{23}(d(-t_6))=-3$. Order the targets as the shared prime followed by 6907. Matching the shared generator gives the minor
 $$
 \begin{pmatrix}1&1\\0&-1\end{pmatrix}.
 $$
-All nine roots are reached and compatible whole actions exist. At $7P$ the target is reached even though the reflected source is odd. At $3P$ both signs agree negatively despite positive transfer. At $1P,9P$ the target is zero dimensional.
+All nine roots are reached and compatible whole actions exist. At $7P$ the target is reached even though the reflected source is odd. At $3P$ both signs agree negatively despite positive transfer. At $1P,9P$ the target is zero dimensional. At $10P$ the owner-supplied factorization and exact prime certificates give four eligible original axes; the selected reflected companion transfer is an isomorphism of dimension four, as proved in [the completed 10P note](ten_full_transfer.md).
 
-The verifier proves the archived factors through 9 prime with the existing recursive checker. The row for 12 assumes primality of the archived 119-digit probable prime, screened only. The archive lacks complete factorizations for 10 and 11 on this branch. There is no inference of infinitude from these rows.
+The verifier proves the archived factors through 9 prime with the existing recursive checker. The row for 12 assumes primality of the archived 119-digit probable prime, screened only. The archive now has a complete independently certified factorization at 10; it still lacks one at 11 on this branch. There is no inference of infinitude from these rows.
 
 ## A direction-dependent failure and repair on the rational circle
 
