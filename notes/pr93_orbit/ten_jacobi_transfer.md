@@ -1,5 +1,7 @@
 # A factorization-free conditional inverse transfer at 10P
 
+**Pointwise update:** The owner supplied the remaining factorization and [the full 10P transfer is now certified](ten_full_transfer.md). The formerly unresolved signs and matrix at this index are settled; this note is retained as the historical conditional argument.
+
 PR #93. AI-assisted with ChatGPT. Proof and exact [integer verifier](../../code/verify/pr93_orbit/verify_ten_jacobi_transfer.py) supplied; independent human review pending. The new matrix certificate is conditional on the two-prime case for the unresolved cofactor. It does **not** prove that case, or Problem H.
 
 Use the [10P projection](ten_projection.md) with original target X, known eligible primes p0=547, p1=12323894684537 (inert and split respectively), ineligible prime 2557, and unresolved 94-digit composite Q. Then
