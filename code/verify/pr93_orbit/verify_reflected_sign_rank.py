@@ -7,6 +7,7 @@ from pathlib import Path
 import json
 import sympy as sp
 from verify_both_norm_ranks import prime
+from verify_ten_full_transfer import prime_certificate as prime10, verify as verify10
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
@@ -46,13 +47,15 @@ def orbit(entries):
             m = Q(1,2) if n == 2 else (y-1)/(x-1)
             x = m*m+1-x
             y = m*(1-x)-1
-        if n in (10,11):
+        if n == 11:
             assert rows[n]["status"] != "complete"
             continue
         t = 1-x
         ps = [] if n == 1 else list(map(int,rows[n]["primes"]))
         for p in ps:
-            if n == 12 and p > 10**100:
+            if n == 10:
+                assert prime10(p)
+            elif n == 12 and p > 10**100:
                 assert sp.isprime(p)  # screening only
             else:
                 assert prime(p)
@@ -65,13 +68,16 @@ def orbit(entries):
         rs = (-1)**(n+1)*factor_sign(twist(-t))
         vs = (-1)**len(Y)*rs
         assert w*vs == -factor_sign(F*twist(-t))
-        assert (w == 1) == (n in (1,6,7,9))
+        assert (w == 1) == (n in (1,6,7,9,10))
         assert (r == 1) == (n in (1,3,7,9))
         assert (rs == 1) == (n in (1,3,5,7,9))
-        assert (w*vs == 1) == (n != 7)
+        assert (w*vs == 1) == (n not in (7,10))
         I = [p for p in X if p%4 == 3]
         assert set(X)-set(I) == set(X).intersection(Y)
-        if I:
+        if n == 10:
+            assert len(I) == 2 and len(X) == 4 and len(Y) == 2
+            assert verify10(verbose=False)
+        elif I:
             q = {3:31,6:23,7:2239,12:79}[n]
             den = twist(-t).denominator
             assert prime(q) and q%4 == 3 and den % q**3 == 0 and den % q**4
