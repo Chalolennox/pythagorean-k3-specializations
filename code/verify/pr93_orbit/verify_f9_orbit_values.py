@@ -10,6 +10,7 @@ from pathlib import Path
 from sympy import symbols, resultant, isprime, sqrt_mod
 from sympy.ntheory.modular import crt
 from verify_order_pair_rotation import read, values, sextic, orbit
+from verify_ten_full_transfer import verify as verify10
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
@@ -88,7 +89,13 @@ def replay(entries):
         a,b,c = map(isqrt,(v-u,v,u*u+v*v))
         assert (a*a,b*b,c*c)==(v-u,v,u*u+v*v)
         record = archive[n]
-        ps = sorted(map(int,record["known_primes" if n==10 else "primes"]))
+        ps = sorted(map(int,record["primes"]))
+        if n == 10:
+            # Preserve the historical two-plane reading test; the new verifier
+            # proves the 81-root whole transfer using all five factors.
+            assert record["status"] == "complete" and prod(ps) == N
+            assert verify10(verbose=False)
+            ps = [p for p in ps if p in (547,2557,12323894684537)]
         assert all(isprime(p) for p in ps) and len(set(ps)) == len(ps)
         if n == 10:
             assert ps == [547, 2557, 12323894684537]
