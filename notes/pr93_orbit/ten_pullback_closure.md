@@ -1,5 +1,7 @@
 # 10P closure attempt: driver pullbacks and marked nodal points
 
+**Pointwise update:** The owner supplied the remaining factorization and [the full 10P transfer is now certified](ten_full_transfer.md). The formerly unresolved signs and matrix at this index are settled; this note is retained as the historical conditional argument.
+
 PR #93. AI-assisted with ChatGPT. Exact [pullback verifier](../../code/verify/pr93_orbit/verify_ten_pullback_closure.py) supplied. Independent human review pending. **The actual 94-digit Q and the matrix C^t C remain unresolved.** The computations below close specific proposed factorization routes, not the parity problem.
 
 ## The full x-coordinate multiplication-by-ten pullback is irreducible
