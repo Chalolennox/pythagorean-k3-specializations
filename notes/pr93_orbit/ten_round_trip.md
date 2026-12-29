@@ -1,5 +1,7 @@
 # Known-source round trip at 10P: an independent rank criterion
 
+**Pointwise update:** The owner supplied the remaining factorization and [the full 10P transfer is now certified](ten_full_transfer.md). The formerly unresolved signs and matrix at this index are settled; this note is retained as the historical conditional argument.
+
 PR #93. AI-assisted with ChatGPT. Proof and exact [verifier](../../code/verify/pr93_orbit/verify_ten_round_trip.py) supplied. Independent human review pending. The actual round-trip matrix is not evaluated here; no claim of a positive original sign at 10P.
 
 Use [the preceding conditional inverse transfer](ten_jacobi_transfer.md). The actual cofactor Q is a 94-digit composite; its known original complement has dimension two. Suppose, **as a hypothesis**, every prime divisor of Q exceeds 10^30. Then Q has at most three prime factors counted with multiplicity, and its hidden eligible dimension a is in {0,1,2,3}. This does not assume squarefreeness or semiprimality.
