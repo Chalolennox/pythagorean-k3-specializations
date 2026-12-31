@@ -1,0 +1,13 @@
+degree24 field, discriminant, h norm and nonsquare witness PASS
+witness 2089 377 t,x,y 254 55 350 triple (-1, -1, -1) eligibility -1 D/p 512
+witness 2477 25 t,x,y 1895 379 2026 triple (-1, -1, 1) eligibility -1 D/p 937
+witness 197 59 t,x,y 34 68 87 triple (-1, 1, -1) eligibility 1 D/p 98
+witness 197 33 t,x,y 34 6 83 triple (-1, 1, 1) eligibility 1 D/p 63
+witness 1901 823 t,x,y 1108 417 349 triple (1, -1, -1) eligibility -1 D/p 1232
+witness 1901 85 t,x,y 1108 428 381 triple (1, -1, 1) eligibility -1 D/p 911
+witness 1229 329 t,x,y 176 491 116 triple (1, 1, -1) eligibility -1 D/p 1032
+witness 1229 137 t,x,y 39 417 980 triple (1, 1, 1) eligibility 1 D/p 835
+witness 12113 2125 t,x,y 485 253 5258 triple (1, 1, -1) eligibility 1 D/p 6601
+witness 11369 263 t,x,y 9667 1591 7538 triple (1, 1, 1) eligibility 1 D/p 437
+all eight triples realized at exact depth one; extra pair agrees on eligibility, 2,3,-1 PASS
+combined laws: 21 odd indices n<=41 PASS

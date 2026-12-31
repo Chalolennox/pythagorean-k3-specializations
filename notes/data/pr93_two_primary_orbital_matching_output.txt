@@ -1,0 +1,27 @@
+Command: python code/verify/pr93_two_primary_orbital_matching.py
+q 13 source 65 target 35 lag class 9 mod 2197 mod 390 360 refined source cells 1 interference 0.08107268214096058
+q 13 source 245 target 185 lag class 5 mod 2197 mod 390 330 refined source cells 1 interference 0.09632459353628499
+q 13 source 335 target 215 lag class 10 mod 2197 mod 390 270 refined source cells 1 interference 0.04851804414425195
+q 13 source 15 target 75 lag class 8 mod 2197 mod 390 60 refined source cells 1 interference 0.056127025798869454
+q 13 source 105 target 165 lag class 8 mod 2197 mod 390 60 refined source cells 1 interference 0.1105770025560896
+q 13 source 285 target 345 lag class 8 mod 2197 mod 390 60 refined source cells 1 interference 0.10301269799654612
+q 13 source 55 target 85 lag class 4 mod 2197 mod 390 30 refined source cells 1 interference 0.08271331523440646
+q 13 source 295 target 205 lag class 1 mod 2197 mod 390 300 refined source cells 1 interference 0.08042260427359277
+q 13 source count 8 interference sum 0.6587679656810019 conditional successful-pair density lower 0.18823671882869225
+q 17 source 245 target 455 lag class 6 mod 4913 mod 510 210 refined source cells 7 interference 0.4061503625030117
+q 17 source 315 target 165 lag class 3 mod 4913 mod 510 360 refined source cells 7 interference 0.6139510581815469
+q 17 source 265 target 55 lag class 11 mod 4913 mod 510 300 refined source cells 9 interference 0.4542235681251231
+q 17 source 295 target 85 lag class 11 mod 4913 mod 510 300 refined source cells 9 interference 0.3419445313324545
+q 17 source count 32 interference sum 1.8162695201421362 conditional successful-pair density lower 0.04552598865740251
+combined lower 0.23376270748609476
+PASS
+
+Stderr and runtime:
+active=3831 hits=11918 candidate primes=10486
+active=5159 hits=12088 candidate primes=15427
+
+real	0m23.396s
+user	0m21.452s
+sys	0m1.859s
+
+Exit code 0. Source dependencies fetched at c501700; exact finite computation, not a full-tail estimate. AI-assisted with ChatGPT GPT-6.2.

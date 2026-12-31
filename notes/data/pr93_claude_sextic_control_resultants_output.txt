@@ -1,0 +1,6 @@
+Res(D,G+) = 4301330706489961  note value: 4301330706489961  match: True  sign: 1
+Res(D,G-) = 3159840016625933533880589969980809  note value: 3159840016625933533880589969980809  match: True  sign: 1
+primes 4657,14083,101,7,46838347: [True, True, True, True, True]
+gcd(D,G-) mod 101 (low->high coeffs): [32, 0, 1]  equals t^2+32: True
+t^2+32 has root mod 101? False
+gcd(D,G+) mod 101: [1]

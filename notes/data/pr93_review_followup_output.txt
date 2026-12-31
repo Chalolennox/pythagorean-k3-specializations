@@ -1,0 +1,25 @@
+Local stdlib checks (2026-12-17):
+p23 5 15 11 1 1
+p23 18 15 12 22 22
+squarefree seed 3 4 -97543 PASS
+squarefree seed 5 12 -18111959 PASS
+squarefree seed 1 24 -199082879 PASS
+81 classes 30 [(4, 1, 5, 4, 5), (6, 5, 3, 5, 4), (73, 3, 5, 4, 5), (75, 5, 1, 5, 4)] PASS
+3-adic root disc 4 [162, 54, 18, 6, 2, 1] PASS
+3-adic root disc 6 [162, 54, 18, 6, 2, 1] PASS
+3-adic root disc 73 [162, 54, 18, 6, 2, 1] PASS
+3-adic root disc 75 [162, 54, 18, 6, 2, 1] PASS
+
+Regenerated cutoff input audit (using locally supplied reproduction archive scan_fast.cpp, same substantive scanner as archived pr93_companion_cutoff_bsgs.cpp; compiled C++17; no claim of byte-identical source file):
+active=5123 hits=11894 candidate primes=15486
+gap 120 pairs/opposite/++/--/budget (38424, 20841, 8819, 8764, 38479)
+gap 3360 pairs/opposite/++/--/budget (38299, 20777, 8782, 8740, 38341)
+gap 55440 pairs/opposite/++/--/budget (36299, 19940, 8223, 8136, 36386)
+PASS 11894 hit rows 5123 primes 1000000 indices; seconds 14.0
+all 8 million values identical
+all prime clocks identical
+
+Separate exact SymPy gcd/discriminant spot checks:
+p3 x-coordinate gcd and Euler checks PASS
+D discriminant PASS 13116508075584
+D(1) -54 D mod 1+t² -8

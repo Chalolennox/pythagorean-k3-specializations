@@ -1,0 +1,26 @@
+# Torsion-paired isogenous primitive spectra
+
+2026-12-17. Proof given (AI-derived); independent review pending. Checked PR93 head b61df689a1cc5f5972124d9ed5dfb20aded55322, split_ordinary_beta_odd_isogenous_reciprocity.md, ordinary_primitive_isogeny_liouville_reduction.md and the concurrent elliptic_quartic_liouville_squareclass_obstruction.md. No full tail or Problem H closure. Main and PR83 untouched.
+
+On J':Y²=X³+4X²-4X, R=(2,4), R*=R+T'=(-2,4), T'=(0,0). The translation formula gives X(U+T')=-4/X(U), Y(U+T')=4Y(U)/X(U)^2. Hence nR*=nR for even n and nR*=nR+T' for odd n. For odd n use the established primitive positive a,b,c,H with X(nR)=2a²/b², c²=(a⁴+2a²b²-b⁴)/2, H=(a⁴+b⁴)/2. Then X(nR*)=-2b²/a².
+
+Normalize both signed EDS by 2^(3 floor(n²/4)) and denote them g,h. Initial unnormalized terms through 4 are (1,8,64,-8192) and (1,8,-192,-8192) by the division polynomial formulas. Both satisfy the normalized Ward recurrence from the preceding note, hence are integral. Modulo8 their common even residue at 2m is m for m odd and -m for m even; at odd n the g residue is (-2/n) and h residue is n*(2/n). These candidate residues satisfy both recurrences by exact substitution m=0,...,15 (period16 suffices) and the initial conditions, proving the congruences by induction. At odd n, good-prime denominator valuations on J' and oddness of g,h imply |g_n|=b and |h_n|=a, since every odd prime is good. By the preceding note a=(2/n) mod4; the h congruence gives h_n=(-1/n)*a, while w_n=a*g_n. Therefore g_n*h_n=(-1/n)*w_n for odd n.
+
+For even indices use psi_(2m)(Q)=2Y(mQ)*psi_m(Q)^4. If m is odd, the Y ratio for R* vs R is 4/X(mR)^2=b^4/a^4, canceling the fourth power of the psi_m ratio (absolute ratio a/b). Thus g_(2m)=h_(2m). For even m use induction on v2(m) and mR=mR*. For odd n, Y(nR)=+-4ac/b³, so normalization gives |g_(2n)|=abc. The original duplication formula similarly gives |w_(2n)|=2abcH. Thus H=|w_(2n)|/(2|g_(2n)|), and lambda(a)lambda(b)=lambda(|g_(2n)|)lambda(c). In particular lambda(|w_n|H)=lambda(|w_(2n)|/2)lambda(c). These are alternative exact parity targets, not evaluations. After removing 2,3 from each term the corresponding identities also hold.
+
+## All-order primitive exchange
+
+For each positive r let U_r,V_r denote the primitive integer cores of g,h at exact reduction order r (p>=5, with multiplicity). Compute by stripping 2,3 from |g_m| or |h_m|, applying the divisor Möbius product and stripping all primes dividing r. This is valid by the formal valuation law and gcd(p,ord_p R)=gcd(p,ord_p R*)=1 for p>=5 (Hasse, rational 2-torsion, p=5 group order8), as in previous primitive notes.
+
+For odd r write B_r,C_r for the primitive cores of b,a from the original isogeny split, and T_r for the original P order 2r primes with half-point T, all with their full first depth. Then
+ U_r=B_r, V_r=C_r,
+ U_(2r)=C_r*T_r, V_(2r)=B_r*T_r,
+ U_k=V_k if 4|k.
+Proof: in a finite abelian group write R as its odd and 2-primary parts. If the 2-primary part is O or T', adding T' interchanges the two, and their odd order is r=ord(P) when the dual isogeny kills the 2-primary part. If it is a different order-2 point, adding T' gives another such point, both have order 2r and map to the original T. If its order is >=4, adding T' preserves exact order, hence both reduction orders coincide and are multiples of4. For all cases first depths on the two branches coincide: doubling an odd index does not change a good odd prime's valuation, and the normalized even terms are equal. The factors B_r,C_r,T_r are pairwise coprime by their original order and half-point restrictions. This proves the primitive exchange, including arbitrary formal depth. Alternatively the ratio U_(2r)/V_(2r)=V_r/U_r and equality at 4|k follow by Möbius inversion of the equal even terms, with imprimitive index primes stripped.
+
+Thus for every odd r, the original distinct-prime bit beta(r) equals omega_1(U_(2r))+omega_1(V_(2r)) mod2, where omega_1 counts distinct p=1 mod4; the T core cancels exactly, even for exceptional depths. Likewise lambda(B_r C_r)=lambda(U_(2r)V_(2r)). The paired primitive parity differences are the same at r and 2r, and vanish at 4|r. This gives a two-scale representation rather than an independent parity equation: equality of even division values does not imply equality of their primitive factors. The odd-order weighted bit or distinct beta(r) remains unknown. On the comparison cylinders only odd orders prime to 85 can enter the odd-order beta clocks.
+
+## Executed arithmetic
+Python + SymPy script code/verify/pr93_torsion_paired_primitive_spectra.py: both modular recurrence tables checked at all 16 residues; exact rational addition and signed EDS identities at every odd n<=41; all primitive exchange identities through order82 verified by integer Möbius extraction without factoring those large cores. Small a,b,c factorizations through odd n=11 (not new large-prime certificates). Sample (r,B_r,C_r,T_r) after stripping 2,3:
+1,1,1,1; 3,1,1,7; 5,17,11,23; 7,47,233,39889; 9,6257,593,3923833; 11,379087,458299,204734091383.
+All passed. No full CI or independent review. Remaining target is actual parity of these paired primitive differences, or a joint mean/cancellation theorem with the other tails; mere equality of the even terms is insufficient.

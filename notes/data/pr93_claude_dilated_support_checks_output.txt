@@ -1,0 +1,31 @@
+[OK] A D mod 11 values [10, 1, 4, 7, 2, 3, 3, 2, 7, 4, 1]
+[OK] A ord(P) mod 11 = 5 
+   <P> mod 11: [(1, 1), (3, 9), (3, 2), (1, 10)]  t=1-z residues: [0, 9]
+[OK] A subgroup coordinates (1,1),(3,9),(3,2),(1,10) 
+[OK] A t residues {0,9} plus infinity (identity) 
+   deg G = 24 ; Res(D,G) = 62797644024401756790605084920608973921437531450884055105536
+[OK] B |Res(D,G)| equals note value 
+[OK] B note factorization multiplies to note value 
+[OK] B all factors prime 
+[OK] C p=19: gcd linear, r=2 gcd root=2 symbols=(-1, 1, 1) note=(-1, 1, 1)
+[OK] C p=229: gcd linear, r=177 gcd root=177 symbols=(1, 1, 1) note=(1, 1, 1)
+[OK] C p=797: gcd linear, r=579 gcd root=579 symbols=(-1, -1, -1) note=(-1, -1, -1)
+[OK] C p=7351: gcd linear, r=3057 gcd root=3057 symbols=(-1, -1, -1) note=(-1, -1, -1)
+[OK] C p=12113: gcd linear, r=7804 gcd root=7804 symbols=(1, -1, 1) note=(1, -1, 1)
+[OK] C p=363773: gcd linear, r=601 gcd root=601 symbols=(1, -1, -1) note=(1, -1, -1)
+[OK] C p=609613: gcd linear, r=100992 gcd root=100992 symbols=(1, 1, 1) note=(1, 1, 1)
+[OK] C p=9624457993: gcd linear, r=2327185928 gcd root=2327185928 symbols=(1, 1, -1) note=(1, 1, -1)
+[OK] C p=1386618529213: gcd linear, r=70179983667 gcd root=70179983667 symbols=(1, 1, 1) note=(1, 1, 1)
+[OK] C 1-r mod 1386618529213 nonresidue (descent exclusion input) 
+[OK] D p=229 ord(P)=36 and z(nP) n=1..18 
+[OK] D p=229: 1-r=53 absent from <P> x-values 
+[OK] D p=609613 ord(P)=304516=4*76129 
+[OK] D [152258]P=(140491,0) 
+[OK] D [4]P=(309381,606339) 
+[OK] D [42950]P=(508622,603262) 
+[OK] D r=100992 lifts to x=1-r=508622 mod p 
+[OK] E orders of P for p=5..79 
+   primes<83 with D(t(nP))=0 mod p for some n: [(23, [2, 8])]
+[OK] E only 23, at n=2,8 mod 10 
+   t mod 23 at n=2,8: 18 18  D'(18) mod 23 = 9
+ALL OK

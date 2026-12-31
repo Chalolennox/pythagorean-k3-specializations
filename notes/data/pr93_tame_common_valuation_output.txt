@@ -1,0 +1,11 @@
+nodal valuation projection examples: 48
+3P field discriminant: -9509095364 maximal power basis via Dedekind
+3P tame allowed valuation dimensions: 5:1, 41:1, 307:1, 7743563:1; 7:0, 31:0
+2,3 upper valuation dimensions: 1,2; total 7; norm-square units 1
+common Selmer upper bound: 8 + dim Cl[2]; reduced upper bound: 7 + dim Cl[2]
+PASS
+3P two valuation constraint masks: [0, 0, 2, 0, 1, 0, 0, 1, 2]
+restricted witness product masks: [1, 2, 8, 32, 64, 144, 260]
+restricted obstruction masks: [50331682, 36218112, 19563810, 163840, 53093642, 22183976, 7906408]
+restricted ambient dimension 8 using prior class-group alternative; obstruction rank 7; common dimension 1
+PASS

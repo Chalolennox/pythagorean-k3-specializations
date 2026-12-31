@@ -1,0 +1,31 @@
+# Nested prime accumulation and unconditional companion multiplicity aperiodicity
+
+2026-12-20. AI-derived, independent review pending. Continues nodal_arbitrary_inert_cutoff_escape.md, translated_octic_boundary_large_prime_parity.md, vertical_zero_multiplicity_both_branches_samples.md. A stronger result than infinitely many distinct primes in the union of the orbit supports: arbitrarily many are present SIMULTANEOUSLY at one orbit point and remain on a full positive-density arithmetic progression. Applies to both nP and nP+T, on every fixed arithmetic progression of n. Does not prove aperiodicity of the parity of the absolute root number, or of the eligible-only shared multiplicity m_F.
+
+## 1. Exact parity identity on every branch and progression
+
+For either homogeneous F=v^6 D(t) or H=v^8 N(t), denote the signed nonzero integer by X, and let i_X=#{p>=5:p=3 mod4, v_p(X) odd}. Precisely
+    (-1)^i_X = sign(X) chi4(X/2^v2(X)) (-1)^v3(X),
+where chi4 is the signed odd-unit character (-1/.) interpreted as mod-four residue. Proof: factor the positive absolute odd part; its mod-four character is (-1)^(i_X+v3(X)), and the sign of X converts signed to absolute odd part.
+
+At a rational regular orbit point with finite t, the normalized odd unit modulo 4 of X is the same as that of D(t) or N(t), since the denominator-clearing factor is an even power and its odd unit is a square. Their valuation parities at every fixed p similarly agree. These rational functions on J are continuous locally in each Q_p away from their zeros/poles; all prescribed valuations and the dyadic odd unit can be frozen simultaneously on a return progression. Indeed J(Q_p) is compact and admits arbitrarily small open subgroups, and a suitable multiple of P belongs to all finitely many chosen groups. Starting from an existing progression, take the new return modulus divisible by its modulus. This is exact, not a limit interchange or density-tail estimate.
+
+The real J has one connected component and t=1-z covers t<=1; infinite-order P is an irrational rotation, so each fixed progression on either branch visits every open real arc of this component infinitely often, with positive relative density. Both X choices take both real signs: D(0)=-1, D(-10)>0, H(0)=-46665, H(-10)=4456949574285. Nonzero anchors may be chosen away from t=+/-1 and the finitely many exceptional or pole parameters.
+
+## 2. Private primes and nested induction
+
+Use the fixed exceptional set S_bad={2,3,767397887}. As checked again by exact SymPy,
+    Res(D,N)=2^8*3^42*767397887^2, N(-1)=-54,
+and D is monic, so the homogeneous resultants also rule out a common prime at infinity. Thus every inert p>=5 outside S_bad of odd valuation in H is outside U=u+v and F. On both branches the nodal twist d has rational squareclass -U H, so this prime has odd twist valuation. It cannot divide u^2+v^2 because p=3 mod4 and u,v are primitive. Hence the original has good reduction at p, the companion has the private negative tame local sign (-1/p)=-1. Let j_H count just these private odd-depth H primes. The extended companion multiplicity m_V=m_F+j_private satisfies m_V>=j_H.
+
+Fix an arbitrary positive-index AP C. Starting at any regular anchor of C, freeze wild factors and the valuation parities of H at S_bad. Suppose M distinct private inert primes have already been frozen with odd valuation on a nonempty return progression C_M contained in C. Enlarge the finite list S by those M primes and freeze all their data (and S_bad) using an anchor in C_M. The parity of the inert odd-depth H primes OUTSIDE this list on the resulting progression is, by section 1, a constant times sign(H). Choose whichever of the two real sign arcs makes that remaining parity odd. There exists a regular actual orbit index there, arbitrarily late in the progression. Thus there is a new p outside S of odd H valuation, necessarily private. Freeze its odd parity by a further return progression through this index, preserving every prior one. This completes induction, without needing complete factorization or knowing any prime distribution theorem.
+
+For EVERY M, there is a full infinite AP inside C on which j_H>=M. Therefore j_H and the extended companion multiplicity are unbounded on every AP, indeed the large-value set for each fixed M contains an AP of positive relative density in C. The density of the constructed AP may depend on M and may tend to zero. Both sequences are necessarily non-eventually-periodic. Consequently the vector consisting of the original and extended companion multiplicities is non-eventually-periodic, on either branch. No claim of an effective onset, frequency uniform in M, or monotone growth along the entire orbit.
+
+## 3. Simultaneous raw sextic and private octic accumulation
+
+Repeat exactly the same induction with F in place of H to force a new p>=5 inert odd-depth sextic prime, outside the finite exceptional set and ALL previously collected primes; preserve their parities by freezing both functions at the collected finite primes. Alternate F and H steps. Both have a real sign change on every return progression. At the end, any prescribed numbers M_F,M_H of pairwise distinct private odd-depth primes of the corresponding two functions persist simultaneously on a full AP inside any prescribed initial AP. In particular i_F and j_H are jointly unbounded, eta=#{p|F:p=3 mod4}>=i_F is itself non-eventually-periodic, and
+    m_F+r4 >= eta
+since each inert prime is either eligible (counted in m_F) or ineligible (counted in r4). Hence the joint vector (m_F,r4,eta) of the original nodal group is non-eventually-periodic on either branch. If the eligible multiplicity m_F were bounded/eventually periodic, then r4 would have to be unbounded on every AP.
+
+The limitation is important: F's sign forces inert odd-valuation primes, NOT eligible primes. All newly forced inert F primes could be ineligible. Thus the eligible-only m_F may still be periodic as far as this argument goes; m_V above is the extended multiplicity, not the common nodal multiplicity of the two curves. Likewise an unbounded integer multiplicity could have constant parity, so this is not an absolute-root-sign infinitude proof. No changes to main or PR83.

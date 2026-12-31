@@ -1,0 +1,39 @@
+Executed local replay, 2026-12-17. No factor lists supplied to extraction. SymPy used for small fixture generation and deterministic <2^64 primality. No full CI or independent human review.
+fixture replay 388 nontrivial P2 parts 146 with repeated factors 63 PASS
+power fixture 149 extracted 149 sign -1
+power fixture 22201 extracted 22201 sign 1
+power fixture 3307949 extracted 3307949 sign -1
+2 digits 4 M 2120 square supports 4241 1 residual 1 one-side signs 1 1 residual chars 1 1 status empty residual certified sign 1
+3 digits 10 M 999983 square supports 307 307 residual 7743563 one-side signs -1 -1 residual chars -1 -1 status prime residual (deterministic <2^64) certified sign -1
+4 digits 18 M 999983 square supports 4372373 1 residual 146767982243 one-side signs -1 1 residual chars -1 1 status prime residual (deterministic <2^64) certified sign 1
+5 digits 29 M 999983 square supports 35013131 12281 residual 2694341003516553346451 one-side signs -1 1 residual chars -1 1 status not certified certified sign None
+6 digits 41 M 999983 square supports 4358317 69736487 residual 42860533277935211047396357 one-side signs -1 -1 residual chars -1 -1 status not certified certified sign None
+7 digits 55 M 999983 square supports 2479847 2479847 residual 3269593948243624108426508320243668455587115775817 one-side signs -1 1 residual chars -1 1 status not certified certified sign None
+8 digits 71 M 999983 square supports 1 1 residual 58514386525189199663841347762517817975284148232203562253320361464713433 one-side signs 1 -1 residual chars 1 -1 status not certified certified sign None
+9 digits 91 M 999983 square supports 599 1 residual 12322012854290288356884872690966373976975754920210078570509630770234637370141084824016519 one-side signs -1 -1 residual chars -1 -1 status not certified certified sign None
+10 digits 113 M 999983 square supports 2557 2557 residual 14490741167919726341343761364876883600874872440042739337320072954598737587053248810472494703680262049337610861 one-side signs -1 1 residual chars -1 1 status not certified certified sign None
+11 digits 136 M 999983 square supports 1 1 residual 4013443238136047027943207311329615913049700315566516636507517490310778274740116167953214179614151497454294097047330487257135673478856081 one-side signs 1 1 residual chars 1 1 status not certified certified sign None
+12 digits 162 M 999983 square supports 83 11988393110347 residual 33096747441285815541958421875319923778923832223366180832164191232442397213043368154233080640242391470790129766661008699596080154668520840281500340939 one-side signs -1 -1 residual chars -1 -1 status not certified certified sign None
+seconds 13.591164517999914
+
+Lucas norm-one stage-one test (compiled with g++ -O3 and GMP, archived input file):
+n10_A seed 1 no gcd through 999983
+n10_A seed 2 no gcd through 999983
+n10_A seed 3 no gcd through 999983
+n10_A seed 5 no gcd through 999983
+n10_A seconds 1.8727
+n10_B seed 1 no gcd through 999983
+n10_B seed 2 no gcd through 999983
+n10_B seed 3 no gcd through 999983
+n10_B seed 5 no gcd through 999983
+n10_B seconds 1.83606
+n11_A seed 1 no gcd through 999983
+n11_A seed 2 no gcd through 999983
+n11_A seed 3 no gcd through 999983
+n11_A seed 5 no gcd through 999983
+n11_A seconds 3.13615
+n11_B seed 1 no gcd through 999983
+n11_B seed 2 no gcd through 999983
+n11_B seed 3 no gcd through 999983
+n11_B seed 5 no gcd through 999983
+n11_B seconds 3.17802

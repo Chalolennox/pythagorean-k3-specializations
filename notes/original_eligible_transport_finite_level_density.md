@@ -1,0 +1,64 @@
+# Eligible reciprocity transport: uniform finite-level prime density from one actual witness
+
+2026-12-18. AI-derived proof given, independent review pending. Read PR93 at b818e2c5b416a6202c4206f2c6072e0f03ccba22 and refreshed f9c625eb28699c6f5397004c89d0bc7724c780c7. Continues original_euclidean_formal_reciprocity_duals.md, eligible_multinorm_identity_frobenius_obstruction.md and original_generic_pair_bounded_ratio_torsion_sieve.md; also read PR92 KUMMER_INFINITE_HAAR_CANCELLATION_2026-11-28.md and KUMMER_PRIME_SIDE_DECOMPOSITION_PROOFS_2026-12-03.md. Unlike weighted Haar cancellation, below is a uniform positive LOWER DENSITY of finite-level compatible primes, on a prescribed progression and character pattern seeded by one verified eligible hit. No positive density or infinitude of fully accessible primes follows without a large-index deletion estimate. No alternating pairing, absolute sign or Problem H conclusion. Main and PR83 unchanged.
+
+## 1. Finite-level transport theorem
+
+J:y^2=x^3-2x^2+2x, P=(1,1), D(t)=t^6-30t^4-24t^2-1, gamma(t)=2t(1-t^2). Fix an odd a and even L, and a finite anchor set of odd primes b_i. Suppose p0 outside {2,3,23,b_i} is an actual eligible hit on n=a+Lk0: D(1-x(nP))=0 mod p0, gamma is a nonzero square mod p0, and p0 has the desired bits chi_i=(b_i/p0). Assume p0>=5, p0 does not divide #J(F_p0), and the mod-p0 torsion Galois image of J is GL2(F_p0). These hypotheses are explicitly verified for all eight concrete witnesses below.
+
+For any B>=2 let C_B be primes p of good reduction, outside the fixed anchor/bad primes, possessing a point Q_p in J(F_p) with t=1-x(Q_p) satisfying D(t)=0 and gamma(t) nonzero square, (b_i/p)=chi_i, and
+    projection of Q_p-aP to G_p[ell^infinity] lies in <LP>_ell
+for every prime ell<=B, where G_p=J(F_p), and the subscript ell means the projection to the ell-primary direct summand. There is a c>0, depending on the witness and progression but not B, with
+    lower prime density(C_B) >= c for EVERY B.
+In fact we construct a nested family of Chebotarev subsets with common lower bound c. All density limits here take X->infinity FIRST for fixed B. No GRH, growing-modulus Chebotarev, or restriction of Kummer translations for the moving target at unbounded ell is needed.
+
+## 2. Match the witness at the finitely many potentially obstructing primary factors
+
+Let F0 be the normal closure of all geometric points Q with D(1-x(Q))=0, together with the square roots of gamma(1-x(Q)) and of the anchor primes b_i. At p0 this is unramified: D has discriminant supported on 2,3,23, D(0)=-1, D(+-1)=-54 and D(+-i)=-8, so all target roots are simple, and the y-coordinate radicands (1-t)(1+t^2) and gamma are units. The square-root extensions at p0 are etale. A chosen prime above p0 selects a target Q reducing to (a+Lk0)P and fixes Q and one sqrt(gamma(Q)) under its Frobenius; choose the compatible lift of Q with the actual ordinate. Its action on the anchor roots gives the desired bits.
+
+Put N0=#J(F_p0), R=Q-(a+Lk0)P. For each ell|N0, e=v_ell(N0), adjoin all ell^e division points of R and of its conjugates, and J[ell^(e+1)], forming finite Galois F1 containing F0. All ell are different from p0 by hypothesis. F1 is unramified at p0 by proper good reduction and the finite etale multiplication-by-ell^e map over the local valuation ring. The chosen Frobenius fixes an ell^e division point of R: there is a unique such lift reducing to O when R reduces to O, by etaleness, and this lift is Frobenius-fixed. At any prime with matching Frobenius conjugacy class, there is a corresponding eligible Q_p (choose the prime above p to realize the representative), the same anchor bits, v_ell(#J(F_p))=e (from det(1-Frob) modulo ell^(e+1)), and R_p lies in ell^e G_p. Consequently the ell-primary projection of Q_p-aP equals that of k0 LP. This passes the entire ell-primary compatibility test, not merely the mod-ell test. No divisibility property is claimed at other ell yet.
+
+## 3. Eliminate entanglement and impose the remaining finite tests
+
+For the single rational P, let K_inf be the combined affine torsion/Kummer tower Q(J[m], [m]^-1 P), all m. Its image is open in prod_ell AGL2(Z_ell): Serre open image theorem for this non-CM J, plus the uniform fixed-curve/point bound [Q(J[m],[m]^-1 P):Q(J[m])] >= m^2/C from Lombardo-Tronto, Effective Kummer theory for elliptic curves, Theorem 1.1, https://arxiv.org/abs/1909.05376 (fixed P, not requiring saturation). Bounded finite-level indices in the full affine group imply open inverse-limit image. Non-CM is verified by ordinary traces -2 at5 and -4 at7 with distinct imaginary quadratic Frobenius fields. Over the finite field F1 the affine image still has finite index and is open. Hence there is a finite prime set S containing 2,3,p0, the divisors of N0 and L, all relevant entanglement primes, such that the image over F1 contains the full supported product prod_(ell notin S) AGL2(Z_ell). This follows because an open subgroup of a product contains a basic identity neighborhood. In particular the entire outside-S affine product is independent of any finite extension inside F1 times the S-primary affine tower. S and field degrees need not be computed here.
+
+Adjoin J[ell] for all ell in S except p0 to F1, obtaining F2'. This extension is unramified at p0 and has a specified p0 Frobenius. For ell in S not dividing N0 and different from p0, its action satisfies det(1-Frob)!=0 mod ell, so these ell do not divide #J(F_p) for any matching prime p.
+
+To include p0 itself, Q(J[p0]) and F2' are linearly disjoint. Indeed their intersection is Galois and unramified at p0. In GL2(F_p0), the normal closure of inertia at p0 is the full group: its determinant is surjective (the mod-p0 cyclotomic extension is totally ramified there), so inertia contains a nonscalar element of nonsquare determinant. A noncentral normal subgroup of GL2(F_p0), p0>=5, contains SL2(F_p0), by simplicity of PSL2 and the normal-subgroup classification; surjective determinant then gives all GL2. Equivalently every nontrivial quotient of the mod-p0 torsion Galois group remains ramified at p0. Thus the intersection is Q. In F2=F2' Q(J[p0]) prescribe the p0 Frobenius on F2' and -I on J[p0]. These are compatible, and det(1-(-I))=4 is nonzero mod p0. Chebotarev yields a positive ordinary prime density delta0 of primes in this conjugacy class. They pass every primary test at ell in S, including p0. The proof uses only the actual witness's finite Frobenius and full mod-p0 image, not a global conjecture about primitive points.
+
+## 4. Uniformly positive density through arbitrary finite B
+
+For ell outside S require P to generate the ell-primary group of J(F_p). Since ell does not divide L, this implies Q_p-aP belongs to <LP> on that component regardless of Q_p. Nakayama and the Kummer connecting map show this generation is equivalent to the affine translation vector spanning the cokernel of (g-I) mod ell; over a finite field, P is divisible by ell precisely when its ell-division fibre has a Frobenius-fixed point. Thus the local condition is a class condition in AGL2(F_ell). For g in GL2(F_ell), rank(g-I)=2 gives automatic generation, rank1 gives failure for fraction 1/ell of translations, rank0 (identity) gives failure always. The rank1 count is ell^3-2ell-1: nonidentity unipotents ell^2-1, distinct eigenvalues 1,lambda!=0,1 contribute (ell-2)ell(ell+1). So the failure fraction is
+    f_ell=(ell^3-ell-1)/(ell^2(ell-1)^2(ell+1)) <= 2/ell^2 for ell>=5.
+Same local count appears in the PR92 Haar note; here use it on the supported affine product over F2, conditional on the actual witness cylinder. All finite sets of outside-S primes have independent full affine images and are disjoint from F2 by section3. Chebotarev at each fixed B therefore gives exact density
+    delta_B=delta0 prod_(ell<=B, ell notin S)(1-f_ell) >= delta0/2 >0.
+For the inequality use product >=1-sum f and sum_(n>=5)2/n^2 <= 2 integral_4^infty x^-2 dx=1/2. These nested finite-level Chebotarev sets lie in C_B, proving the uniform assertion. This is not Chebotarev applied to an infinite extension. Density of the intersection is NOT asserted; interchange of B and X limits is exactly the remaining difficulty.
+
+## 5. Exact eligible witness patterns on a common frozen progression
+
+Take anchors (197,307,12281) whose reduction orders are (92,163,1534), and L=lcm(2,92,163,1534)=11501932, a=1. This freezes all three away from the discriminant since D(0)=-1. Exhaustive finite-field walks (primes starting at101, stopping when all eight patterns found) gave the following witnesses, masks use bit i for (b_i/p)=-1, n is the reduction index; k chosen by CRT to realize n0=1+Lk:
+    mask p Np r n t n0
+    0 1229 1232 616 137 39 276046369
+    1 2293 2328 388 129 1743 322054097
+    2 2131 2062 1031 388 1690 3381568009
+    3 547 510 51 10 284 172528981
+    4 1319 1308 654 245 934 2737459817
+    5 1187 1222 611 40 776 46007729
+    6 1483 1522 761 50 846 8706962525
+    7 823 852 426 211 816 1621772413
+
+Independent Python standard-library replay verifies exact group cardinalities and point orders, progression indices by scalar multiplication, D and gamma at every witness and all 24 anchor characters. Every p0 is prime and prime to its Np0. Full mod-p0 torsion image is certified individually using Frobenius characteristic polynomials at fixed auxiliary good primes s,u,h: one split regular with nonzero trace, one irreducible with nonzero trace, one projective order>5 (matrix power checked by Cayley-Hamilton for all powers1..5). These exclude a Borel, both Cartan normalizers (outside the Cartan trace is zero), and exceptional projective A4,S4,A5 by Dickson's subgroup classification, so image contains SL2 and has full determinant. The triples (s,u,h) in mask order are (5,7,5), (5,19,5), (7,5,5), (7,5,5), (43,5,5), (19,5,5), (7,5,5), (7,5,5). This does not require a general surjectivity claim for every prime or unreviewed global target Kummer certificates. See Zywina, On the possible images of the mod ell representations associated to elliptic curves over Q, arXiv:1508.07660, section 2 (standard subgroup classification). The replay also enumerates local rank counts at ell=3,5,7,11. These are modular checks, not complete factorizations or absolute sign calculations.
+
+For these concrete three anchors, the selected new eligible primes already span the three-dimensional character space, and every pattern seeds the uniform finite-level theorem. General theorem requires at least one witness for each desired pattern on the given progression; it does not prove this existence for arbitrary anchor sets or arbitrary progression moduli. In particular no arbitrary finite exclusions of genuinely accessible primes are proved here.
+
+## 6. Exact remaining limit and its consequence
+
+Write I_p=[J(F_p):<P mod p>], LPF(I_p) for the largest prime factor (1 for I_p=1). For B at least the largest prime in S, a prime in the protected Chebotarev set of section4 which is NOT genuinely accessible on a+LZ has a primary obstruction at some ell>B. Since ell does not divide L, necessarily ell|I_p. Thus if on a particular seeded pattern only finitely many fully accessible eligible primes occur, then for every B>=max S
+    liminf_(X->infinity) #{p<=X: LPF(I_p)>B}/pi(X) >= delta0/2.
+In particular the following strictly weaker-than-weighted-H convergence target would transport the seeds to infinitely many actually eligible primes in every one of the eight patterns:
+    lim_(B->infinity) limsup_(X->infinity) #{p<=X: LPF(I_p)>B}/pi(X)=0.
+A bound below delta0/2 in the protected cylinder alone suffices. This is unweighted subgroup-index tightness by largest prime factor; it is not a bound on the count of discriminant primes above a size cutoff. The finite Chebotarev calculation does not prove it. The literature on the elliptic primitive point problem (Gupta-Murty, Primitive points on elliptic curves, Compositio Math. 58 (1986), https://www.numdam.org/item/CM_1986__58_1_13_0/) illustrates the difficulty even for the stronger generation question; do not invoke the CM GRH result for our non-CM J. Existing PR92 support and cyclic-window estimates do not yet eliminate the unrestricted large-index obstruction. No unsupported assertion that GRH alone closes the limit.
+
+Even a successful eligible transport theorem would prove cross-block character span, NOT an alternating nondegenerate pairing on the whole eligible support or evenness of each odd accumulation block. The original eventual-negativity contradiction remains open. Both the uniform finite-level result and the concrete finite-span witnesses are independent of any assumed eventual sign.
+
+Executed verification script locally before commit. No full CI, explicit F1/F2 construction, explicit delta0, independent review, or new prime-side large-tail estimate. Reproduce: python code/verify/pr93_eligible_transport_finite_level.py.

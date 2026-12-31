@@ -1,0 +1,34 @@
+== A. resultants
+D(-1) = -54 (note: resultant(D,1+t)=-54)
+res(D,H) = 16495818200862523668617040619300251576576
+ note value matches: True
+ 2^8*3^42*767397887^2 = True  767397887 prime: True
+G = [-54, 0, 54, 64, 54, 0, -54] (note: -54,0,54,64,54,0,-54)
+res(D,G) = 25506531517000712192 factor: {2: 17, 7: 1, 103: 1, 519521: 2}
+ 2^17*7*103*519521^2 matches: True 519521 prime: True
+== B. adjacent nodal example
+ F2 factor {23: 1, 4241: 1}  F3 factor {2: 1, 3: 3, 823: 1}
+ d2 num {2: 6, 3: 1, 19: 1, 1259: 1, 3511: 1}  den {5: 2, 7: 3}
+ d3 num {184185193: 1}  den {2: 6} 184185193 prime: True
+ p=23 (d2/p,d3/p)=(1,-1) p prime: True
+ p=4241 (d2/p,d3/p)=(1,1) p prime: True
+ p=823 (d2/p,d3/p)=(-1,1) p prime: True
+== C/D. orbit scan on y^2=x^3-2x^2+2x, P=(1,1)
+ p=8849 order: 2237 1 mod 4: True prime: True
+ t=2450 at n=1116; leg(1-t)=1 leg(1+t^2)=1
+ key (leg(-1),leg(69),leg(t)) : necessary, actual, odd-order, even-idx, odd-idx
+   (1, 1, 1) [14, 9, 0, 6, 3]
+   (1, 1, -1) [10, 5, 0, 1, 4]
+   (1, -1, 1) [9, 4, 0, 3, 1]
+   (1, -1, -1) [20, 11, 3, 9, 5]
+   (-1, 1, 1) [16, 10, 5, 7, 8]
+   (-1, 1, -1) [9, 8, 5, 6, 7]
+   (-1, -1, 1) [15, 14, 7, 8, 13]
+   (-1, -1, -1) [16, 14, 9, 12, 11]
+== E. masses
+ sum of listed masses = 1.0000000000000002 (1 expected up to the 13-16 digit rounding of the inputs)
+ min_c mass(d>=1) = 0.822394038361738
+ min_c mass(d>=2) = 0.591359747050688
+ min_c mass(d>=3) = 0.143482539732400
+ min_c mass(d>=4) = 0.000000000000000
+ missing configs: ['0000', '0010', '0100', '1001']

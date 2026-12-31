@@ -1,0 +1,9 @@
+2 u/v/b signs 1 1 1 coordinate product 1
+3 u/v/b signs -1 1 -1 coordinate product 1
+4 u/v/b signs -1 -1 1 coordinate product 1
+5 u/v/b signs 1 -1 -1 coordinate product 1
+6 u/v/b signs 1 -1 -1 coordinate product 1
+7 u/v/b signs 1 -1 -1 coordinate product 1
+clock primes 27 exact coordinate and block identities PASS
+8P coordinate factors: {47: 1, 233: 1, 593: 1, 6257: 1} {5: 2, 13: 2, 31: 2, 53: 2} {137: 1, 15313: 1, 389161: 1} signs (-1, -1, -1) product -1
+PASS

@@ -1,0 +1,11 @@
+Additional output after replay of pr93_common_selmer_4p.py:
+additional -34151 1 -39825022491280 outside square root 1531 local mask 350564478330 obstruction 5255736338
+additional -6050 1 -220818286150 outside square root 383 local mask 5581728515198 obstruction 2204265219126
+additional -2903 1 -24324836464 outside square root 7003 local mask 1032222741864 obstruction 688591754240
+additional -2769 1 -21111723360 outside square root 1 local mask 17611721857423 obstruction 17610077689901
+additional -1647 1 -4522064736 outside square root 113 local mask 23337182057061 obstruction 19968283529261
+additional 104 1 -324189320 outside square root 1 local mask 88998690909274 obstruction 53469010078738
+local ambient dimension 36 common local dimension 14
+global witness localization rank 17 obstruction rank 16
+pairing rank 13 annihilator in common local space 1
+PASS: reduced common Selmer is isomorphic to Cl(O_{A,Sigma})[2] as F2-spaces

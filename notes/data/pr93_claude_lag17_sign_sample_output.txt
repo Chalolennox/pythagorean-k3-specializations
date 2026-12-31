@@ -1,0 +1,51 @@
+n= 1 sign d_n=+  t_n mod p* =0
+n= 2 sign d_n=+  t_n mod p* =575548416
+n= 3 sign d_n=+  t_n mod p* =426332155
+n= 4 sign d_n=+  t_n mod p* =581303898
+n= 5 sign d_n=-  t_n mod p* =166651022
+n= 6 sign d_n=+  t_n mod p* =495452688
+n= 7 sign d_n=+  t_n mod p* =242997568
+n= 8 sign d_n=+  t_n mod p* =178065575
+n= 9 sign d_n=+  t_n mod p* =148327070
+n=10 sign d_n=+  t_n mod p* =538018098
+n=11 sign d_n=+  t_n mod p* =136649829
+n=12 sign d_n=+  t_n mod p* =97686609
+n=13 sign d_n=+  t_n mod p* =593871770
+n=14 sign d_n=+  t_n mod p* =365776242
+n=15 sign d_n=+  t_n mod p* =259137526
+n=16 sign d_n=+  t_n mod p* =250827867
+n=17 sign d_n=+  t_n mod p* =146158539
+n=18 sign d_n=+  t_n mod p* =319729083
+n=19 sign d_n=+  t_n mod p* =433641490
+n=20 sign d_n=+  t_n mod p* =438743446
+n=21 sign d_n=+  t_n mod p* =170307762
+n=22 sign d_n=-  t_n mod p* =273179710
+n=23 sign d_n=+  t_n mod p* =740528303
+n=24 sign d_n=+  t_n mod p* =307548525
+n=25 sign d_n=+  t_n mod p* =246351307
+n=26 sign d_n=+  t_n mod p* =75922025
+n=27 sign d_n=+  t_n mod p* =11011210
+signs d_1..d_9  : ++++-++++
+signs d_18..d_26: ++++-++++
+R_1..R_9  : +-+---+-+
+R_18..R_26: -+-+++-+-
+T_n(17), n=1..9: ---------
+lag 1 all nine T=-1: False
+lag 2 all nine T=-1: False
+lag 3 all nine T=-1: False
+lag 4 all nine T=-1: False
+lag 5 all nine T=-1: False
+lag 6 all nine T=-1: False
+lag 7 all nine T=-1: False
+lag 8 all nine T=-1: False
+lag 9 all nine T=-1: False
+lag 10 all nine T=-1: False
+lag 11 all nine T=-1: False
+lag 12 all nine T=-1: False
+lag 13 all nine T=-1: False
+lag 14 all nine T=-1: False
+lag 15 all nine T=-1: False
+lag 16 all nine T=-1: False
+lag 17 all nine T=-1: True
+D(-10), D(0), D(1), D(i): 697599 -1 -54 -8.0
+Res(D,(1-t)(1+t^2)) = (-1)^18*(-1)^6 * prod D(roots of g) = -3456

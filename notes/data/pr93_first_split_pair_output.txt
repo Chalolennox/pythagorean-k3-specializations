@@ -1,0 +1,44 @@
+class counts (split_class,eligible): (3,0) 3094, (2,1) 3000, (2,0) 2962, (3,1) 2862
+prime counts {2:2286,3:1545}
+first-pair lift audit: 5962 regular, 296 square incidences, 295 even incidences
+class 2 distinct minus 180748 eligible minus 115896 total raw incidences 227876 average .227876
+class 3 distinct minus 260094 eligible minus 184762 total raw incidences 349058 average .349058
+first-pair exact weighted negative 180581 different from distinct 295
+547 rows [(547,51,10,2,1),(547,51,41,2,1)]
+eligible class-2 cross-check 3000 PASS
+even index weighted negative .197046, odd .164116
+mod6 (class,total,weighted-negative):
+0 166666 20293
+1 166667 29715
+2 166667 39115
+3 166667 22514
+4 166667 39115
+5 166666 29829
+complete cases (n, counts ++,+-,-+,--, eligible counts same order, C,S,epsilon,F_sign,e23,first-pair sign,coefficient of zeta*R):
+2,0,0,1,0,0,0,1,0,-1,1,-1,-1,1,1,1
+3,1,1,0,0,1,0,0,0,1,-1,-1,-1,0,-1,5
+4,0,0,1,1,0,0,1,0,1,-1,-1,-1,0,1,1
+5,1,0,1,1,1,0,0,0,1,-1,1,-1,0,1,1
+6,0,1,2,1,0,1,1,0,-1,1,1,-1,0,-1,5
+7,1,2,0,1,0,1,0,1,-1,-1,1,1,0,1,25
+8,0,2,1,0,0,0,1,0,-1,1,-1,-1,1,1,25
+9,1,1,3,0,0,0,0,0,-1,-1,-1,-1,0,-1,5
+12,2,0,1,3,1,0,0,2,1,-1,1,-1,1,1,1
+root-count witness 149 16 20 +1 -1 g 3 D 2 ratio 3
+root-count witness 547 10 284 +1 -1 g 3 D 2 ratio 3
+root-count witness 83 12 33 +1 +1 g 3 D 6 ratio 1
+root-count witness 197 33 34 -1 +1 g 1 D 2 ratio 1
+root-count witness 631 67 142 -1 -1 g 1 D 2 ratio 1
+Euler factors, formal square root and integer mod8 calculation PASS through exponent 64 for all three splitting types.
+coefficient-table identity PASS 1857 admissible integers <=30000 seconds 1.498
+n 1 coefficient mod8 1 first-pair sign 1
+n 83 coefficient mod8 1 first-pair sign 1
+n 149 coefficient mod8 5 first-pair sign -1
+n 197 coefficient mod8 1 first-pair sign 1
+n 547 coefficient mod8 5 first-pair sign -1
+n 631 coefficient mod8 1 first-pair sign 1
+n 4241 coefficient mod8 1 first-pair sign 1
+n 12367 coefficient mod8 5 first-pair sign -1
+n 22201 coefficient mod8 1 first-pair sign 1
+n 29353 coefficient mod8 5 first-pair sign -1
+Actual local scripts executed separately; archival audit consolidation changes the input lookup to regenerated CSVs and canonical JSON, not rerun as a clean checkout. The standalone coefficient script matches the executed algorithm. No full CI.

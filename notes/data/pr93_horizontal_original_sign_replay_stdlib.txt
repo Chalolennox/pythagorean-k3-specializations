@@ -1,0 +1,80 @@
+Command: python scripts/verify_horizontal_original_sign_replay.py --stdlib-only
+Runtime: 0.155 s (wall clock)
+Archived primalities assumed; exact factor products and Jacobi/Euler replay
+n branch w2 w3 (2/c) local_p original_W
+2 nP -1 1 1 +- -1
+2 nP+T -1 -1 1 - 1
+3 nP -1 1 1 -+ -1
+3 nP+T 1 1 1 +++ -1
+4 nP -1 1 1 -+ -1
+4 nP+T -1 1 1 +- -1
+5 nP -1 1 1 +-+ -1
+5 nP+T 1 1 1 -- -1
+6 nP -1 1 1 +-+- 1
+6 nP+T -1 1 1 ++- -1
+7 nP -1 1 1 ++-- 1
+7 nP+T 1 -1 1 ++-+- 1
+8 nP -1 1 1 ++-+ -1
+8 nP+T -1 1 1 +-++ -1
+9 nP -1 1 1 +++++ 1
+9 nP+T 1 1 1 ---+ 1
+10 nP+T -1 1 1 ---+- 1
+11 nP+T 1 -1 1 --++-+ -1
+12 nP -1 1 1 +--++-+ -1
+n original_W vertical_R companion_V_from_R
+2 -1 -1 1
+3 -1 1 -1
+4 -1 -1 1
+5 -1 -1 1
+6 1 -1 -1
+7 1 1 1
+8 -1 -1 1
+9 1 1 1
+n J1 J2 W_(n+1)W_(n+2) Q S1 S2
+2 1 1 1 1 1 1
+3 1 1 1 1 1 1
+4 -1 -1 -1 -1 -1 1
+5 -1 -1 1 1 1 1
+6 1 1 -1 -1 1 -1
+7 1 -1 -1 1 -1 -1
+agreement Q, (-1)^n: 1 / 6
+n triangle (J, original pair, relative pair, companion pair)
+2 [(1, 1, -1, -1), (1, 1, -1, -1), (1, 1, 1, 1)]
+3 [(1, 1, -1, -1), (-1, 1, 1, 1), (1, 1, -1, -1)]
+4 [(-1, 1, 1, 1), (-1, -1, 1, -1), (-1, -1, 1, -1)]
+5 [(-1, -1, 1, -1), (1, 1, -1, -1), (-1, -1, -1, 1)]
+6 [(1, 1, -1, -1), (1, -1, -1, 1), (1, -1, 1, -1)]
+7 [(1, -1, -1, 1), (0, -1, -1, 1), (-1, 1, 1, 1)]
+PASS
+
+Command: python scripts/verify_horizontal_split_character_progression.py --stdlib-only
+Runtime: 0.075 s (wall clock)
+Archived primalities assumed; exact factor products and Jacobi/Euler replay
+m mod 10, point mod 23, F(t) class, (F/23), C_m
+1 (1, 1) 22 -1 1
+2 (6, 8) 0 0 0
+3 (8, 3) 6 1 -1
+4 (2, 2) 15 -1 -1
+5 (0, 0) 15 -1 1
+6 (2, 21) 15 -1 -1
+7 (8, 20) 6 1 -1
+8 (6, 15) 0 0 0
+9 (1, 22) 22 -1 1
+0 None 1 1 1
+archived m, C, Z, W: 3 -1 1 -1
+archived m, C, Z, W: 4 -1 1 -1
+archived m, C, Z, W: 5 1 -1 -1
+archived m, C, Z, W: 6 -1 -1 1
+archived m, C, Z, W: 7 -1 -1 1
+archived m, C, Z, W: 9 1 1 1
+Exact character checks: 27
+First-branch archived adjacent comparisons:
+3 C pair 1 Z pair 1 W pair 1
+4 C pair -1 Z pair -1 W pair 1
+5 C pair -1 Z pair 1 W pair -1
+6 C pair 1 Z pair 1 W pair 1
+PASS
+
+Also executed both scripts with SymPy enabled; both passed and outputs matched apart from the mode headers.
+No new primality certificates or growing-sextic factorization.
+AI-assisted replay (ChatGPT GPT-6.2), independent human review pending.

@@ -1,0 +1,54 @@
+# Even folded spectrum: rational-T restriction, twisted Gaussian label inversion and a residue obstruction
+
+2026-12-17. Proof given (AI-derived), independent review pending. Starting PR93 head f1a9117ad695d8ad719cb51228c3c8189eb2c064. Read folded_protected_smooth_pair_guard.md, folded_rho_dyadic_norms_prime_power_truncation.md, folded_packet_mixed_difference_euler_reduction.md, split_ordinary_beta_dyadic_reciprocity.md, split_ordinary_beta_odd_isogenous_reciprocity.md and torsion_paired_isogenous_primitive_spectra.md. Main and PR83 untouched. No full-tail agreement, positive root-number infinitude or Problem H conclusion.
+
+## 1. Stronger even rational-T support restriction
+
+Write x(lP)=c_l²/w_l², with coprime numerator and denominator roots, c_l positive, w_l signed. Duplication x(2lP)=(x(lP)²-2)²/(4y(lP)²), together with |w_(2l)|=2|w_l|c_l H_l, gives exactly c_(2l)=|c_l^4-2w_l^4| (no hidden cancellation since these are the already established reduced denominator roots).
+
+For any odd prime p dividing c_(2l), the ratio c_l/w_l is a unit with fourth power 2 modulo p, and x(lP)=s has s²=2 and is a square. The curve gives y²=s(4-2s), a nonzero unit; hence 2-s is a square, and 2+s is also square since their product is 2. Choose a primitive 16th root zeta in F_(p²) (p=+-1 mod8 already follows from 2 being square), and a square root of 2 as d=zeta²+zeta^-². The two square-root choices give the same test for chi(2+d). The identity 2+d=(zeta+zeta^-1)² shows this is a square in Fp exactly when p=+-1 mod16: Frobenius fixes zeta+zeta^-1 in those classes and negates it for p=+-7 mod16. Thus every odd prime of c_m at even m is p=1,15 mod16; at p=1 mod16 additionally 2^((p-1)/4)=1 modp. This is a necessary support condition, not sufficiency.
+
+At p=7 mod16 J has unique nonzero rational two-torsion T. If r_p were divisible by4, the even index m=r_p/2 would reduce to T, forcing p|c_m, impossible. Also r_p cannot be odd: J' has full rational 2-torsion since 2 is square. R is not a double because the full two-descent coordinates 4+-2d are nonsquares by the preceding root-of-unity test. The x-squareclass of R-T' is -2 (nonsquare, since p=3 mod4 and 2 square), so it too is not a double. Odd order of P would imply the 2-primary component of R is O or T' by the dual isogeny with kernel {O,T'}, forcing R or R-T' to have odd order and thus be a double. Contradiction. Therefore v2(r_p)=1 for every p=7 mod16. The deep even-order epsilon population in p=3 mod4 is confined to p=15 mod16 (p=3 mod8 already has odd order). No bound on its even primitive depths is asserted. The necessary rational-T prime classes have density 1/8+1/16=3/16 by the previously proved independence of the cyclotomic and quartic-2 characters over Q(zeta8); no assertion of actual support density.
+
+For even m=2l the signed expression c_l^4-2w_l^4 equals -1 mod16 for l odd and +1 mod16 for l even, since c_l odd and v2(w_l)=v2(l). Thus the multiplicity-weighted p=15 mod16 sign of c_(2l) is sign(c_l^4-2w_l^4)*(-1)^1_(l odd). This includes all formal depths and supplies the analogous primitive Jacobi character by ordinary Mobius inversion after stripping imprimitive index digits. It does not determine the distinct p=1 mod16 parity.
+
+## 2. Gaussian labels are genuinely exchanged under odd multiplication
+
+For even m let l=m/2, and use the signed integer a=sign(g_m)*H_l and positive b=|g_m|. The rational ratio a/b equals f(lR), where f(U)=(X(U)^2+4)/(2Y(U)), by the doubling formula on J' and the normalized denominator identities. Then L_-(m)=(a-b)^2+b² and L_+(m)=(a+b)^2+b² are coprime positive odd and multiply to H_m.
+
+Fix j>=1 and write m=2^j e, e odd. For p|H_m its order on J is r_p=2^(j+1)d with d|e odd, and the half-point is non-T. The corresponding point mR has double T' and order4: the dual isogeny sends it to non-T 2-torsion, so it is not J'[2] (the images of J'[2] are O,T); its double lies in {O,T'} and is nonzero. It follows that ord(R modp)=2 r_p. At the primitive index m0=2^j d, U=(m0/2)R has order8 and 4U=T'. In reductions f(U+T')=f(U), by the exact translation X->-4/X, Y->4Y/X², and f(-U)=-f(U). Consequently f(kU)=chi4(k) f(U) for every odd k, as k=1,5 mod8 gives U or U+T', while k=3,7 gives -U or -U+T'. At these points f is finite and unit and f(U)²=+-2i. The two factors are distinguished by f(U)=1+-i versus -1+-i. Thus multiplying the odd cofactor by k swaps labels exactly for k=3 mod4. Since L_-,L_+ coprime, the whole valuation at that prime is assigned to the one label; its depth is s_p+v_p(e) by the formal EDS law. All such primes p=1 mod4, so multiplying by the imprimitive index prime p itself never swaps labels. This supplies an exact twisted strong-divisibility factorization at every even layer.
+
+Let S_e be identity or coordinate swap according as e=1 or3 mod4. Let B_j(d) be the pair of positive primitive labelled integers (r_p=2^(j+1)d with non-T half, carrying full s_p) at m0=2^j d. Then the normalized pair S_e L(2^j e) is the coordinatewise product over d|e of S_d B_j(d), times precisely the old index digits at p|e, located in the normalized label. Mobius inversion in the multiplicative group of pairs extracts S_e B_j(e): take coordinatewise product of S_d L(2^j d) to powers mu(e/d), then strip all primes dividing e. The only extra factor in the inverted product is a single p at e=d0*p^k, k>=1, for each primitive prime of B_j(d0). This follows from v_p(e)=sum_(k>=1) 1_(d0*p^k|e) at that prime, and S_p identity. No factorization of the large norm values is needed to extract these primitive integers.
+
+## 3. Exact quartic residue law and inversion
+
+Use log_5 on the four units 1,5,9,13 modulo16 (exponents 0,1,2,3 in Z/4). Both L factors have only p=1 mod4. The archived normalized EDS residues and H_l congruences give:
+- j=1: H_e=e² mod16, g_(2e)=e*e² mod16, so ab=H_e*g_(2e)=e mod16 and L_±=3+-2e mod16.
+- j=2: H_(2e)=5 mod16, g_(4e)=-2e mod16; a²=9 mod16, b²=4 mod8, and ab/2=-e mod4. Hence L_-=1+4e,L_+=1-4e mod16.
+- j=3: H_(4e)=1 mod16 and v2(b)=2, so both L=9 mod16.
+- j>=4: H_(2^(j-1)e)=1 mod16 and v2(b)>=3, so both L=1 mod16.
+
+After normalizing labels by S_e the log pair is
+ j=1: (0,1)+(2,2)*1_(chi2(e)=-1);
+ j=2: (1,3);
+ j=3: (2,2);
+ j>=4: (0,0).
+The j=1 indicator times 2 is additive on products modulo4 (chi2 is multiplicative). Apply ordinary divisor Mobius inversion to these Z/4 pairs: the constant vector is supported only at e=1, and the additive term is supported at odd prime powers e=q^k with q=3,5 mod8, where its vector is (2,2). In particular for every odd e with at least two distinct prime factors the inverted log pair vanishes, for every j>=1. The actual primitive log pair log_5(S_e B_j(e)) differs from this completely explicit vector only by the imprimitive digit contributions at e=d0*p^k described in section2.
+
+These extra digit corrections have summable folded harmonic support, since
+ sum_(j,d0,p,k>=1 where p|B_j(d0)) 1/(2^j*d0*p^k)
+ <= 2 sum_p 1/(r_p*(p-1)) < infinity.
+The last estimate is the previously proved index-digit convergence. For j>=2, the entire weighted quartic character spectrum of both Gaussian labels is harmonically summable in folded orders; the j=1 explicit prime-power part is a known periodic character after divisor summation and must not be called absolutely summable (its prime terms need not converge). Modulo2 the same formula recovers and separates the previously resolved p=5 mod8 weighted populations. The stronger Z/4 constraint retains one extra character/carry digit but still does not give lambda of either primitive label. In particular p=1 mod16 is invisible to this character, and two p=5/13 terms can contribute nontrivial carry even when weighted p=5 mod8 parity is zero. No claim that residue characters evaluate rho.
+
+## 4. Complete primitive counterexample at an active even folded order
+
+Use D_r the full primitive core after stripping 2,3, with s_p multiplicities. At m=12 and 14 the exact primitive labelled Gaussian and T factors are:
+ m=12: B_- =1637*35537*93229, B_+=37*94993*80141, T=243405282559.
+ m=14: B_-=254176702079580593, B_+=269*2449554617*5842877, T=127*1087*411071*44106241.
+All factors have exact order 2m, no repeats, and every factor independently certified prime by recursive Pocklington (trial division at small leaves). The product is verified by Mobius extraction from the signed original EDS. In the m=12 T factor the old 31 is removed by dividing c_12 by c_4; c_14 has no old factor because c_2=1. Both triples have identical residues (1,1,15) mod16, and every primitive depth is 1 in each triple. Yet rho(12)=beta(24)=0 (six p=1 mod4 primes) and rho(14)=beta(28)=1 (five p=1 mod4 primes). Thus the triple of primitive mod16 residues and absence of even depths alone cannot determine the terminal bit. This is not a counterexample to an identity that also uses more index arithmetic or higher/nonabelian invariants. Order14 is active on both comparison cells and within the allowed shallow dyadic spectrum. Universal vanishing of active even rho coefficients is false. It is not a density lower bound or an obstruction to eventual collective cancellation across different orders.
+
+## 5. Executed checks and remaining target
+
+Local Python/SymPy exact run computed both EDS through160, checked all 40 even m<=80 Gaussian factorizations and mod16 laws, c duplication, twisted integer Mobius extraction and full reconstruction including index digits. Replayed existing exact p<=1m order CSV: 9832 primes p=7 mod16 all have v2(r)=1; among r divisible4, 3833 rational-T half primes (3308 p=15 mod16 and525 p=1 mod16, latter all quartic 2 residues), 22358 non-T primes all p=1 mod4. This is a replay of the existing order scan, not a fresh prime enumeration or evidence of full-tail control. All exact D24,D28 products, scalar orders and recursive primality certificates passed; Pocklington witnesses include 3 at 254176702079580593, 6 at 1601306431, 3 at 2449554617,31 at44106241 and 3 at243405282559. Archived script code/verify/pr93_even_gaussian_twisted.py, commit 590a5bd5d55631239f066f98f89214c1c524b526, is the compact equivalent replay; local exact tests were executed, not a second post-commit combined run. No full CI or independent human review.
+
+The ordinary high-even terminal obstruction is narrowed by the rational-T support exclusion and the resolved labelwise quartic characters. The remaining Liouville/distinct-prime bits of the primitive Gaussian and T cores, especially p=1 mod16, and the exceptional depths remain unbounded. The new exact residues do not imply agreement on the protected pairs; nor do they control the independent split-cubic private parity. Do not claim closure. A subsequent useful direction would be a character of selected Gaussian prime ideals beyond the rational modulus, or a joint correlation estimate that controls the remaining three core parities before counting incidences.

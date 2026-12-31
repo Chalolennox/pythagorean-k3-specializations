@@ -1,0 +1,15 @@
+N=1 gamma=1 #Fix=1 sign=+1 m=0  OK
+N=7 gamma=2 #Fix=1 sign=-1 m=1  OK
+N=49 gamma=2 #Fix=7 sign=-1 m=1  OK
+N=121 gamma=3 #Fix=11 sign=-1 m=1  OK
+N=221 gamma=5 #Fix=1 sign=+1 m=0  OK
+N=539 gamma=3 #Fix=9 sign=-1 m=1  OK
+N=97543 gamma=168 #Fix=9 sign=-1 m=1  OK
+N=35 gamma=3 #Fix=3 sign=+1 m=0  OK
+N=63 gamma=5 #Fix=15 sign=+1 m=0  OK
+N=1155 gamma=2 #Fix=9 sign=-1 m=1  OK
+ALL CHECKS PASSED
+
+real	0m1.970s
+user	0m1.962s
+sys	0m0.008s

@@ -1,0 +1,8 @@
+Observed standalone replay (archived local images):
+space 0 dim 18 pairing rank 15 Wperp intersection 3
+space 1 dim 18 pairing rank 14 Wperp intersection 4
+space 2 dim 14 pairing rank 13 Wperp intersection 1
+Global witness localization rank 17; isotropy assertions passed.
+Discovery search: 152 linear candidates; rank remained 17.
+Quadratic search: 498 norm-square-remainder candidates; no verified extension; rank remained 17.
+Derived relative possibilities: (2,4) or (3,3); mixed dimension 0.

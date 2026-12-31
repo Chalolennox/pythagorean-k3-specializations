@@ -1,0 +1,48 @@
+== A
+PASS P_1(t0,t1)=0
+PASS P_2(t0,t2)=0
+== B
+ v2(1-t^2): [4, 5, 6]  v2(1+t): [1, 4, 1]  v3(1+t): [1, 0, 1]
+PASS v2(1-t^2)=4,5,6
+PASS v2(1+t)=1,4,1
+PASS v3(1+t)=1,0,1
+PASS odd unit of 1+t mod 4 = 1,1,1
+== C
+  [(6, 54), (2, 54), (6, 54)]
+  [(6, 54), (2, 54), (6, 54)]
+  [(6, 54), (2, 54), (6, 162)]
+PASS gcd table as in note
+PASS gcd(F*,T*)=472392=2^3*3^10
+== D
+ k=0 U: computed C=-54
+PASS C_(0,U) equals note up to sign
+   sign equal to note: True
+ k=0 H: computed C=16495818200862523668617040619300251576576
+PASS C_(0,H) equals note up to sign
+   sign equal to note: True
+ k=1 U: computed C=-2399868
+PASS C_(1,U) equals note up to sign
+   sign equal to note: True
+ k=1 H: computed C=-2739985889200508437971984875706816191108761487180579216075901428800342351004402630720368124648448
+PASS C_(1,H) equals note up to sign
+   sign equal to note: True
+ k=2 U: computed C=11471456056356
+PASS C_(2,U) equals note up to sign
+   sign equal to note: True
+ k=2 H: computed C=-718029995234714591404596370076013023868342995516200824229673210977763681557699266307383592656096228726779132307181051717627934177968118956152818171904
+PASS C_(2,H) equals note up to sign
+   sign equal to note: True
+== E
+PASS row 2: t+1,N,D mod 83
+PASS row 3: t+1,N,D mod 83
+PASS row 4: t+1,N,D mod 83
+PASS row 8: t+1,N,D mod 83
+PASS row 9: t+1,N,D mod 83
+PASS row 10: t+1,N,D mod 83
+PASS P_1(t_2,t_3) = 0 mod 83
+PASS P_1(t_3,t_4) = 0 mod 83
+PASS P_1(t_8,t_9) = 0 mod 83
+PASS P_1(t_9,t_10) = 0 mod 83
+PASS P_2(t_2,t_4) = 0 mod 83
+PASS P_2(t_8,t_10) = 0 mod 83
+ALL PASS

@@ -1,0 +1,11 @@
+t= 360706316862320/1115133122044881 F squarefree from archived factors; irreducible mod29
+F 599 split -1 Q_E cluster unit -1 chi2 1
+F 27269502419 split -1 Q_E cluster unit -1 chi2 -1
+F 505725298418800171 split -1 Q_E cluster unit 1 chi2 -1
+F 941088050120417071 split -1 Q_E cluster unit 1 chi2 1
+F 949422469729513196700385704989772978754361 split -1 Q_E cluster unit 1 chi2 1
+tame local dimension 27, valuation dimension 19, no a exclusion
+3: M [0, 10, 34, 40] L [0, 10, 34, 40] common [0, 10, 34, 40] valuation [0]
+2: M [0, 2, 4, 6] L [0, 2, 4, 6] common [0, 2, 4, 6] valuation [0]
+total common dimension 31 total allowed valuation dimension 19
+PASS

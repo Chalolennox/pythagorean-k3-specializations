@@ -1,0 +1,5 @@
+{"n":3,"chars":[1,1,1],"X":[1,-1,-1],"L":[1,-1,-1],"product":1}
+{"n":5,"chars":[1,-1,1],"X":[-1,1,1],"L":[1,1,-1],"product":-1}
+{"n":7,"chars":[1,-1,1],"X":[-1,-1,-1],"L":[-1,1,-1],"product":-1}
+{"n":9,"chars":[1,1,1],"X":[-1,-1,1],"L":[-1,-1,-1],"product":1}
+PASS: individual and combined reciprocity checks, archived prime factors reused.

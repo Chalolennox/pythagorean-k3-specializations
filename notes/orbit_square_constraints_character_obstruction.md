@@ -1,0 +1,5 @@
+# Orbit square constraints do not eliminate complementary character types
+
+Executed Python/SymPy enumeration of primes 5<=p<5000 excluding 23. For D(t)=t^6-30t^4-24t^2-1, enumerate roots with both 1-t and 1+t^2 nonzero squares. These conditions follow from v=b^2,v-u=a^2,u^2+v^2=c^2. D(1)=-54 and D mod (t^2+1)= -8 (indeed -1-30+24-1=-8). For a±=30-t^2±2/t, all eight triples of Legendre symbols (a+,a-,t) occur. Witnesses (p,t): +++ (83,33), ++- (307,132), +-+ (197,34), +-- (229,177), -++ (631,142), -+- (229,52), --+ (113,88), --- (467,217).
+
+Independent enumeration of actual cyclic reduction orbit J:y²=x³-2x²+2x, P=(1,1), t=1-x(nP), by modular chord addition, also finds all eight types. Witnesses (p,n,t): +++ (83,12,33), ++- (307,3,132), +-+ (197,33,34), +-- (631,6,489), -++ (631,67,142), -+- (653,24,614), --+ (149,16,20), --- (467,94,217). These refute universal single-point elimination of any character type by orbit membership or the listed square constraints. They do not refute identities involving several indices, higher valuation parity, or restrictions to a particular progression. No absolute sign region or H proof. Independent review pending.

@@ -1,0 +1,14 @@
+active primes 5<=p<=10000: 74 (notes: 74)
+singleton active primes (exactly one accessible root, incl. nonsplit): 39 (notes: 39)
+singleton with another rational root t, y^2 nonzero square: 9 (notes: 9)
+p, m, other t giving min, d:
+    547    51   263   5
+   2293   388   550   3
+   2549   416  1114   3
+   4639   566  2022   4
+   6247  1018  3259   3
+   6271  1556  4391   2
+   9283   417    56  11
+   9391   385  4752   4
+   9767  4958  1452   2
+d histogram: {2: 2, 3: 3, 4: 2, 5: 1, 11: 1}

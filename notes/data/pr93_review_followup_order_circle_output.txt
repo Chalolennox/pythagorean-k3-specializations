@@ -1,0 +1,74 @@
+PR93 review replay 2026-12-17. Source files copied from GitHub connector retrieval, checked using SHA1("blob "+decimal_byte_length+NUL+file_bytes), then executed locally. All calculations at unchanged prime cutoff; no full CI or independent human review.
+
+code/verify/pr93_fine169_all_prime_order.cpp
+blob d68287af84ffe843e8a43fbc8588fcfd2c51900c
+g++ -O3 code/verify/pr93_fine169_all_prime_order.cpp -lgmpxx -lgmp -o allorder
+./allorder 1014
+169 17686 84 0
+338 53043 169 0
+507 141672 253 0
+676 212507 338 0
+845 425013 422 0
+1014 425014 507 0
+seconds 19.77
+Total 1773 tests, zero nontrivial gcds.
+
+code/verify/pr93_fine169_targeted_phases.cpp
+blob e421253087b3a2afe45f6d7701999e5abf6339f8
+g++ -O3 code/verify/pr93_fine169_targeted_phases.cpp -lgmpxx -lgmp -o targeted
+./targeted source 3042
+169 17686 1 0
+338 53043 1 0
+507 141672 3 0
+676 212507 2 0
+845 425013 5 0
+1014 425014 3 0
+1183 850000 7 0
+1352 850013 4 0
+1521 1275030 9 0
+1690 1275028 5 0
+1859 2125051 11 0
+2028 1700034 6 0
+2197 2992753 13 0
+2366 2550054 7 0
+2535 3400073 15 0
+2704 3400049 8 0
+2873 5100115 17 0
+3042 3825079 9 0
+seconds 31.09
+Total 126 tests, zero nontrivial gcds.
+./targeted target 2535
+169 17686 2 0
+338 53043 2 0
+507 141672 6 0
+676 212507 4 0
+845 425013 10 0
+1014 425014 6 0
+1183 850000 14 0
+1352 850013 8 0
+1521 1275030 18 0
+1690 1275028 10 0
+1859 2125051 22 0
+2028 1700034 12 0
+2197 2992753 26 0
+2366 2550054 14 0
+2535 3400073 30 0
+seconds 25.87
+Total 184 tests, zero nontrivial gcds.
+An initial source run with a 20s execution limit stopped after order 2873; the completed second run above reaches 3042.
+
+code/verify/pr93_full_circle_transfer.py
+blob 0eab8a22d590bb94bea67de40f58d0278967758e
+python code/verify/pr93_full_circle_transfer.py
+resultant, prime, gcd, split, derivative, real roots, irreducibility PASS
+dyadic exact rational checks: [1695, 1694, 1648] total 5037
+seconds 1.67
+
+code/verify/pr93_full_circle_density.py
+blob 10121c853fce005f78f18627861cf8c71c4102f5
+python code/verify/pr93_full_circle_density.py
+20085 Counter({(1, 1): 8773, (-1, 1): 7059, (1, -1): 2359, (-1, -1): 1894})
+Certified real-root isolations: [((-2196188186/2107803527, -2092710337/2008490100), 1), ((1733321015/1808091097, 2129003413/2220842004), 1)]
+Certified density interval: 0.4689147764075664939280 0.4689147764075664939356
+seconds 2.19
+The word "Certified" in the program output refers to exact rational interval computation, not the project label of independently human-certified research. The two Python runs check algebraic inputs and the displayed numerical consequences; they do not run independent local-root-number software. No test beyond the specified ranges is claimed.

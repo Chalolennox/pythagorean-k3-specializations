@@ -1,0 +1,27 @@
+# Horizontal symmetric differences: no finite private-transfer window determines raw sextic parity
+
+2026-12-21. AI-derived proof given, independent review pending. Original nP branch. Continues original_sextic_symmetric_difference_parity_carrier.md, original_euclidean_accumulation_cubic_parity.md and lag17_recurrent_exclusive_flip_blocks.md. No assertion of eventual sign-infinitude or of a finite-window rule for the actual correction.
+
+## 1. Distinct real boundary populations for every rational translate
+
+J:y²=x³-2x²+2x, t=1-x. D=t^6-30t^4-24t²-1; H is the degree-eight nodal-twist numerator in full_circle_nodal_transfer.md. Rechecked exactly with SymPy: D,H irreducible; Res(D,(1-t)(1+t²))=-3456; D(-10)=697599,D(0)=-1, exactly one negative real D-root in (-100,0). At a D-root theta, the norm of y²=(1-theta)(1+theta²) in Q(theta) is negative, hence this is not a square in Q(theta). Thus all 12 lifted D-zero points are a single Galois orbit of degree 12, simple, and at least two are real. Their lifts at real negative theta have y nonzero, so sign D genuinely reverses when crossing the point on J(R). Two different rational translates by hP of this orbit do not intersect: any intersection identifies the finite Galois orbits, contradicting invariance of a nonempty finite set by a nontorsion translate.
+
+At a zero of H the lifted point degree is 8 or 16, since the t-coordinate has degree 8 and the lift is quadratic or already rational over that field. Other possible real boundaries of sign(d) have t=+/-1 or are rational poles at O (including all these candidates harmlessly; not all are actual sign-changing boundaries). They have degree 1 (at t=-1, x=2,y=+/-2; at t=1, x=0,y=0); possible complex t=+/-i points have degree 2. Consequently every real boundary of sign(d(Q+hP)) has degree different from 12, for ANY integer h. Rational translation preserves point field degree because it and its inverse are rational maps. Thus no shifted private real boundary can intersect a shifted raw sextic-zero point.
+
+## 2. Finite-window obstruction on the actual orbit
+
+Let A_n be eligible distinct sextic support, I_n the inert odd-depth raw support; C_n=(-1)^|A_n triangle I_n|. On the original branch W_n=(-1)^n sign(F_n) C_n and R_n=(-1)^(n+1) sign(d_n) C_{p*,n}. For fixed s nonzero:
+    G_F(n,s)=(-1)^|I_n triangle I_{n+s}|
+            =(-1)^s sign(D(t_n)D(t_{n+s})),
+    G_C(n,s)=(-1)^|(A_n triangle A_{n+s}) triangle (I_n triangle I_{n+s})|
+            =C_n C_{n+s},
+    W_n W_{n+s}=G_F(n,s) G_C(n,s).
+Take any fixed arithmetic progression of n (positive sufficiently large), any finite shift set of R observations, and any finite list of local prime data (at finitely many fixed shifted indices, e.g. support, valuations, normalized units, residue chart). Refine the progression through a regular actual anchor so that n parity, the finitely many exceptional factors C_{p*,n+h} and all specified finite discrete local data are constant. Justification: continuous rational functions in J(Q_p) away from zeros/poles, compact p-adic group and finite-index open subgroups. On this new progression the observed R bits vary only with the corresponding sign(d) functions.
+
+Choose a real D-zero point Q0 for the unshifted factor. By section 1 it is not a boundary of the other factor D(Q+sP) or of ANY observed private sign at any integer shift. There is an open real interval across Q0 where all private observations are constant and G_F changes sign at Q0. Select two open subintervals on opposite sides. Irrational real rotation along the refined fixed progression visits each with positive relative density. Thus no function of the chosen finite private-transfer window and specified discrete local data (including the known local parity factors) can agree with G_F(n,s) at every sufficiently late index in the initial progression, or even with disagreement density zero there. For a fixed list, a positive lower error bound is the smaller relative density of the two subinterval return sets, times the relative density of the refined progression. No uniform-in-window lower bound is asserted.
+
+The same proof applies to the product of raw adjusted sign bits (-1)^(n+h) sign(F_{n+h}) for ANY nonempty finite set of distinct sextic shifts: use a boundary from one constituent and all other sextic boundaries are disjoint. In particular there is no exact finite parity relation between these shifted raw bits expressible as a Boolean function of any finite private observation window and finite local list.
+
+## 3. Implication for compensation
+
+If W is eventually constant (either sign), G_C=G_F on every late horizontal edge. It follows that under eventual constancy no fixed finite-lag Boolean model of the private transfer, even augmented with any fixed list of local prime data, can supply the true horizontal correction parity with zero asymptotic error. Conversely IF such a model were proved to compute the actual correction on all sufficiently late indices of an AP (or up to a vanishing error density there), the boundary obstruction would force W_n W_{n+s}=-1 infinitely often, indeed on a set of positive lower relative density by the argument above. This would imply both absolute signs occur infinitely often. The actual full correction still has uncontrolled moving prime support, so no such model is established. Infinite private histories or variable/expanding windows are also not excluded. The result is a structural finite-window obstruction, not proof that compensation itself is impossible. Main and PR83 untouched.

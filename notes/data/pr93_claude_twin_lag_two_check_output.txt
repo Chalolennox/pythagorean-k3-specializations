@@ -1,0 +1,15 @@
+A. primes 5<=p<5000 with an adjacent (Q, Q+2P) pair of sextic roots
+  47 [(9, 38), (38, 9)]
+  p=18637 pairs (t,t') [(14873, 14873)]
+  p=36997 pairs (t,t') [(20874, 31040), (31040, 20874)]
+B. order of P mod 18637: 9368 ; t of [4683]P+T: 14873
+C. twin primes
+  p=1913939 (2/p)=-1 #J=1913694 (2m=1913694) order(P)=m:True  largest prime of m=318949
+   D(t0)=0  x square=1  (2t(1-t^2)/p)=-1 (note -1)  p mod 4=3
+   lift +y: [m]Q=O:True window hits [(0, 0)] ; off-choice (Q=O) hits []
+   lift -y: [m]Q=O:True window hits [(0, 0)] ; off-choice (Q=O) hits []
+  p=1913941 (2/p)=-1 #J=1913464 (2m=1913464) order(P)=m:True  largest prime of m=727
+   D(t0)=0  x square=1  (2t(1-t^2)/p)=1 (note 1)  p mod 4=1
+   lift +y: [m]Q=O:True window hits [(0, 0)] ; off-choice (Q=O) hits []
+   lift -y: [m]Q=O:True window hits [(0, 0)] ; off-choice (Q=O) hits []
+gcd(m,m')= 1  largest prime of m*m'= 318949

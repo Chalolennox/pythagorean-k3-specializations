@@ -1,0 +1,5 @@
+Res(H,g) = -1123200
+Norm g(theta) = 41600/3759303514149   matches note: True
+numerator factors: {2: 7, 5: 2, 13: 1}  denominator factors: {3: 3, 71: 3, 73: 3}
+numerator square? False  denominator square? False
+norm is a rational square? False

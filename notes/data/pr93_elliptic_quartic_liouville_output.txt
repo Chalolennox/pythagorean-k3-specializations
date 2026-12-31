@@ -1,0 +1,8 @@
+G and F12 irreducible; gcds PASS; resultant 8503056 Hensel witness (19,7,14,9)
+prime 19 D roots 2 G roots 4 quartic accessible roots 0 [(7, -1), (8, -1), (11, -1), (12, -1)]
+prime 83 D roots 6 G roots 8 quartic accessible roots 4 [(2, -1), (30, -1), (36, 1), (41, 1), (42, 1), (47, 1), (53, -1), (81, -1)]
+prime 467 D roots 2 G roots 4 quartic accessible roots 2 [(87, -1), (102, 1), (365, 1), (380, -1)]
+3P: c,d,w,Z,H,F,P 3 1 3 7 41 -2377273841 -4920
+11 odd specializations n<=21: integer and quotient identities PASS
+EDS congruence modulo 12: n<=100; odd duplication ratios: n<=49 PASS
+Z reciprocity n=1,3,...,21: [1, -1, 1, 1, -1, 1, 1, -1, 1, 1, -1] PASS
